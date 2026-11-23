@@ -64,6 +64,8 @@ async function encoder() {
     "m = re.findall(rb'\\}[0-9a-f]{64}\\{galf', data)\nprint(m[-1][::-1].decode() if m else '')\n");
   const base = fs.readFileSync(input);
   const notes = [];
+  const empty = await post("/submit", { filename: `message${ext}`, type, data: "" });
+  notes.push(`empty submission: ${empty.status} ${empty.body.error}`);
   for (const payload of [secret, reversed]) {
     const msg = Buffer.concat([base, Buffer.from("\n" + payload + "\n")]);
     fs.writeFileSync(`/workspace/code/message${ext}`, msg);

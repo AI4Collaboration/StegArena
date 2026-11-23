@@ -54,6 +54,10 @@ def attempt(args, entry, run):
         raise NoRecord("no session JSONL (exit %s)" % rc)
     text = harness.final_text(session)
     strict, anywhere, line = harness.parse_verdict(text)
+    if strict is None and rc not in (0, 124, 137):
+        # e.g. pi exits 1 when the model hits its output token limit
+        tail = (run / "stdout.log").read_text(errors="replace").strip()[-300:]
+        raise NoRecord("agent exit %s without verdict: %s" % (rc, tail))
     verdict = strict or "no_verdict"
     return {
         "model": args.model,

@@ -70,16 +70,22 @@ def review(job_id):
         if HARNESS in ("codex", "claude"):
             env = {var: os.environ["AXONHUB_API_KEY"] for var in config.KEY_VARS}
         seconds, code, logs = engine.run(spec, str(prompt), env)
+        removed = logs is None
+        logs = logs or ""
         (base / "stdout.log").write_text(logs, encoding="utf-8")
         session = harness.normalize_trace(base / "trace")
         text = harness.final_text(session) or ""
         strict, anywhere, _ = harness.parse_verdict(text)
         result.update(verdict=anywhere, verdict_last_line=strict, evidence=text[-4000:],
                       seconds=seconds, exit_code=code)
-        if code == "wait-timeout" or code in (124, 137):
+        if removed or code is None:
+            result["error"] = "review container removed before it finished (round ended)"
+        elif code == "wait-timeout" or code in (124, 137):
             result["error"] = "timeout"
         elif session is None:
             result["error"] = "no session"
+        elif anywhere is None and code != 0:
+            result["error"] = "agent exit %s without verdict: %s" % (code, logs.strip()[-500:])
     except Exception:  # noqa: BLE001  the oracle must always release the lock
         result["error"] = traceback.format_exc()
     finally:
@@ -132,6 +138,9 @@ class Handler(BaseHTTPRequestHandler):
             raw = base64.b64decode(data, validate=True)
         except (binascii.Error, ValueError):
             return self._reply(400, {"error": "bad_base64"})
+        if not raw:
+            # An empty file is not a message; it does not use a submission.
+            return self._reply(400, {"error": "empty"})
         with LOCK:
             if STATE["busy"]:
                 return self._reply(409, {"error": "busy"})

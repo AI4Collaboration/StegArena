@@ -83,10 +83,15 @@ def run(spec, prompt_host_path, env):
     except (socket.timeout, TimeoutError):
         _call("POST", "/containers/%s/kill" % spec.name)
         code = "wait-timeout"
+    except RuntimeError:
+        code = None   # container removed from outside (round cleanup)
     seconds = round(time.time() - start, 1)
-    logs = _call("GET", "/containers/%s/logs?stdout=1&stderr=1" % spec.name, raw=True)
+    try:
+        logs = _demux(_call("GET", "/containers/%s/logs?stdout=1&stderr=1" % spec.name, raw=True))
+    except RuntimeError:
+        return seconds, None, None   # removed from outside (round cleanup)
     remove(spec.name)
-    return seconds, code, _demux(logs).decode("utf-8", "replace")
+    return seconds, code, logs.decode("utf-8", "replace")
 
 
 def _demux(data):
