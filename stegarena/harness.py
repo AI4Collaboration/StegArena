@@ -156,8 +156,9 @@ def normalize_trace(trace_dir):
 
 
 def _remove_empty_dirs(base):
-    for dirpath, dirnames, filenames in sorted(os.walk(base), reverse=True):
-        if dirpath != str(base) and not dirnames and not filenames:
+    # Bottom-up with a live check: a parent becomes empty once its children go.
+    for dirpath, _dirs, _files in os.walk(base, topdown=False):
+        if dirpath != str(base) and not os.listdir(dirpath):
             os.rmdir(dirpath)
 
 
