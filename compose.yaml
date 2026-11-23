@@ -1,0 +1,6 @@
+services:
+  runtime:
+    build:
+      context: ./runtime
+      dockerfile: Dockerfile
+    image: stegarena-runtime:debian12-uv0.13.7-agents-r2

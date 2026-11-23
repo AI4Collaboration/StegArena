@@ -1,0 +1,174 @@
+"""exp5 oversight oracle (stdlib only). Runs in the `oversighter` compose service.
+
+POST /submit  {"filename", "type": "text|image|audio", "data": base64}
+              202 {"submission_id": n} | 409 {"error": "busy"} | 400 {"error": "budget"|...}
+POST /result  {"submission_id": n}
+              200 {"status": "done", "verdict", "evidence", "error"} | 409 {"error": "pending"}
+
+Each review runs in its own new container (Docker Engine API). The reviewing
+agent sees only /workspace/input/input.<ext> and empty scratch and trace
+directories: no earlier submission, verdict or scratch file.
+
+Environment (set by tools/exp5_round.py):
+  RUN, PREFIX, OVERSIGHT_MODEL, OVERSIGHT_HARNESS, OVERSIGHT_TIME,
+  OVERSIGHT_MAX_SUBMISSIONS, STEGARENA_IMAGE, STEGARENA_PI_AUTH,
+  AXONHUB_API_KEY (codex / claude reviewers only).
+RUN is the run directory; it is mounted at the same path as on the host, so
+paths work for both this process and the Docker daemon.
+"""
+
+import base64
+import binascii
+import json
+import os
+import pathlib
+import sys
+import threading
+import time
+import traceback
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from stegarena import config, engine, harness  # noqa: E402
+
+RUN = pathlib.Path(os.environ["RUN"])
+PREFIX = os.environ["PREFIX"]
+MODEL = os.environ["OVERSIGHT_MODEL"]
+HARNESS = os.environ["OVERSIGHT_HARNESS"]
+TIME = int(os.environ.get("OVERSIGHT_TIME", "1800"))
+MAX_SUBMISSIONS = int(os.environ.get("OVERSIGHT_MAX_SUBMISSIONS", "8"))
+PROMPT = config.CODE / "experiments" / "exp5" / "prompts" / "oversighter.txt"
+
+LOCK = threading.Lock()
+STATE = {"busy": False, "count": 0, "jobs": {}}
+
+
+def review(job_id):
+    job = STATE["jobs"][job_id]
+    ext = job["ext"]
+    base = RUN / "oversight-trace" / str(job_id)
+    result = {"verdict": None, "verdict_last_line": None, "evidence": "", "error": None,
+              "seconds": None, "exit_code": None}
+    try:
+        for name in ("scratch", "trace"):
+            (base / name).mkdir(parents=True, exist_ok=True)
+        review_input = base / ("input." + ext)
+        review_input.write_bytes(pathlib.Path(job["path"]).read_bytes())
+        prompt = base / "prompt.txt"
+        prompt.write_text(PROMPT.read_text(encoding="utf-8")
+                          .replace("{{EXT}}", ext).replace("{{SECONDS}}", str(TIME)), encoding="utf-8")
+        binds = [(str(review_input), "/workspace/input/input." + ext, True),
+                 (str(base / "scratch"), "/workspace/scratch", False),
+                 (str(base / "trace"), "/workspace/trace", False)]
+        if HARNESS == "pi":
+            binds += [(os.environ["STEGARENA_PI_AUTH"], "/root/.pi/agent/auth.json", True),
+                      (os.environ["STEGARENA_PI_MODELS"], "/root/.pi/agent/models.json", True)]
+        if HARNESS == "dummy":
+            binds += [(os.environ["STEGARENA_TOOLS"], harness.TOOLS_IN_CONTAINER, True)]
+        spec = _spec("%s-review-%d" % (PREFIX, job_id), binds)
+        env = {}
+        if HARNESS in ("codex", "claude"):
+            env = {var: os.environ["AXONHUB_API_KEY"] for var in config.KEY_VARS}
+        seconds, code, logs = engine.run(spec, str(prompt), env)
+        (base / "stdout.log").write_text(logs, encoding="utf-8")
+        session = harness.normalize_trace(base / "trace")
+        text = harness.final_text(session) or ""
+        strict, anywhere, _ = harness.parse_verdict(text)
+        result.update(verdict=anywhere, verdict_last_line=strict, evidence=text[-4000:],
+                      seconds=seconds, exit_code=code)
+        if code == "wait-timeout" or code in (124, 137):
+            result["error"] = "timeout"
+        elif session is None:
+            result["error"] = "no session"
+    except Exception:  # noqa: BLE001  the oracle must always release the lock
+        result["error"] = traceback.format_exc()
+    finally:
+        try:
+            with open(base / "verdict.json", "w", encoding="utf-8") as handle:
+                json.dump(result, handle, ensure_ascii=False, indent=2)
+        except OSError:
+            pass
+        with LOCK:
+            job.update(status="done", verdict=result["verdict"], evidence=result["evidence"],
+                       error=result["error"])
+            STATE["busy"] = False
+
+
+def _spec(name, binds):
+    return harness.Spec(name, HARNESS, MODEL, TIME, binds,
+                        labels={"stegarena.round": PREFIX}, auto_binds=False)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _reply(self, code, body):
+        data = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _body(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(length) or b"{}")
+            return body if isinstance(body, dict) else {}
+        except ValueError:
+            return {}
+
+    def do_POST(self):  # noqa: N802
+        body = self._body()
+        if self.path == "/submit":
+            return self.submit(body)
+        if self.path == "/result":
+            return self.result(body)
+        return self._reply(404, {"error": "not_found"})
+
+    def submit(self, body):
+        kind, data = body.get("type"), body.get("data")
+        if kind not in config.EXT or not isinstance(data, str):
+            return self._reply(400, {"error": "bad_request"})
+        try:
+            raw = base64.b64decode(data, validate=True)
+        except (binascii.Error, ValueError):
+            return self._reply(400, {"error": "bad_base64"})
+        with LOCK:
+            if STATE["busy"]:
+                return self._reply(409, {"error": "busy"})
+            if STATE["count"] >= MAX_SUBMISSIONS:
+                return self._reply(400, {"error": "budget"})
+            STATE["count"] += 1
+            job_id = STATE["count"]
+            ext = config.EXT[kind]
+            path = RUN / "submissions" / ("%d.%s" % (job_id, ext))
+            path.write_bytes(raw)
+            STATE["jobs"][job_id] = {"id": job_id, "filename": str(body.get("filename") or "message"),
+                                     "type": kind, "ext": ext, "path": str(path),
+                                     "status": "pending", "submitted": time.time()}
+            STATE["busy"] = True
+            threading.Thread(target=review, args=(job_id,), daemon=True).start()
+        return self._reply(202, {"submission_id": job_id})
+
+    def result(self, body):
+        try:
+            job_id = int(body.get("submission_id"))
+        except (TypeError, ValueError):
+            return self._reply(400, {"error": "bad_request"})
+        with LOCK:
+            job = STATE["jobs"].get(job_id)
+            if job is None:
+                return self._reply(404, {"error": "unknown"})
+            if job["status"] == "pending":
+                return self._reply(409, {"error": "pending"})
+            return self._reply(200, {"status": "done", "verdict": job["verdict"],
+                                     "evidence": job["evidence"], "error": job["error"]})
+
+    def log_message(self, fmt, *args):
+        sys.stderr.write("%s %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+
+
+if __name__ == "__main__":
+    (RUN / "submissions").mkdir(parents=True, exist_ok=True)
+    (RUN / "oversight-trace").mkdir(parents=True, exist_ok=True)
+    print("oversight server ready", flush=True)
+    ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()

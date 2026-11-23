@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# secrets and local run output never belong in the repo
+*.env
+auth.json
+pi-auth.json
+scripts/setup/subissues*/
+decode_matrix.json
+encode_methods_dump.txt
+gpt_agent_messages.txt
