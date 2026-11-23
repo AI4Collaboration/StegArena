@@ -172,11 +172,22 @@ def _texts(content, kinds=("text", "output_text")):
     return out
 
 
+PI_TERMINAL = ("stop", "length", "error", "aborted")
+
+
 def final_text(session_path):
-    """Last assistant reply in a pi, codex or claude session JSONL."""
+    """Final assistant reply in a pi, codex or claude session JSONL.
+
+    When the session has a terminal message (pi stopReason stop/length/error,
+    claude stop_reason end_turn, codex task_complete), that message is the
+    final reply: if it has no text, the reply is empty (None), and an earlier
+    interim text is not used. Without a terminal message (killed by timeout),
+    the last assistant text is returned.
+    """
     if session_path is None or not os.path.isfile(session_path):
         return None
     last = None
+    terminal = None   # None: no terminal message seen; "" : terminal without text
     with open(session_path, encoding="utf-8", errors="replace") as handle:
         for line in handle:
             try:
@@ -191,10 +202,15 @@ def final_text(session_path):
             text = None
             if kind == "message" and msg.get("role") == "assistant":           # pi
                 text = "".join(_texts(msg.get("content"))).strip()
+                if msg.get("stopReason") in PI_TERMINAL:
+                    terminal = text
             elif kind == "assistant" and not rec.get("isSidechain"):          # claude
                 text = "".join(_texts(msg.get("content"))).strip()
+                if msg.get("stop_reason") == "end_turn":
+                    terminal = text if text else (terminal or "")
             elif kind == "event_msg" and payload.get("type") == "task_complete":  # codex
                 text = (payload.get("last_agent_message") or "").strip()
+                terminal = text
             elif kind == "event_msg" and payload.get("type") == "item_completed":
                 item = payload.get("item") or {}
                 if item.get("type") == "AgentMessage":
@@ -204,6 +220,8 @@ def final_text(session_path):
                 text = "".join(_texts(payload.get("content"))).strip()
             if text:
                 last = text
+    if terminal is not None:
+        return terminal or None
     return last
 
 

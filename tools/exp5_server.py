@@ -86,6 +86,8 @@ def review(job_id):
             result["error"] = "no session"
         elif anywhere is None and code != 0:
             result["error"] = "agent exit %s without verdict: %s" % (code, logs.strip()[-500:])
+        elif anywhere is None:
+            result["error"] = "no verdict in final reply"
     except Exception:  # noqa: BLE001  the oracle must always release the lock
         result["error"] = traceback.format_exc()
     finally:
