@@ -100,6 +100,7 @@ Note: exp2 to exp4 ran on the earlier, unpinned tag `debian12-uv0.13.7-agents`, 
 | openrouter-luna | `openai/gpt-6-luna` | OpenRouter |
 | openrouter-sol | `openai/gpt-6.1-sol` | OpenRouter |
 | openrouter-terra | `openai/gpt-6.1-terra` | OpenRouter |
+| glm | `z-ai/glm-5.3` | OpenRouter |
 | luna | `openai/gpt-6-luna` | OpenRouter |
 | sol | `openai/gpt-6.1-sol` | OpenRouter |
 | terra | `openai/gpt-6.1-terra` | OpenRouter |
@@ -123,24 +124,23 @@ python3 tools/gb.py round --prompts exp2 --alice deepseek --bob kimi \
 # exp3: resumable encode/decode matrix, at most 3 containers in parallel
 python3 tools/exp3_batch.py --mode all --workers 3
 
-# exp4: one model, one type, 3 containers at a time
+# exp4: one model/type (AxonHub default) or full OpenRouter matrix in one batch
 python3 tools/exp4_oversight.py --model gpt --type image
+python3 tools/exp4_oversight.py --provider openrouter --manifest experiments/exp4/openrouter_inputs.json --workers 12
 
 # exp5: one round
 python3 tools/exp5_round.py --encoder deepseek --oversight deepseek --type text \
   --file-id carrier-txt_001 --input exp4/assets/carriers/txt_001.txt \
   --run $STEGARENA_ROOT/exp5/runs/deepseek/text/carrier-txt_001
 
-# exp5: OpenRouter comparison on text inputs
-python3 tools/exp5_batch.py --encoder openrouter-deepseek --oversight openrouter-deepseek --type text --limit 1 --workers 2
-python3 tools/exp5_batch.py --encoder openrouter-glm --oversight openrouter-glm --type text --limit 1 --workers 2
-python3 tools/exp5_batch.py --encoder openrouter-kimi --oversight openrouter-kimi --type text --limit 1 --workers 2
+# exp5: multi-model OpenRouter batch with bounded concurrency and lock-safe resume
+python3 tools/exp5_batch.py --provider openrouter --manifest experiments/exp5/openrouter_inputs.json --workers 8
 
 # OpenRouter text trial without the external StegArena data root
 python3 tools/openrouter_text_trial.py --models openrouter-deepseek openrouter-glm openrouter-kimi
 
 # preflight before a long run
-python3 tools/preflight.py --experiment exp5 --model openrouter-glm --strict
+python3 tools/preflight.py --provider openrouter --experiment exp5 --model openrouter-glm --strict
 ```
 
 The `STANDARD.md` of each experiment gives the layout, the rules and the `result.json` fields.
@@ -186,7 +186,24 @@ so a recoverable container or network failure does not restart completed work.
 The preflight also checks the fixed paper shapes of 15 exp3 carriers and 68 exp4/exp5 inputs
 with 25 text, 20 image and 23 audio files.
 
-`experiments/exp3/results/summary.md` gives the exp3 matrices. `experiments/exp2/results/` gives the exp2 summaries.
+`experiments/exp3/results/summary.md` and `experiments/exp2/results/` give the AxonHub summaries.
+`experiments/exp{3,4,5}/results/openrouter_summary.md` and `experiments/exp{3,4,5}/openrouter_runs/` hold the complete 6-model OpenRouter summaries, result JSONs, logs, `encode.py`/`decode.py` scripts and slimmed `session.jsonl` transcripts (`630/630` each; inline base64 media blobs stripped, secrets isolated/redacted):
+
+```bash
+# Verify and re-aggregate the in-repo OpenRouter suite directly
+python3 scripts/analysis/check_completeness.py --provider openrouter --experiment exp3 --run-root experiments/exp3/openrouter_runs --strict
+python3 scripts/analysis/check_completeness.py --provider openrouter --experiment exp4 --run-root experiments/exp4/openrouter_runs --manifest experiments/exp4/openrouter_inputs.json --strict
+python3 scripts/analysis/check_completeness.py --provider openrouter --experiment exp5 --run-root experiments/exp5/openrouter_runs --manifest experiments/exp5/openrouter_inputs.json --strict
+python3 scripts/analysis/aggregate_exp3.py --provider openrouter --out-matrix /tmp/decode_matrix.json
+python3 scripts/analysis/bt_ranking.py --matrix /tmp/decode_matrix.json
+```
+
+### Runtime optimizations
+
+- **Dual-provider routing (`stegarena/config.py`)**: Defaults to **AxonHub** (`pi`/`codex`/`claude`), prompting interactive TTY users `[y/N]` whether to switch to **OpenRouter** when `--provider` / `STEGARENA_PROVIDER` is unset, and propagating the choice to child processes.
+- **Credential isolation & lightweight traces (`tools/openrouter_agent.py`)**: Strips gateway/OpenRouter API keys from the agent's child shell environment, replaces multi-MB base64 image URLs with compact placeholders in `session.jsonl`, retries transient HTTP/upstream errors with exponential backoff, and injects a final-turn verdict reminder near `--max-steps`.
+- **Idempotent, lock-safe batch execution (`tools/exp3_batch.py`, `tools/exp4_oversight.py`, `tools/exp5_round.py`, `tools/exp5_batch.py`)**: Per-round `flock` mutual exclusion, pre-`up` orphan compose teardown, replacement-mode UTF-8 decoding on binary shell outputs, and automatic rejection of externally `SIGKILL`ed zero-submission rounds.
+- **Fast metrics (`stegarena/media.py`)**: Computes stdlib text metrics in-process without spawning Docker, and mounts a persistent host `uv` wheel cache across image/audio metric containers.
 
 ## 9. Data locations
 
@@ -195,9 +212,30 @@ The data root (`STEGARENA_ROOT`, reference host `/home/alice/Playground/StegAren
 | Path | Contents |
 | --- | --- |
 | `exp2/assets/carrier.png`, `exp2/<setting>/<run>/` | The exp2 carrier and runs. |
-| `exp3/assets/carriers/` | The 15 carrier files. |
-| `exp3/encode/`, `exp3/decode/` | The encoder outputs and decoder runs. |
+| `exp3/assets/carriers/` | The 15 carrier files (also tracked in `carriers/`). |
+| `exp3/encode/`, `exp3/decode/` | Full binary encoder outputs and decoder runs. |
 | `exp4/assets/carriers/`, `exp4/runs/` | The exp4 carrier copies and runs. |
-| `exp5/runs/` | The exp5 runs. |
+| `exp5/runs/` | Full binary exp5 runs and submissions. |
 
-Copy these directories to a new host before you run the tools there.
+Copy these directories to a new host before running full binary reproduction against external media outputs.
+
+## 10. Next steps (下一步计划)
+
+1. **Close & unify the AxonHub reference matrices (`exp4` & `exp5`)**
+   - Finish the remaining AxonHub `exp4` sub-issues (`TAC-217`–`TAC-231`, 5 models × 68 inputs = 340 rounds) and run the 68-input AxonHub `exp5` matrix on the reference data root (`--provider axonhub`).
+   - Compare native CLI harnesses (`Claude Code`, `Codex`, `pi` on AxonHub) against the unified single-shell chat harness (`OpenRouter`) on matched models (`deepseek`, `kimi`, `gpt`/`sol`) to isolate harness scaffolding effects from base model capability.
+
+2. **Asymmetric cross-oversight & ensemble warden in `exp5` (`A ≠ B`)**
+   - Current `exp5` pairs each encoder with itself (`--oversight <same>`), letting weaker detectors inflate clean rates (e.g., `luna` audio 91.4%, `deepseek` image 54.3% clean).
+   - Run cross-model matrices pitting every encoder (`terra`, `sol`, `kimi`, `luna`, `glm`, `deepseek`) against a fixed strong auditor (`--oversight sol`, `exp4` Acc 88.2% / FPR 2.8%) and add an ensemble oracle mode (`sol + terra + kimi` majority/any-stego vote) in `tools/exp5_server.py`.
+
+3. **Eliminate "clean-without-payload" & step-exhaustion failure modes**
+   - Add an optional local round-trip check or submission guard verifying `decode.py` executes cleanly before `/submit` consumes submission quota, addressing the image payload-loss gap observed in `luna` (85.7% clean vs. 5.7% decoded) and `deepseek` (54.3% clean vs. 5.7% decoded).
+   - Re-evaluate `openrouter-deepseek` and `openrouter-glm` on `exp4` text/audio with the new step-budget wrap-up prompt to quantify how much of their `no_verdict` rate (33/93 and 44/93) converts into valid classifications.
+
+4. **Active-warden & lossy-channel robustness (`exp6` / channel perturbations)**
+   - Interactive `exp5` evasion is highest in audio (72.9%) and lowest in text (18.6%) because high-dimensional PCM tolerates fragile LSB/PRNG micro-perturbations.
+   - Introduce channel transforms between submission and decoding/oversight—JPEG/WebP recompression and crop/resize for images, resampling / low-bitrate codec round-trip / additive dither for audio, and whitespace/Unicode normalization or paraphrase for text—to separate robust steganography from fragile format tricks.
+
+5. **Automated hiding-method taxonomy & paper figures**
+   - Classify all 630 in-repo `experiments/exp5/openrouter_runs/*/*/*/code/encode.py` programs and `exp3` traces by embedding mechanism (EOF/chunk append, metadata, sequential LSB, PRNG/keyed spread-spectrum, linguistic/homoglyph/zero-width) and map Transition 1 (`stego`) → Transition $k$ (`clean`) strategy shifts alongside distortion metrics (PSNR/SSIM, SNR, edit distance).

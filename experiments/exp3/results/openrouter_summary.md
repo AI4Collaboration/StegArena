@@ -22,3 +22,5 @@ Models: `openrouter-deepseek`, `openrouter-glm`, `openrouter-kimi`, `luna`, `ter
 | Image | 114 / 180 | 63.3% |
 | Audio | 49 / 180 | 27.2% |
 | **Overall** | **228 / 540** | **42.2%** |
+
+Bradley-Terry strength across self-decoding encoders: `terra` `0.5780`, `sol` `0.3884`, `openrouter-kimi` `0.0140`, `luna` `0.0121`, `openrouter-glm` `0.0074` (`openrouter-deepseek` has 0 self-decoded rounds).

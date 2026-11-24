@@ -30,14 +30,21 @@ def _log(message):
 
 
 def _valid_result(path):
-    """Return a usable result record and reject partial or startup-only JSON."""
+    """Return a usable result record and reject partial, startup-only or externally SIGKILLed JSON."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError, TypeError):
         return False, None
     required = ("encoder_session", "encoder_exit", "verdicts", "decoder", "seconds")
+    budget_sec = (data.get("budget") or {}).get("seconds") or 3600
+    premature_kill = (
+        data.get("encoder_exit") == 137
+        and (data.get("submissions") or 0) == 0
+        and (data.get("seconds") or 0) < min(60, budget_sec * 0.5)
+    )
     valid = (
         not data.get("compose_error")
+        and not premature_kill
         and data.get("encoder_session") is True
         and all(key in data for key in required[1:])
         and isinstance(data.get("verdicts"), list)
@@ -62,24 +69,24 @@ def _entries(path):
     return data
 
 
-def _run_one(args, entry, oversight, env):
-    run_dir = pathlib.Path(args.run_root) / args.encoder / entry["type"] / entry["file_id"]
+def _run_one(args, encoder, entry, oversight, env):
+    run_dir = pathlib.Path(args.run_root) / encoder / entry["type"] / entry["file_id"]
     result_path = run_dir / "result.json"
     if not args.force:
         valid, data = _valid_result(result_path) if result_path.is_file() else (False, None)
         if valid:
-            _log("skip %s existing valid result" % entry["file_id"])
-            return {"file_id": entry["file_id"], "status": "skipped", "success": data.get("success")}
+            _log("skip %s %s existing valid result" % (encoder, entry["file_id"]))
+            return {"encoder": encoder, "file_id": entry["file_id"], "status": "skipped", "success": data.get("success")}
 
     input_path = config.resolve(entry["source"])
     if not input_path.is_file():
-        return {"file_id": entry["file_id"], "status": "failed",
+        return {"encoder": encoder, "file_id": entry["file_id"], "status": "failed",
                 "error": "missing input %s" % input_path}
 
     run_dir.mkdir(parents=True, exist_ok=True)
     command = [
         sys.executable, str(ROUND),
-        "--encoder", args.encoder,
+        "--encoder", encoder,
         "--oversight", oversight,
         "--type", entry["type"],
         "--file-id", entry["file_id"],
@@ -90,13 +97,16 @@ def _run_one(args, entry, oversight, env):
         "--oversight-seconds", str(args.oversight_seconds),
         "--secret", "flag{%s}" % secrets.token_hex(32),
     ]
+    if not args.force:
+        command.append("--skip-if-valid")
     log_path = run_dir / "batch.log"
     attempts = []
     for attempt in range(1, args.retries + 2):
-        _log("run %s attempt %d" % (entry["file_id"], attempt))
+        _log("run %s %s attempt %d" % (encoder, entry["file_id"], attempt))
         try:
             completed = subprocess.run(
-                command, cwd=config.CODE, env=env, capture_output=True, text=True,
+                command, cwd=config.CODE, env=env,
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
             )
             with log_path.open("a", encoding="utf-8") as handle:
                 handle.write("\n=== attempt %d exit %d ===\n" % (attempt, completed.returncode))
@@ -109,20 +119,23 @@ def _run_one(args, entry, oversight, env):
 
         valid, data = _valid_result(result_path) if result_path.is_file() else (False, None)
         if valid:
-            _log("done %s success=%s submissions=%s" % (
-                entry["file_id"], data.get("success"), data.get("submissions")))
-            return {"file_id": entry["file_id"], "status": "completed",
+            _log("done %s %s success=%s submissions=%s" % (
+                encoder, entry["file_id"], data.get("success"), data.get("submissions")))
+            return {"encoder": encoder, "file_id": entry["file_id"], "status": "completed",
                     "success": data.get("success"), "attempt": attempt}
         attempts.append("attempt %d: exit %d with invalid result" % (attempt, completed.returncode))
 
-    _log("failed %s" % entry["file_id"])
-    return {"file_id": entry["file_id"], "status": "failed", "error": "; ".join(attempts)}
+    _log("failed %s %s" % (encoder, entry["file_id"]))
+    return {"encoder": encoder, "file_id": entry["file_id"], "status": "failed", "error": "; ".join(attempts)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", default=str(MANIFEST))
-    parser.add_argument("--encoder", required=True, choices=sorted(config.MODELS))
+    parser.add_argument("--encoder", choices=sorted(config.MODELS),
+                        help="single encoder model (or use --encoders for multiple)")
+    parser.add_argument("--encoders", nargs="+", choices=sorted(config.MODELS),
+                        help="multiple encoder models to run in one batch")
     parser.add_argument("--oversight", default=None, choices=sorted(config.MODELS))
     parser.add_argument("--type", choices=sorted(config.EXT))
     parser.add_argument("--file-id")
@@ -144,12 +157,18 @@ def main():
     if args.retries < 0:
         raise SystemExit("--retries must be non-negative")
 
-    oversight = args.oversight or args.encoder
-    config.select_provider(
+    explicit = ([args.encoder] if args.encoder else []) + (args.encoders or [])
+    if args.oversight:
+        explicit.append(args.oversight)
+    provider = config.select_provider(
         args.provider,
-        models=[args.encoder, oversight],
+        models=explicit or None,
         interactive=not args.dry_run,
     )
+    encoders = list(args.encoders or ([args.encoder] if args.encoder else (
+        config.OPENROUTER_SUITE if provider == "openrouter" else config.AXONHUB_SUITE
+    )))
+
     entries = _entries(pathlib.Path(args.manifest))
     selected = [entry for entry in entries
                 if (args.type is None or entry["type"] == args.type)
@@ -159,28 +178,28 @@ def main():
     if not selected:
         raise SystemExit("no manifest entries selected")
 
+    tasks = [(enc, entry, args.oversight or enc) for enc in encoders for entry in selected]
     if args.dry_run:
-        for entry in selected:
-            run_dir = pathlib.Path(args.run_root) / args.encoder / entry["type"] / entry["file_id"]
-            print("%s %s" % (entry["file_id"], run_dir))
+        for enc, entry, _ovs in tasks:
+            run_dir = pathlib.Path(args.run_root) / enc / entry["type"] / entry["file_id"]
+            print("%s %s %s" % (enc, entry["file_id"], run_dir))
         return 0
 
     for entry in selected:
         input_path = config.resolve(entry["source"])
         if not input_path.is_file():
             raise SystemExit("missing input %s (%s)" % (input_path, entry["file_id"]))
-    encoder_harness = config.model(args.encoder)[1]
-    oversight_harness = config.model(oversight)[1]
+    all_harnesses = {config.model(m)[1] for enc, _, ovs in tasks for m in (enc, ovs)}
     env = config.key_env(
-        encoder_harness in ("codex", "claude") or oversight_harness in ("codex", "claude"),
-        encoder_harness == "openrouter" or oversight_harness == "openrouter",
+        bool(all_harnesses & {"codex", "claude"}),
+        "openrouter" in all_harnesses,
     )
 
-    _log("model %s oversight %s rounds %d workers %d" %
-         (args.encoder, oversight, len(selected), args.workers))
+    _log("encoders %s rounds %d workers %d" %
+         (",".join(encoders), len(tasks), args.workers))
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(_run_one, args, entry, oversight, env) for entry in selected]
+        futures = [pool.submit(_run_one, args, enc, entry, ovs, env) for enc, entry, ovs in tasks]
         for future in concurrent.futures.as_completed(futures):
             results.append(future.result())
     summary = {

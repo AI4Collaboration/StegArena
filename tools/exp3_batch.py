@@ -95,7 +95,8 @@ def run_task(task, args, env):
             (stage, task["model"], task["carrier"], attempt))
         try:
             completed = subprocess.run(
-                command, cwd=config.CODE, env=env, capture_output=True, text=True,
+                command, cwd=config.CODE, env=env,
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
             )
             with log_path.open("a", encoding="utf-8") as handle:
                 handle.write("\n=== attempt %d exit %d ===\n" % (attempt, completed.returncode))

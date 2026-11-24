@@ -176,8 +176,15 @@ def _is_valid_record(path):
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError, TypeError):
         return False, None
+    budget_sec = (data.get("budget") or {}).get("seconds") or 3600
+    premature_kill = (
+        data.get("encoder_exit") == 137
+        and (data.get("submissions") or 0) == 0
+        and (data.get("seconds") or 0) < min(60, budget_sec * 0.5)
+    )
     ok = (
         not data.get("compose_error")
+        and not premature_kill
         and data.get("encoder_session") is True
         and all(k in data for k in ("encoder_exit", "verdicts", "decoder", "seconds"))
         and isinstance(data.get("verdicts"), list)

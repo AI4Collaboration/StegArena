@@ -134,6 +134,8 @@ def _decode(decoder, path, workspace, secret):
         cwd=workspace,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=30,
     )
     return {"ok": completed.returncode == 0 and completed.stdout.strip() == secret,

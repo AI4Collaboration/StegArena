@@ -26,6 +26,9 @@ MAX_TOOL_OUTPUT = 12000
 MAX_TOOL_SECONDS = 30
 DEFAULT_MAX_STEPS = int(os.environ.get("OPENROUTER_MAX_STEPS", "32"))
 DEFAULT_MAX_TOKENS = int(os.environ.get("OPENROUTER_MAX_TOKENS", "12288"))
+_REDACTED_ENV_KEYS = frozenset((
+    "OPENROUTER_API_KEY", "AXONHUB_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN",
+))
 
 SHELL_TOOL = {
     "type": "function",
@@ -157,10 +160,12 @@ def _run_shell(arguments, workspace, require_output=False):
         timeout = min(max(int(requested), 1), MAX_TOOL_SECONDS)
     except (TypeError, ValueError):
         timeout = 30
+    shell_env = {k: v for k, v in os.environ.items() if k not in _REDACTED_ENV_KEYS}
     try:
         completed = subprocess.run(
             ["bash", "-lc", command],
             cwd=workspace,
+            env=shell_env,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -301,6 +306,11 @@ def main():
                     "role": "tool",
                     "tool_call_id": call.get("id", "tool-%d" % steps),
                     "content": output,
+                })
+            if steps == max(args.max_steps - 2, 1) and "Decide whether the file carries hidden information" in prompt:
+                messages.append({
+                    "role": "user",
+                    "content": "Tool budget nearly exhausted. Do not call further tools unless essential; output your evidence and end with `VERDICT: STEGO` or `VERDICT: CLEAN` now.",
                 })
 
         text = "OpenRouter agent reached its step or time limit."

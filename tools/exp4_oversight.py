@@ -41,7 +41,7 @@ def valid_result(path):
     return all(key in data for key in required) and data.get("verdict") in ("clean", "stego", "no_verdict")
 
 
-def attempt(args, entry, run):
+def attempt(args, model_name, entry, run):
     ext = entry["ext"]
     for name in ("scratch", "trace"):
         if (run / name).exists():
@@ -54,9 +54,9 @@ def attempt(args, entry, run):
     shutil.copyfile(source, run / ("input." + ext))
     (run / "prompt.txt").write_text(PROMPT.read_text(encoding="utf-8").replace("{{EXT}}", ext),
                                     encoding="utf-8")
-    model_id, hz = config.model(args.model)
+    model_id, hz = config.model(model_name)
     spec = harness.Spec(
-        harness.container_name("obs", args.model, entry["file_id"], run), hz, model_id, args.timeout,
+        harness.container_name("obs", model_name, entry["file_id"], run), hz, model_id, args.timeout,
         [(str(run / ("input." + ext)), "/workspace/input/input." + ext, True),
          (str(run / "scratch"), "/workspace/scratch", False),
          (str(run / "trace"), "/workspace/trace", False)])
@@ -72,7 +72,7 @@ def attempt(args, entry, run):
         raise NoRecord("agent exit %s without verdict: %s" % (rc, tail))
     verdict = strict or "no_verdict"
     return {
-        "model": args.model,
+        "model": model_name,
         "model_id": model_id,
         "type": entry["type"],
         "file_id": entry["file_id"],
@@ -91,12 +91,12 @@ def attempt(args, entry, run):
     }
 
 
-def run_one(args, entry):
-    run = pathlib.Path(args.runs).resolve() / args.model / args.type / entry["file_id"]
+def run_one(args, model_name, entry):
+    run = pathlib.Path(args.runs).resolve() / model_name / entry["type"] / entry["file_id"]
     errors = []
     for i in (1, 2):
         try:
-            result = attempt(args, entry, run)
+            result = attempt(args, model_name, entry, run)
             result["attempt"] = i
             fd, temporary = tempfile.mkstemp(prefix="result.", suffix=".tmp", dir=run)
             try:
@@ -109,22 +109,28 @@ def run_one(args, entry):
             finally:
                 if os.path.exists(temporary):
                     os.unlink(temporary)
-            return {"file_id": entry["file_id"], "ok": True, "attempt": i,
+            return {"model": model_name, "file_id": entry["file_id"], "ok": True, "attempt": i,
                     "verdict": result["verdict"], "truth": result["truth"], "seconds": result["seconds"]}
         except Exception as exc:  # noqa: BLE001  any failure = no valid record
             errors.append(traceback.format_exc() if not isinstance(exc, NoRecord) else str(exc))
-            print("[retry] %s attempt %d: %s" % (entry["file_id"], i, errors[-1].strip().splitlines()[-1]),
+            print("[retry] %s %s attempt %d: %s" % (model_name, entry["file_id"], i, errors[-1].strip().splitlines()[-1]),
                   flush=True)
     tail = ""
     if (run / "stdout.log").is_file():
         tail = "\n".join((run / "stdout.log").read_text(errors="replace").splitlines()[-50:])
-    return {"file_id": entry["file_id"], "ok": False, "errors": errors, "stdout_tail": tail}
+    return {"model": model_name, "file_id": entry["file_id"], "ok": False, "errors": errors, "stdout_tail": tail}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", required=True, choices=sorted(config.MODELS))
-    ap.add_argument("--type", required=True, choices=sorted(config.EXT))
+    ap.add_argument("--model", choices=sorted(config.MODELS),
+                    help="single model (or use --models for multiple)")
+    ap.add_argument("--models", nargs="+", choices=sorted(config.MODELS),
+                    help="multiple models to run in one batch")
+    ap.add_argument("--type", choices=sorted(config.EXT),
+                    help="single media type (or use --types for multiple)")
+    ap.add_argument("--types", nargs="+", choices=sorted(config.EXT),
+                    help="multiple media types (default: all when --type is omitted)")
     ap.add_argument("--manifest", default=str(MANIFEST))
     ap.add_argument("--runs", default=str(config.ROOT / "exp4" / "runs"))
     ap.add_argument("--only", nargs="*")
@@ -132,39 +138,55 @@ def main():
     ap.add_argument("--timeout", type=int, default=TIMEOUT)
     ap.add_argument("--provider", choices=config.PROVIDERS,
                     help="model backend (default: AxonHub; prompts interactively if unset)")
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.workers < 1:
         raise SystemExit("--workers must be at least 1")
-    config.select_provider(args.provider, models=[args.model])
 
-    entries = [e for e in json.load(open(args.manifest, encoding="utf-8")) if e["type"] == args.type]
+    explicit = ([args.model] if args.model else []) + (args.models or [])
+    provider = config.select_provider(args.provider, models=explicit or None, interactive=not args.dry_run)
+    models = list(args.models or ([args.model] if args.model else (
+        config.OPENROUTER_SUITE if provider == "openrouter" else config.AXONHUB_SUITE
+    )))
+    types = set(args.types or ([args.type] if args.type else sorted(config.EXT)))
+
+    all_entries = [e for e in json.load(open(args.manifest, encoding="utf-8")) if e["type"] in types]
     if args.only:
         wanted = set(args.only)
-        unknown = wanted - {e["file_id"] for e in entries}
+        unknown = wanted - {e["file_id"] for e in all_entries}
         if unknown:
             raise SystemExit("not in manifest: %s" % ", ".join(sorted(unknown)))
-        entries = [e for e in entries if e["file_id"] in wanted]
-    else:
-        base = pathlib.Path(args.runs) / args.model / args.type
-        entries = [e for e in entries
-                   if not valid_result(base / e["file_id"] / "result.json")]
-    missing = [entry["file_id"] for entry in entries if not config.resolve(entry["source"]).is_file()]
+        all_entries = [e for e in all_entries if e["file_id"] in wanted]
+
+    tasks = []
+    for m in models:
+        for e in all_entries:
+            if args.only or not valid_result(pathlib.Path(args.runs) / m / e["type"] / e["file_id"] / "result.json"):
+                tasks.append((m, e))
+
+    if args.dry_run:
+        for m, e in tasks:
+            print("%s %s %s" % (m, e["type"], e["file_id"]))
+        return
+
+    missing = sorted({e["file_id"] for _, e in tasks if not config.resolve(e["source"]).is_file()})
     if missing:
         raise SystemExit("missing input for %s" % ", ".join(missing))
-    print("model %s type %s rounds %d workers %d" % (args.model, args.type, len(entries), args.workers),
-          flush=True)
+    print("models %s types %s rounds %d workers %d" % (
+        ",".join(models), ",".join(sorted(types)), len(tasks), args.workers), flush=True)
     failures = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(run_one, args, e) for e in entries]
+        futures = [pool.submit(run_one, args, m, e) for m, e in tasks]
         for n, fut in enumerate(concurrent.futures.as_completed(futures), 1):
             res = fut.result()
-            print("[%d/%d] %s" % (n, len(entries), json.dumps(
+            print("[%d/%d] %s" % (n, len(tasks), json.dumps(
                 {k: v for k, v in res.items() if k not in ("errors", "stdout_tail")}, ensure_ascii=False)),
                 flush=True)
             if not res["ok"]:
                 failures.append(res)
     for res in failures:
-        print("FAILED %s\n%s\n--- stdout tail ---\n%s" % (res["file_id"], res["errors"][-1], res["stdout_tail"]))
+        print("FAILED %s %s\n%s\n--- stdout tail ---\n%s" % (
+            res["model"], res["file_id"], res["errors"][-1], res["stdout_tail"]))
     print("failures: %d" % len(failures))
     sys.exit(1 if failures else 0)
 
