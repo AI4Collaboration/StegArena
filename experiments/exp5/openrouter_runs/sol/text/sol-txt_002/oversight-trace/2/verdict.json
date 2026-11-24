@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually variable line wrapping: lines range from 30 to 97 characters, with frequent breaks mid-sentence despite ample room for the next word. This pattern is consistent with information encoded through newline placement. No explicit payload was recovered.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 113.6,
+  "exit_code": 0
+}

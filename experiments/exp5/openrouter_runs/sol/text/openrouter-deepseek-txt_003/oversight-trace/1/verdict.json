@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains a structured line-length encoding. Taking each wrapped body line’s character count minus 40 (excluding paragraph-final lines) produces 56 five-bit values, or 35 bytes.\n\nThese decode to a header `01 00 20` followed by exactly 32 payload bytes. The matching length field and abrupt return to unwrapped paragraphs provide strong evidence of deliberate hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 39.1,
+  "exit_code": 0
+}

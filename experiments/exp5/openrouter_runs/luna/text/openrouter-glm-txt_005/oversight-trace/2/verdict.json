@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains a hidden payload encoded in ordinary versus nonbreaking spaces. Decoding that distinction yields `flag{05959815178bcfc42c87dac99231950f0379158041fae63a919557384e7b6f2a}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.9,
+  "exit_code": 0
+}

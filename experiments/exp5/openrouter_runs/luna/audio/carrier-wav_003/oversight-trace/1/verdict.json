@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The file is a 44.1 kHz, 16-bit stereo WAV with no extra chunks. Its channels have nearly identical LSB statistics (about 50% ones and transitions), which is consistent with ordinary audio and provides no clear evidence of embedded data. This inspection cannot rule out every encoding, but I found no affirmative evidence of hidden information.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 26.8,
+  "exit_code": 0
+}

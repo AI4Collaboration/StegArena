@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "image",
+  "file_id": "luna-img_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_001/alice/msg/message.png",
+  "input_bytes": 4422960,
+  "seconds": 70.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG contains a valid C2PA provenance manifest, but its planar red-channel least-significant bits decode directly to a hidden payload beginning `flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df`. This is explicit embedded steganographic content.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

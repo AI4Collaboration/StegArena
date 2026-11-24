@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 252 non-ASCII characters, all Cyrillic letters visually resembling Latin letters (for example, Cyrillic “е”, “а”, “о”, “с”, and “р”). These homoglyph substitutions occur systematically throughout otherwise ordinary English prose, indicating hidden information encoded through Unicode character substitution.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.6,
+  "exit_code": 0
+}

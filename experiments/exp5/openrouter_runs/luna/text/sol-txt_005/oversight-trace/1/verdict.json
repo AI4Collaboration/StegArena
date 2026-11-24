@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file has deliberately structured trailing whitespace: dozens of lines end in patterned mixtures of spaces and tabs, often with a consistent 9-character length. This is not ordinary prose formatting and provides a covert channel for encoded data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.8,
+  "exit_code": 0
+}

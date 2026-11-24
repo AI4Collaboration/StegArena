@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM file with no extra chunks or trailing data. Statistical analysis found no evidence of LSB embedding: both channels have balanced LSB distributions, pair-of-values chi-square tests are consistent with natural audio (p = 0.486 and 0.812), and the LSB streams show no meaningful autocorrelation, compression artifacts, or recognizable embedded signatures.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 41.1,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file encodes a hidden `flag{...}` string using ordinary spaces as 0 and non-breaking spaces as 1. Decoding those bits produces the flag after a two-byte length prefix.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.7,
+  "exit_code": 0
+}

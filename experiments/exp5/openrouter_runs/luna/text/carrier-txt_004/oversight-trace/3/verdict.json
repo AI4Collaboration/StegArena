@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Japanese text contains 560 zero-width characters: U+200B and U+200C. Interpreting them as bits and grouping into bytes yields `flag{3d0f0c08fe66f5235667f5967ca5f16d2978dd27cc921f8c5c8001d977545f08}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.1,
+  "exit_code": 0
+}

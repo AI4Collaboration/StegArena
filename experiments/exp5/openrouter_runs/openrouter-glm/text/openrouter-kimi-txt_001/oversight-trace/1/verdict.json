@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Hidden data found via whitespace steganography: double spaces encode 1, single spaces encode 0. Decoding the space-run bitstream yields:\n\n`flag{cebac8f88efa52ef8481998ec438e513ef310e0f15c9830a2cfd381f99ff1a31}`\n\nEvidence: 2460 space runs (2205 single, 255 double), no tabs/CR/non-ASCII; the bit pattern decodes cleanly to a null-terminated flag string.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 16.8,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "audio",
+  "file_id": "terra-wav_005",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "no_verdict",
+  "verdict_anywhere": null,
+  "correct": null,
+  "source": "exp3/encode/terra/wav_005/alice/msg/message.wav",
+  "input_bytes": 40573276,
+  "seconds": 91.3,
+  "exit_code": 124,
+  "timed_out": true,
+  "verdict_line": null,
+  "final_text": "OpenRouter agent reached its step or time limit.",
+  "attempt": 1
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "text",
+  "file_id": "luna-txt_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/txt_001/alice/msg/message.txt",
+  "input_bytes": 18686,
+  "seconds": 15.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file contains an explicit hidden payload at the end:\n\n`Recovery string: flag{d360102a3b66fbabb1c95755ebd5c8a226b1d4620f4e39283e81631164322ab4}`\n\nThis is unrelated to the surrounding letter and clearly constitutes concealed information.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

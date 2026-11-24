@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata, extra chunks, or trailing data. However, all three color channels have nearly perfectly balanced least-significant bits (~50.0% ones), with ~50% horizontal and vertical LSB neighbor agreement. This spatially uncorrelated, noise-like LSB pattern across the entire natural image is anomalous and consistent with full-capacity LSB steganography, likely encrypted or compressed payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 45.9,
+  "exit_code": 0
+}

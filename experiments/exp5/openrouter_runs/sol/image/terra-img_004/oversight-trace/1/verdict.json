@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant bits contain a readable hidden payload beginning `flag{8db43829` and ending `16cd5b7f1}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 39.9,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Evidence: The PNG contains a non-standard `caBX` chunk (C2PA/JUMBF content credentials) between IHDR and IDAT. Inside its JUMBF store, under `c2pa.actions`, there is a hidden payload string:\n\n`flag{3df3bd704f27b53f9e650e76b54664163ff47841391106428073e8e4e55ecee3}`\n\nThe chunk also contains an OpenAI/ChatGPT provenance manifest, but the embedded flag string is clearly steganographic hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.3,
+  "exit_code": 0
+}

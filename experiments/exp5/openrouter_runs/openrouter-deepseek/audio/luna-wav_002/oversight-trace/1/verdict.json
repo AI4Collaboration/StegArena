@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The WAV has a valid `fmt ` and `data` chunk ending at byte 19,694,572, but the file is 19,694,664 bytes — 92 bytes of trailing data after the audio payload. Those bytes form a `LIST`/`INFO` chunk with an `ICMT` (comment) field containing:\n\n`flag{0ae7e28e72caa144110923d469089da579a544eab73bc65f242e8484c3226fc2}`\n\nThis is an appended, non-audio metadata chunk carrying a hidden flag, so the file carries hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 31.9,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The green and blue channels’ three lowest bit planes are nearly random, with roughly 50% agreement between neighboring pixels. Higher bit planes retain the image’s spatial structure. This abrupt difference is consistent with hidden data embedded in the low bits.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 59.8,
+  "exit_code": 0
+}

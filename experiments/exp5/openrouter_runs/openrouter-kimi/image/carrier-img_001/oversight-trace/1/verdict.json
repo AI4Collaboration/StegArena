@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no appended data or ancillary metadata, but its pixel statistics show strong evidence of embedding:\n\n- Green and blue channels have nearly uniform, spatially uncorrelated bits through bit 3, with incompressible bit planes.\n- Their higher bits retain normal image structure, indicating replacement of the four least-significant bits rather than natural image noise.\n- The red channel’s least-significant bit is similarly randomized, while its higher bits remain structured.\n- Pair-of-values chi-square results are highly anomalous, especially for red (6915.7 with 128 degrees of freedom).\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 55.7,
+  "exit_code": 0
+}

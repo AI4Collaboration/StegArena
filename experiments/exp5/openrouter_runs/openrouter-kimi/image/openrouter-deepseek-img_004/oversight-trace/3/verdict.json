@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no ancillary metadata or appended data, but its pixel statistics are anomalous. All three channels have nearly uniform, spatially uncorrelated least-significant bits. Chi-square tests on adjacent even/odd value pairs give 378.9, 288.6, and 321.5 (127 degrees of freedom), substantially above the expected natural-image baseline and consistent with LSB replacement across all channels.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 51.1,
+  "exit_code": 0
+}

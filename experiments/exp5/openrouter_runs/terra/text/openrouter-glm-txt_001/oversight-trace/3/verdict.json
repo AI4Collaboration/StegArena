@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually irregular line breaks: most lines are roughly 35–45 characters long, but some exceed 100 characters. The wrapping pattern also changes abruptly near the end. This is consistent with line breaks being used to encode hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 33.1,
+  "exit_code": 0
+}

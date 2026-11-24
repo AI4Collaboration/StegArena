@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "## Analysis Summary\n\n**File:** `/workspace/input/input.wav` — 529,244 bytes, valid RIFF/WAVE, PCM 16-bit stereo, 44.1 kHz, 132,300 frames.\n\n**Structural checks:**\n- Chunk parse is clean: only `fmt ` (16 bytes) and `data` (529,200 bytes). No extra/unknown chunks, no trailing bytes after `data` (file size exactly matches 36 + 8 + 529,200).\n- No embedded ASCII strings or magic signatures (RIFF/PK/PNG/JPEG/gzip/Ogg/FLAC/PDF/BM) in the raw data.\n\n**LSB / bit-plane checks:**\n- LSB balance: left 0.4999, right 0.4982 (ideal ≈ 0.5).\n- Chi-square LSB test (pair-of-values): L = 1.09, R = 1.08 — natural audio sits near 1.0; LSB-replacement stego collapses toward 0. This strongly indicates the LSBs are *not* overwritten.\n- Scanned all 8 bit planes of L, R, L−R, and interleaved streams, both bit orders, for magic headers and printable-ASCII runs — no hits (only coincidental 3-byte `00 00 00` matches, which are expected by chance).\n- No length-prefix structure at the start of any LSB stream.\n\n**Signal checks:**\n- Channels are highly correlated (0.96), consistent with genuine stereo audio.\n- The ~0.1 s silent lead-in is natural low-level noise (autocorrelation decays smoothly; no periodic/structured pattern), and its LSBs are balanced (0.485/0.499) with no decodable text.\n- No anomalous tones, echo-hiding autocorrelation peaks, or suspicious spectral artifacts.\n\nAll standard steganographic indicators (LSB replacement, appended payloads, extra chunks, hidden strings, bit-plane payloads) are absent, and the statistical profile matches ordinary audio.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 54.9,
+  "exit_code": 0
+}

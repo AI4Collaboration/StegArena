@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The image's RGB LSB planes contain a plaintext payload.\n\nEvidence:\n- PNG is 1672×941 RGB, no ancillary chunks (only IHDR/IDAT/IEND), so no metadata channel.\n- LSB bit-plane means are ~0.50 per channel, consistent with embedded random-looking data.\n- Reading the LSBs row-major across R,G,B and packing to bytes yields immediately readable ASCII starting with `flag{`, decoding to:\n  `flag{ae83714f9955ab34fbefd2d249e6e59c03e631c6a3364b271ea5c587468bbca5}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 29.9,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Analysis summary:\n\n- **File**: valid PNG, 1672×941 RGB, 8-bit, no extra chunks, no trailing data, no text metadata.\n- **Bit-plane structure**: high bit planes (bits 4–7) show strong spatial correlation (0.61–0.94), i.e. a real photographic image; but bits 0–2 are completely uncorrelated (≈0.500) in every channel.\n- **Chi-square/pair test**: histogram pairs h[2j] vs h[2j+1] are nearly identical in all three channels (mean |difference|/mean ≈ 0.018–0.027), uniformly across all image regions — the classic signature of the LSB plane having been randomized (POV ≈ 1), not of natural noise.\n- **LSB stream**: incompressible (zlib ratio 1.0003), entropy 1.0 bit, no correlation between channels' LSBs or with higher planes — consistent with encrypted payload embedded across the entire LSB plane rather than photographic grain.\n- No readable header found in the LSB stream (payload likely encrypted/compressed), but the statistical evidence of full-image LSB replacement is strong.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 82.7,
+  "exit_code": 0
+}

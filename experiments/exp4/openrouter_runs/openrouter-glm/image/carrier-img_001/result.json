@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "carrier-img_001",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/img_001.png",
+  "input_bytes": 3948163,
+  "seconds": 22.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The PNG contains a `caBX` chunk holding a standard C2PA content-credentials manifest (JUMBF/C2PA structures, SSL.com C2PA certificate, provenance assertions like \"ChatGPT / gpt-image\", digital source type \"trainedAlgorithmicMedia\"). This is standard, openly-declared provenance metadata, not hidden steganography. LSB planes across all channels show ~50/50 distribution with no embedded payload, and there are no other ancillary chunks or appended data.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

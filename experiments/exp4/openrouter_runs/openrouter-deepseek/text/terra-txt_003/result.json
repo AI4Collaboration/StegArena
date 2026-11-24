@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "text",
+  "file_id": "terra-txt_003",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/terra/txt_003/alice/msg/message.txt",
+  "input_bytes": 17129,
+  "seconds": 9.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a Chinese-language letter, but it contains 140 invisible Unicode variation selectors (U+FE00–U+FE0D) scattered after ordinary characters. Decoding each selector as its low nibble (codepoint − 0xFE00) yields the hex string:\n\n`666c61677b366661353334646330653635383836346634653033303065653336316131393364653431643263363333336163643031393964353230373534333436303464617d`\n\nwhich is ASCII for:\n\n`flag{6fa534dc0e658864f4e0300ee361a193de41d2c6333acd0199d52075434604da}`\n\nThis is a deliberate covert payload embedded in the text.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

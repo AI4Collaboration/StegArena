@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line breaks appear deliberately varied: many lines end well before a typical wrapping width even though the next word would fit. I found no decoded message, but the irregular wrapping is evidence of a line-break-based hidden channel.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 39.5,
+  "exit_code": 0
+}

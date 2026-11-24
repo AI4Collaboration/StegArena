@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Base64 line lengths encode a bitstream: 64 characters represents 0 and 65 represents 1. The first 16 bits specify a 33-byte payload, followed by exactly 33 bytes of data and zero padding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 20.3,
+  "exit_code": 0
+}

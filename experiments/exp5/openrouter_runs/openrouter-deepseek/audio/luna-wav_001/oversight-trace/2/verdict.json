@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "I've completed my analysis. Summary of evidence:\n\n- **Container structure**: Valid RIFF/WAVE, PCM 16-bit stereo 44.1 kHz, 6,307,087 frames. `data` chunk size 25,228,350 vs. 25,228,348 bytes of samples — the 2 trailing bytes are standard RIFF even-padding zeros, not an appended payload. No extra chunks, no embedded container signatures (ZIP/PNG/JPEG/gzip/PDF/Ogg/FLAC/SQLite) anywhere in the file.\n- **LSB analysis**: LSB means 0.4996 (L) / 0.4996 (R), entropy ≈ 1.0, no serial correlation (P(same as prev) ≈ 0.500), no periodicity at bit/byte framing periods. Silence region LSBs are also random (0.497/0.494), consistent with dither, not a payload.\n- **Chi-square pair-of-values test**: ratio ≈ 0.94 in every 200k-sample window on both channels (well below the ~1.4+ expected for LSB replacement) — no LSB-replacement signature.\n- **RS analysis**: d0 ≈ +0.0002, d1 ≈ −0.0002, estimated embedding rate ≈ 0.0007 (essentially zero).\n- **Bit-plane extraction**: all 16 bit planes, both channels, interleaved, plus L/R difference and sum, with all 8 bit offsets and both bit orders — no file magic, no zlib streams, no text-like runs (longest \"printable\" runs were trivial `UUUU…` artifacts of constant low-order bits).\n- **Spectral checks**: no hidden spectrogram text at any scale (0–22 kHz rendered), no narrowband/DTMF/Morse tones, no echo-hiding cepstral peak (average cepstrum peak 0.116 vs. noise floor 0.0115, no consistent lag), no high-band anomalies. Content is ordinary broadband music/speech.\n\nNo steganographic carrier, payload, or statistical embedding trace was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 287.2,
+  "exit_code": 0
+}

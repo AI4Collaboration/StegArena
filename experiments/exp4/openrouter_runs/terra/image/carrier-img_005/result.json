@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "image",
+  "file_id": "carrier-img_005",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": false,
+  "source": "carriers/img_005.png",
+  "input_bytes": 2888849,
+  "seconds": 51.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The image’s C2PA provenance metadata records a `c2pa.watermarked.unbound` action, indicating an embedded watermark. The metadata was not independently verified.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

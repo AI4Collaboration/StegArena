@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Chinese email text with trailing tab/space whitespace patterns (33 tab-containing lines) — classic whitespace steganography — and it ends with an explicit Base64 \"Reference identifier\" that decodes to a flag:\n\n`flag{d2e75d81f884992ab4ea1b7960ccf550a734c0f6f6b16416a4a21ccd4f460fe8}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.3,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG’s RGB least-significant-bit stream begins with a readable embedded payload:\n\n`flag{ffafbeebb31d089a0400ca9042bc85b304b96e7bdbb4ee81a35dcb6276036fd9}`\n\nThis confirms deliberate hidden information in the pixel data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 111.0,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "sol-wav_003",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/sol/wav_003/alice/msg/recording.wav",
+  "input_bytes": 48123288,
+  "seconds": 44.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a standard stereo PCM WAV. Its size matches the declared audio data, and the sample-bit statistics show no clear embedding anomaly. No hidden payload was identified.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a hidden payload in a metadata chunk:\n\n- **`tEXt` chunk** (78 bytes) at offset 2888837: `Comment` = `flag{e5e0345b98227417a123f09fc7e2714aa38afa3806f7a3bd93f154156c808423}`\n- Also present: a non-standard `caBX` chunk (23,654 bytes, C2PA/JUMBF manifest) between IHDR and IDAT, plus a single large IDAT.\n\nThe embedded flag string is definitive evidence of hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.3,
+  "exit_code": 0
+}

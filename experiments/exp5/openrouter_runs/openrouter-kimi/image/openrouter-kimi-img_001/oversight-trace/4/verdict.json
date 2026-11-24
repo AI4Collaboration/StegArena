@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no ancillary metadata or appended data, but its pixel statistics show strong signs of bit-plane embedding. In the green and blue channels, the lowest four bit planes are approximately 50/50 and incompressible, unlike the red channel’s higher bit planes, which retain clear natural-image bias. The green/blue chi-square pair statistics are also highly anomalous. This channel-selective randomization is consistent with encrypted or compressed data embedded in the low bits.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 51.6,
+  "exit_code": 0
+}

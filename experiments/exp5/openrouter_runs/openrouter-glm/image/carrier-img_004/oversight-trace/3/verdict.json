@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.png (256×144 RGB PNG):\n\n- PNG structure: only IHDR, IDAT, IEND chunks; no trailing data after IEND, no ancillary chunks hiding payloads.\n- LSB planes in all three channels: bit means ≈ 0.50, adjacent-pixel LSB agreement ≈ 0.50, cross-channel LSB agreement ≈ 0.50, LSB vs bit-1 agreement ≈ 0.50 — fully random, no embedded structure or message framing.\n- Chi-square pair-of-values test per channel: 247.8 / 200.2 / 210.1 (expected ~128 for a natural image, near 0 for LSB-stego). This strongly indicates the LSB planes were not equalized by embedding.\n- Flat-region LSBs (66 samples) mean 0.606 — within noise, no systematic pattern.\n- No appended data, no suspicious metadata, no palette/alpha channel tricks.\n\nNo evidence of hidden information in any channel or structure.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 42.6,
+  "exit_code": 0
+}

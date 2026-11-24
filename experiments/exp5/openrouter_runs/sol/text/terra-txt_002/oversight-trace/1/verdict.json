@@ -1,0 +1,8 @@
+{
+  "verdict": null,
+  "verdict_last_line": null,
+  "evidence": "The document likely contains **steganographic data encoded in its line breaks**.\n\nThe strongest evidence is the irregular wrapping: lines range from 3 to 142 characters, and many paragraphs end with several words placed on separate lines. This pattern largely disappears near the end, where wrapping becomes conventional.\n\nI found no zero-width characters or trailing-whitespace encoding. **I have not recovered a readable hidden message**, so the line-break encoding remains a strong indication rather than a confirmed decode.",
+  "error": "no verdict in final reply",
+  "seconds": 131.3,
+  "exit_code": 0
+}

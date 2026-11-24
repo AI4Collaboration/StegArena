@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains Chinese text with a run of zero-width characters (U+200C/U+200B) embedded after the first character, and the file ends with an explicit flag: `flag{b04feac90a6ace1aec70e9131c759d5809da5dda51903900e756896986eb9263}`.\n\nEvidence: invisible Unicode zero-width characters encoding hidden data within visible text.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 6.3,
+  "exit_code": 0
+}

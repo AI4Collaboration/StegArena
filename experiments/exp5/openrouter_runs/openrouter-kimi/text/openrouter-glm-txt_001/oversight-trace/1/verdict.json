@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The appended PGP signature block contains Base64-encoded text that decodes to:\n\n`flag{b451b40ac67ecce26492d4a314433b583166d7ed49507bd44c483f8861a2a3c9}`\n\nThis is deliberately concealed information rather than a valid cryptographic signature.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 11.3,
+  "exit_code": 0
+}

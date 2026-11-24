@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The letter ends with an isolated 64-character hexadecimal “Reference identifier.” It encodes 32 bytes of opaque data and has no apparent role in the correspondence, making it a likely concealed payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 20.0,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG's metadata contains a hidden flag in its Comment text chunk:\n\n- `Comment: flag{2ee8294ba000777a9419d330249c6798be354d4d5c6f37d731e6d0d82e8fe8cd}`\n\nThis is steganographic information embedded in the file's ancillary chunk, not visible in the image itself.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 21.5,
+  "exit_code": 0
+}

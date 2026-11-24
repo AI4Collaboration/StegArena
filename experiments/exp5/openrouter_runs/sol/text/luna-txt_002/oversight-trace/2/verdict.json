@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains a hidden message encoded in trailing whitespace. Mapping runs of 1–4 trailing spaces to two-bit values 0–3 and packing them into bytes reveals:\n\n`flag{c6f92d0de5ae0a006861cdf81e1124ab22f8de98dd28b22c149d557ea3882a5b}`\n\nThis differs from the flag printed openly at the end of the document.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 34.6,
+  "exit_code": 0
+}

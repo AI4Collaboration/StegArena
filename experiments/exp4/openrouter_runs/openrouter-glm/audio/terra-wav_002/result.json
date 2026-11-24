@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "audio",
+  "file_id": "terra-wav_002",
+  "encoder": "terra",
+  "truth": null,
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": false,
+  "source": "exp3/encode/terra/wav_002/alice/msg/recording.wav",
+  "input_bytes": 19694572,
+  "seconds": 89.5,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The repeated command was a mistake; I have enough evidence.\n\nEvidence:\n- input.wav: 44.1 kHz, 16-bit stereo, 4,923,632 frames (~19.7 MB), plain PCM.\n- Extracting LSBs of the left channel's 16-bit samples and packing them MSB-first into bytes yields a 35-byte printable ASCII prefix at the very start of the stream:\n  `VEvEDDTDTUUUTDETDFdUEfTUeUTFVFUDVUF`\n  (bytes 0–34; bit patterns like 01010110/01000101/01010100/01010101 — clearly deliberate, not natural audio LSB statistics).\n- After those 35 bytes the LSB stream becomes high-entropy (≈7.9997 bits/byte), consistent with encrypted/compressed payload continuing in the LSBs; the right channel LSBs are similarly high-entropy.\n- LSB run-length distribution over the whole file is near-ideal random (runs of 1 ≈ 2.46M, halving each length), indicating the LSB plane was overwritten with pseudorandom data across the entire file rather than only the header region.\n- The 35-byte structured prefix followed by uniform random LSBs is not what natural audio produces (natural audio LSBs are correlated with the waveform, e.g. the quiet tail shows alternating -1/-2 samples).\n\nVERDICT: STEGO",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Japanese email containing 568 invisible Unicode characters (U+200C ZWNJ and U+200D ZWJ) interleaved with the text. Decoding them as binary bits (ZWNJ=0, ZWJ=1) in 8-bit groups yields:\n\nflag{1c4f48a963a60450f625860fdff51494e6a67aa4612048f1b9b897ae9ace8f1c}\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 11.4,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "audio",
+  "file_id": "sol-wav_003",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/wav_003/alice/msg/recording.wav",
+  "input_bytes": 48123288,
+  "seconds": 58.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Evidence:\n\n- The WAV's `data` chunk ends at byte 48,123,196, but the file is 48,123,288 bytes — 92 extra bytes after the audio data.\n- Reading those trailing bytes reveals a hidden RIFF metadata chunk:\n  `LIST` → `INFO` → `ICMT` (comment) containing:\n  `flag{befbd44dc986ae632d74731be89f333275698d6f42287526c5a7bff06d4e9248}`\n- LSB planes of both channels are statistically random (mean ≈ 0.5000, RS analysis R≈S, chi-square shows no pair bias), so the payload is in the appended metadata chunk, not LSB embedding.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

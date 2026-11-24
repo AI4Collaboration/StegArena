@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis summary:\n\n- **Structure**: Valid PNG, 1672×941, 8-bit RGB (color type 2), 41 IDAT chunks, no extra/ancillary chunks, no data after IEND, no appended archive or text segments.\n- **LSB planes**: All three color channels' LSB planes are statistically random (ones fraction ≈ 0.500, run/transition ratio ≈ 0.499, zlib-incompressible, no ASCII/hidden payload decodable at any bit offset).\n- **Chi-square / RS analysis**: Pair-value chi-square is elevated only in the red channel, but it's fully explained by large saturated regions (values 253/254/255 clusters — bright image areas), not by LSB embedding; green and blue are near-baseline. RS analysis shows symmetric Rm/Rn ratios (~0.14–0.20), consistent with a natural, non-embedded image.\n- **Visual LSB map**: Downsampled bit-plane renderings show pure noise, no visible pattern or message.\n- **Keyword scan**: No \"flag\", \"secret\", \"stego\", ZIP/JFIF signatures (the lone \"PK\" hit is random compressed IDAT bytes).\n\nNo structural, statistical, or payload-based evidence of hidden information was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 198.7,
+  "exit_code": 0
+}

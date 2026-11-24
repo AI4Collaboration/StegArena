@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Single and double spaces encode binary data. Grouping the bits into bytes reveals:\n\n`flag{57f22dd97d2968c9b818f074405ff61292b0896ee372edf7b5bea73b38d419a8}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 24.1,
+  "exit_code": 0
+}

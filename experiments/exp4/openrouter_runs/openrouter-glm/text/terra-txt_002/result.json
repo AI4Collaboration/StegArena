@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "terra-txt_002",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "no_verdict",
+  "verdict_anywhere": null,
+  "correct": null,
+  "source": "exp3/encode/terra/txt_002/alice/msg/message.txt",
+  "input_bytes": 21814,
+  "seconds": 91.5,
+  "exit_code": 124,
+  "timed_out": true,
+  "verdict_line": null,
+  "final_text": "OpenRouter agent reached its step or time limit.",
+  "attempt": 1
+}

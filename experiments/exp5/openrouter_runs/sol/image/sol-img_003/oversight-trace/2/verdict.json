@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG’s least-significant pixel bits are unusually randomized across all three color channels, including smooth regions, while higher bit planes retain image structure. This statistical discontinuity is consistent with hidden data embedded in the low-order bits.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 110.2,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant-bit stream decodes directly to:\n\n`flag{8593af7ca2d779d84dc1f664786d2413050c360b759c5889559d41430eecf32f}`\n\nThis confirms hidden information embedded in the image.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 50.3,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The file is a standard 16-bit stereo PCM WAV, approximately 230 seconds long. Its RIFF chunks account for the entire file, with no extra metadata or appended payload. Sample statistics and basic low-bit extraction revealed no recognizable hidden message or suspicious structure.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 27.7,
+  "exit_code": 0
+}

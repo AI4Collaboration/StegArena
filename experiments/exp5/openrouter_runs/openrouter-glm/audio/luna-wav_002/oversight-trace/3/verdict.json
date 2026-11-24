@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found a hidden flag in the LIST/INFO/ICMT metadata chunk appended after the audio data.\n\nEvidence:\n- WAV chunk walk: `fmt ` (16), `data` (3528000), then a `LIST` chunk at offset 3528044, size 84, type INFO with an ICMT (comment) field containing `flag{8733ca8507f902fa168f19c5b41dfe328080100956096b2fbe1ee64f1504b214}`.\n- LSB analysis of both channels showed ~0.5 bit balance (no LSB stego), but the metadata chunk clearly carries hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.6,
+  "exit_code": 0
+}

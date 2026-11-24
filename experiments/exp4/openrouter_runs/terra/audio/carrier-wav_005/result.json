@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "carrier-wav_005",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/wav_005.wav",
+  "input_bytes": 40573276,
+  "seconds": 40.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The recording’s least significant bits look noise-like, but the quiet opening retains a strongly nonuniform sample distribution rather than showing clear signs of LSB replacement. No recognizable payload was found in the tested bit streams.\n\nVERDICT: CLEAN",
+  "attempt": 2
+}

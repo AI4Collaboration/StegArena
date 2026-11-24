@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "luna-img_005",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_005/alice/msg/message.png",
+  "input_bytes": 2888939,
+  "seconds": 7.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG contains a tEXt chunk after the image data:\n\n- Chunk `tEXt` (78 bytes): `Comment\\x00flag{e5e0345b98227417a123f09fc7e2714aa38afa3806f7a3bd93f154156c808423}`\n- Also an unusual `caBX` chunk (23654 bytes) before IDAT, indicating metadata manipulation.\n\nHidden information is embedded in the PNG metadata.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

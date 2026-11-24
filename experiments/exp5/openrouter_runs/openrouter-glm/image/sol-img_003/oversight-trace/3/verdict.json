@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.png:\n\n- Valid PNG, 1672×941 RGB, single IDAT chunk, no trailing data after IEND (file size matches chunk structure exactly), no extra chunks (no tEXt/zTXt/iTXt), no alpha channel.\n- LSB planes of all three channels: mean ≈ 0.500, chi-square pair tests give χ² ≈ 2–25 with df ≈ 128 (p-values well within normal range) across all blocks — consistent with natural photographic noise, not embedded sequential data.\n- LSB autocorrelation (horizontal and vertical) ≈ 0.001–0.001 in every channel; no bit-plane structure, no readable strings in row-major or column-major LSB extraction (only random bytes).\n- No appended payload, no metadata anomalies, no suspicious chunk ordering.\n\nNo evidence of hidden steganographic information.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 111.5,
+  "exit_code": 0
+}

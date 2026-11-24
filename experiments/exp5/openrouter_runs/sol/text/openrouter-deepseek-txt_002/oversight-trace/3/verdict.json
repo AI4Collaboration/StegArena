@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has conspicuously irregular line wrapping: lines range from 32 to 117 characters, with abrupt breaks mid-sentence despite ample room for the next word. This pattern is consistent with information encoded through line-break placement. No unusual Unicode characters or trailing-whitespace channel was found.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 85.7,
+  "exit_code": 0
+}

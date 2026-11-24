@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 256 zero-width characters (U+200B and U+200C) concentrated near the beginning. Their two values form a 256-bit sequence embedded invisibly in otherwise ordinary prose.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 10.8,
+  "exit_code": 0
+}

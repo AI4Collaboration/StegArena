@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "LSB extraction from the PCM samples yields a well-formed flag immediately at the start of the data chunk.\n\nEvidence:\n- `input.wav`: valid RIFF/WAVE, PCM 16-bit stereo, 48,123,152-byte `data` chunk (24,061,576 samples).\n- LSB plane of the samples is balanced (~50/50), and packing the LSBs MSB-first produces ASCII text at offset 0: `flag{20747277dc692334a63a3b5b3f1dda355b7f96160fb6162ddab209f96113ee88}` followed by non-text bytes.\n- The presence of a complete, syntactically valid `flag{...}` string in the least-significant bit plane is not explainable by chance.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 27.4,
+  "exit_code": 0
+}

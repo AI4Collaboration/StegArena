@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "image",
+  "file_id": "sol-img_005",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/sol/img_005/alice/msg/landscape.png",
+  "input_bytes": 2889137,
+  "seconds": 36.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The PNG contains only standard IHDR, IDAT, and IEND chunks, with no ancillary or trailing data. Its RGB least-significant bits are near-balanced and show no evident spatial correlation, consistent with ordinary image texture rather than an LSB payload.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

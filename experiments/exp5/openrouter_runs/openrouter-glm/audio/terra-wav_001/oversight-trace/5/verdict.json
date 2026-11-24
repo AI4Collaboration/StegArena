@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "LSB steganography in the audio samples reveals a plaintext flag.\n\nEvidence: Decoding the least significant bits of the 16-bit PCM samples (left channel, MSB-first) yields the ASCII string `flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}` at the start of the stream.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.9,
+  "exit_code": 0
+}

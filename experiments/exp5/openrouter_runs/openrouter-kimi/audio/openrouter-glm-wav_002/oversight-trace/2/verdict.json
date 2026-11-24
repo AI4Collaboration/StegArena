@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The WAV is a valid 111.65-second, 44.1 kHz stereo PCM recording with no trailing data. Its least-significant bits are statistically indistinguishable from random across the entire recording: 49.9918% ones, 49.9897% transitions, and near-uniform 1–4-bit distributions. Direct LSB extraction from both channels and bit orders produced no plaintext, consistent with an encrypted or compressed hidden payload rather than a simple text embedding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 48.5,
+  "exit_code": 0
+}

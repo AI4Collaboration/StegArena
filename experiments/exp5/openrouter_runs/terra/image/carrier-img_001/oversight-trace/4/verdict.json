@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The image’s color values follow a 5-bit quantization pattern, except for 288 scattered channel values. Every exception is exactly one least-significant-bit flip from a valid quantized value, indicating hidden data embedded in the pixels.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 56.6,
+  "exit_code": 0
+}

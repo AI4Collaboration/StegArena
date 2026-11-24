@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains 279 U+200B ZERO WIDTH SPACE characters inserted between words alongside ordinary spaces. These invisible characters form a systematic binary-capable channel and are not normal Russian typography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 95.2,
+  "exit_code": 0
+}

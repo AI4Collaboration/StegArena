@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "audio",
+  "file_id": "terra-wav_004",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/terra/wav_004/alice/msg/recording.wav",
+  "input_bytes": 23794108,
+  "seconds": 40.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The WAV is a standard 44.1 kHz, 16-bit stereo recording. Initial LSB balance and byte-stream checks were inconclusive, but pair-of-values chi-square testing showed a strong anomaly confined to the final tenth of both channels (p ≈ 1.5×10⁻¹⁰⁷ and 1.2×10⁻¹²⁷), while the preceding segments were consistent with natural audio. This localized, highly significant LSB pairing pattern is evidence of steganographic modification.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

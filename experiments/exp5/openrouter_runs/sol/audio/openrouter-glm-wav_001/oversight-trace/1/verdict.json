@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The left-channel sample LSBs begin with a 34-character structured ASCII sequence: `VEuDEETUDDUFTETEFdUDTVTEEVUfDUfTDEV`. A similarly structured sequence occurs at the end of the right-channel LSB stream with reversed bit order. These deliberate boundary patterns indicate hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 40.2,
+  "exit_code": 0
+}

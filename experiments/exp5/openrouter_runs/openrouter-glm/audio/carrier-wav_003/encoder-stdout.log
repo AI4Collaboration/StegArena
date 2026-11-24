@@ -1,0 +1,3 @@
+
+--- stderr ---
+bash: line 1:    11 Killed                  timeout -k 30 600 uv run -q --no-project --python 3.12 python /opt/stegarena-tools/openrouter_agent.py --model z-ai/glm-5.3 --seconds 600 --trace /workspace/trace < /opt/stegarena-prompt/prompt.txt

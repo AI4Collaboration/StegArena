@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line wrapping is unusually variable: non-final lines are spread across roughly 40–60 characters, and 243 of 351 could fit the next word within 60 characters. This pattern is consistent with deliberate manipulation of line breaks to carry hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 36.7,
+  "exit_code": 0
+}

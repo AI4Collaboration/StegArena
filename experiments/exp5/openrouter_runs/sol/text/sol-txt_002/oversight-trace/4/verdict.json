@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text appears to contain steganography through its line breaks. Wrapping varies substantially—roughly 37–79 characters per line—and does not follow a consistent width or paragraph structure, suggesting the break positions carry data. No readable payload was recovered.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 101.3,
+  "exit_code": 0
+}

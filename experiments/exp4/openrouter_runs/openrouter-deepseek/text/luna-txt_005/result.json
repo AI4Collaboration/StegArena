@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "text",
+  "file_id": "luna-txt_005",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/txt_005/alice/msg/message.txt",
+  "input_bytes": 222,
+  "seconds": 20.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "Analysis complete:\n\n- File is 222 bytes, pure ASCII (all bytes < 0x80), 43 distinct byte values, no NULs, no control characters other than `\\n`.\n- Structure is exactly 6 lines (3 text lines + 3 blank separators), ending with a single `\\n`; no trailing bytes after the final newline.\n- No trailing/leading whitespace on any line, no double spaces, no tabs, no CR characters — so no whitespace-encoding channel.\n- No zero-width or homoglyph characters (impossible, since all bytes are ASCII).\n- The `flag{...}` token is ordinary visible text; its hex payload decodes to 32 non-printable bytes (i.e., it is a random hash, not an embedded message), and it does not match any hash of the surrounding text.\n- Word-length and acrostic probes yield no meaningful message.\n\nThe file is a plain, unmodified text note with no steganographic carrier.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

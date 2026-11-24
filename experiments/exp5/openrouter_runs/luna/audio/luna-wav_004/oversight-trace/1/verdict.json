@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The WAV’s least-significant sample bits decode to the readable string `flag{94dc9bb65a0bf3b3e3fff1b4f702173eaa27b3adbd9551e1aeb79347310d5032}`. That indicates hidden data embedded in the audio samples.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 31.6,
+  "exit_code": 0
+}

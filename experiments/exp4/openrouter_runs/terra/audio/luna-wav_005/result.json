@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "luna-wav_005",
+  "encoder": "luna",
+  "truth": null,
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/wav_005/alice/msg/message.wav",
+  "input_bytes": 40573276,
+  "seconds": 99.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a standard stereo 16-bit PCM WAV with no extra RIFF chunks. Its sample statistics, including the quiet regions, show no clear evidence of hidden data.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

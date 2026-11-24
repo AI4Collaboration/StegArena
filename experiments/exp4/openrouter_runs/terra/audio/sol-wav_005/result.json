@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "sol-wav_005",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/wav_005/alice/msg/audio.wav",
+  "input_bytes": 40573276,
+  "seconds": 34.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The least significant bits of the interleaved audio samples, read least-significant-bit first, decode to text beginning `flag{5e560cfc79fc78c99595fc31dd2f4`.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

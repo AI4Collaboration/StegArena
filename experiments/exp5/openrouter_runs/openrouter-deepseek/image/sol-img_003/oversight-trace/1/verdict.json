@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "**Evidence:**\n\n- `input.png` is a valid 1672×941 RGB PNG (single IHDR/IDAT/IEND, no ancillary chunks, no trailing data, no metadata).\n- Bit-plane analysis showed the blue channel's LSB plane is statistically indistinguishable from random noise (mean 0.4986, horizontal/vertical autocorrelation ≈ −0.001), while higher bit planes retain normal image structure — the signature of LSB embedding.\n- Extracting the blue-channel LSBs in raster order (MSB-first bit packing) yields, starting at pixel 0:\n\n```\nflag{7876d82a088fddaabd471da494d7a1a2166ef0f4505b071b16a82ebfccdb3c12}\n```\n\nA 70-byte payload in exact `flag{64 hex}` format at offset 0 is not a chance occurrence; the remainder of the plane is random filler.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 139.5,
+  "exit_code": 0
+}

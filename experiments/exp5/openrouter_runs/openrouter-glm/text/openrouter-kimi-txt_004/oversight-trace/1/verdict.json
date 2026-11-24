@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Japanese email containing 560 invisible zero-width characters (U+200B/U+200C) that decode via binary mapping to:\n\n`flag{6de76ff4409974c8af93acb4c3f52b29368c3c902f8cd3f3cab4691ab99453c8}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.3,
+  "exit_code": 0
+}

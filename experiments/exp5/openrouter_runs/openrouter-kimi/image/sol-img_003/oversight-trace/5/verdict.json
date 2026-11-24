@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or appended payload, but its pixel data shows strong evidence of least-significant-bit embedding:\n\n- All three RGB channels have almost exactly 50% LSB ones.\n- LSB spatial correlations are effectively zero, despite adjacent pixel values being highly correlated.\n- Combined LSB bytes have entropy 7.9997 bits/byte, consistent with encrypted or compressed hidden data.\n- Removing the LSB plane substantially improves PNG compressibility.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 71.7,
+  "exit_code": 0
+}

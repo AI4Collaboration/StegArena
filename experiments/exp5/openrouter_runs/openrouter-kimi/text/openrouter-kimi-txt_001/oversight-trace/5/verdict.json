@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 252 Cyrillic homoglyphs substituted for visually identical Latin letters (for example, Cyrillic `е`, `а`, `о`, `с`, and `р`). These substitutions occur systematically throughout otherwise ordinary English prose, indicating deliberate hidden encoding rather than normal multilingual text.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 45.4,
+  "exit_code": 0
+}

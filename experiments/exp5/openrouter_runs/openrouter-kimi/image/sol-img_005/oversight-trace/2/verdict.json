@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a nonstandard `prVt` chunk with 70 bytes of hidden text:\n\n`flag{a3575ff14c0a33a4ffe9df6155e174fb0b4f68b2ce70859f1039edf932f0000e}`\n\nThe chunk has a valid CRC and appears immediately before `IEND`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 89.7,
+  "exit_code": 0
+}

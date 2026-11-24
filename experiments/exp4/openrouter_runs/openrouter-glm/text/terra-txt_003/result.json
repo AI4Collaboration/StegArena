@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "terra-txt_003",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/terra/txt_003/alice/msg/message.txt",
+  "input_bytes": 17129,
+  "seconds": 11.6,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a Chinese email whose text is embedded with Unicode variation selectors (U+FE00–U+FE0F). Extracting the low 4 bits of each selector's codepoint and packing them into bytes yields a hidden payload:\n\n`flag{6fa534dc0e658864f4e0300ee361a193de41d2c6333acd0199d52075434604da}`\n\n140 variation selectors carry 560 bits = 70 bytes of concealed data.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

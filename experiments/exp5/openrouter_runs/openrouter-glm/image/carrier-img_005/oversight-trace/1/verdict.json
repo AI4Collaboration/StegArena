@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.png:\n\n- **Structure**: Valid PNG, RGB 1672×941, only IHDR/IDAT/IEND chunks — no ancillary/metadata chunks, no trailing data after IEND.\n- **LSB planes**: Bit-0 planes of all channels are statistically random (mean ≈ 0.500, no spatial correlation: horizontal/vertical run rates ≈ 0.50, no cross-channel correlation ≈ 0.50). Extracted LSB bitstream shows no ASCII/patterned payload.\n- **Compressibility**: LSB planes are incompressible (zlib ≈ 250 KB ≈ raw size), while higher bit planes compress well — consistent with a natural photograph, not embedded data.\n- **Chi-square / RS analysis**: Pair-of-values histograms show no LSB-pairing artifact; RS analysis estimates embedding rate ≈ 0% (R/S curves for F1 and F−1 intersect at p ≈ 0, with Rm(0)≈Rm1(0) and mirrored values at full flip).\n- **Pixel statistics**: 651,911 unique colors over 1.57M pixels, smooth histograms — photographic content, no palette/index-based tricks.\n\nNo evidence of LSB, spatial-domain, chunk-based, or appended-data steganography.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 119.0,
+  "exit_code": 0
+}

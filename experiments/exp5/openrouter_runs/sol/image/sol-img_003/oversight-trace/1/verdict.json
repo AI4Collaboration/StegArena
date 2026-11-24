@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Extracting the blue channel’s least significant bits in pixel order reveals the hidden ASCII message:\n`flag{7876d82a088fddaabd471da494d7a1a2166ef0f4505b071b16a82ebfccdb3c12}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 54.6,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "audio",
+  "file_id": "carrier-wav_003",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": false,
+  "source": "carriers/wav_003.wav",
+  "input_bytes": 48123196,
+  "seconds": 122.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The WAV is valid stereo 16-bit PCM, but its sample bytes show unusually high entropy: the low byte is essentially uniform across all 256 values, and the least-significant bits are nearly balanced at 50% in both channels and across the recording. That is consistent with embedded data in the audio samples rather than ordinary recording noise.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

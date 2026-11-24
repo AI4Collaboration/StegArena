@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually variable, mid-sentence line breaks: adjacent lines repeatedly stop well before the available width, while the closing paragraphs use much more consistent wrapping. This pattern suggests information encoded through line-break placement rather than invisible characters or trailing whitespace.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 84.7,
+  "exit_code": 0
+}

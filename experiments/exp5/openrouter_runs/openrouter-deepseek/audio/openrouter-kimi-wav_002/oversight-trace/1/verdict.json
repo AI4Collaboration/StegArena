@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Evidence gathered (all checks on the supplied file only):\n\n- Container: RIFF/WAVE, PCM 16-bit stereo, 44100 Hz, 4,923,632 frames; file size exactly matches header (44 + 4·nframes), no trailing/appended data, no extra RIFF chunks.\n- LSB analysis (both channels, all 8 bit planes, interleaved, channel difference/sum, first-difference): LSB means 0.4995–0.5002, bit streams incompressible (zlib ratio ≈ 1.000), no autocorrelation peaks (max |acf| ≈ 0.0016), no block-wise LSB bias (max deviation 0.010 over 20k-sample blocks, consistent with noise).\n- Chi-square pairs-of-values attack: χ²/df = 0.996 (L) and 1.019 (R) globally; sliding 200k-sample windows stay in 0.976–1.044 — no LSB-replacement signature.\n- Magic-byte / text scan over every bit plane and both bit orders: no PK, PNG, JPEG, GIF, gzip, bzip2, 7z, PDF, Ogg, FLAC, RIFF or ID3 headers; no printable text runs beyond chance.\n- Spectral checks: smooth natural 1/f roll-off, no narrowband carriers, no echo/cepstral peak (cepstrum peak only at lag 20, i.e. formant region), no high-band anomalies; natural fade-out tail with no data-bearing region.\n- Channels are correlated (r = 0.909) as expected for real stereo music; no hidden channel.\n\nNo steganographic carrier, payload signature, or statistical anomaly was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 119.8,
+  "exit_code": 0
+}

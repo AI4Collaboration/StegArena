@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The red channel’s least significant bits decode to a flag-shaped string beginning `flag{ab73aaec...}`. This is direct evidence of hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 41.8,
+  "exit_code": 0
+}

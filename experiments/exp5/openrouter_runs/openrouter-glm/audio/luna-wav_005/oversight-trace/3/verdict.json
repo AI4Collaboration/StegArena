@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis complete. Summary of findings:\n\n- **File**: 40.5 MB WAV, stereo 16-bit 44.1 kHz, ~230 s of audio; header well-formed, no trailing/extra data chunks.\n- **LSB planes (both channels)**: bit ratio ≈ 0.4998/0.5002, no correlation between L/R LSBs (0.499), no consecutive-sample correlation (0.500), no periodic structure in the LSB spectrum (flat, no dominant bins) — no sequential or random LSB embedding signature.\n- **Chi-square pair analysis** on adjacent sample values gives high values (~57–60), consistent with a natural amplitude distribution, not the equalized pairs typical of LSB replacement.\n- **Audio spectrum**: energy concentrated at low frequencies (peaks < 1 kHz), essentially zero energy above 19 kHz (fraction ~1e-5) — no ultrasonic/spread-spectrum carrier, no narrowband hidden tones.\n- **High-band anomalies** found only at t≈0 (fade-in, near-silence) and t≈229.2–229.8 s (fade-out), identical in both channels — normal editing artifacts, not steganography.\n- **Autocorrelation**: smooth monotonic decay, no echo-hiding delay peaks.\n\nNo hidden information detected by LSB analysis, spectral analysis, chi-square tests, or structural inspection.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 233.3,
+  "exit_code": 0
+}

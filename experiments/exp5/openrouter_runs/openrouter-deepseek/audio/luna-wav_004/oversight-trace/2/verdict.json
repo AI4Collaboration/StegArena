@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "LSB steganography found in the PCM sample stream.\n\nEvidence:\n- `input.wav` is a valid RIFF/WAVE file: 2 channels, 44100 Hz, 16-bit PCM, 11,897,032 samples.\n- Extracting the least-significant bit of each 16-bit sample (in file order) and packing MSB-first yields, starting at byte 0, the ASCII text:\n  `flag{94dc9bb65a0bf3b3e3fff1b4f702173eaa27b3adbd9551e1aeb79347310d5032}`\n- The payload begins immediately at the first sample and terminates with `}`, followed by non-text bytes — a deliberate embedded message, not statistical noise.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 27.2,
+  "exit_code": 0
+}

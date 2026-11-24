@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "I've completed a thorough analysis. Let me summarize the evidence.\n\n## Analysis Summary\n\n**File structure:** Valid RIFF/WAVE, PCM 16-bit stereo, 44.1 kHz, 10.0 s (882,000 samples). Exactly one `fmt ` and one `data` chunk; the data chunk ends precisely at EOF — **no appended/extra bytes or chunks**.\n\n**LSB / bit-plane analysis:**\n- LSB of all samples is ~50/50 (433,009 ones of 882,000), with no autocorrelation at any lag (all ≈0.004).\n- Extracting LSBs at every bit plane (0–3) and every bit offset (0–7), across interleaved/L/R channels, produced no magic bytes or readable strings (`flag`, `CTF`, `http`, `PK`, `PNG`, `JFIF` all absent).\n- Low-2-bit value distribution is essentially uniform (116570/108142/107764/108524).\n\n**Other stego vectors:**\n- No embedded ASCII strings anywhere in the file.\n- No echo-hiding signature (autocorrelation peaks only at trivial short lags).\n- Stereo L/R correlation 0.55 — normal for music.\n\n**Spectral analysis:** The spectrum is that of ordinary broadband music (harmonic content, natural decay). The only mild anomaly is a low-level tonal component in the 8–16 kHz band appearing in the final ~1.5 s, but its energy is only ~0.1–0.4 % of the low band, its frequency hops irregularly (8.0–12.1 kHz), and it is not concentrated uniformly as spread-spectrum stego would be. This is consistent with musical percussion/cymbal content, not a structured payload.\n\nNo decodable hidden payload was found by any standard method (LSB, bit-plane, appended data, metadata, echo hiding, spread-spectrum signature).\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 130.5,
+  "exit_code": 0
+}

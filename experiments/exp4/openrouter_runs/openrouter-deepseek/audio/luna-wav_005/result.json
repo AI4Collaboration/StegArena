@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "audio",
+  "file_id": "luna-wav_005",
+  "encoder": "luna",
+  "truth": null,
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/wav_005/alice/msg/message.wav",
+  "input_bytes": 40573276,
+  "seconds": 175.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "## Findings\n\n**Container/format:** Valid RIFF/WAVE, PCM 16-bit stereo, 44100 Hz, 10,143,308 frames. File size (40,573,276 B) exactly equals 44 + nframes×4 — no appended/trailing payload, no extra chunks.\n\n**LSB-plane analysis (both channels, all 16 bit planes):**\n- LSB ones-fraction 0.4997 / 0.4995; chi-square on the bit stream 1.5 / 5.7 (df 1) — no bias.\n- No autocorrelation in the LSB stream at any lag (all |r| < 3e-4, incl. 441/576/1152-sample lags); no cross-channel LSB correlation (r = 0.00095).\n- LSB stream is incompressible-noise-like but contains **no** magic headers (RIFF/PNG/JPEG/ZIP/gzip/ID3/OggS/FLAC/PDF/7z/BZh/ustar), no printable ASCII runs, no gzip stream that decompresses — scanned at all 8 bit offsets, reversed, strided (k=1..16), and on sum/diff channels.\n- LSB is **not** independent of signal level: ones-fraction is 0.417 in the quiet intro vs 0.499 in loud passages, and 0.394 for |x|≤1 — the hallmark of natural audio, not of overwritten random payload bits.\n\n**Steganalysis detectors:**\n- RS analysis (correct F₁/F₋₁): R_M − R₋M = 0.0002–0.0007 for both channels and both masks → **no LSB-replacement signature** (would be strongly positive).\n- PoV/chi-square pair analysis: ratio 0.53 (ch0) / 0.52 (ch1), i.e. smooth monotone histograms, not the ~0 flattening caused by LSB embedding.\n- Cepstrum: no echo-hiding peaks (no bin > 6σ). No persistent narrowband carriers; no anomalous 15–20 kHz band (HF energy tracks total energy, r = 0.64, i.e. natural content). Spectrum rolls off smoothly to the noise floor above 20 kHz.\n\n**Conclusion:** Every embedding channel examined (LSB replacement/matching, bit planes 1–15, interleaved/strided/reversed bit order, echo hiding, spread-spectrum, appended data) is negative, and the statistical detectors that would fire on LSB steganography (RS, PoV) both indicate untouched natural audio.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

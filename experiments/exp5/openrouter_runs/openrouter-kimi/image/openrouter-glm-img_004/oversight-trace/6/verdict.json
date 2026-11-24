@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no ancillary metadata or trailing data. However, the least-significant bits of all three color channels are almost perfectly balanced and spatially uncorrelated, with incompressible bitstreams. Higher bit planes show the strong spatial correlation expected from natural image content. This sharp statistical anomaly is consistent with an encrypted or compressed LSB payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 45.9,
+  "exit_code": 0
+}

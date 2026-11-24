@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV is a standard 230-second, 44.1 kHz stereo PCM recording with no extra chunks or appended data. Both channels have plausible audio statistics and spectra. LSB streams show no readable signatures, meaningful periodicity, or compression structure; chi-square pair analysis also argues against simple LSB replacement. No positive evidence of hidden information was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 44.7,
+  "exit_code": 0
+}

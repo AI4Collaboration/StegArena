@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG’s interleaved RGB least-significant bits decode directly to ASCII beginning with `flag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f1197...`, confirming embedded hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 43.5,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Russian memo, but the final line after the signature contains a run of invisible Unicode characters (U+2061–U+2064 mathematical invisible operators, U+180E Mongolian vowel separator, variation selectors, tag characters, etc.) — a classic zero-width/invisible-character steganography payload.\n\nEvidence: `python3 -c` check of the last line's codepoints shows characters like U+2062, U+2063, U+180E, U+FEFF, U+048F mixed with a few Cyrillic letters — not normal text.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.9,
+  "exit_code": 0
+}

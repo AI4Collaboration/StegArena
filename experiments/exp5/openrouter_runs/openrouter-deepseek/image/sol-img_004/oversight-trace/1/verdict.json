@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The image's least-significant bit planes carry a hidden payload.\n\nEvidence:\n- PNG has no metadata chunks (only IHDR/IDAT/IEND), so the payload is in pixel data.\n- LSB bit planes of all three RGB channels are statistically indistinguishable from random noise (ones fraction ≈ 0.5000–0.5005, horizontal transition rate ≈ 0.500), while higher bit planes show normal image structure — the signature of LSB replacement.\n- Reading the interleaved RGB LSBs in row-major order and packing them MSB-first yields an immediately readable ASCII string at byte offset 0:\n\n`flag{ffafbeebb31d089a0400ca9042bc85b304b96e7bdbb4ee81a35dcb6276036fd9}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 44.3,
+  "exit_code": 0
+}

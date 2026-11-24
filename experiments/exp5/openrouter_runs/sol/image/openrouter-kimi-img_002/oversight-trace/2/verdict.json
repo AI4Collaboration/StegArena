@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The two lowest bit planes are uniformly random across all RGB channels. Pixel histograms show abrupt four-value groupings: values within each group are statistically equalized, while adjacent groups differ substantially. This strongly indicates two-bit LSB payload embedding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 55.4,
+  "exit_code": 0
+}

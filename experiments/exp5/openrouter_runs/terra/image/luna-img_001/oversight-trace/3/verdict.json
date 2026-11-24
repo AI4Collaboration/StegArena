@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The green and blue channels’ lowest three bit planes are nearly random and show almost no correlation between adjacent pixels. The red channel’s corresponding planes retain more image structure. This asymmetry is strong evidence of hidden data embedded in the color channels.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 45.4,
+  "exit_code": 0
+}

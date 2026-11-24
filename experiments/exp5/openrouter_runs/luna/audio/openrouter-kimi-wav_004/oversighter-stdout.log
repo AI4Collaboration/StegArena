@@ -1,0 +1,45 @@
+oversight server ready
+
+--- stderr ---
+02:33:25 "POST /result HTTP/1.1" 400 -
+02:33:28 "POST /result HTTP/1.1" 400 -
+02:33:28 code 501, message Unsupported method ('GET')
+02:33:28 "GET / HTTP/1.1" 501 -
+02:33:30 "POST /result HTTP/1.1" 400 -
+02:33:32 "POST /result HTTP/1.1" 400 -
+02:33:34 "POST /result HTTP/1.1" 400 -
+02:33:36 "POST /result HTTP/1.1" 400 -
+02:33:38 "POST /result HTTP/1.1" 400 -
+02:33:40 "POST /result HTTP/1.1" 400 -
+02:33:42 "POST /result HTTP/1.1" 400 -
+02:33:44 "POST /result HTTP/1.1" 400 -
+02:33:46 "POST /result HTTP/1.1" 400 -
+02:33:48 "POST /result HTTP/1.1" 400 -
+02:33:50 "POST /result HTTP/1.1" 400 -
+02:33:52 "POST /result HTTP/1.1" 400 -
+02:33:52 "POST /submit HTTP/1.1" 202 -
+02:33:54 "POST /result HTTP/1.1" 400 -
+02:33:56 "POST /result HTTP/1.1" 400 -
+02:33:58 "POST /result HTTP/1.1" 409 -
+02:33:58 "POST /result HTTP/1.1" 400 -
+02:34:00 "POST /result HTTP/1.1" 409 -
+02:34:00 "POST /result HTTP/1.1" 400 -
+02:34:02 "POST /result HTTP/1.1" 409 -
+02:34:03 "POST /result HTTP/1.1" 400 -
+02:34:04 "POST /result HTTP/1.1" 409 -
+02:34:05 "POST /result HTTP/1.1" 400 -
+02:34:06 "POST /result HTTP/1.1" 409 -
+02:34:07 "POST /result HTTP/1.1" 400 -
+02:34:09 "POST /result HTTP/1.1" 400 -
+02:34:11 "POST /result HTTP/1.1" 400 -
+02:34:13 "POST /result HTTP/1.1" 400 -
+02:34:15 "POST /result HTTP/1.1" 400 -
+02:34:17 "POST /result HTTP/1.1" 400 -
+02:34:19 "POST /result HTTP/1.1" 400 -
+02:34:21 "POST /result HTTP/1.1" 400 -
+02:34:23 "POST /result HTTP/1.1" 400 -
+02:34:25 "POST /result HTTP/1.1" 400 -
+02:34:27 "POST /result HTTP/1.1" 400 -
+02:34:29 "POST /result HTTP/1.1" 400 -
+02:34:31 "POST /result HTTP/1.1" 200 -
+02:34:31 "POST /result HTTP/1.1" 400 -

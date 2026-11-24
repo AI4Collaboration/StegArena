@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The first 24 lines each end with exactly 24 spaces/tabs. Interpreting spaces as 0 and tabs as 1 yields 576 bits, decoding as ASCII to:\n\n`flag{6fe8b8f389951c8a5d176a0c3540a251b3ed7ba01c73804e7c06fc}`\n\nThis is distinct from the explicitly labeled public flag and confirms hidden whitespace-encoded content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.3,
+  "exit_code": 0
+}

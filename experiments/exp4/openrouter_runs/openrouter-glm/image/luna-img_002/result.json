@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "luna-img_002",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_002/alice/msg/message.png",
+  "input_bytes": 4441124,
+  "seconds": 38.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Found it — LSB steganography across all channels interleaved (RGB pixel order) yields a flag string.\n\nEvidence:\n- PNG structure is clean (single IDAT, no trailing data, no extra chunks), so the payload is in pixel data.\n- LSB planes of all three channels look random (adjacent-pixel equality ≈ 0.500), unlike natural images.\n- Extracting LSBs in interleaved RGB order and packing to bytes gives: `flag{0d680885a8a...` — a readable ASCII flag at offset 0.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

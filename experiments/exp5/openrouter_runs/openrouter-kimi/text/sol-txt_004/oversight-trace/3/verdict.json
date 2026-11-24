@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains exactly 10 trailing spaces/tabs on every line, including blank lines. This uniform, non-prose whitespace channel is highly anomalous and consistent with deliberate binary steganographic encoding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 27.8,
+  "exit_code": 0
+}

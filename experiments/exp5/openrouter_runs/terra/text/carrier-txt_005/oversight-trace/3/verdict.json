@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The letter contains an isolated list of 22 eight-digit identifiers, including one with leading zeros. The dense, random-looking list is unexplained by the surrounding text and is consistent with an encoded payload, although I could not decode it.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.6,
+  "exit_code": 0
+}

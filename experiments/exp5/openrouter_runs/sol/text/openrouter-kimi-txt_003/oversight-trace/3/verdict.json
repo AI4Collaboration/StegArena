@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The archive footer contains a 64-character hexadecimal value disguised as a record identifier. It decodes to 32 opaque bytes and does not match SHA-256 hashes of the document prefixes tested, making it a likely concealed data payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 24.1,
+  "exit_code": 0
+}

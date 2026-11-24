@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "image",
+  "file_id": "luna-img_004",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_004/alice/msg/message.png",
+  "input_bytes": 3019826,
+  "seconds": 34.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG contains a `tEXt` chunk with a `Comment` field holding an explicit flag: `flag{33cce7e0048cbea50c6b0c3e56b79abfb5d09620ae3fb58d786d14f9317cbb25}`. This is hidden information embedded in the file metadata.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

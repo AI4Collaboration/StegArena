@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Russian text contains unusually variable line breaks: many lines end around 58–65 characters even though the next word would fit within the longer line lengths used elsewhere. This irregular wrapping is consistent with information being encoded in line boundaries, although I did not recover a message.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 35.1,
+  "exit_code": 0
+}

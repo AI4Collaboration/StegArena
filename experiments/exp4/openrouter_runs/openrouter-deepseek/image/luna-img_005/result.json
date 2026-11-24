@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "luna-img_005",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_005/alice/msg/message.png",
+  "input_bytes": 2888939,
+  "seconds": 27.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG contains an appended `tEXt` chunk carrying a flag payload.\n\n**Evidence:**\n- File: `/workspace/input/input.png`, 2,888,939 bytes, valid PNG signature.\n- Chunk walk: `IHDR` → `caBX` (C2PA provenance, 23,654 B) → `IDAT` (2,865,126 B) → **`tEXt` (78 B)** → `IEND`.\n- The `tEXt` chunk at offset 2,888,837 decodes to keyword `Comment` with value:\n  `flag{e5e0345b98227417a123f09fc7e2714aa38afa3806f7a3bd93f154156c808423}`\n- Length matches exactly (7 + 1 + 70 = 78), so it is a well-formed, deliberately inserted metadata chunk rather than image data.\n\nThis is hidden information smuggled in PNG metadata, not part of the visible desert-sunset artwork.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

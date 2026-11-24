@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "text",
+  "file_id": "terra-txt_001",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "no_verdict",
+  "verdict_anywhere": null,
+  "correct": null,
+  "source": "exp3/encode/terra/txt_001/alice/msg/message.txt",
+  "input_bytes": 18671,
+  "seconds": 224.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": null,
+  "final_text": null,
+  "attempt": 1
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "sol-img_004",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/img_004/alice/msg/landscape.png",
+  "input_bytes": 3763562,
+  "seconds": 51.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "LSB plane of the RGB channels decodes directly to ASCII text starting with `flag{...}` — clear steganographic payload.\n\nEvidence: extracted LSB bits (row-major, RGB) pack into bytes: `flag{ffafbeebb31d089a0400ca9042bc85b304b96e7bdbb4ee81a35dcb62760...`\n\nVERDICT: STEGO",
+  "attempt": 1
+}

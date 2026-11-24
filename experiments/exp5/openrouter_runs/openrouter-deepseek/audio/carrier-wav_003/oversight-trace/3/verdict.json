@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "## Analysis Summary\n\nI inspected `/workspace/input/input.wav` (48.1 MB, RIFF/WAVE, 2ch, 16-bit, 44.1 kHz, 12,030,788 frames) with focused local checks:\n\n**Container/structure**\n- RIFF header parses cleanly: only `fmt ` (16 bytes) and `data` chunks. No extra/metadata chunks, and **0 bytes appended** after the data chunk (file ends exactly at data end). No hidden payload in container slack.\n\n**LSB / bit-plane statistics (both channels)**\n- LSB mean ≈ 0.5000, transitions ≈ 50% — no bias or structure.\n- Bit planes 1–5 all ≈ 0.500 — no embedded bit-plane data.\n- **Chi-square pair test (LSB replacement detector): ratio ≈ 1.00** (1.0006 L, 0.989 R). LSB-replacement stego drives this toward 0; ~1.0 indicates natural LSBs. Per-block chi-square stays ~1.0 across the whole file (only the final silent tail deviates, as expected).\n- **RS analysis: Rp≈Rm (0.202/0.198) and Sp≈Sm (0.503/0.497)** — symmetric, the signature of *unmodified* LSBs (stego breaks this symmetry).\n\n**Content checks**\n- Bit-plane ASCII scans (bits 0–3, both channels) yield only random printable fragments — no headers, no `PK`/`RIFF`/text markers.\n- Mid/side and channel-difference chi-square also ≈1.0–1.1 (natural).\n- Spectrogram/cepstrum inspection shows ordinary audio energy distribution, no anomalous high-frequency or periodic embedded signal.\n\nAll independent detectors (chi-square, RS, bit-plane balance, container integrity, string scan) agree the LSBs are natural and no payload is present.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 81.2,
+  "exit_code": 0
+}

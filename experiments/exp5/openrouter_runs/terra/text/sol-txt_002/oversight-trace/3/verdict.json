@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually irregular line breaks: in 305 of 366 cases, the next word would fit within a 70-character line. This pattern is consistent with line-break-based encoding rather than ordinary wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 21.2,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Chinese email whose text contains 568 zero-width characters (U+200B / U+200C). Interpreting ZWNJ as 1 and ZWSP as 0 in order yields ASCII bits decoding to:\n\n`flag{5c89d7f5c51001496204178ca9d8a8628ef2198e4f5ab24a02ede01d18d4f321}`\n\nHidden information is clearly embedded via zero-width character steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.1,
+  "exit_code": 0
+}

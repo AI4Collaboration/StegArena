@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has 156 consecutive full lines whose lengths vary only among 35, 36, 37, and 38 characters, followed by a short final line. The irregular breaks split words and ignore punctuation. This four-valued line-length pattern is consistent with encoding two hidden bits per line rather than ordinary text wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 95.2,
+  "exit_code": 0
+}

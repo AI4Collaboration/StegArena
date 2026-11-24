@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate embedded content: the two least-significant bits are nearly perfectly randomized across all RGB channels (approximately 50% ones and 50% spatial transitions). Chi-square pair analysis is highly anomalous, especially for blue (χ²≈1240 with 127 df), consistent with multi-bit LSB steganography rather than natural image noise.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 35.1,
+  "exit_code": 0
+}

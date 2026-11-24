@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Japanese email whose text contains invisible variation selectors (U+FE00/U+FE01) embedded after characters. Decoding them as binary bits (188 bits) yields a hidden payload:\n\n`flag{f7056ee61e4369f50a`\n\nThis is clear steganographic content hidden via zero-width/invisible Unicode characters.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 32.6,
+  "exit_code": 0
+}

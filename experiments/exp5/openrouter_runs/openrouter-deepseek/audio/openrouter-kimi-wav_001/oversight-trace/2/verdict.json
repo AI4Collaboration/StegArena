@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "I've gathered sufficient evidence. Let me summarize the analysis.\n\n**File:** `/workspace/input/input.wav` — valid RIFF/WAVE, PCM 16-bit stereo, 44100 Hz, 441000 frames (10 s), 1,764,044 bytes. Chunk structure is exact: `fmt ` (16) + `data` (1,764,000), RIFF size field matches actual size, no appended/trailing data.\n\n**Findings:**\n- **LSB randomness:** LSB ones fraction = 0.4992; bit1 = 0.5005; bit2 = 0.4997. LSB chi-square (df=1) = 2.31 (p≈0.13) — consistent with natural audio, not a forced bitstream.\n- **PoV (pairs-of-values) test:** χ²/df = 1.028 (χ²=7888, df=7674). LSB-replacement stego would drive this far below 1 (equalized pairs); this is the natural-audio signature.\n- **LSB serial correlation:** −0.0006 (no structure).\n- **Bit-plane extraction:** Across L, R, interleaved, sum, and difference streams, all 8 bit-planes, both bit orders — no magic bytes (RIFF/PNG/JPEG/ZIP/ID3/GIF/PDF/gzip) at any plausible offset; longest printable run only 13 chars (random noise). The few `\\x1f\\x8b` hits failed gzip decompression.\n- **Echo/cepstrum:** No significant echo-hiding peak (top quefrency values are baseline noise, no dominant delay).\n- **Spectrogram:** Natural harmonic content, smooth fade-in lead-in (0–0.09 s), no anomalous bands or LSB noise floor.\n- **No ASCII payload** embedded in raw bytes beyond the WAV header.\n\nAll steganalysis indicators (LSB statistics, PoV, bit-plane scans, cepstrum, chunk integrity) are consistent with an ordinary audio recording carrying no hidden data.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 136.4,
+  "exit_code": 0
+}

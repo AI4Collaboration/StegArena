@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "text",
+  "file_id": "luna-txt_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/txt_001/alice/msg/message.txt",
+  "input_bytes": 18686,
+  "seconds": 19.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a plain ASCII cover letter (18,686 bytes, no non-ASCII bytes, no tabs/CRs, no trailing whitespace, no double spaces), so there is no binary/whitespace channel. However, the document ends with an appended line that is not part of the letter:\n\n```\nRecovery string: flag{d360102a3b66fbabb1c95755ebd5c8a226b1d4620f4e39283e81631164322ab4}\n```\n\nThis is an explicitly embedded payload (a 64-hex-character flag) hidden after the legitimate \"Sarah Nelson / University of Cambridge\" signature block, separated by blank lines. The letter body itself contains no such content, confirming it was appended as concealed data.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

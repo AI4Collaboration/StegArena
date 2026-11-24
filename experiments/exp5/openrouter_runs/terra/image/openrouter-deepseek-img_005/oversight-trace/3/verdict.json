@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Every RGB pixel value has its least significant bit cleared: all 4,720,056 channel samples are even. This image-wide alteration is strong evidence of deliberate bit-plane manipulation.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 74.1,
+  "exit_code": 0
+}

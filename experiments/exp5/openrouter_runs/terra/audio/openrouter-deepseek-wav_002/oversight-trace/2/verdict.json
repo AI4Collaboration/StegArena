@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV contains standard stereo PCM audio with no extra RIFF chunks. Sampling the low-order bits revealed no recognizable payload or clear embedding pattern; their statistics alone are inconclusive.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 37.9,
+  "exit_code": 0
+}

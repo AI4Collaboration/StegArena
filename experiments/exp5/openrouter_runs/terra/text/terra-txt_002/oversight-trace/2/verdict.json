@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has highly irregular line wrapping: 204 of 272 continuing lines could fit the next word within 80 characters. Several paragraphs near the end are instead left as very long single lines. This pattern is consistent with deliberate encoding through line breaks, though I could not recover a message.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 31.7,
+  "exit_code": 0
+}

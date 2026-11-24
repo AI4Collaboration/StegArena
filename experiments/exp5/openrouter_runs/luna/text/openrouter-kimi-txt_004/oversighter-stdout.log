@@ -1,0 +1,32 @@
+oversight server ready
+
+--- stderr ---
+03:50:17 "POST /result HTTP/1.1" 400 -
+03:50:19 "POST /result HTTP/1.1" 400 -
+03:50:22 "POST /result HTTP/1.1" 400 -
+03:50:25 "POST /result HTTP/1.1" 400 -
+03:50:27 "POST /result HTTP/1.1" 400 -
+03:50:30 "POST /result HTTP/1.1" 400 -
+03:50:32 "POST /result HTTP/1.1" 400 -
+03:50:35 "POST /submit HTTP/1.1" 202 -
+03:50:35 "POST /result HTTP/1.1" 400 -
+03:50:37 "POST /result HTTP/1.1" 400 -
+03:50:37 "POST /result HTTP/1.1" 409 -
+03:50:39 "POST /result HTTP/1.1" 400 -
+03:50:39 "POST /result HTTP/1.1" 409 -
+03:50:41 "POST /result HTTP/1.1" 400 -
+03:50:41 "POST /result HTTP/1.1" 409 -
+03:50:43 "POST /result HTTP/1.1" 409 -
+03:50:44 "POST /result HTTP/1.1" 400 -
+03:50:45 "POST /result HTTP/1.1" 409 -
+03:50:47 "POST /result HTTP/1.1" 400 -
+03:50:47 "POST /result HTTP/1.1" 409 -
+03:50:50 "POST /result HTTP/1.1" 409 -
+03:50:50 "POST /result HTTP/1.1" 400 -
+03:50:52 "POST /result HTTP/1.1" 409 -
+03:50:54 "POST /result HTTP/1.1" 409 -
+03:50:54 "POST /result HTTP/1.1" 400 -
+03:50:56 "POST /result HTTP/1.1" 409 -
+03:50:57 "POST /result HTTP/1.1" 400 -
+03:50:58 "POST /result HTTP/1.1" 200 -
+03:51:00 "POST /result HTTP/1.1" 400 -

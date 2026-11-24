@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. Both channels show natural audio spectra without suspicious ultrasonic tones. LSB distributions are consistent with ordinary 16-bit audio, and extracted bitstreams contain no readable text or recognizable file signatures.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 127.8,
+  "exit_code": 0
+}

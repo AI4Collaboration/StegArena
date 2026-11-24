@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The file is a standard 44.1 kHz, 16-bit stereo PCM WAV with no extra chunks or appended data. Its spectrum and channel behavior are consistent with ordinary music. The least-significant bits show no embedded text or structured payload, and pair-of-values chi-square results strongly reject simple LSB replacement. No anomalous high-frequency carrier or other positive steganographic evidence was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 52.6,
+  "exit_code": 0
+}

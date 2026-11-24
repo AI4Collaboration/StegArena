@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate LSB steganography. Red and green least-significant bits are nearly uncorrelated with neighboring pixels, and chi-square pair analysis gives extreme values (R: 5207.8, G: 667.6 versus ~125 degrees of freedom), consistent with randomized embedded data rather than natural image noise.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 71.0,
+  "exit_code": 0
+}

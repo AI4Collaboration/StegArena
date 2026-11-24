@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually irregular line breaks. The line-length parity also shows a highly structured pattern: 15 of the first body paragraph’s 17 lines have an even character count, consistent with an encoded bitstream rather than ordinary wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 34.3,
+  "exit_code": 0
+}

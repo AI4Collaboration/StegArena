@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The spacing encodes a hidden message: reading every third space run as a bit yields a length-prefixed `flag{...}` string.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 20.8,
+  "exit_code": 0
+}

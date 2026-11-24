@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains zero-width space (U+200B) and zero-width non-joiner (U+200C) characters embedded in the text. Decoding them as binary bits (200B=0, 200C=1) yields a hidden payload: `flag{44e50f34d0b8b071a6c9d4e3c3172508d2188478aab47ac003fc2c692d6e32c1}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.8,
+  "exit_code": 0
+}

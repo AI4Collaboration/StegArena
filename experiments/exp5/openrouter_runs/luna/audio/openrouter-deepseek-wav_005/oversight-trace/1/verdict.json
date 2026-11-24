@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has standard PCM structure and contains a low-amplitude audio signal. Its least-significant bits look noise-like, but that alone is not evidence of embedded information. I found no clear steganographic payload.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 31.1,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Decoded hidden message via whitespace steganography: tab = 1, ideographic space (U+3000) = 0, 568 bits → ASCII.\n\nRecovered: `flag{1c4f48a963a60450f625860fdff51494e6a67aa4612048f1b9b897ae9ace8f1c}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.6,
+  "exit_code": 0
+}

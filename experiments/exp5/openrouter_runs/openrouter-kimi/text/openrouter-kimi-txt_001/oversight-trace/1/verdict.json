@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The first 36 lines each contain exactly 16 trailing spaces/tabs. Interpreting spaces as `0` and tabs as `1`, then decoding every 8 bits as ASCII, yields:\n\n`\\x00Fflag{a5396ccd91c380d8f99151282165f5a900c28c8586a1455e10def0066c6a7cfa}`\n\nThis structured hidden payload confirms steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.8,
+  "exit_code": 0
+}

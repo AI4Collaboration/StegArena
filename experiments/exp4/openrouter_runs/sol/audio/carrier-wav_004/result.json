@@ -1,0 +1,19 @@
+{
+  "model": "sol",
+  "model_id": "openai/gpt-6.1-sol",
+  "type": "audio",
+  "file_id": "carrier-wav_004",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/wav_004.wav",
+  "input_bytes": 23794108,
+  "seconds": 58.5,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a valid stereo, 16-bit PCM WAV with no extra chunks or trailing payload. Low-bit statistics and extracted bit streams show no recognizable hidden message or suspicious structure.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

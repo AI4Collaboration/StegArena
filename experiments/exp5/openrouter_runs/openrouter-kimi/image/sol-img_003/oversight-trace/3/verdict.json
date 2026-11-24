@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics show a decisive anomaly: the least-significant bits of the green and blue channels are identical for **all 1,573,112 pixels**. Natural image channels would agree only about half the time. Both channels also have near-perfectly balanced, high-entropy LSB distributions, consistent with embedded payload data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 49.6,
+  "exit_code": 0
+}

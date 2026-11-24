@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Interleaving the stereo samples and extracting each sample’s least-significant bit (LSB-first) reveals a structured payload beginning:\n\n`WAV1\\x00Fflag{c16f5e8c4c5be04b59806e7edb5ca3313fc247c57a023c9122357f2a9c3e60eb}`\n\nThis explicit embedded flag confirms hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 39.8,
+  "exit_code": 0
+}

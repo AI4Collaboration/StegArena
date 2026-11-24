@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "image",
+  "file_id": "carrier-img_003",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/img_003.png",
+  "input_bytes": 3273822,
+  "seconds": 38.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The PNG has a valid C2PA metadata chunk and no trailing data; its pixel LSBs are approximately balanced, with no clear evidence of embedded payload.  \nVERDICT: CLEAN",
+  "attempt": 1
+}

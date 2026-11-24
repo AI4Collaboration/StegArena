@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB LSB stream contains the readable payload `flag{7876d82a088fddaabd471da494d7a1a2166ef0f4505b071b16a82ebfccdb3c12}` (blue-channel bits, MSB-first), evidence of hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 24.2,
+  "exit_code": 0
+}

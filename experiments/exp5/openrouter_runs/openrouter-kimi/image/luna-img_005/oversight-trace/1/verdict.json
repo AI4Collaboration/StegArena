@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or trailing data, but its RGB least-significant bits are statistically indistinguishable from random: approximately 50% ones, no spatial correlation, and byte entropy of 7.9997/8. This is highly anomalous for a natural painting and consistent with a full-capacity encrypted LSB payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 140.8,
+  "exit_code": 0
+}

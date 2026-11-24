@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant-bit stream decodes directly to ASCII beginning with `flag{0d680885a8a41ef8c0ca8b2d52f756a584cb788d9e9ae22c0ef74a4369c...`, confirming an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 61.1,
+  "exit_code": 0
+}

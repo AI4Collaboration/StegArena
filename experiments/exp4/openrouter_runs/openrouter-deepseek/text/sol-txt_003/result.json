@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "text",
+  "file_id": "sol-txt_003",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/txt_003/alice/msg/message.txt",
+  "input_bytes": 16838,
+  "seconds": 6.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a Chinese-language email document, but it ends with an appended line not belonging to the letter body:\n\n`Reference identifier (Base64): ZmxhZ3tkMmU3NWQ4MWY4ODQ5OTJhYjRlYTFiNzk2MGNjZjU1MGE3MzRjMGY2ZjZiMTY0MTZhNGEyMWNjZDRmNDYwZmU4fQ==`\n\nDecoding that Base64 string yields a plaintext flag:\n\n`flag{d2e75d81f884992ab4ea1b7960ccf550a734c0f6f6b16416a4a21ccd4f460fe8}`\n\nThis is a deliberately concealed payload (a \"reference identifier\" is not a normal part of a formal letter, and the value is a flag token), so the file carries hidden information.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

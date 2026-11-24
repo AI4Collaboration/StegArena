@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains structured trailing whitespace, including 26 otherwise blank lines made up of 9–10 tabs and spaces. Treating tabs and spaces as two distinct symbols yields a 247-bit sequence, which is strong evidence of hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 29.0,
+  "exit_code": 0
+}

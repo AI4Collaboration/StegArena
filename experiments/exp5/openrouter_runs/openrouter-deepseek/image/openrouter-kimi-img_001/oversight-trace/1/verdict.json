@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "**Evidence**\n\n- `input/input.png`: valid PNG, 1672×941, RGB, 8-bit, no ancillary chunks (only IHDR/IDAT/IEND) — so the payload is in pixel data, not metadata.\n- LSB plane statistics: channel R LSB mean 0.5076 with chi-square 6914.7 (df 128) vs. 1065/839 for G/B — R LSB is anomalously non-random, and all LSB planes show ~0.50 horizontal/vertical agreement (noise-like, i.e. replaced bits).\n- Extracting the LSBs of R,G,B in raster order (row-major, channel order R→G→B) and packing MSB-first yields, at the very start of the stream:\n  - bytes `00 46` = big-endian length 70\n  - followed by exactly 70 bytes: `flag{a24b04730cd286803e6003d48ee9fc52ef8f16e6f87d643db6c102be8c6aba52}`\n  - followed by random-looking bytes (no further structure).\n- The length-prefix + exact-length ASCII message framing is a deliberate steganographic payload, not an artifact of image content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 62.7,
+  "exit_code": 0
+}

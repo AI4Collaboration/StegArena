@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "carrier-wav_004",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/wav_004.wav",
+  "input_bytes": 23794108,
+  "seconds": 46.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a standard stereo PCM WAV with no extra chunks or trailing data. Tests of the low-order sample bits found no recognizable embedded payload or clear statistical anomaly.\n\nVERDICT: CLEAN",
+  "attempt": 2
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a valid 44.1 kHz stereo WAV, but its trailing `LIST/INFO` metadata chunk contains a hidden comment:\n\n- Chunk at offset 19694572: `LIST` (size 84), subchunk `INFO` → `ICMT` (comment) holding:\n  `flag{0ae7e28e72caa144110923d469089da579a544eab73bc65f242e8484c3226fc2}`\n\nThis is an embedded flag not part of the audio payload, i.e. concealed information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 9.1,
+  "exit_code": 0
+}

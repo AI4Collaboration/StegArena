@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "text",
+  "file_id": "carrier-txt_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/txt_002.txt",
+  "input_bytes": 21562,
+  "seconds": 38.6,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a coherent German memorandum about digitizing and providing access to the Lautarchiv collection. Formatting is ordinary UTF-8 text: no unusual control characters, trailing whitespace, tabs, doubled spaces, or unexpected Unicode characters. Paragraph and sentence initials show no meaningful acrostic, and simple parity/bitstream checks produced no readable hidden payload.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

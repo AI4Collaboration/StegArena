@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found it: interleaved RGB LSBs decode to a flag.\n\nEvidence: extracting the LSB bitplane of all channels interleaved (R,G,B per pixel, row-major) and packing bits yields the ASCII string `flag{cc387bb2999f7c8436c5ef7e1b234e217fddc7b38bc4705dcae7a2e06596dedb}` at the start of the recovered bytes. The LSB planes are statistically flat (mean ≈ 0.5, near-zero spatial autocorrelation), consistent with embedded payload rather than natural image noise.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 32.3,
+  "exit_code": 0
+}

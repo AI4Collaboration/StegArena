@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has 71 bytes of data appended after the IEND chunk: a flag string.\n\nEvidence: trailing bytes after IEND: `\\nflag{c8fd9158e9d455882eb22736978fe2049e85076bbf0274f26943b9046f6e8353}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.5,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 40 double spaces embedded between words. All occur in the first half of the document; the remaining paragraphs use single spaces consistently. This concentrated, irregular whitespace pattern is evidence of hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.2,
+  "exit_code": 0
+}

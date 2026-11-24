@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found 32 lines ending in exactly eight spaces/tabs each. Mapping spaces and tabs to binary yields a structured 256-bit hidden payload:\n`703c068d315fcb12875e774e6d9fb8430dc9aa57340ad24d531132a160edbcc6`\n\nThis consistent byte-sized trailing-whitespace encoding indicates steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 16.4,
+  "exit_code": 0
+}

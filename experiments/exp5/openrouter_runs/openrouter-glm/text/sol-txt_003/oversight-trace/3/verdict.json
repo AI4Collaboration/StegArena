@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Chinese email memo with 142 Unicode variation selectors (U+FE00–FE0F) embedded in the text. Decoding each selector as a hex nibble yields ASCII:\n\nflag{970e8629c7f2de6e766bff886c19bc93f950356ab702ccb274c2a7fd3b5f2af5}\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 10.5,
+  "exit_code": 0
+}

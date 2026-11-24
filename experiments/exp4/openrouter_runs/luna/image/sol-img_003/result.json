@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "image",
+  "file_id": "sol-img_003",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/img_003/alice/msg/landscape.png",
+  "input_bytes": 4279317,
+  "seconds": 35.5,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG has no extra chunks or trailing payload, but its RGB least-significant bits are nearly perfectly balanced (about 50% ones) and show essentially no adjacent correlation in the checked channels—consistent with randomized LSB payload embedding.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

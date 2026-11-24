@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The document includes a 64-character hexadecimal value labeled “SHA-256.” It does not match the document with that field removed, the body, or any contiguous range of complete lines tested. This unexplained high-entropy field is evidence of a concealed data payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 33.9,
+  "exit_code": 0
+}

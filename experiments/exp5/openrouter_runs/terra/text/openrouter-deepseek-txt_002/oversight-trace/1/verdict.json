@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The positions of double spaces encode hexadecimal digits in groups of 16 word gaps. Decoding them yields a `flag{...}` message.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.8,
+  "exit_code": 0
+}

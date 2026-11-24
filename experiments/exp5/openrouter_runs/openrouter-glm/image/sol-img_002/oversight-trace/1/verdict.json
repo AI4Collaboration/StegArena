@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found it — interleaved RGB LSB embedding, MSB-first:\n\n- Extracting LSBs of R,G,B per pixel in row-major order, packing bits MSB-first, yields the ASCII string `flag{aafe35438bde64440fa86e30ff133fd86937545e03aabbe47521c58e71bfa3bb}` at the start of the bitstream.\n- No PNG chunk anomalies (no tEXt/trailing data), so the payload is in pixel LSBs.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 153.4,
+  "exit_code": 0
+}

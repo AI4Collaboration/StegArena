@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "LSB steganography in the 16-bit sample values: reading the LSB of each sample as a bitstream yields a plaintext flag.\n\nEvidence: `flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 10.0,
+  "exit_code": 0
+}

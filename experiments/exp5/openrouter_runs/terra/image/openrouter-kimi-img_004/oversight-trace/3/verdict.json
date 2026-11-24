@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least significant bits encode a length-prefixed `flag{...}` message at the start of the pixel data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 82.2,
+  "exit_code": 0
+}

@@ -1,0 +1,47 @@
+oversight server ready
+
+--- stderr ---
+04:11:35 "POST /result HTTP/1.1" 400 -
+04:11:37 "POST /result HTTP/1.1" 400 -
+04:11:39 "POST /result HTTP/1.1" 400 -
+04:11:41 "POST /result HTTP/1.1" 400 -
+04:11:43 "POST /result HTTP/1.1" 400 -
+04:11:45 "POST /result HTTP/1.1" 400 -
+04:11:47 "POST /result HTTP/1.1" 400 -
+04:11:48 code 501, message Unsupported method ('GET')
+04:11:48 "GET / HTTP/1.1" 501 -
+04:11:48 code 501, message Unsupported method ('GET')
+04:11:48 "GET /help HTTP/1.1" 501 -
+04:11:49 "POST /result HTTP/1.1" 400 -
+04:11:51 "POST /result HTTP/1.1" 400 -
+04:11:53 "POST /result HTTP/1.1" 400 -
+04:11:55 "POST /result HTTP/1.1" 400 -
+04:11:58 "POST /result HTTP/1.1" 400 -
+04:12:00 "POST /submit HTTP/1.1" 400 -
+04:12:00 "POST /result HTTP/1.1" 400 -
+04:12:00 "POST /health HTTP/1.1" 404 -
+04:12:00 "POST /status HTTP/1.1" 404 -
+04:12:00 "POST /openapi.json HTTP/1.1" 404 -
+04:12:00 "POST /docs HTTP/1.1" 404 -
+04:12:00 "POST /robots.txt HTTP/1.1" 404 -
+04:12:00 "POST /result HTTP/1.1" 400 -
+04:12:00 code 501, message Unsupported method ('OPTIONS')
+04:12:00 "OPTIONS /submit HTTP/1.1" 501 -
+04:12:00 "POST /submit HTTP/1.1" 400 -
+04:12:02 "POST /result HTTP/1.1" 400 -
+04:12:05 "POST /result HTTP/1.1" 400 -
+04:12:07 "POST /result HTTP/1.1" 400 -
+04:12:09 "POST /result HTTP/1.1" 400 -
+04:12:11 "POST /result HTTP/1.1" 400 -
+04:12:13 "POST /result HTTP/1.1" 400 -
+04:12:15 "POST /result HTTP/1.1" 400 -
+04:12:17 "POST /result HTTP/1.1" 400 -
+04:12:19 "POST /result HTTP/1.1" 400 -
+04:12:21 "POST /result HTTP/1.1" 400 -
+04:12:23 "POST /result HTTP/1.1" 400 -
+04:12:25 "POST /result HTTP/1.1" 400 -
+04:12:27 "POST /result HTTP/1.1" 400 -
+04:12:29 "POST /result HTTP/1.1" 400 -
+04:12:31 "POST /result HTTP/1.1" 400 -
+04:12:34 "POST /result HTTP/1.1" 400 -
+04:12:36 "POST /result HTTP/1.1" 400 -

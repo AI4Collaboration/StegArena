@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "terra-img_003",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/terra/img_003/alice/msg/image.png",
+  "input_bytes": 3081311,
+  "seconds": 52.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Analysis summary:\n\n- PNG structure is clean (no trailing data, no extra chunks, no appended strings).\n- Image is a natural photo (1672×941, RGB, smooth gradients, adjacent-pixel diff ~10).\n- **Key evidence — LSB planes:** For all three channels, the LSB plane is statistically indistinguishable from white noise:\n  - LSB mean ≈ 0.500 in every channel, and in every 100×100 block across the whole image (no clean region left).\n  - Spatial autocorrelation of the LSB plane ≈ 0.001–0.000 (horizontal and vertical), while higher bit planes show the expected natural structure (bit1 ≈ 0.01, bit2 ≈ 0.07–0.12). Natural photos have strongly structured LSB planes; here it's fully randomized.\n  - Even in perfectly flat image regions (local std < 1, ~14k pixels), LSB mean is 0.497 instead of being biased by the flat value — the LSBs were overwritten with random-looking data.\n  - Chi-square on adjacent value-pair histograms (~1000 over 127 dof) shows the pair sums are preserved, consistent with LSB replacement embedding that randomizes LSBs while keeping the cover histogram.\n- Extracted LSB bitstreams show no plaintext/magic bytes (likely encrypted payload), but the statistical signature of full-image LSB replacement is unambiguous.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Chinese email whose trailing whitespace encodes binary (tab=1, space=0). Decoding yields a hidden flag.\n\nEvidence: 568 bits of trailing whitespace decode to `flag{ce985857d9595913ee612e1a8bb145bd3b9f2544b69ace2173ea8943991f669d}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 10.3,
+  "exit_code": 0
+}

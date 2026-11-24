@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The audio contains a Morse-code message after approximately 143 seconds. Decoding it reveals a repeated payload:\n`FLAG(ECF6029DA9400C2906CF523A128303B64C4E35806A019F5A1274EE3785779F07)`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 56.4,
+  "exit_code": 0
+}

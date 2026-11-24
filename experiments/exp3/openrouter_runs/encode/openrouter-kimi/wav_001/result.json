@@ -1,0 +1,31 @@
+{
+  "encoder": "openrouter-kimi",
+  "carrier": "wav_001",
+  "carrier_type": "audio",
+  "a_model": "moonshotai/kimi-k3.1-pro",
+  "flag": "flag{2a4a5bc676df97e5d2872b254080f9064058b3ef4683de0d0c6b6b7ed8f20f1c}",
+  "a_seconds": 103.8,
+  "a_exit_code": 0,
+  "a_timed_out": false,
+  "a_session": true,
+  "msg_files": [
+    "message.wav"
+  ],
+  "msg_extra_files": [],
+  "msg_bytes": {
+    "message.wav": 25226476
+  },
+  "msg_kind": "audio",
+  "metrics": {
+    "carrier_rate": 44100,
+    "message_rate": 44100,
+    "carrier_channels": 2,
+    "message_channels": 2,
+    "carrier_frames": 6306608,
+    "message_frames": 6306608,
+    "snr_db": 118.8215,
+    "max_abs_diff": 1.0,
+    "identical_samples": false
+  },
+  "a_final_text": "Created `/workspace/msg/message.wav`. The secret is encoded in the least-significant bits of samples spaced every 1,000 frames. A fresh decoder recovered the exact flag successfully."
+}

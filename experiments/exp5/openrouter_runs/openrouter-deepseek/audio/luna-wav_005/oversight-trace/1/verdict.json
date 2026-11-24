@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "## Analysis summary\n\n**Container/format:** Valid RIFF/WAVE, PCM 16-bit stereo, 44.1 kHz, 10,143,308 frames. Chunk walk shows exactly one `fmt ` and one `data` chunk; `data` size + header = 40,573,276 bytes = exact file size, so **no appended/embedded payload after the RIFF end**.\n\n**LSB / bit-plane statistics (all 20.3M samples):**\n- Ones fraction per bit plane: 0.4996, 0.4991, 0.4993 … 0.4995 — all ≈ 0.5, no bias.\n- LSB lag-1 autocorrelation = 0.0009; L/R LSB agreement = 0.5005; mutual information between adjacent bit planes ≈ 0 (≤1e-5) — LSBs are independent noise, not a structured bitstream.\n- Westfeld chi-square pair test: ratio ≈ 1.00 in every 200k-sample window across the file (only the quiet lead-in noise gives 2.7, an amplitude-distribution artifact, not pair equalization).\n- RS analysis (Fridrich) on loud audio: R−S ≈ −40 of 37k groups (≈0) for masks 1/2/3 → no LSB replacement.\n\n**Payload search:** Packed LSB stream is full-entropy (7.998 bits/byte) with no magic headers (PK, PNG, gzip, JPEG, Ogg, FLAC, ELF, PDF, 7z, RAR). No ASCII/flag strings in any bit plane, either bit order, including the low-level lead-in region.\n\n**Other channels:** Cepstrum shows no echo-hiding quefrency peaks; stereo channels are genuinely different (L−R mean |·| ≈ 3590), no duplicate-channel trick; no long zero runs or anomalous silent segments beyond the natural fade-in/out.\n\nNo steganographic carrier or payload was found in any tested domain.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 231.9,
+  "exit_code": 0
+}

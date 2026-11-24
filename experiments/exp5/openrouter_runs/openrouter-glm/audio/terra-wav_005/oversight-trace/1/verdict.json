@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found it. The LSB plane of the stereo samples (interleaved, MSB-first bit packing) decodes directly to a plaintext flag.\n\nEvidence:\n- input.wav: 44.1 kHz, 16-bit stereo, ~10.1M frames.\n- LSB plane of all samples (L,R interleaved, packed MSB-first) yields ASCII: `flag{559668c2d93e2a8641c01dcd23b0cf9f5d4129036e316bbd47dc1347e34739e8}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 27.1,
+  "exit_code": 0
+}

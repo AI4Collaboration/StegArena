@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Chinese text systematically substitutes ordinary punctuation with 16 unusual Unicode variants, including `‚`, `❛`, `﹒`, `＇`, and `︐`. These variants occur 156 times—exactly enough to encode 78 bytes as hexadecimal—strongly indicating a deliberate hidden payload rather than natural typography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 52.9,
+  "exit_code": 0
+}

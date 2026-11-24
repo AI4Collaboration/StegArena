@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The document contains four unrelated 16-character hexadecimal identifiers in its header. Their random-looking values and multiple narrowly labeled reference numbers are unusual for an ordinary notice and provide a plausible carrier for hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 11.1,
+  "exit_code": 0
+}

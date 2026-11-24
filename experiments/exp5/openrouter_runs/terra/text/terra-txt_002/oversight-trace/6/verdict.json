@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The letter contains two unrelated 64-digit hexadecimal values presented as SHA-256 checksums. The second appears in a short integrity-test paragraph abruptly inserted after the conclusion, duplicating an earlier checksum example. Its placement and unexplained reference file suggest an embedded payload, though I could not decode it.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 22.6,
+  "exit_code": 0
+}

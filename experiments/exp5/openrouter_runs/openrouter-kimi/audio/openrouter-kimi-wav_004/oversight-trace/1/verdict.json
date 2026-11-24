@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM header with no extra metadata chunks. Its 134.9-second stereo audio shows normal channel correlation and a natural spectrum rolling off at high frequencies. LSB distributions and transitions are consistent with ordinary audio quantization; adjacent sample-value counts show no LSB-replacement equalization, and extracted bitstreams contain no structured payload or readable signatures.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 47.0,
+  "exit_code": 0
+}

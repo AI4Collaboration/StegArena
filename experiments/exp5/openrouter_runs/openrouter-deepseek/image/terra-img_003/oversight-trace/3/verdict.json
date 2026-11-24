@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The image's raw pixel data (after PNG unfiltering) contains a hidden message in the least-significant bits of the RGB bytes, starting at the very first byte:\n\n`flag{ae83714f9955ab34fbefd2d249e6e59c03e631c6a3364b271ea5c587468bbca5}`\n\nEvidence:\n- PNG structure is normal (IHDR 1672×941 RGB, 48 IDAT chunks, IEND, no trailing data after IEND).\n- Unfiltered pixel stream LSBs decode directly to an ASCII `flag{...}` string at offset 0, followed by high-entropy bytes (typical of an embedded payload).\n- LSB bit balance is ~0.4997 (consistent with randomized embedding), and no such string exists in the file's non-pixel bytes.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 20.9,
+  "exit_code": 0
+}

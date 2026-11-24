@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line wrapping changes abruptly: earlier lines frequently exceed 50 characters, while the final portion is almost entirely wrapped at 50 or fewer. The text also contains the anomalous word “brshouldgether.” Together, these are evidence of deliberate alteration, though I could not recover a message.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 36.2,
+  "exit_code": 0
+}

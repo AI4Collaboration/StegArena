@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually variable hard line breaks: in 127 of 295 within-paragraph transitions, the next word would still fit within the document’s 65-character body width. This systematic underfilling is consistent with information encoded through line wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 39.8,
+  "exit_code": 0
+}

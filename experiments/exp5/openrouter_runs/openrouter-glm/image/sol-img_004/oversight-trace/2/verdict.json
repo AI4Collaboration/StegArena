@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Analysis of /workspace/input/input.png:\n\n- Valid PNG, RGB 1672×941, no extra chunks (only IHDR/IDAT/IEND), no appended data.\n- LSB statistics: bit-0 mean ≈ 0.5000 in all channels, and bit-0 vs bit-1 agreement ≈ 0.5002 (chi-square-like counts perfectly balanced).\n- Spatial correlation of the LSB plane: horizontal/vertical neighbor agreement ≈ 0.4996–0.5008 (pure noise), whereas higher bit planes show natural image correlation (bit 2: 0.522, bit 3: 0.617).\n\nA natural photograph's LSB plane retains some spatial correlation; here it is statistically indistinguishable from uniform random noise across all three channels — the classic signature of the entire LSB plane having been overwritten with an encrypted/randomized payload. No plaintext found in the LSB stream, consistent with encrypted content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 38.4,
+  "exit_code": 0
+}

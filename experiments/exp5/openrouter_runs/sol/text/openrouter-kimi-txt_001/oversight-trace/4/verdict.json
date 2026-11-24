@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line wrapping shows a structured anomaly: earlier body lines vary between 12 and 27 words, while the final nine body paragraphs each have exactly five 20-word lines followed by a short remainder. This abrupt shift to uniform padding strongly indicates information encoded through line word counts rather than ordinary text formatting.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 28.9,
+  "exit_code": 0
+}

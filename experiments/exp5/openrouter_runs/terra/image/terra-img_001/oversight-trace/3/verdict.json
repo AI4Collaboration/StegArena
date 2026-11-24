@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The lowest three bits of the green and blue channels are nearly uniformly random and lack the spatial correlation expected from the image. The red channel’s bits retain more correlation, suggesting deliberate modification of the green and blue channels.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 40.3,
+  "exit_code": 0
+}

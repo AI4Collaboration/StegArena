@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "I've completed a focused analysis. Summary of findings:\n\n**Container/format:** Valid RIFF/WAVE, PCM 16-bit stereo, 44100 Hz, 5,948,516 frames (~134.9 s). Chunk scan shows only `fmt ` and `data`; the `data` chunk size (23,794,064 bytes) exactly matches the remaining file length — **no appended/extra data** and no metadata chunks.\n\n**LSB / bit-plane analysis:**\n- LSB ones-fraction ≈ 0.5000 (L) and 0.5005 (R); bit planes 0–15 all ≈ 0.50.\n- Chi-square pair test (Westfeld–Pfitzmann) gives χ²/df ≈ 1.003 — consistent with naturally random LSBs, no LSB-replacement signature.\n- LSB byte streams (both bit orders, all 8 offsets) are incompressible (zlib ratio 1.0) and contain **no payload magic** (PK, PNG, GIF, JPEG, RIFF, ID3, PDF, 7z). The lone `1f 8b` hit fails gzip decompression (\"Unknown compression method\") — coincidental.\n- No correlation between LSB and sample magnitude (r ≈ 0.0015).\n\n**Other stego vectors:**\n- Cepstrum/autocorrelation shows no echo-hiding peaks (autocorrelation decays smoothly, lag-1 ≈ 0.999).\n- No repeated-frame or periodic marker structure; L/R correlation 0.947 (normal stereo).\n- Tail is a natural fade to silence (last nonzero sample at 5,945,521, then zeros) — not a data region.\n\nNo hidden payload, header, echo, or appended data was found across the tested channels and bit planes.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 202.8,
+  "exit_code": 0
+}

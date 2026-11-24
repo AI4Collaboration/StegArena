@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is Russian text with invisible Unicode tag characters (U+E0000–U+E007F) embedded. Decoding them yields:\n\n`flag{edbc50992eaf449f279f815608cc9420eb2347a7833767f6ae02c92d742ac168}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.6,
+  "exit_code": 0
+}

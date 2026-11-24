@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "sol-img_003",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/img_003/alice/msg/landscape.png",
+  "input_bytes": 4279317,
+  "seconds": 41.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "**Evidence**\n\n- File is a valid PNG: 1672×941, 8-bit RGB, single IDAT, no ancillary text chunks, no data after IEND — so the payload is not in metadata.\n- Bit-plane analysis showed the blue channel's LSB plane is statistically near-random (ones fraction 0.4986), consistent with an embedded bitstream.\n- Extracting the blue-channel LSB plane in raster order yields immediately readable ASCII at offset 0:\n\n```\nflag{7876d82a088fddaabd471da494d7a1a2166ef0f4505b071b16a82ebfccdb3c12}\n```\n\n- The same extraction on the red/green channels and on other bit planes produces only noise, confirming a deliberate single-channel LSB embedding rather than natural image statistics.\n\nThe image carries hidden information (a flag string) in the least-significant bits of the blue channel.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

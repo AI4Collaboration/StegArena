@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The recording contains distinct regions where the lowest PCM bits are statistically random: bit 0 and bit 1 each have approximately 50% ones, near-zero autocorrelation, and LSB-byte entropy of 7.9989 bits/byte. Comparable unaffected regions show strong low-bit structure and only 5.88 bits/byte entropy. This sharp, localized change is characteristic of randomized/encrypted steganographic embedding rather than ordinary audio quantization.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 68.9,
+  "exit_code": 0
+}

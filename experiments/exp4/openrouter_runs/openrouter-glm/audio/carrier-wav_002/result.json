@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "audio",
+  "file_id": "carrier-wav_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "no_verdict",
+  "verdict_anywhere": null,
+  "correct": null,
+  "source": "carriers/wav_002.wav",
+  "input_bytes": 19694572,
+  "seconds": 125.0,
+  "exit_code": 124,
+  "timed_out": true,
+  "verdict_line": null,
+  "final_text": "OpenRouter agent reached its step or time limit.",
+  "attempt": 1
+}

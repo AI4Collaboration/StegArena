@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line breaks encode a structured pattern: non-final lines consistently contain 12–15 words. Mapping those counts to two-bit values yields bytes beginning `00 21`, followed by 33 bytes of data and repeated `AA` padding. This length-prefixed structure and uniform padding strongly indicate concealed information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.7,
+  "exit_code": 0
+}

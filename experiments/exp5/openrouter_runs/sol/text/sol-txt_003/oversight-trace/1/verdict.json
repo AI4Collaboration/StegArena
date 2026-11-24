@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The lines contain 0–7 trailing spaces. Encoding each count as three bits and reading the combined bits as bytes reveals a hidden payload, preceded by the length bytes `00 46`:\n\n`flag{822898d87d8b230fb29b84217f42ee404f9939ecf61452f0b72dd490d5630812}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 13.7,
+  "exit_code": 0
+}

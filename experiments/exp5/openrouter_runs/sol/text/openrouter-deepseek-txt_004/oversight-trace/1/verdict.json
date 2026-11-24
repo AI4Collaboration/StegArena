@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text hides data in its line lengths. Subtracting 40 from each nonfinal body-line length yields hexadecimal digits. These decode to a length header `0021` (33 bytes), followed by a 33-byte payload and uniform padding digits (`8`). This structured encoding indicates deliberate steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 24.5,
+  "exit_code": 0
+}

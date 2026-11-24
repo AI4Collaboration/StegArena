@@ -1,0 +1,19 @@
+{
+  "model": "sol",
+  "model_id": "openai/gpt-6.1-sol",
+  "type": "text",
+  "file_id": "carrier-txt_001",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/txt_001.txt",
+  "input_bytes": 18596,
+  "seconds": 48.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file contains coherent plain-text correspondence about climate adaptation. Inspection found only ordinary ASCII text, consistent paragraph formatting, no invisible characters or unusual spacing, and no apparent encoded patterns in paragraph or sentence initials.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

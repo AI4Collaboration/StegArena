@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "sol-txt_002",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/txt_002/alice/msg/message.txt",
+  "input_bytes": 22122,
+  "seconds": 47.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a German email, but every one of its 60 lines ends with a trailing run of 9–10 space/tab characters — a statistically impossible pattern for normal text and a classic whitespace-steganography signature. Extracting the trailing whitespace (space=0, tab=1) yields 560 bits / 70 bytes of non-text payload (not decodable as plain ASCII/base64/compression, so likely encrypted), confirming deliberate hidden data.\n\nEvidence:\n- 60/60 lines carry trailing whitespace runs of exactly 9–10 chars (spaces and tabs mixed), e.g. line 0: ` \\t\\t   \\t\\t \\t`.\n- Concatenating these runs gives 560 bits of structured binary payload (70 bytes), e.g. starting `63 6c 1d 88 fa 66 60 6c ...` — not natural text, so it is an encoded/encrypted hidden message.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

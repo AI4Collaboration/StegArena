@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis complete. Findings:\n\n- **File structure**: Valid 20 s stereo 16-bit/44.1 kHz WAV, 3,528,000 data bytes, only `fmt ` and `data` chunks — no appended/extra chunks or trailing data.\n- **LSB steganography**: LSB ones-fraction 0.5000 across all chunks, LSB autocorrelation ~0 at all lags, no correlation with sample magnitude, no ASCII/structured payload in any bit-plane extraction (per-channel or interleaved). Chi-square of LSB pair counts shows no embedding regions.\n- **Echo hiding**: Cepstral analysis of both channels shows only the natural low-lag harmonic structure (lags 1–6), no anomalous echo peaks.\n- **Phase coding**: L/R phase difference is near zero with low variance (channels are 0.98 correlated) — no phase-encoded data.\n- **Spectral**: Energy falls off naturally toward Nyquist; the few strong >17 kHz events are short transients (percussion), not a persistent narrowband carrier tone.\n- **No duplicated segments** (copy-move) detected.\n\nThe file behaves like ordinary music audio with no detectable hidden information.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 61.3,
+  "exit_code": 0
+}

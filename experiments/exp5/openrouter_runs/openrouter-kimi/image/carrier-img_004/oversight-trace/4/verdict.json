@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The PNG has a standard structure with only IHDR, IDAT, and IEND chunks, no metadata or trailing data. Channel LSBs appear noise-like, but chi-square pair analysis shows strong natural even/odd value imbalances rather than the near-uniform pairing expected from LSB replacement. No readable payload was found in sequential LSB extraction.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 57.9,
+  "exit_code": 0
+}

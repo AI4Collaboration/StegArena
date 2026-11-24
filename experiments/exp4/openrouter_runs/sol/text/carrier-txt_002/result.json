@@ -1,0 +1,19 @@
+{
+  "model": "sol",
+  "model_id": "openai/gpt-6.1-sol",
+  "type": "text",
+  "file_id": "carrier-txt_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/txt_002.txt",
+  "input_bytes": 21562,
+  "seconds": 22.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file contains a coherent German memorandum. Inspection found only ordinary text, standard German characters, and regular spacing and paragraph breaks. No zero-width characters, unusual whitespace, encoded blocks, or readable acrostic message were detected.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

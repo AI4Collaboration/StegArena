@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "All three color channels show near-perfect equalization of adjacent even/odd pixel-value counts, consistent with randomized least-significant-bit embedding. Their pairwise chi-square statistics are 101.8, 123.7, and 94.8, while the next bit yields values of 8,770–14,674. This sharp, consistent boundary strongly indicates an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 87.8,
+  "exit_code": 0
+}

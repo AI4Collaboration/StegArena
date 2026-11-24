@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a short German business email containing 672 invisible Unicode characters (344 U+200B ZERO WIDTH SPACE and 328 U+200C ZERO WIDTH JOINER) embedded throughout the text — a classic zero-width steganography channel. Extracting the bitstream (672 bits = 84 bytes) yields a dense, non-textual payload that resists simple decoding (MSB/LSB, offsets, XOR, base64/6-bit mappings), consistent with an encrypted or otherwise encoded hidden message. The sheer count and distribution of zero-width characters in an otherwise ordinary letter is unambiguous evidence of hidden information.\n\nEvidence summary:\n- 344 × U+200B and 328 × U+200C hidden in the visible text (invisible in normal rendering).\n- Binary extraction gives exactly 672 bits (84 bytes) of structured payload, far beyond chance for a 2225-byte email.\n- Payload is not plain text under any common bit-packing scheme, indicating encryption/encoding of the hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 77.3,
+  "exit_code": 0
+}

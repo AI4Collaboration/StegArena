@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG’s interleaved RGB least-significant bits decode to a `STEG` header with a declared payload length of 70 bytes, followed by:\n\n`flag{3abca036655db47e338d8dfb0287c78571474a545d1a7238f1ee27d7a93ae751}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 42.2,
+  "exit_code": 0
+}

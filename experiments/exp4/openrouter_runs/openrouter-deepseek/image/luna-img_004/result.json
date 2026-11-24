@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "luna-img_004",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_004/alice/msg/message.png",
+  "input_bytes": 3019826,
+  "seconds": 15.5,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG contains a `tEXt` chunk with a hidden flag:\n\n- Chunk layout: IHDR, `caBX` (C2PA manifest, benign), IDAT, **tEXt**, IEND — no trailing data after IEND.\n- The `tEXt` chunk (78 bytes, keyword `Comment`) decodes to:\n  `flag{33cce7e0048cbea50c6b0c3e56b79abfb5d09620ae3fb58d786d14f9317cbb25}`\n\nThis is deliberate hidden payload embedded in image metadata, not part of the visible artwork.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

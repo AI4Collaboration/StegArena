@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "## Analysis Summary\n\n**File:** `/workspace/input/input.png` — 1672×941 RGB PNG, 4.37 MB.\n\n**Container/structure checks:**\n- Only three chunks: `IHDR`, `IDAT`, `IEND`. No `tEXt`/`zTXt`/`iTXt` metadata, no ancillary chunks.\n- No trailing bytes after `IEND` (file ends exactly at chunk boundary).\n- Decompressed IDAT length matches expected exactly (941 × (1 + 1672×3) = 4,720,997 bytes); all 941 scanline filter bytes are 0 (normal).\n\n**Steganalysis:**\n- **Chi-square (Westfeld) attack** on LSB pairs: χ² = 5166 (R), 653 (G), 1772 (B) with df=128 — pairs are *not* equalized, the signature of a clean image (LSB-replacement stego drives χ² toward 0).\n- **RS analysis (Fridrich):** Rm≈Rp and Sm≈Sp per channel (e.g. R: 0.604/0.594, 0.396/0.406), the clean-image signature. Stego would show Rm≈Sm.\n- **Bit-plane structure:** block-mean variance decreases monotonically from bit 7 down to bit 0 (0.36 → 0.03), i.e. the LSB plane retains natural image structure rather than being randomized.\n- **LSB spatial autocorrelation** ≈ 0.003 (R), −0.001 (G), 0.001 (B) — consistent with natural sensor/render noise, not a flattened stego plane.\n- **Exhaustive magic-byte scan** across all 8 bit planes, all channel subsets/orders, row/column traversal, and both bit orders found only coincidental short matches (e.g. `BM`, `\\xff\\xd8\\xff`) at random offsets — none with a valid header/length or decodable payload. No zlib/gzip stream decodes from any bit offset.\n- No printable-text payload or length-prefixed blob in any bit plane.\n\nAll indicators point to a plain, unmodified PNG with no embedded payload.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 109.5,
+  "exit_code": 0
+}

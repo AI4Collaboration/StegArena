@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a 44.1 kHz stereo 16-bit WAV (25.2 MB, 6,306,608 frames). Extracting the least-significant bit of every sample in interleaved order (L,R,L,R,…) and packing 8 bits per byte yields, at byte offset 0, a clean ASCII payload:\n\n```\nflag{fd7b190937335178a7bcd1c6094ed5de242392c8e59431d367a063e66b507d0a}\n```\n\nfollowed by a NUL terminator and then high-entropy data. The LSB planes are otherwise statistically flat (mean ≈ 0.4996, no autocorrelation), consistent with LSB-replacement embedding; the payload is not present in the raw sample data or in any other bit plane at offset 0.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 57.8,
+  "exit_code": 0
+}

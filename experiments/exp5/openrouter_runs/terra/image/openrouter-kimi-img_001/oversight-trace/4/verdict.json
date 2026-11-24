@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The green and blue channels’ three lowest bit planes show almost no neighboring-pixel correlation, unlike the higher bit planes. This is consistent with embedded data replacing those bits.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 44.8,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains a base64-encoded zlib blob appended after the email text, which decompresses to a flag.\n\nEvidence: after the letter text, the file contains base64 lines starting with \"eNoF\" (zlib magic 0x78 0xDA when decoded), which decompress to `flag{4ca537dedbb80fd2f8d326016142d1cdc979ba03f8ea3f2129bb252dc7efa641}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 7.8,
+  "exit_code": 0
+}

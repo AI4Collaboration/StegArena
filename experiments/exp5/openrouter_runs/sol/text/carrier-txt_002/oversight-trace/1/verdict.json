@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has conspicuously irregular line breaks: isolated fragments such as “Zusage” and “auch die” occur between much longer lines, while other lines exceed 90 characters. Repeated premature breaks split ordinary phrases, indicating that the line-break placement carries information rather than following normal text wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 88.6,
+  "exit_code": 0
+}

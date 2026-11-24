@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "audio",
+  "file_id": "terra-wav_003",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/terra/wav_003/alice/msg/message.wav",
+  "input_bytes": 48123196,
+  "seconds": 37.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The WAV is a standard 4.5-minute, 44.1 kHz stereo PCM recording. Its least-significant bits are statistically indistinguishable from random noise: approximately 50% ones, 50% adjacent-bit transitions, and no channel-to-channel correlation. Packed LSB streams contain no recognizable header or structured payload, and the audio has ordinary time-varying levels. These findings are consistent with normal PCM quantization noise rather than an embedded message.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

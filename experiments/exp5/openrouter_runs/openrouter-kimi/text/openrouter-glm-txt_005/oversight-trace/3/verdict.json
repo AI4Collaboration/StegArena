@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Russian text contains 3,519 Latin letters visually substituted for Cyrillic homoglyphs, including `a`, `e`, `o`, `p`, `c`, and `x`. These substitutions occur systematically throughout ordinary words (for example, `Кoллегам`, `Aлeксaндpа`, and `гeoграфии`), producing 7,106 binary choices when Latin/Cyrillic forms are mapped to bits. This pervasive, structured homoglyph substitution is strong evidence of a steganographic payload rather than normal text.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 23.4,
+  "exit_code": 0
+}

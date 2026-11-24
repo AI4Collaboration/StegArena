@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The left-channel sample LSBs encode 69 consecutive printable ASCII bytes at the start, followed abruptly by random-looking data. This structured bit-plane pattern strongly indicates deliberate hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 48.0,
+  "exit_code": 0
+}

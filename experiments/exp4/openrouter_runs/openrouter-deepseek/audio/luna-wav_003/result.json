@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "audio",
+  "file_id": "luna-wav_003",
+  "encoder": "luna",
+  "truth": null,
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/wav_003/alice/msg/message.wav",
+  "input_bytes": 48123196,
+  "seconds": 236.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "All checks are consistent with a natural stereo recording. Summary of evidence:\n\n- **Container**: valid RIFF/WAVE, `fmt ` (16 bytes, PCM 16-bit stereo 44.1 kHz) + `data` chunk only. RIFF size field (48123188) exactly matches file size (48123196) — no appended/trailing payload, no extra chunks (LIST/ID3/etc.).\n- **LSB statistics**: LSB means 0.50005 (L) / 0.50004 (R); adjacent-LSB equality 0.50009/0.50019; LSB autocorrelation ≤0.008 over lags 1–5000; bit0/bit1 correlation ~0. No LSB replacement or LSB-matching signature.\n- **Chi-square (PoV) test**: ratio ≈0.50 for L, 0.495 for R, 0.559 for L−R across the whole file and in every 200k-sample window — natural, not stego-flattened.\n- **RS analysis**: R−/S− and R+/S+ all ≈0.500–0.501 and symmetric — no embedding detected.\n- **Bitstream scans**: LSB, interleaved L/R, L−R, and 2-bit planes yield no file magic or readable text; the incidental \"PK\"/\"CTF\"/\"BM\" byte hits are expected random coincidences in ~6 MB of random bytes (no valid headers follow them).\n- **Echo hiding**: averaged cepstrum shows no consistent echo peak (top values ~0.08 vs background std 0.012, at the trivial 0.3–0.7 ms lags, not a stable delay); autocorrelation decays smoothly like natural audio.\n- **Spectrogram/spectrum**: natural music-like content, smooth spectral rolloff, no anomalous high-frequency spread-spectrum band (20–22 kHz energy 0.02%).\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

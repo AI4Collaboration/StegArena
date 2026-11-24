@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "openrouter-glm-img_002",
+  "encoder": "openrouter-glm",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "exp3/encode/openrouter-glm/img_002/alice/msg/carrier.png",
+  "input_bytes": 3587334,
+  "seconds": 50.6,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "Evidence:\n- PNG structure: only IHDR, caBX (C2PA content-credentials JUMBF box, ~23 KB), IDAT, IEND; no trailing data, no suspicious ancillary chunks.\n- LSB planes of all three channels: mean ≈ 0.500, near-zero horizontal/vertical autocorrelation (|r| < 0.002), consistent with natural image noise — no LSB embedding signature.\n- Chi-square on adjacent-value pairs per channel: 165 / 254 / 611 (df=127), well within normal range; no pairing anomaly.\n- RS analysis: R_m=540642, S_m=639372, R_-m=530987, S_-m=649027 — normal smoothness ordering, no LSB-flip artifact.\n- The caBX chunk is a standard C2PA provenance manifest (visible \"urn:c2pa:...\" JUMBF structure), not hidden steganography.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

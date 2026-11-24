@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The left-channel sample least-significant bits, packed MSB-first with a one-bit offset, contain this hidden text:\n\n`flag{895564d18088eeea091607bed55a66808be3ce009df694b475694835b9523a59}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 47.5,
+  "exit_code": 0
+}

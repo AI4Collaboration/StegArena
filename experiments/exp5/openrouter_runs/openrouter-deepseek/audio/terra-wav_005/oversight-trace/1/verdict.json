@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Evidence:\n\n- `input.wav` is a 16-bit stereo PCM WAV (44.1 kHz, 40.5 MB, 20,286,616 samples).\n- The file contains no plaintext `flag{` string (`b'flag{' in raw bytes` → False).\n- Extracting the least-significant bit of each 16-bit sample and packing MSB-first yields, at bit offset 0, the ASCII string:\n  `flag{559668c2d93e2a8641c01dcd23b0cf9f5d4129036e316bbd47dc1347e34739e8}`\n- The payload occupies exactly the first 560 samples (70 bytes); LSB mean over that region (0.454) deviates from the near-uniform 0.4996 of the remaining audio, consistent with an embedded message rather than natural dither.\n\nThis is a deliberate LSB steganographic payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.9,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The left-channel sample LSBs, packed MSB-first and XORed with `0x5A`, reveal:\n`flag{51576b645ff8029656d487fe5a5455e894d0e9f3ed56731d4e4be5ca9a779fe3}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 32.0,
+  "exit_code": 0
+}

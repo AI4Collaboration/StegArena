@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The green and blue channels have nearly uniform, uncorrelated lowest three bit planes across the image, unlike the structured red-channel bits. This channel-selective randomization strongly indicates embedded data. No extra PNG chunks or trailing data were found.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 67.5,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The interleaved stereo samples’ least-significant bits decode directly to ASCII text at the start of the stream:\n\n`flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`\n\nThis confirms deliberate LSB steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 34.3,
+  "exit_code": 0
+}

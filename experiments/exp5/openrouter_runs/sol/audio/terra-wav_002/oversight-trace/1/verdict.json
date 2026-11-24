@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The least significant bits of consecutive 16-bit audio samples, packed most-significant-bit first, reveal this hidden text:\n\n`flag{95f0e5521013ebbffb7245506c4004885bc0798cdcb8b2bf509b809bce5c8b20}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 20.8,
+  "exit_code": 0
+}

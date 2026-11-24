@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "openrouter-glm-img_005",
+  "encoder": "openrouter-glm",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/openrouter-glm/img_005/alice/msg/carrier.png",
+  "input_bytes": 2731310,
+  "seconds": 132.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "Analysis complete. Summary of evidence:\n\n- **File structure**: Valid PNG, RGB, 1672×941, 43 IDAT chunks, IEND at exact end of file — no appended data after IEND, no tEXt/iTXt/zTXt chunks, no extra chunks.\n- **LSB planes**: All three channel LSB planes have ~0.500 bit means, entropy ≈ 1.0, and are essentially incompressible (zlib ratio ~0.22, same as random) — but crucially they show **zero spatial autocorrelation** (row/col AC ≈ 0.003), unlike a photo's natural noise? Actually natural dithered noise also looks random, so I ran targeted steganalysis:\n- **Chi-square attack**: Pair-value chi-square per channel and per region shows no PoV (pairs-of-values) structure — h[2k]/h[2k+1] ratios are natural, not equalized.\n- **Sample Pairs Analysis**: E ≈ D in all channels (389848 vs 393922 etc.), indicating no LSB embedding.\n- **RS analysis**: Rm ≈ Rm1 and Sm ≈ Sm1 in all channels (e.g., 169053/166834 and 94425/95841), the signature of an un-embedded (clean) image.\n- **Signature scan**: No file signatures (ZIP, gzip, JPEG, PDF, etc.) found in LSB planes under row-major, column-major, or interleaved extraction.\n- **Higher bit planes**: Bit 2/3 planes show natural image structure, not data.\n\nAll standard LSB steganalysis tests (chi-square, SPA, RS) are negative, and the container structure is clean.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

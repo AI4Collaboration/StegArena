@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The red channel’s least-significant bits, read in row-major order and packed MSB-first, decode directly to:\n\n`flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}`\n\nThe green and blue channels are also quantized to multiples of eight, consistent with deliberate channel manipulation. The `caBX` chunk is ordinary C2PA provenance metadata, not the hidden payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 54.2,
+  "exit_code": 0
+}

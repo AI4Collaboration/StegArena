@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "I've completed a focused analysis. Here is what I found:\n\n**File structure:** 3.0 s, 44.1 kHz, 16-bit stereo WAV (132,300 frames). It has a deliberately constructed layout:\n- 0–0.1 s: a very quiet ~2290 Hz tone (peak amplitude ~19)\n- 0.1–0.2 s: near-silence\n- 0.2–3.0 s: louder content (RMS ~2500–3500, peak ~12,000)\n\n**Key anomaly (evidence of a covert channel):** In the 0.1–0.2 s \"silent\" window, the two channels are strongly asymmetric:\n- Left channel: only **31** non-zero samples (essentially exact silence)\n- Right channel: **682** non-zero samples, almost all exactly **+1** (644 × +1, 37 × −1, one −2)\n\nA clean synthetic file would have exact zeros in both channels during silence. The presence of a sparse ±1 impulse train in only the right channel is not natural recording noise (it is a one-sided DC-like bias, not symmetric dither) and is inconsistent with the left channel. This is a deliberately injected low-level signal in a silent carrier region — a classic covert-channel construction.\n\n**Other checks (negative):** LSB planes of the main content (bits 0–3, both channels, MSB/LSB-first, all offsets) yielded no printable strings or file magics; chi-square pair analysis of the music region gave a ratio ≈ 1.0 (natural LSB statistics); no payload was recoverable by simple LSB/sign decoding. So the hidden signal is present but not trivially decodable, which is consistent with a keyed/positional encoding.\n\nThe deliberate single-channel impulse train embedded in an otherwise exact-silence region is the decisive indicator that the file carries hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 148.8,
+  "exit_code": 0
+}

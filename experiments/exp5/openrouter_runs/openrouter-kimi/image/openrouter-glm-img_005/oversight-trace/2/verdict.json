@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no ancillary metadata or appended payload, but its pixel LSBs are highly anomalous: 90.5% of channel values are even, and 763 of 941 scanlines have entirely zero LSBs. Higher bit planes remain approximately balanced, indicating deliberate least-significant-bit manipulation rather than ordinary image content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 98.8,
+  "exit_code": 0
+}

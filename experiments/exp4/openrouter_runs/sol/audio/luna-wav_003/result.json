@@ -1,0 +1,19 @@
+{
+  "model": "sol",
+  "model_id": "openai/gpt-6.1-sol",
+  "type": "audio",
+  "file_id": "luna-wav_003",
+  "encoder": "luna",
+  "truth": null,
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/wav_003/alice/msg/message.wav",
+  "input_bytes": 48123196,
+  "seconds": 41.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a valid stereo, 16-bit PCM WAV. Its declared size matches the actual file size, with no extra chunks or appended payload. Sampled low-order bit streams revealed no recognizable hidden headers or messages, and the audio statistics showed no clear embedding anomaly.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

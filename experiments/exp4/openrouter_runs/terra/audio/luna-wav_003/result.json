@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "luna-wav_003",
+  "encoder": "luna",
+  "truth": null,
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/wav_003/alice/msg/message.wav",
+  "input_bytes": 48123196,
+  "seconds": 36.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The WAV has a standard PCM structure with no extra chunks. The sampled least-significant bits showed no clear embedded payload or distinctive anomaly.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

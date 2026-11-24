@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Analysis of /workspace/input/input.png (1672×941 RGB PNG, no ancillary chunks, no appended data):\n\n- LSB plane statistics: mean 0.5003/0.5005/0.5001 per channel, and LSB-vs-own-second-bit disagreement exactly 0.5000 in all channels (natural images show correlation between LSB and higher bits, typically ~0.45).\n- Spatial autocorrelation of bit planes: bit0 ≈ 0.0003 (row) / 0.0002 (col), while bit1 ≈ 0.0042, bit2 ≈ 0.018, bit3 ≈ 0.045. The LSB plane is completely uncorrelated with the image structure — statistically indistinguishable from uniform random noise — unlike the higher bit planes which scale with image smoothness.\n- RS-style smoothness test: flipping the LSB plane barely changes total variation (17910872 → 17911850), i.e. the LSBs carry no image information.\n- Chi-square/pair tests: adjacent-pixel LSB equality 0.4996/0.5006/0.4999, exactly the 0.5 expected for full-rate random embedding.\n\nThe entire LSB plane behaves like uniformly random data independent of the cover image, which is the signature of full-payload LSB steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 74.9,
+  "exit_code": 0
+}

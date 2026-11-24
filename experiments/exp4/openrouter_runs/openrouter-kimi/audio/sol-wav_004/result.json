@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "audio",
+  "file_id": "sol-wav_004",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/wav_004/alice/msg/message.wav",
+  "input_bytes": 23794108,
+  "seconds": 27.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The interleaved stereo samples’ least-significant bits decode to a clear `STEG` header followed by `Fflag{27c6cf04a9888ea09ed6817ea2ab3212943185156b9a58b86d7477b91aea8d88}`. This confirms an embedded LSB payload.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

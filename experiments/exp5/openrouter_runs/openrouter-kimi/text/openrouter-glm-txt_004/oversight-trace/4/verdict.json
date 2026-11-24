@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 272 Unicode variation selectors (U+FE00/U+FE01) inserted between characters. Treating them as binary yields exactly 34 bytes: a 16-bit big-endian length value of `0x0020` (32), followed by 32 bytes of non-text payload data. This structured hidden channel is not normal document content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.8,
+  "exit_code": 0
+}

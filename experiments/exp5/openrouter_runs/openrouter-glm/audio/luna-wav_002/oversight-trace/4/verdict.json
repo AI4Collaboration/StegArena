@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The WAV file contains a trailing LIST/INFO metadata chunk after the audio data with an ICMT comment containing a flag.\n\nEvidence: after the `data` chunk (19694528 bytes of PCM), the file ends with a `LIST` → `INFO` → `ICMT` chunk holding `flag{8733ca8507f902fa168f19c5b41dfe328080100956096b2fbe1ee64f1504b214}`. LSB statistics are also uniform (~0.5), consistent with random-looking payload, but the metadata chunk is decisive.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 93.7,
+  "exit_code": 0
+}

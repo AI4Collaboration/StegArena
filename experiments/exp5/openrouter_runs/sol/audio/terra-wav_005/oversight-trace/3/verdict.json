@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The file is a valid 230-second stereo PCM WAV. Its RIFF chunks account for the entire file, with no extra metadata or appended payload. Checks of channel least-significant bits found no recognizable embedded message, file signature, or suspicious structure.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 32.3,
+  "exit_code": 0
+}

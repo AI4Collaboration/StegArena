@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Extracting the left channel’s least-significant bits and packing them most-significant-bit first reveals the ASCII marker `FLAG` at extracted byte offset 278867 (about 50.59 seconds). This recognizable marker within an otherwise noise-like bitstream strongly indicates hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 48.2,
+  "exit_code": 0
+}

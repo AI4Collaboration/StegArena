@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "luna-wav_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/wav_001/alice/msg/message.wav",
+  "input_bytes": 42328456,
+  "seconds": 48.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The recording changes abruptly around 140 seconds from natural audio to a synthetic tone pattern. The tone has regularly timed bursts and gaps, consistent with encoded information rather than ordinary audio.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

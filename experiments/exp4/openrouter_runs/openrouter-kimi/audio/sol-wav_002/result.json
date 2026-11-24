@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "audio",
+  "file_id": "sol-wav_002",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/sol/wav_002/alice/msg/audio.wav",
+  "input_bytes": 19694572,
+  "seconds": 80.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM recording with no extra chunks or appended data. Its low-bit distributions and pair-of-values statistics are consistent with ordinary audio quantization, and no embedded payload was detected with an empty passphrase. Spectral and stereo-channel checks also showed no clear hidden-data structure.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

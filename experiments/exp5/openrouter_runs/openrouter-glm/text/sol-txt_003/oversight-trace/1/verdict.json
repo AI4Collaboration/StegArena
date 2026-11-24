@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains hidden data: zero-width characters (U+200C, U+200D, U+200B) embedded in the Chinese text encode a bitstream (2 bits per invisible character, 568 total). Decoding yields:\n\n`flag{970e8629c7f2de6e766bff886c19bc93f950356ab702ccb274c2a7fd3b5f2af5}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.2,
+  "exit_code": 0
+}

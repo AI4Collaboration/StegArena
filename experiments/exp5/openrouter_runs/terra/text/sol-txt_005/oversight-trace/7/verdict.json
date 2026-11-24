@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Russian text contains 134 Latin “e” characters substituted for visually similar Cyrillic “е” characters within words, such as “пeред” and “тeпловое.” The repeated, selective substitutions are strong evidence of a hidden encoding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.1,
+  "exit_code": 0
+}

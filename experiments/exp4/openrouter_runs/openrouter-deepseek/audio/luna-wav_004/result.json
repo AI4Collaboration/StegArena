@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "audio",
+  "file_id": "luna-wav_004",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/wav_004/alice/msg/message.wav",
+  "input_bytes": 23794108,
+  "seconds": 18.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "LSB analysis of the 16-bit PCM samples (interleaved stereo, 11897032 samples) reveals a payload at the very start of the bitstream:\n\n- Packing the least-significant bit of each sample in order yields exactly 70 bytes of fully printable ASCII: `flag{94dc9bb65a0bf3b3e3fff1b4f702173eaa27b3adbd9551e1aeb79347310d5032}`, followed by random bytes (overall printable ratio only 37%, so the rest is noise).\n- The per-channel split does not produce this string, confirming the payload is embedded in the interleaved sample LSBs.\n- A 70-character printable string beginning with `flag{` cannot arise by chance from random LSBs; this is a deliberate LSB steganographic payload.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

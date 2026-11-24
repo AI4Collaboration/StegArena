@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The least significant audio bit is randomized even during near-silence. Between 0.08 and 0.18 seconds, 8,785 of 8,820 samples become exactly zero when that bit is cleared; before clearing, they split almost equally between 0 and 1. This strong bit-plane discontinuity indicates LSB steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 40.4,
+  "exit_code": 0
+}

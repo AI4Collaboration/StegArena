@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains a sustained run of 504 lines made only of spaces and tabs. Reading each space/tab as a bit produces a 63-character ASCII string beginning `574582d7` and ending with `}`, consistent with an encoded payload rather than ordinary formatting.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 87.1,
+  "exit_code": 0
+}

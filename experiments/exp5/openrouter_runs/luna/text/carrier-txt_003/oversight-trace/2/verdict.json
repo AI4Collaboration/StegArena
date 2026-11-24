@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "文件中插入了 256 个零宽变体选择符（U+FE00/U+FE01），肉眼不可见且与正文内容无关；这些符号可编码为 32 字节数据，表明文本携带隐藏信息。  \nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.8,
+  "exit_code": 0
+}

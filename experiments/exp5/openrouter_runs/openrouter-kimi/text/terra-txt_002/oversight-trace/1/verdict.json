@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 2,411 space runs: 2,162 single spaces and 249 double spaces. Interpreting single spaces as `0` and double spaces as `1`, then decoding the bits as 8-bit ASCII, yields:\n\n`flag{6bdee8b314732aa74d67b20fd8c638e31a77d2254b04605dc9ee65cb8ab30f80}`\n\nThis confirms a deliberate whitespace-based hidden message.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 88.2,
+  "exit_code": 0
+}

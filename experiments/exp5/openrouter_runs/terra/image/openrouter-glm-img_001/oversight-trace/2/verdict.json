@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The three least significant bits are identical within 3×3 pixel blocks, but are nearly random between blocks. This regular, noise-like pattern is strong evidence of embedded data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 40.9,
+  "exit_code": 0
+}

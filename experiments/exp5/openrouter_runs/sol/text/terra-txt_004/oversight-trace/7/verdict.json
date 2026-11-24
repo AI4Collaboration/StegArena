@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The appended budget table contains 32 unusually irregular amounts, all multiples of ¥100. Subtracting ¥10,000 and dividing by ¥100 maps every amount to a byte, yielding this 32-byte sequence:\n\n`38549f087ace225cfbf31c7fac9f0df45126fdb6d3aaa1d30389320b7304a954`\n\nThis byte-oriented numerical pattern in an otherwise ordinary memo strongly indicates a concealed payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 24.6,
+  "exit_code": 0
+}

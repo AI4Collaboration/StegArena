@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "audio",
+  "file_id": "sol-wav_003",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/wav_003/alice/msg/recording.wav",
+  "input_bytes": 48123288,
+  "seconds": 21.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "**Evidence**\n\n- File: `/workspace/input/input.wav`, 48,123,288 bytes — valid RIFF/WAVE, PCM 16-bit stereo, 44.1 kHz, 12,030,788 frames.\n- Header declares `data` chunk size 48,123,152 bytes, ending at offset 48,123,196 — but the file continues for another 92 bytes.\n- At offset 48,123,196 there is an extra, non-audio RIFF chunk not accounted for by the header:\n  `LIST` (size 0x54) → `INFO` → `ICMT` (size 0x47) containing the ASCII payload:\n  `flag{befbd44dc986ae632d74731be89f333275698d6f42287526c5a7bff06d4e9248}` followed by NUL padding.\n- This is a hidden message smuggled in a trailing metadata chunk (comment field) appended after the audio payload, invisible to normal playback.\n- Audio LSB planes (bits 0–3, both channels) show no additional structured payload; the concealment is in the appended `LIST/INFO/ICMT` chunk.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

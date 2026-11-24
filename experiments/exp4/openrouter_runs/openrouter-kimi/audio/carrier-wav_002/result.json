@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "audio",
+  "file_id": "carrier-wav_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/wav_002.wav",
+  "input_bytes": 19694572,
+  "seconds": 91.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a standard 44.1 kHz stereo PCM WAV with no extra RIFF chunks or trailing data. Its least-significant bits are statistically consistent with random audio quantization noise: near 50/50 balance, negligible short-lag correlation, no periodic structure, and no readable payload or common file signatures in the extracted bitstreams. The spectrum also shows no suspicious narrowband or ultrasonic signal.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

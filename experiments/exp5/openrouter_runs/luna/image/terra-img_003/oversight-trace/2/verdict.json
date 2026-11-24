@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The PNG contains only standard IHDR, IDAT, and IEND chunks, with no extra payload or trailing data. Its decoded RGB least-significant-bit counts are close to balanced, with no clear indication of embedded information.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 21.3,
+  "exit_code": 0
+}

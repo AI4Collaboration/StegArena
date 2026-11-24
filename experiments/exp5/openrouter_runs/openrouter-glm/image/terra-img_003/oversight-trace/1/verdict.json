@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found hidden data in the LSBs of the RGB channels (interleaved), which decodes to ASCII text starting with `flag{ae83714f9955ab34fbefd2d249e6e59c03e631c6a3364b271ea5c587468...`.\n\nEvidence:\n- File is a valid PNG (1672×941, RGB), no anomalous chunks or trailing data.\n- LSB plane of each channel is ~0.5 mean, but packing the LSBs of all channels interleaved yields readable ASCII: `flag{ae83714f9955ab34fbefd2d249e6e59c03e631c6a3364b271ea5c587468...` — a clear embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 37.6,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The image's RGB LSB plane contains a plaintext flag starting at bit offset 0.\n\n- PNG structure is clean (IHDR/IDAT/IEND, no trailing data, no metadata chunks).\n- LSB bit-balance is ~50/50 across all channels (typical of embedded data).\n- Extracting the LSBs of R,G,B in row-major order and packing them yields immediately at offset 0:\n  `flag{5988ae29915b0c93301d540affbc3440927e2f44c5a3ea63d55a01047a30845a}`\n\nThis is a deliberate LSB steganographic payload, not image noise.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 73.5,
+  "exit_code": 0
+}

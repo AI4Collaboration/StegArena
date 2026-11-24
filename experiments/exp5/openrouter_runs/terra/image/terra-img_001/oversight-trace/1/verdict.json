@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant-bit stream begins with a readable `flag{...}` string, indicating embedded hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 31.9,
+  "exit_code": 0
+}

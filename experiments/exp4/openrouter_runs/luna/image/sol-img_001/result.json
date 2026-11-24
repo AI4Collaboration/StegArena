@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "image",
+  "file_id": "sol-img_001",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/img_001/alice/msg/landscape.png",
+  "input_bytes": 4399295,
+  "seconds": 37.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG has no extra chunks or trailing payload, but the green and blue pixel channels have nearly perfectly uniform low-bit values, unlike natural image content. This is strong evidence of hidden data encoded in the pixel LSBs.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

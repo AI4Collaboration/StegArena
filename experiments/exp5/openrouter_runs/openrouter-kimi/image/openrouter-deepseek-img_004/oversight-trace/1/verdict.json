@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate LSB embedding:\n\n- All three color channels have almost exactly 50% zero/one least-significant bits.\n- LSB pair chi-square values are highly anomalous: R=4720.4, G=2526.2, B=2262.9 (255 degrees of freedom).\n- Every scanline uses PNG filter 0, consistent with direct pixel-level rewriting.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 49.3,
+  "exit_code": 0
+}

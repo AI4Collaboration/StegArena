@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "audio",
+  "file_id": "sol-wav_001",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/wav_001/alice/msg/recording.wav",
+  "input_bytes": 25226476,
+  "seconds": 38.6,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The WAV’s sample least-significant bits are nearly balanced and random-looking in both channels, rather than showing the structured lower-bit behavior expected from ordinary audio. That is evidence of sample-level data embedding.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

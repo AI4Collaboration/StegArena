@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The blue-channel least significant bits, read in pixel order and packed most-significant-bit first, begin with the text `flag{7876d82a088fddaabd471da494d`. This is direct evidence of hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 45.6,
+  "exit_code": 0
+}

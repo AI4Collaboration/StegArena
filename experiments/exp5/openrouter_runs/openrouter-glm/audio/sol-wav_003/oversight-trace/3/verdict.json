@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.wav (44.1 kHz stereo, 16-bit, 5 s, no extra RIFF chunks):\n\n- Header/chunk structure: only standard `fmt ` + `data`, no appended metadata or trailing bytes.\n- LSB plane: mean 0.5008, no runs, no embedded ASCII/headers in either channel or interleaved order; autocorrelation at lags 1–882 shows no periodicity (all ≈0.5).\n- All 16 bit planes have ~0.5 density — no biased plane carrying payload.\n- Spectrum (Goertzel probes): energy decays naturally toward Nyquist; no ultrasonic carrier (18–22 kHz levels negligible).\n- Amplitude envelope decays smoothly; no anomalous silence padding or echo-like structure.\n\nNo evidence of hidden information found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 26.9,
+  "exit_code": 0
+}

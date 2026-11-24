@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is plain ASCII text with no unusual whitespace, invisible characters, or formatting anomalies. Its 23 body paragraphs are tightly constrained to roughly 101–113 words each, and the prose contains repeated unnatural word choices and grammatical errors, suggesting systematic lexical substitutions rather than ordinary writing. This is consistent with a linguistic steganographic payload, although no readable message was recovered.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 55.4,
+  "exit_code": 0
+}

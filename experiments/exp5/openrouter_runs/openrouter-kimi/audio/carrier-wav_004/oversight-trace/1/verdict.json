@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. Both channels show natural audio statistics: balanced but incompressible LSBs, no significant LSB autocorrelation, and pair-of-values chi-square results inconsistent with LSB replacement. The spectrum has a smooth high-frequency rolloff without suspicious narrowband tones or embedded patterns.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 38.1,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains systematic whitespace modulation: 873 double-space gaps and 62 triple-space gaps, concentrated at the beginnings of lines. Line widths also vary irregularly from 65 to 80 characters. Together, these patterns indicate a whitespace-based hidden channel rather than ordinary prose formatting.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 30.8,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The opening header and first six paragraphs contain dense, systematic single-character deletions (for example, “Kolleginne,” “Universitä,” “Datu,” and “Betref”), producing pervasive grammatical corruption. The corruption then stops abruptly, while all subsequent paragraphs are fluent, correctly spelled German. This sharply localized, structured anomaly is consistent with a deletion-based steganographic payload rather than ordinary prose or formatting.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 22.7,
+  "exit_code": 0
+}

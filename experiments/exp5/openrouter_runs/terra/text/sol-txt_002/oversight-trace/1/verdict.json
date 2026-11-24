@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The German text has irregular line wrapping: one line is 665 characters long, while other lines break after just a few words in the middle of sentences. Most lines are around 60–70 characters. This pattern is consistent with information encoded through line breaks.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.6,
+  "exit_code": 0
+}

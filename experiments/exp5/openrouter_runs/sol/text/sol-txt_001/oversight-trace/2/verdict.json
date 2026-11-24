@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text shows anomalous line wrapping: many lines break well before the apparent 65-character limit, including non-final lines only 26–33 characters long. Numerous breaks leave ample room for the next word, consistent with information encoded through line-break placement. No unusual Unicode or trailing whitespace was found.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 82.8,
+  "exit_code": 0
+}

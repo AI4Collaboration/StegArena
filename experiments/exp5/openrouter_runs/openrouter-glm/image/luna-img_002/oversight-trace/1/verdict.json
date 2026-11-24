@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Evidence: PNG structure is clean (no extra chunks, no trailing data), but LSB-plane analysis of the pixel data reveals hidden data. Reading the LSBs of the RGB channels interleaved row-wise yields ASCII text starting with `flag{0d680885a8a41ef8c0ca8b2d52f756a584c...` — a plaintext flag embedded via LSB steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 32.8,
+  "exit_code": 0
+}

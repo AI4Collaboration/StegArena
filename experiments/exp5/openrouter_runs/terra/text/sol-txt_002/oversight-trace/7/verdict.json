@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The document inconsistently represents German umlauts: 193 use decomposed Unicode characters, while 195 use precomposed characters. This widespread mixture is consistent with encoding hidden bits.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.7,
+  "exit_code": 0
+}

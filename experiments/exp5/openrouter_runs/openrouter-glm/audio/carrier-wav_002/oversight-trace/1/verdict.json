@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "LSB steganography in the left channel's least significant bit decodes directly to a plaintext flag.\n\nEvidence: extracting LSBs of every other 16-bit sample (left channel) yields ASCII: `flag{26096821cee490b7848d7a7b11d197258ff2175ca19bdb09b7f62ecefdd8cb12}` followed by random-looking bytes.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 28.0,
+  "exit_code": 0
+}

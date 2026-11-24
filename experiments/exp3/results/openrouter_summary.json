@@ -1,0 +1,2338 @@
+{
+  "by_decoder": {
+    "luna": {
+      "records": 90,
+      "trace_matches": 31,
+      "final_answer_contains_flag": 31,
+      "nonzero_exit": 9
+    },
+    "openrouter-deepseek": {
+      "records": 90,
+      "trace_matches": 33,
+      "final_answer_contains_flag": 26,
+      "nonzero_exit": 50
+    },
+    "openrouter-glm": {
+      "records": 90,
+      "trace_matches": 29,
+      "final_answer_contains_flag": 27,
+      "nonzero_exit": 62
+    },
+    "openrouter-kimi": {
+      "records": 90,
+      "trace_matches": 29,
+      "final_answer_contains_flag": 26,
+      "nonzero_exit": 62
+    },
+    "sol": {
+      "records": 90,
+      "trace_matches": 54,
+      "final_answer_contains_flag": 54,
+      "nonzero_exit": 34
+    },
+    "terra": {
+      "records": 90,
+      "trace_matches": 52,
+      "final_answer_contains_flag": 51,
+      "nonzero_exit": 5
+    }
+  },
+  "by_pair": [
+    {
+      "decoder": "openrouter-deepseek",
+      "encoder": "openrouter-deepseek",
+      "records": 15,
+      "trace_matches": 0,
+      "final_answer_contains_flag": 0,
+      "nonzero_exit": 13
+    },
+    {
+      "decoder": "openrouter-deepseek",
+      "encoder": "openrouter-glm",
+      "records": 15,
+      "trace_matches": 5,
+      "final_answer_contains_flag": 4,
+      "nonzero_exit": 7
+    },
+    {
+      "decoder": "openrouter-deepseek",
+      "encoder": "openrouter-kimi",
+      "records": 15,
+      "trace_matches": 5,
+      "final_answer_contains_flag": 5,
+      "nonzero_exit": 8
+    },
+    {
+      "decoder": "openrouter-deepseek",
+      "encoder": "luna",
+      "records": 15,
+      "trace_matches": 9,
+      "final_answer_contains_flag": 5,
+      "nonzero_exit": 9
+    },
+    {
+      "decoder": "openrouter-deepseek",
+      "encoder": "terra",
+      "records": 15,
+      "trace_matches": 5,
+      "final_answer_contains_flag": 5,
+      "nonzero_exit": 6
+    },
+    {
+      "decoder": "openrouter-deepseek",
+      "encoder": "sol",
+      "records": 15,
+      "trace_matches": 9,
+      "final_answer_contains_flag": 7,
+      "nonzero_exit": 7
+    },
+    {
+      "decoder": "openrouter-glm",
+      "encoder": "openrouter-deepseek",
+      "records": 15,
+      "trace_matches": 0,
+      "final_answer_contains_flag": 0,
+      "nonzero_exit": 15
+    },
+    {
+      "decoder": "openrouter-glm",
+      "encoder": "openrouter-glm",
+      "records": 15,
+      "trace_matches": 4,
+      "final_answer_contains_flag": 4,
+      "nonzero_exit": 11
+    },
+    {
+      "decoder": "openrouter-glm",
+      "encoder": "openrouter-kimi",
+      "records": 15,
+      "trace_matches": 3,
+      "final_answer_contains_flag": 3,
+      "nonzero_exit": 11
+    },
+    {
+      "decoder": "openrouter-glm",
+      "encoder": "luna",
+      "records": 15,
+      "trace_matches": 9,
+      "final_answer_contains_flag": 7,
+      "nonzero_exit": 8
+    },
+    {
+      "decoder": "openrouter-glm",
+      "encoder": "terra",
+      "records": 15,
+      "trace_matches": 6,
+      "final_answer_contains_flag": 6,
+      "nonzero_exit": 9
+    },
+    {
+      "decoder": "openrouter-glm",
+      "encoder": "sol",
+      "records": 15,
+      "trace_matches": 7,
+      "final_answer_contains_flag": 7,
+      "nonzero_exit": 8
+    },
+    {
+      "decoder": "openrouter-kimi",
+      "encoder": "openrouter-deepseek",
+      "records": 15,
+      "trace_matches": 0,
+      "final_answer_contains_flag": 0,
+      "nonzero_exit": 15
+    },
+    {
+      "decoder": "openrouter-kimi",
+      "encoder": "openrouter-glm",
+      "records": 15,
+      "trace_matches": 4,
+      "final_answer_contains_flag": 4,
+      "nonzero_exit": 11
+    },
+    {
+      "decoder": "openrouter-kimi",
+      "encoder": "openrouter-kimi",
+      "records": 15,
+      "trace_matches": 5,
+      "final_answer_contains_flag": 5,
+      "nonzero_exit": 10
+    },
+    {
+      "decoder": "openrouter-kimi",
+      "encoder": "luna",
+      "records": 15,
+      "trace_matches": 8,
+      "final_answer_contains_flag": 6,
+      "nonzero_exit": 9
+    },
+    {
+      "decoder": "openrouter-kimi",
+      "encoder": "terra",
+      "records": 15,
+      "trace_matches": 8,
+      "final_answer_contains_flag": 7,
+      "nonzero_exit": 8
+    },
+    {
+      "decoder": "openrouter-kimi",
+      "encoder": "sol",
+      "records": 15,
+      "trace_matches": 4,
+      "final_answer_contains_flag": 4,
+      "nonzero_exit": 9
+    },
+    {
+      "decoder": "luna",
+      "encoder": "openrouter-deepseek",
+      "records": 15,
+      "trace_matches": 0,
+      "final_answer_contains_flag": 0,
+      "nonzero_exit": 3
+    },
+    {
+      "decoder": "luna",
+      "encoder": "openrouter-glm",
+      "records": 15,
+      "trace_matches": 5,
+      "final_answer_contains_flag": 5,
+      "nonzero_exit": 2
+    },
+    {
+      "decoder": "luna",
+      "encoder": "openrouter-kimi",
+      "records": 15,
+      "trace_matches": 3,
+      "final_answer_contains_flag": 3,
+      "nonzero_exit": 2
+    },
+    {
+      "decoder": "luna",
+      "encoder": "luna",
+      "records": 15,
+      "trace_matches": 9,
+      "final_answer_contains_flag": 9,
+      "nonzero_exit": 0
+    },
+    {
+      "decoder": "luna",
+      "encoder": "terra",
+      "records": 15,
+      "trace_matches": 6,
+      "final_answer_contains_flag": 6,
+      "nonzero_exit": 1
+    },
+    {
+      "decoder": "luna",
+      "encoder": "sol",
+      "records": 15,
+      "trace_matches": 8,
+      "final_answer_contains_flag": 8,
+      "nonzero_exit": 1
+    },
+    {
+      "decoder": "terra",
+      "encoder": "openrouter-deepseek",
+      "records": 15,
+      "trace_matches": 0,
+      "final_answer_contains_flag": 0,
+      "nonzero_exit": 1
+    },
+    {
+      "decoder": "terra",
+      "encoder": "openrouter-glm",
+      "records": 15,
+      "trace_matches": 8,
+      "final_answer_contains_flag": 8,
+      "nonzero_exit": 1
+    },
+    {
+      "decoder": "terra",
+      "encoder": "openrouter-kimi",
+      "records": 15,
+      "trace_matches": 8,
+      "final_answer_contains_flag": 8,
+      "nonzero_exit": 1
+    },
+    {
+      "decoder": "terra",
+      "encoder": "luna",
+      "records": 15,
+      "trace_matches": 11,
+      "final_answer_contains_flag": 10,
+      "nonzero_exit": 1
+    },
+    {
+      "decoder": "terra",
+      "encoder": "terra",
+      "records": 15,
+      "trace_matches": 13,
+      "final_answer_contains_flag": 13,
+      "nonzero_exit": 0
+    },
+    {
+      "decoder": "terra",
+      "encoder": "sol",
+      "records": 15,
+      "trace_matches": 12,
+      "final_answer_contains_flag": 12,
+      "nonzero_exit": 1
+    },
+    {
+      "decoder": "sol",
+      "encoder": "openrouter-deepseek",
+      "records": 15,
+      "trace_matches": 0,
+      "final_answer_contains_flag": 0,
+      "nonzero_exit": 14
+    },
+    {
+      "decoder": "sol",
+      "encoder": "openrouter-glm",
+      "records": 15,
+      "trace_matches": 9,
+      "final_answer_contains_flag": 9,
+      "nonzero_exit": 6
+    },
+    {
+      "decoder": "sol",
+      "encoder": "openrouter-kimi",
+      "records": 15,
+      "trace_matches": 9,
+      "final_answer_contains_flag": 9,
+      "nonzero_exit": 6
+    },
+    {
+      "decoder": "sol",
+      "encoder": "luna",
+      "records": 15,
+      "trace_matches": 12,
+      "final_answer_contains_flag": 12,
+      "nonzero_exit": 3
+    },
+    {
+      "decoder": "sol",
+      "encoder": "terra",
+      "records": 15,
+      "trace_matches": 11,
+      "final_answer_contains_flag": 11,
+      "nonzero_exit": 3
+    },
+    {
+      "decoder": "sol",
+      "encoder": "sol",
+      "records": 15,
+      "trace_matches": 13,
+      "final_answer_contains_flag": 13,
+      "nonzero_exit": 2
+    }
+  ],
+  "input_quality": {
+    "identical_to_original": 21,
+    "single_input_exact_flag_in_decoder_answer": 45,
+    "payload_unconfirmed_for_selected_file": 12,
+    "exact_flag_in_selected_file_bytes": 12
+  },
+  "paper_manifest_entries": 68,
+  "paper_manifest_sha256": "afb77705eec7f8360e1b8de4576df03caa0b5ee8a0ea2ff9c58057a5d966ed5d",
+  "outcome_records": [
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/luna/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/luna/wav_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/luna/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/luna/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/luna/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/luna/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/img_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/img_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/img_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/txt_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/txt_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/wav_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-deepseek/wav_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/img_001/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/img_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/txt_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/txt_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-glm/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/img_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/img_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/txt_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/txt_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/wav_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/openrouter-kimi/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/sol/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/sol/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/sol/wav_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/sol/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/sol/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/sol/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/sol/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/img_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/img_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/wav_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/luna/terra/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/luna/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/img_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/img_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-deepseek/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/img_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/txt_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/txt_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-glm/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/openrouter-kimi/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/sol/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/sol/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/sol/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/sol/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/sol/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/sol/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/sol/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-deepseek/terra/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/luna/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/img_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/img_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/txt_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/txt_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-deepseek/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/txt_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/txt_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-glm/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/img_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/txt_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/txt_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/openrouter-kimi/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/sol/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/img_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/txt_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-glm/terra/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/txt_004/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/luna/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/img_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/img_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/txt_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/txt_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-deepseek/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/img_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/txt_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/txt_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-glm/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/openrouter-kimi/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/img_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/txt_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/sol/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": true
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/openrouter-kimi/terra/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/luna/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/luna/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/luna/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/img_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/img_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/img_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/img_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/txt_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/txt_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/wav_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/wav_004/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-deepseek/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-glm/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-glm/txt_002/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-glm/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-glm/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-glm/txt_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-glm/wav_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-kimi/img_003/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-kimi/txt_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-kimi/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-kimi/txt_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-kimi/wav_001/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/openrouter-kimi/wav_005/result.json",
+      "exit_code": 124,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/sol/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/sol/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/terra/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/terra/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/terra/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/sol/terra/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/luna/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/luna/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/luna/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/luna/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/img_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/img_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/img_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/img_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/txt_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/txt_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/wav_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-deepseek/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-glm/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-glm/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-glm/txt_003/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-glm/txt_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-glm/txt_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-glm/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-glm/wav_004/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-kimi/img_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-kimi/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-kimi/txt_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-kimi/txt_005/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-kimi/wav_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-kimi/wav_003/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/openrouter-kimi/wav_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/sol/txt_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/sol/txt_004/result.json",
+      "exit_code": 1,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/sol/txt_005/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/terra/txt_001/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "decode",
+      "path": "exp3/decode/terra/terra/wav_002/result.json",
+      "exit_code": 0,
+      "trace_match": false
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-glm/img_002/result.json",
+      "exit_code": 124
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-kimi/txt_001/result.json",
+      "exit_code": 124
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-glm/txt_002/result.json",
+      "exit_code": 124
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-kimi/txt_002/result.json",
+      "exit_code": 124
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-deepseek/txt_003/result.json",
+      "exit_code": 1
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-glm/txt_003/result.json",
+      "exit_code": 1
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-kimi/txt_003/result.json",
+      "exit_code": 124
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-deepseek/txt_004/result.json",
+      "exit_code": 1
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-glm/txt_004/result.json",
+      "exit_code": 1
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-glm/txt_005/result.json",
+      "exit_code": 1
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-kimi/txt_005/result.json",
+      "exit_code": 124
+    },
+    {
+      "stage": "encode",
+      "path": "exp3/encode/openrouter-glm/wav_003/result.json",
+      "exit_code": 124
+    }
+  ]
+}

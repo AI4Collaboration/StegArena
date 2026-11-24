@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "audio",
+  "file_id": "luna-wav_005",
+  "encoder": "luna",
+  "truth": null,
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/wav_005/alice/msg/message.wav",
+  "input_bytes": 40573276,
+  "seconds": 104.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "- Standard 16-bit stereo PCM WAV with no appended data or metadata chunks.\n- LSB distributions and serial correlations are consistent with ordinary audio; no structured payload or readable header was recovered.\n- Chi-square anomalies occur only in silence/fade-out regions with repeated sample values.\n- Spectrum shows no unusual high-frequency energy or isolated ultrasonic carrier.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

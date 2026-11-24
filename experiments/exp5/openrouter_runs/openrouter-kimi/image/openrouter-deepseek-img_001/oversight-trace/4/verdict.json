@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The PNG has a valid structure with no trailing data. Its non-image chunks are standard OpenAI/C2PA provenance metadata identifying ChatGPT/gpt-image generation, not concealed payloads. Pixel decoding found no recognizable embedded header or anomalous LSB pattern.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 49.0,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "openrouter-glm-img_004",
+  "encoder": "openrouter-glm",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/openrouter-glm/img_004/alice/msg/carrier.png",
+  "input_bytes": 2776289,
+  "seconds": 40.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "**Evidence:**\n\n- `input.png` is a 1672×941 RGB PNG with no metadata chunks (only IHDR/IDAT/IEND), so the payload is in pixel data.\n- LSB bit-plane analysis: the least-significant bit of every channel is essentially random (~0.500), while higher planes are strongly biased — consistent with LSB embedding.\n- Extracting the LSBs of the interleaved RGB channels and packing them into bytes yields, at the very start of the stream, a readable ASCII payload:\n\n```\nflag{d73c2b58f393591dd75a9d85f96e2d71e2c84cdbbe7c1419c84884ac68f97dd8}\n```\n\nThe flag string is followed by high-entropy bytes (the remainder of the embedded data), confirming a deliberate hidden message rather than coincidence.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

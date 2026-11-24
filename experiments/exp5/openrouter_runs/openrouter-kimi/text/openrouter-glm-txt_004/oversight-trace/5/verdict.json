@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains 129 anomalous ASCII spaces inserted after Japanese punctuation, plus seven trailing spaces on consecutive paragraphs. This systematic whitespace pattern is not normal Japanese typography and indicates a whitespace-based hidden channel.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 32.1,
+  "exit_code": 0
+}

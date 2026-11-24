@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains a block labeled as a PGP signature. Its base64 content decodes to 70 bytes, but the first byte is not a valid OpenPGP packet header. The block therefore appears to conceal data rather than contain a valid signature.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.3,
+  "exit_code": 0
+}

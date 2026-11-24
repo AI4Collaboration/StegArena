@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "audio",
+  "file_id": "terra-wav_001",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/terra/wav_001/alice/msg/recording.wav",
+  "input_bytes": 25226476,
+  "seconds": 37.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The WAV has standard PCM structure with no extra data chunks, and the sample low bits appear broadly noise-like rather than showing a clear embedded pattern. I found no evidence of hidden information.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

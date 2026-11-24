@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant-bit stream begins with a readable embedded payload: `flag{fc26d29c5cdf9551098744b7989a7e9b9a9bcff35f9b226e00d6cde88f9...`. This is direct evidence of steganographic content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 52.0,
+  "exit_code": 0
+}

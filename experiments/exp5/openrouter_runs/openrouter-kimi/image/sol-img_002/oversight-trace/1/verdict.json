@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no appended data or metadata, but decoding the RGB least-significant bits in row-major, MSB-first order reveals:\n\n`flag{6693d8df6bf33e59652157c846a93a31b878153360872a0093908fde36803482}`\n\nThis confirms hidden steganographic information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 78.2,
+  "exit_code": 0
+}

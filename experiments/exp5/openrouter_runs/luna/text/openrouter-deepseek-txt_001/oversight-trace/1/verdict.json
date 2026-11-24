@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The document contains a hidden message: encoding ordinary spaces as 0 and nonbreaking spaces as 1 reveals `flag{9a755f624843a46564298f1e350ccc50319e1336eb01cb3ed02f0cadbb19f88c}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.4,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata payload or trailing data. However, its green and blue channels show unusually randomized low-order pixel bits: their lowest three bit planes have almost exactly 50% adjacent-bit agreement, while the red channel retains increasing spatial correlation. This selective low-bit noise is consistent with an embedded steganographic payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 91.5,
+  "exit_code": 0
+}

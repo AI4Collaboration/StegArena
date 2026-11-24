@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The file is a standard 44.1 kHz, 16-bit stereo PCM WAV with only `fmt` and `data` chunks and no appended metadata. LSB streams show near-uniform, uncorrelated bits with no readable or structured payload. Spectral analysis shows ordinary low-frequency musical content and no suspicious high-frequency carrier.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 31.8,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually irregular line breaks: lines range from 35 to 84 characters, often breaking well before the next word would reach a consistent margin. This persists throughout a long, otherwise continuous document, indicating a line-break steganographic channel rather than ordinary text wrapping. No hidden payload was recovered.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 40.2,
+  "exit_code": 0
+}

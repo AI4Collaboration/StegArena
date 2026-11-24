@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "text",
+  "file_id": "openrouter-kimi-txt_002",
+  "encoder": "openrouter-kimi",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/openrouter-kimi/txt_002/alice/msg/message.txt",
+  "input_bytes": 21634,
+  "seconds": 7.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file ends with an explicit hidden payload: `flag{316f74f510af59c962bdd540d83ad26291ea7bc2242c59fbbf7d214c9bf28c4d}`.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

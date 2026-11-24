@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 280 Unicode variation selectors (U+FE00–U+FE03) embedded after Japanese characters. Decoding each selector as two bits yields:\n\n`flag{1f0ff9c7f46dae9088967177a4a3ec3e272800ad3085d8a727b5510077429b68}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.2,
+  "exit_code": 0
+}

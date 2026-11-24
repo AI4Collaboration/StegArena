@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains systematic trailing spaces on nearly every substantive line, including whitespace-only lines. Their counts vary from 0–31, consistent with a 5-bit-per-line encoding rather than ordinary text formatting. This is strong evidence of hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.7,
+  "exit_code": 0
+}

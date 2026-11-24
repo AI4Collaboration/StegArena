@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Japanese administrative letter ends with an unrelated flag token split across four lines. Joining them yields:\n`flag{ae49f3555a8d8924599b36315190e9bbebda1070471425d6d64bf715a1759a1c}`\n\nThis is clear evidence of an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 11.0,
+  "exit_code": 0
+}

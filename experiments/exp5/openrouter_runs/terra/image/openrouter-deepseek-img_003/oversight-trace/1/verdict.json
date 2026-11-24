@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG’s C2PA metadata declares a watermark. Its recorded image-data SHA-256 also does not match the current file content outside the manifest.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 109.9,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or trailing data, but every channel value is even, leaving bit 0 unused. Bit 1 is statistically random (50.03% ones, ~50% spatial agreement), unlike higher image bits, indicating a full-capacity embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 62.6,
+  "exit_code": 0
+}

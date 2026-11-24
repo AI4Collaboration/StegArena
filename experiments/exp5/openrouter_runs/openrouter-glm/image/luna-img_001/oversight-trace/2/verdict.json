@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "LSB steganography found in the red channel of the PNG.\n\nEvidence: extracting the least-significant bits of the red channel and packing them into bytes yields a plaintext message starting at pixel 0:\n\n`flag{ab73aaec4e62d9862f4cf43cc3a4396c2f8#df17ee1d49c9e999fece5df9c919}`\n\nThe file is a 1672×941 RGB PNG with no unusual ancillary chunks; the hidden data is embedded via LSB of the red channel (red LSB mean 0.5076 vs. ~0.500 for green/blue).\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.8,
+  "exit_code": 0
+}

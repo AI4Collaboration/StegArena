@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "luna-txt_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/txt_001/alice/msg/message.txt",
+  "input_bytes": 18686,
+  "seconds": 23.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a plain-text email with no non-ASCII bytes, no trailing whitespace, no zero-width characters, or tabs. However, it explicitly contains a hidden payload appended at the end:\n\n```\nRecovery string: flag{d360102a3b66fbabb1c95755ebd5c8a226b1d4620f4e39283e81631164322ab4}\n```\n\nThis embedded flag string is steganographic/hidden information carried by the file.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate steganography:\n\n- The least-significant bits of all RGB channels are approximately 50% ones.\n- Adjacent-pixel LSB agreement is approximately 50% horizontally and vertically, consistent with random embedded data.\n- Even/odd value pairs are nearly equalized in every channel, a classic signature of LSB replacement.\n- Higher bit planes retain substantially more spatial correlation.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 62.5,
+  "exit_code": 0
+}

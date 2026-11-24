@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file has single trailing spaces on 61 lines, including otherwise blank lines. Their presence or absence forms a binary pattern, and the pattern stops abruptly after line 126. This is strong evidence of whitespace steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.3,
+  "exit_code": 0
+}

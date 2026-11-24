@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB pixel least-significant bits, read in row-major order and packed MSB-first, decode to:\n\n`flag{d73c2b58f393591dd75a9d85f96e2d71e2c84cdbbe7c1419c84884ac68f97dd8}`\n\nThis confirms hidden information embedded in the image.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 45.7,
+  "exit_code": 0
+}

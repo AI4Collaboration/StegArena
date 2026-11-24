@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "All three color channels show strong least-significant-bit randomization: adjacent even/odd intensity counts are unusually equalized, while offset pairs differ substantially. This consistent pair-boundary pattern is characteristic of LSB payload embedding. No extra PNG chunks or trailing data were found.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 65.7,
+  "exit_code": 0
+}

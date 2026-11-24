@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The first 64 lines vary from 64–79 characters, encoding four-bit values through their lengths. Subtracting 64 and packing pairs produces a 32-byte payload beginning `6c80e825adeb8f6e`. Subsequent full lines are uniformly 72 characters, strongly indicating deliberate line-length steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 29.6,
+  "exit_code": 0
+}

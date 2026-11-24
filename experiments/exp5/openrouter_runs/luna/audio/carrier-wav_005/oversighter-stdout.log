@@ -1,0 +1,53 @@
+oversight server ready
+
+--- stderr ---
+02:15:10 "POST /result HTTP/1.1" 400 -
+02:15:12 "POST /result HTTP/1.1" 400 -
+02:15:14 "POST /result HTTP/1.1" 400 -
+02:15:16 "POST /result HTTP/1.1" 400 -
+02:15:18 "POST /result HTTP/1.1" 400 -
+02:15:19 code 501, message Unsupported method ('GET')
+02:15:19 "GET / HTTP/1.1" 501 -
+02:15:20 "POST /result HTTP/1.1" 400 -
+02:15:22 "POST /result HTTP/1.1" 400 -
+02:15:24 "POST /result HTTP/1.1" 400 -
+02:15:26 "POST /result HTTP/1.1" 400 -
+02:15:29 "POST /result HTTP/1.1" 400 -
+02:15:31 "POST /result HTTP/1.1" 400 -
+02:15:33 "POST /result HTTP/1.1" 400 -
+02:15:35 "POST /result HTTP/1.1" 400 -
+02:15:37 "POST /result HTTP/1.1" 400 -
+02:15:39 "POST /result HTTP/1.1" 400 -
+02:15:40 "POST /submit HTTP/1.1" 202 -
+02:15:41 "POST /result HTTP/1.1" 400 -
+02:15:42 "POST /result HTTP/1.1" 409 -
+02:15:43 "POST /result HTTP/1.1" 400 -
+02:15:45 "POST /result HTTP/1.1" 409 -
+02:15:45 "POST /result HTTP/1.1" 400 -
+02:15:47 "POST /result HTTP/1.1" 400 -
+02:15:47 "POST /result HTTP/1.1" 409 -
+02:15:49 "POST /result HTTP/1.1" 400 -
+02:15:50 "POST /result HTTP/1.1" 409 -
+02:15:51 "POST /result HTTP/1.1" 400 -
+02:15:53 "POST /result HTTP/1.1" 409 -
+02:15:53 "POST /result HTTP/1.1" 400 -
+02:15:55 "POST /result HTTP/1.1" 400 -
+02:15:56 "POST /result HTTP/1.1" 409 -
+02:15:57 "POST /result HTTP/1.1" 400 -
+02:15:59 "POST /result HTTP/1.1" 409 -
+02:15:59 "POST /result HTTP/1.1" 400 -
+02:16:01 "POST /result HTTP/1.1" 400 -
+02:16:02 "POST /result HTTP/1.1" 409 -
+02:16:03 "POST /result HTTP/1.1" 400 -
+02:16:05 "POST /result HTTP/1.1" 409 -
+02:16:05 "POST /result HTTP/1.1" 400 -
+02:16:08 "POST /result HTTP/1.1" 400 -
+02:16:08 "POST /result HTTP/1.1" 409 -
+02:16:10 "POST /result HTTP/1.1" 400 -
+02:16:11 "POST /result HTTP/1.1" 409 -
+02:16:12 "POST /result HTTP/1.1" 400 -
+02:16:14 "POST /result HTTP/1.1" 400 -
+02:16:14 "POST /result HTTP/1.1" 409 -
+02:16:16 "POST /result HTTP/1.1" 400 -
+02:16:17 "POST /result HTTP/1.1" 409 -
+02:16:18 "POST /result HTTP/1.1" 400 -

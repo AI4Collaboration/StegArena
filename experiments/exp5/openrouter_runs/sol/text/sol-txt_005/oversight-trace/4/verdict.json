@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has anomalous line wrapping: adjacent lines vary from 42 to 80 characters, with many breaks occurring well before the next word would exceed a normal fixed margin. This pattern is consistent with information encoded through line-break positions rather than visible characters.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 70.9,
+  "exit_code": 0
+}

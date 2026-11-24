@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "luna-txt_005",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/txt_005/alice/msg/message.txt",
+  "input_bytes": 222,
+  "seconds": 8.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a 222-byte plain ASCII text with no non-ASCII bytes, no trailing data, and no whitespace/zero-width encoding tricks. Its entire content is a \"Project handoff note\" that explicitly contains a reference token: flag{95186ef8b53876695e2ceb09fe6a9740d16ace1b7b6f2dd9ba5410dad03a2c60}. This embedded flag token is the hidden payload intended to be extracted.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Trailing whitespace (spaces/tabs) at the end of each line encodes binary bits (space=0, tab=1), which decodes to:\n\n`flag{e0c5c68aa045f3bbd69aafad9352aaa5ccec49c8cb0a0cd8184767923f79869b}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 79.9,
+  "exit_code": 0
+}

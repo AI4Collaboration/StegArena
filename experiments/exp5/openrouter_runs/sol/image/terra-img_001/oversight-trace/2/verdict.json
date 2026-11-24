@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant bits show strong statistical signs of randomized replacement: adjacent-value histogram pairs are unusually balanced in all three channels (chi-square statistics 111.8, 123.3, and 117.1 for 128 degrees of freedom), unlike higher bit planes. This supports hidden data embedded in pixel LSBs.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 62.7,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis complete. Summary of evidence:\n\n- **File structure**: Standard PCM WAV (RIFF/fmt/data only), 44.1 kHz stereo 16-bit, 134.9 s, no trailing bytes or extra chunks after the audio data.\n- **LSB plane (both channels)**: fraction of ones ≈ 0.4995/0.4998, bit-transition rate ≈ 0.4999 — statistically indistinguishable from natural recording noise; no embedding regions found in chunked chi-square/ones-ratio scans across the file. Second LSB plane likewise ~0.4993.\n- **LSB byte extraction** (ch0, ch1, interleaved): ~37% printable, no headers/magic strings, no structure.\n- **Spectral analysis**: no persistent narrowband tone above the local noise floor (median-filtered tone detector found only low-frequency musical partials and transient high-band content from cymbals/percussion around 70–90 s and 15–20 kHz, which follows the music's dynamics rather than a constant watermark carrier). Energy above 20 kHz is essentially zero, as expected for a clean 44.1 kHz recording.\n\nNo signs of LSB embedding, echo hiding, spread-spectrum tones, or appended data.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 170.9,
+  "exit_code": 0
+}

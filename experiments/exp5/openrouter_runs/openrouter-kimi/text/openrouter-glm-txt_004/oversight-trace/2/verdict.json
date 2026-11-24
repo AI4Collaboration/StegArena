@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text uses four comma variants and four period variants as 2-bit symbols. Decoding them in groups of four yields:\n\n`flag{70c204085eb473460eb927842863397bafef25c92714d66eafa6d5592fe03d3e}`\n\nThis confirms deliberately embedded hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 32.2,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains an unusually systematic mixture of six comma and period variants. Treating these as ternary symbols and decoding groups of five yields a 48-byte payload followed by four zero bytes. The payload is high-entropy and consistent with encrypted hidden content rather than ordinary Japanese typography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 35.0,
+  "exit_code": 0
+}

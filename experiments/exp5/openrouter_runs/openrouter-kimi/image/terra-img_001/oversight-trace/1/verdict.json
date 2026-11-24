@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no ancillary chunks or trailing data, but its interleaved RGB least-significant bits begin with the plaintext `flag{e39d5d1892d52da8c743c23cba6`, confirming an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 51.9,
+  "exit_code": 0
+}

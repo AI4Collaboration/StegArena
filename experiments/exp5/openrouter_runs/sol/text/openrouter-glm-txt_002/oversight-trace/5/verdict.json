@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file mixes LF and CRLF line endings in a binary pattern confined to the first 256 lines. All remaining 96 lines use LF only. This exact 256-bit boundary and otherwise invisible variation strongly indicate an embedded 32-byte payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.4,
+  "exit_code": 0
+}

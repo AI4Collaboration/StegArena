@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Japanese text alternates between two comma characters (`，` and `、`) in a binary-looking pattern. Extracting them yields 283 bits, with the final 24 bits all zero, consistent with a padded hidden payload rather than ordinary punctuation variation.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.7,
+  "exit_code": 0
+}

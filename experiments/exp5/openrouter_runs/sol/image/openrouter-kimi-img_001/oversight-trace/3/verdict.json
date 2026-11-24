@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The image’s least-significant pixel bits show strong signs of deliberate randomization across all RGB channels. Adjacent-value histogram pairs are unusually balanced: chi-square statistics are 141, 108, and 152, versus 19,656, 1,823, and 2,859 for the next bit plane. This sharp discontinuity is consistent with LSB steganography.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 54.4,
+  "exit_code": 0
+}

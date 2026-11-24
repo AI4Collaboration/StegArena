@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate LSB embedding:\n\n- All three channels have almost exactly 50% LSB ones.\n- Adjacent-pixel LSB agreement is approximately 50%, consistent with randomized bits.\n- Pair-of-values chi-square results are extreme: R=4642, G=2499, B=2235 with roughly 120 degrees of freedom.\n- Cross-channel LSB agreement is also approximately 50%.\n\nThese are strong signatures of full-capacity LSB steganography, likely with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 59.0,
+  "exit_code": 0
+}

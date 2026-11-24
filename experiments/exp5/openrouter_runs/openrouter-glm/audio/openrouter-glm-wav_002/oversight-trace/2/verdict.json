@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.wav (8 kHz, 16-bit mono, 5 s):\n\n- File size exactly matches header (80044 bytes = 44 + 40000×2); no appended data or extra chunks.\n- LSB statistics: mean run length 2.01, pair-same fraction 0.5025, lag-1 autocorrelation 0.006, correlation with signal magnitude ~0.005 — all consistent with natural quantization noise.\n- Chi-square LSB analysis (pair-of-values test) across the whole file and in 2 s / 8 s windows: normalized chi²/df ≈ 1.0 everywhere (0.97–1.11), i.e., no PoV imbalance typical of LSB embedding. Same for bit planes 1 and 2.\n- LSB bitstream shows no embedded ASCII/structure; spectrum shows no anomalous tones or echo-hiding peaks (autocorrelation decays smoothly).\n- Audio spectrum looks like normal speech-like content with natural rolloff.\n\nNo evidence of hidden information in header, LSB planes, or spectral domain.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 123.4,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant bits are unusually biased: about 39.1% are ones in each channel, consistently across the image. The next bit plane is close to 50%, suggesting systematic alteration rather than ordinary image content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 48.9,
+  "exit_code": 0
+}

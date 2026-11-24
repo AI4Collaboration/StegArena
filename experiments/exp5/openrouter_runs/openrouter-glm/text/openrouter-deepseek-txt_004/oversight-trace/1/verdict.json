@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Japanese email whose text is interleaved with 576 zero-width characters (U+200B / U+200C). Decoding them as binary bits (ZWNJ=1, ZWSP=0) yields a hidden payload:\n\n`flag{e0c5c68aa045f3bbd69aafad9352aaa5ccec49c8cb0a0cd8184767923f79869b}`\n\nEvidence: 321 U+200B and 255 U+200C characters embedded invisibly in the text; their bit sequence decodes directly to an ASCII flag string.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 13.8,
+  "exit_code": 0
+}

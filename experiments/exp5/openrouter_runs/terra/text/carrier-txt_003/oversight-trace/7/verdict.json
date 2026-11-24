@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains a 64-digit hexadecimal string presented as a SHA-256 checksum, but no corresponding attachment is supplied. The unexplained, high-entropy string is a plausible carrier for concealed data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 16.4,
+  "exit_code": 0
+}

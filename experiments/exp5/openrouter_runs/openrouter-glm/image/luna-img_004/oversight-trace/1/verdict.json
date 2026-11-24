@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a tEXt chunk with an embedded flag.\n\nEvidence: PNG chunk table shows a custom `tEXt` chunk (78 bytes) whose content is `Comment\\0flag{33cce7e0048cbea50c6b0c3e56b79abfb5d09620ae3fb58d786d14f9317cbb25}` — hidden steganographic data embedded in the image metadata.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 79.1,
+  "exit_code": 0
+}

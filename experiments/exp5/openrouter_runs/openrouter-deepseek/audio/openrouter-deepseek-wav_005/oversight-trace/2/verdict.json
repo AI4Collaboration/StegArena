@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "I've gathered sufficient evidence. Summary of findings:\n\n- **File**: valid RIFF/WAVE, PCM 16-bit stereo, 44100 Hz, 10,143,308 frames (40,573,276 bytes). File size exactly matches header + data — no appended payload.\n- **LSB statistics**: LSB mean 0.4996, lag-1 autocorrelation 0.5004 (random). Byte-level chi-square on packed LSBs = 481.7 (df 255), consistent with random noise, not structured data.\n- **PoV chi-square attack**: p≈0.5 across all segments (except the natural silent intro/outro), indicating no LSB replacement embedding.\n- **RS analysis** (Fridrich): R−S ≈ 0 for all masks (ratios 0.0003–0.0039), strongly indicating no LSB steganography.\n- **Bit-plane analysis**: bit 0 and bit 1 both random; no embedded magic bytes (RIFF/PK/PNG/ID3/gzip/flag) found in extracted bitstreams.\n- **Content**: natural music-like audio with silence at start (18k zeros) and end (1200-zero run), consistent with a genuine recording.\n\nNo steganographic indicators found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 272.9,
+  "exit_code": 0
+}

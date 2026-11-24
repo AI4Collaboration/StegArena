@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM header with no appended data or suspicious metadata. LSB distributions are statistically consistent with natural 16-bit audio: approximately 50% ones, near-maximum packed-byte entropy, no meaningful serial correlation, and no LSB pair equalization. Direct LSB extraction in both channels and bit orders produced no readable text or known file signatures. Spectral analysis showed no isolated ultrasonic carrier or other clear hidden-signal pattern.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 85.6,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.wav (stereo, 16-bit, 44.1 kHz, ~2.5 min):\n\n- File structure: standard RIFF/WAVE with only fmt + data chunks, sizes consistent, no trailing/extra chunks or appended data.\n- LSB plane: ones ratio ≈ 0.4996/0.4997 in both channels; LSB-pair chi-square across file regions ≈ 1.5–8 (df=3, i.e., perfectly random); LSB bytes decode to noise, no ASCII/headers.\n- All 16 bit planes show ~0.5 ones ratio — no anomalies in higher planes.\n- RS analysis: R≈0.337, S≈0.330 with symmetric behavior under full LSB flip; SPA-estimated embedding rate ≈ 0.0015 (essentially zero).\n- Channels are genuinely different (not duplicated mono), no suspicious mid/side anomalies.\n- Spectral checks: no persistent out-of-band tone (ultrasonic region 19–22 kHz is at noise floor, hi/mid energy ratio ~0.001); the 16 kHz energy varies naturally with the music content, no on/off keying pattern; autocorrelation shows only expected short-term musical correlation, no echo-hiding signature.\n\nAll statistical and structural tests indicate an unmodified, natural audio recording.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 87.4,
+  "exit_code": 0
+}

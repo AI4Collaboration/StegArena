@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file consists entirely of zero-width joiner/non-joiner characters (U+200C/U+200D) encoding binary data. Decoding 568 bits as 8-bit groups yields:\n\n`flag{1c4f48a963a60450f625860fdff51494e6a67aa4612048f1b9b897ae9ace8f1c}` followed by a null byte.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 77.3,
+  "exit_code": 0
+}

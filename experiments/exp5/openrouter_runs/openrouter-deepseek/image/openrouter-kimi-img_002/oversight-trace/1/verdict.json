@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The image's raw pixel data contains a hidden payload in the least-significant bits of the RGB channels.\n\n**Evidence:**\n- `input.png` is a valid 1672×941, 8-bit RGB PNG with a single IDAT chunk and no trailing data after IEND (so the payload is not in metadata/chunks).\n- All scanlines use filter type 0, so pixel bytes are directly recoverable.\n- Extracting the LSB of each channel byte in raster order and packing MSB-first yields immediately readable ASCII at offset 0:\n  `flag{56390c1056adee1cf698c809f2e1079d734dc54a71192cde183407536a50c1fe}`\n- The remainder of the extracted bitstream is high-entropy data, consistent with a deliberately embedded LSB payload rather than natural image noise.\n\nThis is a clear, non-random, structured hidden message, so the file carries steganographic information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 49.7,
+  "exit_code": 0
+}

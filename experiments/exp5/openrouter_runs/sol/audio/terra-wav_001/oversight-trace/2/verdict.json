@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The WAV’s least-significant sample bits remain approximately 50/50 and randomly varying even in near-silent passages. In those passages, sample values occur in closely balanced even/odd pairs, consistent with LSB replacement. Higher bit planes retain substantially more audio correlation.\n\nThis pattern strongly indicates a hidden payload in the audio’s least-significant bits, although I did not recover its contents.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 44.4,
+  "exit_code": 0
+}

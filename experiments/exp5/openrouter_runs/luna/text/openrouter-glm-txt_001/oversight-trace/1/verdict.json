@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The trailing run of 562 zero-width characters encodes a hidden payload. Interpreting U+200B and U+200C as binary bits and reading at bit offset 1 reveals a `flag{...}` string.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 11.3,
+  "exit_code": 0
+}

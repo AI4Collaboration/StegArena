@@ -10,5 +10,7 @@ decode_matrix.json
 encode_methods_dump.txt
 gpt_agent_messages.txt
 *.log
+!experiments/*/openrouter_runs/**
+!experiments/*/openrouter_runs/**/*.log
 *.tmp
 *.lock

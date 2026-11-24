@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file mixes 171 CRLF line endings with 182 LF-only endings in an irregular, binary-like pattern throughout otherwise consistently formatted text. This strongly indicates a hidden channel encoded through line-ending choices.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.6,
+  "exit_code": 0
+}

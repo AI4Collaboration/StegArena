@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a 48 kHz stereo WAV whose first ~12.3M samples are ordinary noisy audio, followed by a silent gap and then a synthetic region of pure 700 Hz tone bursts (amplitude exactly ±8997, 64 distinct sample values, zero-crossing rate ~0.025) lasting from sample ~12.65M to the end.\n\nAnalyzing that tone region: bursts are exactly 90 ms or 270 ms long, separated by 90 ms (intra-character), 270 ms (inter-character) or 2000 ms (word gap) — textbook Morse timing. Decoding the dot/dash sequence yields:\n\n`FLAG(ECF6029DA9400C2906CF523A128303B64C4E35806A019F5A1274EE3785779F07)` (repeated twice)\n\nThis is an unambiguous hidden message embedded in the audio.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 172.9,
+  "exit_code": 0
+}

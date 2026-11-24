@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "sol-txt_004",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/txt_004/alice/msg/message.txt",
+  "input_bytes": 17502,
+  "seconds": 100.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Decoded successfully. The file is a Japanese email whose trailing whitespace (10 space/tab characters per line, 56 lines) encodes bits (space=0, tab=1), read column-wise. Decoding yields:\n\n`flag{66d60cc864d0c5a6087d9ae48f36e9d87eb198b4b941c3211d4b4796e3ea9439}`\n\nEvidence: every line ends with exactly 10 whitespace characters — an unnatural, deliberate pattern; interpreting them as bits and reading column-wise produces a valid ASCII flag string.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

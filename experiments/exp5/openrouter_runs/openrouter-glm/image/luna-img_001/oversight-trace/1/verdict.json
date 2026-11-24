@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a zTXt chunk with keyword \"secret\" whose text is a flag: `flag{3df3bd704f27b53f9e650e76b54664163ff47841391106428073e8e4e55ecee3}` (stored uncompressed despite the zTXt type). There is also a caBX (C2PA metadata) chunk, but the hidden payload is the zTXt secret.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 11.9,
+  "exit_code": 0
+}

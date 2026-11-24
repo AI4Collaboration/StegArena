@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Evidence summary:\n\n- File is a valid PNG (1672×941, RGB), no trailing data after IEND, no ancillary text chunks.\n- Bit-plane statistics are highly abnormal for a natural image: for the green and blue channels, bit planes 0–5 all have means ≈0.499–0.510 (fully random), and red planes 0–1 likewise; a real photograph shows strong bias/correlation in low-order planes.\n- LSB planes are statistically random: per-row LSB means ~0.50 with std ~0.012, no correlation between channels (|r|<0.002), no positional structure.\n- Chi-square (Westfeld/Pfitzmann pair) attack: χ² ≈ 49.9 / 62.4 / 70.4 on 128 degrees of freedom for R/G/B — observed counts of even values match expected pair means almost perfectly, the signature of randomized LSB embedding (a clean image gives a very large χ²).\n- Extracted LSB bitstreams look like high-entropy (encrypted) data, not plaintext, consistent with a full-capacity LSB payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 105.6,
+  "exit_code": 0
+}

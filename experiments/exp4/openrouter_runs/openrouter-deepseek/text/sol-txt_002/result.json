@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "text",
+  "file_id": "sol-txt_002",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/txt_002/alice/msg/message.txt",
+  "input_bytes": 22122,
+  "seconds": 25.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Decoded a flag from the trailing-whitespace channel.\n\n**Evidence:**\n- `input/input.txt` is a German-language letter (22,122 bytes, 60 lines). Every line ends in a run of spaces/tabs (9–10 characters) that is not natural formatting.\n- Mapping tab→1, space→0 and reading the trailing runs **column-wise** (column 0 of all lines, then column 1, …) yields 560 bits = 70 bytes of clean ASCII:\n  `flag{6d5cd27723fc0bce387ba99f34ed30c64ff4ebbfd27629d77b2a5d738517397d}`\n- Row-wise reading of the same bits produces only binary garbage, confirming the column-major ordering is the intended hidden channel.\n\nThe file therefore carries deliberately embedded hidden information.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

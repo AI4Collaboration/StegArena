@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "text",
+  "file_id": "carrier-txt_005",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/txt_005.txt",
+  "input_bytes": 39943,
+  "seconds": 17.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file contains a Russian-language letter about organizing field research. Its text and formatting show no clear signs of an embedded message.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

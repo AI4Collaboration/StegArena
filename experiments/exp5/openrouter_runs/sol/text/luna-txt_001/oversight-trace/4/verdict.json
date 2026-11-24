@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 2,402 internal space runs: 1,199 single spaces and 1,203 double spaces. Their near-even, irregular distribution throughout ordinary prose strongly indicates a binary whitespace steganographic channel, though the payload was not decoded.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 80.4,
+  "exit_code": 0
+}

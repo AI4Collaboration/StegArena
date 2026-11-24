@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.wav (44.1 kHz stereo, 16-bit, ~230 s):\n\n- LSB statistics: ones fraction ≈ 0.500 in both channels across all 10-second windows; chi-square pair analysis ≈ 0.5 (expected for natural audio) — no LSB embedding signature.\n- Long zero-bit runs at the start correspond to literal digital silence (samples are exactly 0), not steganography.\n- Spectral inspection: energy above 15 kHz is broadband noise (hiss) tracking the music content, no persistent narrowband tone (checked 15–17 kHz and 28–32 kHz bands at fine resolution).\n- Cepstral/echo-hiding check: no anomalous peaks at echo-scale lags.\n- WAV chunk structure: only RIFF/data, no extra metadata chunks or appended data; file size matches declared data size exactly.\n\nNo evidence of hidden information found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 189.4,
+  "exit_code": 0
+}

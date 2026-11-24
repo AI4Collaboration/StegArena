@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "text",
+  "file_id": "luna-txt_002",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/txt_002/alice/msg/message.txt",
+  "input_bytes": 21670,
+  "seconds": 40.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file contains a conspicuous appended `flag{...}` value labeled as a public check value. The body otherwise has ordinary UTF-8 German text, normal newlines, and no unusual whitespace or invisible characters. Without a demonstrated decoding mechanism linking the body to that value, the flag alone is insufficient evidence of steganography.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

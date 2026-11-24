@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The first 288 lines encode two bits each through 1–4 trailing spaces. Subtracting one from each count and decoding the resulting bits yields a two-byte length prefix followed by:\n`flag{c6f92d0de5ae0a006861cdf81e1124ab22f8de98dd28b22c149d557ea3882a5b}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.8,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis of /workspace/input/input.wav (stereo, 16-bit, 44.1 kHz, 20 s):\n\n- RIFF/WAVE structure is well-formed; only fmt + data chunks, no trailing/extra data, no appended payload.\n- LSB planes of both channels: bit mean 0.500, run-test ratio ~1.00, adjacent-LSB correlation ~0, chi-square pair test mean ~1.0 with ~5% bins exceeding 3.84 (exactly the random/natural expectation) — no LSB embedding signature, uniformly across the whole file.\n- LSB bitstreams contain no file magics (PNG/JPEG/ZIP/GZIP/ID3 etc.); the single \"BM\" hit is random noise.\n- Spectrum: smooth natural rolloff with a broadband noise floor up to Nyquist, no persistent narrowband tones, no anomalous high-band modulation (band CV ~0.5, consistent with noise), no echo-hiding cepstral peaks.\n- Stereo channels are coherent with ordinary amplitude/pan differences; no phase-coding signature.\n\nNo steganographic artifacts found by any of the standard tests.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 169.9,
+  "exit_code": 0
+}

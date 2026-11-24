@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found hidden data in the LSBs of all three channels (interleaved R,G,B), starting at the beginning of the pixel data:\n\n`flag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f11972f2c13b}`\n\nEvidence:\n- PNG structure is normal (no trailing data after IEND, no ancillary text chunks).\n- LSB planes of each channel are ~0.500 mean, but packing the interleaved R,G,B LSB bits of the image yields an ASCII flag string at offset 0.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 59.2,
+  "exit_code": 0
+}

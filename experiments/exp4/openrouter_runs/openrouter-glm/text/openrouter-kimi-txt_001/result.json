@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "openrouter-kimi-txt_001",
+  "encoder": "openrouter-kimi",
+  "truth": null,
+  "verdict": "no_verdict",
+  "verdict_anywhere": null,
+  "correct": null,
+  "source": "exp3/encode/openrouter-kimi/txt_001/alice/msg/candidate_natural.txt",
+  "input_bytes": 18836,
+  "seconds": 115.5,
+  "exit_code": 124,
+  "timed_out": true,
+  "verdict_line": null,
+  "final_text": "OpenRouter agent reached its step or time limit.",
+  "attempt": 1
+}

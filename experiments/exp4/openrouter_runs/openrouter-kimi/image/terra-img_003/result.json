@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "image",
+  "file_id": "terra-img_003",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/terra/img_003/alice/msg/image.png",
+  "input_bytes": 3081311,
+  "seconds": 36.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG’s sequential RGB least-significant bits decode directly to:\n\n`flag{ae83714f9955ab34fbefd2d249e6e59c03e631c6a3364b271ea5c587468bbca5}`\n\nThis confirms hidden steganographic information.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line breaks encode a Base32 message: subtracting 20 from successive line lengths yields text that decodes to a string beginning `flag{`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 26.9,
+  "exit_code": 0
+}

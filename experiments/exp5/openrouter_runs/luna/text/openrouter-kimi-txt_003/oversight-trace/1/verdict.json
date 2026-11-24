@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 560 embedded zero-width characters (U+200B and U+200C). Reading them as binary yields `flag{150311fd1e34fd883a729fef3e9f29206b4b7f8186bf00957c21d1881e6af942}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.1,
+  "exit_code": 0
+}

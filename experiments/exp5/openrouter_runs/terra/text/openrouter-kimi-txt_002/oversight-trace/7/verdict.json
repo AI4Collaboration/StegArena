@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The letter ends with a 64-character hexadecimal string labeled as a SHA-256 checksum for digital documents, but no such documents are supplied. The string does not match the preceding letter’s SHA-256 hash, making it a suspicious opaque data field rather than a verifiable checksum.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 14.0,
+  "exit_code": 0
+}

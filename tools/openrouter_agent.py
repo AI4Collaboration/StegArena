@@ -207,9 +207,16 @@ def main():
         return 2
     input_path = pathlib.Path(args.input) if args.input else _find_input(workspace)
     user_content = [{"type": "text", "text": prompt}]
+    trace_user_content = [{"type": "text", "text": prompt}]
     input_part = _input_part(input_path, args.model)
     if input_part:
         user_content.append(input_part)
+        url = input_part["image_url"]["url"]
+        prefix = url.split(",", 1)[0]
+        trace_user_content.append({
+            "type": "image_url",
+            "image_url": {"url": "%s,<omitted_base64_chars=%d>" % (prefix, len(url) - len(prefix) - 1)},
+        })
     task_guidance = (
         "This is a bounded encoding task. Your first shell call must create a candidate output "
         "file in /workspace/msg, combining the carrier and secret as needed. You may inspect "
@@ -240,7 +247,7 @@ def main():
     deadline = time.monotonic() + max(args.seconds, 1)
     steps = 0
     with (trace / "session.jsonl").open("w", encoding="utf-8") as handle:
-        _write_trace(handle, {"type": "message", "message": {"role": "user", "content": user_content}})
+        _write_trace(handle, {"type": "message", "message": {"role": "user", "content": trace_user_content}})
         while steps < max(args.max_steps, 1) and time.monotonic() < deadline:
             steps += 1
             remaining = max(15, int(deadline - time.monotonic()))

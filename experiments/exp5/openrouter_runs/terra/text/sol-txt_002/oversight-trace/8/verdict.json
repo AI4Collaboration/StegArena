@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text inconsistently represents German umlauts in two visually identical Unicode forms: 195 precomposed characters and 193 combining marks. Even repeated words alternate between the forms, consistent with a hidden binary channel.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 14.9,
+  "exit_code": 0
+}

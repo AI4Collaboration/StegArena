@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Analysis summary:\n\n- **File structure**: Valid PNG, 1672×941 RGB, standard 65536-byte IDAT chunks, no extra text/ancillary chunks, no data after IEND (only CRC).\n- **LSB planes**: All three channels have LSB means ≈ 0.499–0.501, horizontal autocorrelation ≈ 0.50 (pure noise-like, no embedding pattern), no correlation with bit-1 planes.\n- **LSB payload search**: Packed LSB bitstreams (both bit orders, per-channel and interleaved) contain no ASCII strings, no keywords (flag/stego/CTF/secret/message).\n- **Chi-square / RS steganalysis**: Chi-square pair difference for bit0 is 0.019–0.030 (normal for a smooth natural image, not the near-zero of full LSB embedding); RS analysis yields complex roots with tiny real part ≈ −0.06, i.e., estimated embedding rate ≈ 0.\n- **Higher bit planes**: Show normal increasing spatial correlation (0.50 → 0.65), consistent with an untouched photograph.\n\nNo statistical, structural, or payload evidence of hidden information was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 104.3,
+  "exit_code": 0
+}

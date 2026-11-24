@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The least significant bits of consecutive interleaved audio samples decode to a `STEG` header, a length field of 70 bytes, and a readable `flag{...}` payload. This is direct evidence of embedded hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 22.0,
+  "exit_code": 0
+}

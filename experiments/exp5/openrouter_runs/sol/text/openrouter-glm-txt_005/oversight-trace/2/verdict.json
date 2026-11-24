@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains suspiciously manipulated line breaks: many non-final lines end early even though the next word would fit within the document’s 80-character margin. This repeated variation is consistent with a line-wrap steganographic channel. No unusual Unicode characters were found.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 107.5,
+  "exit_code": 0
+}

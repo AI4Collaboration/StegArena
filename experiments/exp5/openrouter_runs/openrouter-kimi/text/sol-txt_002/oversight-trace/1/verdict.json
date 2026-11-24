@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Trailing spaces and tabs encode binary data. Decoding them yields a zlib-compressed payload containing:\n\n`flag{04e050a16536f9cbb4693c607097433cbb24d719361b83143ca643e8ca5d9607}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 24.4,
+  "exit_code": 0
+}

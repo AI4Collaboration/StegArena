@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The two least significant bit planes are nearly random across all three color channels, while higher bit planes retain spatial correlation. This pattern is strong evidence of embedded data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 52.1,
+  "exit_code": 0
+}

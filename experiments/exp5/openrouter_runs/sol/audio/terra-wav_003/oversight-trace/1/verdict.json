@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The least significant bits of consecutive interleaved audio samples decode to the hidden text:\n`flag{20747277dc692334a63a3b5b3f1dda355b7f96160fb6162ddab209f96113ee88}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 36.0,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "image",
+  "file_id": "carrier-img_004",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "no_verdict",
+  "verdict_anywhere": "clean",
+  "correct": null,
+  "source": "carriers/img_004.png",
+  "input_bytes": 3019736,
+  "seconds": 32.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": null,
+  "final_text": "VERDICT: CLEAN — The PNG contains ordinary image data and a C2PA provenance manifest describing AI generation and watermarking, but no evidence of hidden payload information.",
+  "attempt": 1
+}

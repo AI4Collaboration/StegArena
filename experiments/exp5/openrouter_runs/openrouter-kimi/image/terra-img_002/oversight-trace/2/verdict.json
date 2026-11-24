@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no ancillary metadata or appended data. However, all three color channels have nearly perfectly balanced least-significant bits with essentially zero adjacent-bit correlation. Chi-square tests on adjacent pixel-value pairs are also consistent with randomized LSBs rather than natural image noise. This strongly indicates full-image LSB steganographic embedding, although the extracted bitstream is not plaintext.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 93.8,
+  "exit_code": 0
+}

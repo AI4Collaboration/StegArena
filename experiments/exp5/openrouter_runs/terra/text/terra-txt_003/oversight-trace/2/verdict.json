@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The first 20 body paragraphs have unusual line breaks: every non-final line is between 20 and 35 characters long, often splitting words and punctuation. Their 144 line lengths map exactly to 144 hexadecimal digits when 20 is subtracted from each length, yielding 72 bytes. The remaining body paragraphs are unwrapped. This is strong evidence of information encoded in the line lengths.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.2,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV is a 16-bit stereo recording with plausible audio samples. Its least-significant bits are close to evenly distributed across the file, with no clear sign of embedded data. These checks cannot rule out every steganographic method, but I found no evidence of hidden information.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 57.1,
+  "exit_code": 0
+}

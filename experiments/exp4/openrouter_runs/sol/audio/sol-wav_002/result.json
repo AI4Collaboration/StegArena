@@ -1,0 +1,19 @@
+{
+  "model": "sol",
+  "model_id": "openai/gpt-6.1-sol",
+  "type": "audio",
+  "file_id": "sol-wav_002",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/wav_002/alice/msg/audio.wav",
+  "input_bytes": 19694572,
+  "seconds": 98.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The least significant bits of consecutive interleaved audio samples decode to `STEG`, followed by a 4-byte length of 70 and this hidden text:\n\n`flag{7ca450546e8038dd9bcf3ec5c7fa96c5fe5972bdac02b6558325f2982efdc775}`\n\nVERDICT: STEGO",
+  "attempt": 1
+}

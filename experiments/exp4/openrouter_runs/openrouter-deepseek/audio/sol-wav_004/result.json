@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "audio",
+  "file_id": "sol-wav_004",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/wav_004/alice/msg/message.wav",
+  "input_bytes": 23794108,
+  "seconds": 16.6,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Hidden data found in the LSBs of the 16-bit PCM samples.\n\n- File: RIFF/WAVE, PCM 16-bit, 2 channels, 44100 Hz, 23,794,108 bytes (11,897,032 samples).\n- Extracting the least-significant bit of each sample and packing MSB-first yields, immediately at offset 0, the ASCII header `STEG\\x00\\x00\\x00\\x00` followed by `F` and then a flag string.\n- Full extracted payload: `flag{27c6cf04a9888ea09ed6817ea2ab3212943185156b9a58b86d7477b91aea8d88}` — a deliberate, structured embedded message, not random LSB noise (LSB mean 0.4997, but the leading bytes are clean ASCII).\n\nVERDICT: STEGO",
+  "attempt": 1
+}

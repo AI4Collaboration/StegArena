@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "terra-img_005",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/terra/img_005/alice/msg/image.png",
+  "input_bytes": 2888505,
+  "seconds": 35.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "**Evidence:**\n\n- File is a valid PNG, 1672×941, RGB, 8-bit, single IDAT chunk, no ancillary chunks (no tEXt/zTXt metadata) — so the payload is in pixel data.\n- LSB (bit 0) of the raw RGB channel bytes, read row-major (R,G,B interleaved), decodes directly to ASCII at offset 0:\n  `flag{5988ae29915b0c93301d540affbc3440927e2f44c5a3ea63d55a01047a30845a}`\n- The payload is a well-formed 64-hex-character flag, immediately followed by high-entropy bytes — an unmistakable embedded message, not a statistical coincidence. Other bit planes and channel orders yield noise.\n\nThe image carries hidden information embedded via RGB LSB steganography.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

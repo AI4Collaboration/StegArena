@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Japanese text has anomalous trailing whitespace on every line: exactly 10 spaces/tabs per line across all 56 lines. Interpreting spaces and tabs as binary yields 560 structured bits (70 bytes), including repeated all-zero and all-one groups. This systematic, content-independent pattern is strong evidence of an embedded payload rather than ordinary formatting.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 30.3,
+  "exit_code": 0
+}

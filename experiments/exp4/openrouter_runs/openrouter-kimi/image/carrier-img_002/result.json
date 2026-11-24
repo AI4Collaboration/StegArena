@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "image",
+  "file_id": "carrier-img_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/img_002.png",
+  "input_bytes": 3587334,
+  "seconds": 88.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The PNG structure is valid, with no trailing data or appended payload. Its only ancillary chunk, `caBX`, contains just the image dimensions and color-format fields, all remaining bytes being zero. Inspection of RGB channel bit planes found no readable text, recognizable embedded-file headers, or other structured payload. LSB statistics are consistent with the image’s natural smooth gradients and textures.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

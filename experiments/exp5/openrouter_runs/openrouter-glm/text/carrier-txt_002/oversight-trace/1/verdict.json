@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file uses zero-width characters (U+200B/U+200C) between letters to encode binary data.\n\nDecoded 568 bits → ASCII: `flag{777d3bab457682564df3a614f762bf537b2a805c8411809650fff39f87106533}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 7.7,
+  "exit_code": 0
+}

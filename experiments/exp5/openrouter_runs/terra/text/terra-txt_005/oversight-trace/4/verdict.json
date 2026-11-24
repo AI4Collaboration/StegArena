@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text’s line wrapping changes markedly: most of the first 300 lines have irregular lengths, including several unusually long lines, while later paragraphs are wrapped more consistently near 78 characters. This pattern is consistent with deliberate encoding through line breaks.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 108.9,
+  "exit_code": 0
+}

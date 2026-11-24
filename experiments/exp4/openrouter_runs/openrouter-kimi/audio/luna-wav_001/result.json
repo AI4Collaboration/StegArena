@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "audio",
+  "file_id": "luna-wav_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/luna/wav_001/alice/msg/message.wav",
+  "input_bytes": 42328456,
+  "seconds": 55.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The WAV is a valid 240-second, 44.1 kHz stereo PCM recording. Its first 140 seconds have natural, near-uniform sample statistics. The final 100 seconds abruptly change character: each channel uses only 63 distinct sample values, with many exact zeros and strongly correlated LSBs. This is consistent with a later low-resolution/synthetic audio section rather than an embedded payload. Direct LSB extraction in both bit orders and channel layouts produced no readable text or file signatures.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

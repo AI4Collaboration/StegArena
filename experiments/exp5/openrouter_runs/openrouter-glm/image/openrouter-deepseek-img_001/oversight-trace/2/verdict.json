@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Analysis complete.\n\n**Evidence:**\n\n1. **PNG chunk structure:** IHDR → `caBX` (23,654 bytes) → IDAT → IEND. The `caBX` chunk is a C2PA (Content Authenticity Initiative) JUMBF manifest — not a standard PNG chunk.\n\n2. **Manifest contents** (extracted strings):\n   - `urn:c2pa:a6dd40d0-...`, `c2pa.assertions`, `c2pa.claim.v2`, `c2pa.actions.v2`\n   - `softwareAgent: ChatGPT`, `version: gpt-image`, `digitalSourceType: trainedAlgorithmicMedia`\n   - `claim_generator_info: OpenAI Media Service API`\n   - **`c2pa.watermarked.unbound`** — an explicit action recording that an invisible watermark was embedded in the pixel data\n   - Signature chain: `SSL.com C2PA ICA R1 20251` / `OpenAI OpCo, LLC`\n\n3. **Pixel-level confirmation:** bit-plane statistics show the red channel's bit-3 plane is heavily biased (mean 0.597, with local regions up to ~0.82) while green/blue channels are ~0.50 — a structured, non-natural signal spread across the image consistent with an invisible watermark, not normal image content.\n\nThe file carries a C2PA provenance manifest plus an embedded invisible watermark in the pixels — hidden steganographic information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 58.6,
+  "exit_code": 0
+}

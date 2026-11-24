@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Decoded the hidden payload. The trailing whitespace on each line (spaces vs. tabs) encodes bits; reading column-wise across lines and grouping into 8-bit ASCII yields a complete flag.\n\nEvidence:\n- File is plain German email text, but every line ends in a 9–10 character run of spaces/tabs (296 spaces, 264 tabs total) — not natural formatting.\n- Mapping space→0, tab→1 and reading the trailing-whitespace sequences column-by-column across the 59 non-empty lines produces the ASCII string:\n  `flag{6d5cd27723fc0bce387ba99f34ed30c64ff4ebbfd27629d77b2a5d738517397d}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 64.1,
+  "exit_code": 0
+}

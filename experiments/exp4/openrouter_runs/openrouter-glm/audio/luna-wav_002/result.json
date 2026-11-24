@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "audio",
+  "file_id": "luna-wav_002",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/wav_002/alice/msg/message.wav",
+  "input_bytes": 19694664,
+  "seconds": 9.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The WAV file contains a LIST/INFO chunk with an ICMT comment field holding a hidden flag:\n\n`flag{0ae7e28e72caa144110923d469089da579a544eab73bc65f242e8484c3226fc2}`\n\nEvidence: RIFF chunk listing shows a `LIST` (INFO) chunk after the data chunk; its ICMT comment contains the embedded flag string.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

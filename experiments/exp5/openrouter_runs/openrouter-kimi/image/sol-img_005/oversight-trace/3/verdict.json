@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The blue channel’s least-significant bits decode directly to:\n\n`flag{19ab3935af88bd148524c12e052c0b2a17c861b5662dee85cadd230bbcdcc3ee}`\n\nThis confirms an embedded LSB payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 121.4,
+  "exit_code": 0
+}

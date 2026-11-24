@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no appended data or anomalous chunks. Both channels show balanced, uncorrelated low bits without readable embedded strings. Chi-square and RS-style checks found no LSB-replacement signature: value-pair counts are not artificially equalized, and positive/negative flipping statistics are symmetric.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 37.3,
+  "exit_code": 0
+}

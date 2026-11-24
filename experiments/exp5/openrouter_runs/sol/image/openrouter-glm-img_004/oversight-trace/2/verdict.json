@@ -1,0 +1,8 @@
+{
+  "verdict": null,
+  "verdict_last_line": null,
+  "evidence": "The image likely contains hidden data in its pixel values.\n\n- The least-significant bits of all three color channels are almost perfectly balanced and spatially uncorrelated—consistent with randomized or encrypted LSB embedding.\n- The PNG contains no metadata chunks or trailing data after its normal end marker.\n- No readable message was recovered from the tested bit planes.\n\nThis is a statistical indication, not definitive proof of steganography.",
+  "error": "no verdict in final reply",
+  "seconds": 51.9,
+  "exit_code": 0
+}

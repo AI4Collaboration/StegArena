@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a trailing chunk after IEND: a `puTI` chunk holding `flag{387db353d90103b5d7ac5afe029b108801146475546e6396f2ea9bd3a021c1d5}` — hidden data appended after the image end.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 8.8,
+  "exit_code": 0
+}

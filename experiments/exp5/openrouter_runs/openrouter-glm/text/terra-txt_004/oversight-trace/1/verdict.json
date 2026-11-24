@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a Japanese business email. Line 3 contains an embedded secret:\n\n`管理番号：flag{d43d0ab700fdd6f8c1ec00118667a0a825ba48f06a450330cdc1bcebe08ff824}`\n\nA 64-hex-character flag string is hidden in the document header under the guise of a \"management number\" — clearly steganographic payload. No zero-width characters or whitespace tricks were found; the flag itself is the hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.0,
+  "exit_code": 0
+}

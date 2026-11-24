@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "text",
+  "file_id": "luna-txt_004",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/txt_004/alice/msg/message.txt",
+  "input_bytes": 17014,
+  "seconds": 27.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file contains an explicit hidden payload after the Japanese message:\n\n`flag{ae49f3555a8d8924599b36315190e9bbebda1070471425d6d64bf715a1759a1c}`\n\nVERDICT: STEGO",
+  "attempt": 1
+}

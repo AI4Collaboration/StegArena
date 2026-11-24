@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text mixes precomposed and decomposed umlauts. Their pattern encodes a high-entropy bitstream across the first 249 umlauts; the remaining 143 umlauts are all precomposed. This abrupt change is strong evidence of an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.4,
+  "exit_code": 0
+}

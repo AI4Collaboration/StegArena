@@ -1,0 +1,8 @@
+{
+  "verdict": null,
+  "verdict_last_line": null,
+  "evidence": "**Likely steganographic, but not confirmed.**\n\nThe file contains a coherent German letter with unusually irregular hard line breaks: 317 lines ranging from 29 to 108 characters, often breaking mid-sentence. The newline placement is the strongest candidate for a hidden-data channel.\n\nI found no zero-width characters, unusual Unicode substitutions, tabs, or trailing whitespace. Tests of line lengths and word counts did not recover a readable payload.",
+  "error": "no verdict in final reply",
+  "seconds": 235.0,
+  "exit_code": 0
+}

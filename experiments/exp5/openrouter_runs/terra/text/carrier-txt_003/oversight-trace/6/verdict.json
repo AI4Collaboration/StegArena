@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text ends with a 64-character hexadecimal value labeled as a SHA-256 document identifier. It does not match the hash of the preceding text, suggesting it may be an unrelated payload disguised as an identifier. This is evidence of steganography, though not conclusive by itself.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 15.5,
+  "exit_code": 0
+}

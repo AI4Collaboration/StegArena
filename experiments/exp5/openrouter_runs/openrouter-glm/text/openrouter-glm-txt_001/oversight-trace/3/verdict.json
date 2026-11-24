@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a memo where 374 spaces are actually non-breaking spaces (U+00A0) mixed with regular spaces. Decoding NBSP=1, space=0 yields a base64 string that decodes to a flag.\n\nEvidence: 374 occurrences of bytes C2 A0 among whitespace; bit-decoding gives `ZmxhZ3s...==` → `flag{8566027d3c4d90c863a12c5b035b17a0652c8230a33ddb29d2b973769b2f91de}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 83.0,
+  "exit_code": 0
+}

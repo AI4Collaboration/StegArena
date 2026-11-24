@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or trailing data, but its two least-significant bits are statistically anomalous: each channel is almost exactly 50% ones, with ~50% horizontal and vertical neighbor equality and near-incompressible bit planes. Higher bits retain normal spatial correlation. The LSB pair chi-square values are also far above their degrees of freedom, consistent with randomized embedded payload data rather than ordinary image noise.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 95.5,
+  "exit_code": 0
+}

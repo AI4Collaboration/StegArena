@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The audio shows strong evidence of least-significant-bit modification: adjacent even/odd sample values are consistently equalized, including in the quiet ending. Higher bit planes retain markedly different distributions, while the lowest bit is balanced and effectively incompressible—consistent with an embedded randomized payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 45.0,
+  "exit_code": 0
+}

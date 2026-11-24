@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG’s RGB least-significant bits, read sequentially and packed least-significant-bit first, reveal:\n\n`flag{56390c1056adee1cf698c809f2e1079d734dc54a71192cde183407536a50c1fe}`\n\nThis confirms hidden steganographic information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 47.5,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "audio",
+  "file_id": "carrier-wav_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/wav_002.wav",
+  "input_bytes": 19694572,
+  "seconds": 148.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "## Analysis summary\n\n**File:** `/workspace/input/input.wav` — 19,694,572 bytes, valid RIFF/WAVE, PCM 16-bit stereo 44.1 kHz, 111.6 s. Header is internally consistent (`RIFF` size = filesize−8; `data` chunk = 19,694,528 bytes = exactly the remaining file), so there is **no appended/trailing payload** and no extra chunks.\n\n**Checks performed and results:**\n\n| Test | Result | Interpretation |\n|---|---|---|\n| Westfeld chi-square on LSB pairs (L / R) | ratio 0.994 / 1.020 (df ≈ 18.7k) | LSBs are *not* equalized → no LSB replacement |\n| Chi-square on bit-planes 1–3 | 1.07 / 1.25–1.33 / 2.5–2.7 | Normal monotone increase for natural audio |\n| Control: same audio with LSBs zeroed | ratio 262 | Confirms the test is sensitive; real file is far from embedded state |\n| RS analysis (mask 0 1 1 0), L / R | d₀ = +0.004 / +0.005, d₁ = −0.003 / −0.003 | ≈0 → embedding rate ≈ 0% |\n| SPA pair counts | a ≈ 540/750 vs b ≈ 13,230/12,830 | No LSB-flip signature |\n| LSB mean vs. magnitude bins | 0.498–0.504 across all amplitude ranges | No amplitude-dependent LSB bias |\n| LSB autocorrelation (lags 1…1000) & L/R cross-corr | all \\|ρ\\| < 0.0013 | No structured/PRNG-correlated bitstream |\n| Magic-byte scan (RIFF/PNG/JPEG/ZIP/GZIP/PDF/Ogg/FLAC/7z/ID3…) in bits 0–3, both channels, both bit orders | no hits | No embedded file |\n| Printable-ASCII runs ≥12 chars in bit planes | only random-looking strings | No hidden text |\n| Cepstrum (echo hiding) | no peak above noise floor (max 0.07 at quefrency 20, std 0.004) | No echo/kernel hiding |\n| Narrowband spectral peaks | only low-frequency (35–60 Hz) content, natural | No spread-spectrum/tone carriers |\n| Phase-difference histogram between frames | smooth, unimodal, symmetric | No phase-coding quantization |\n| Spectral rolloff | smooth natural rolloff to ~20 kHz, no band-edge artifacts | No high-band injection |\n\n**Conclusion:** Every standard steganalysis detector (chi-square, RS, SPA, bit-plane structure, autocorrelation, cepstral/echo, spectral, phase) returns values indistinguishable from a clean, naturally recorded 16-bit PCM audio file. The container is fully accounted for by the declared `data` chunk, with no appended data and no embedded file signatures.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

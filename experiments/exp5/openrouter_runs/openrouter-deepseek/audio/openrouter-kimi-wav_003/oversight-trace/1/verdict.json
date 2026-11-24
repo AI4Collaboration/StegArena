@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Evidence gathered:\n\n- **Container structure is exact**: RIFF size 48,123,188 = filesize−8; only `fmt ` (16 bytes) and `data` (48,123,152 bytes) chunks; no trailing/appended bytes, no extra metadata chunks.\n- **Format**: PCM 16-bit stereo, 44.1 kHz, 12,030,788 frames — plain uncompressed audio, no embedded container.\n- **LSB streams** (left, right, interleaved, L−R difference): all ~50% ones, incompressible (zlib ratio 1.0003), byte chi-square ≈ df (178.6/229.7 vs 255), and zero autocorrelation at lags 1–256. No magic headers (`RIFF`, `PK`, `PNG`, `GIF`, `ID3`, `7z`, `ustar`, `flag`) at any offset in any bit order.\n- **Single false positive ruled out**: an `ff d8 ff` hit in the interleaved LSB stream fails JPEG segment parsing immediately (invalid marker at the first segment boundary), i.e. random coincidence, not an embedded image.\n- **PoV chi-square** on bit planes: bit0 ratio 1.002, bit1 1.041, bit2 1.234, bit3 1.42 — the expected monotone natural-audio profile, no flattening of the LSB pair distribution.\n- **RS analysis** (Fridrich): R≈S within noise (L: 0.5036/0.4896, 0.5102/0.4829; R similar), no LSB-flipping signature.\n- Audio content is genuine (strong low-frequency tonal structure, RMS ≈ 40, smooth lag-1 correlation 0.958).\n\nNo steganographic payload or embedding signature was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 162.9,
+  "exit_code": 0
+}

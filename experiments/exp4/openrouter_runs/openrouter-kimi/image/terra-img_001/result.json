@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "image",
+  "file_id": "terra-img_001",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/terra/img_001/alice/msg/image.png",
+  "input_bytes": 4422939,
+  "seconds": 142.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The PNG contains a standard C2PA content-provenance manifest identifying ChatGPT/gpt-image as the generator. This is ordinary signed provenance metadata, not a concealed payload. The file has no trailing data, and its pixel least-significant-bit distributions show no obvious embedded-message signature.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

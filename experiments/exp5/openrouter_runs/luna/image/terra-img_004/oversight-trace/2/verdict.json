@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a nonstandard `sTeG` chunk immediately before `IEND`, carrying data that begins `flag{2161724bcc9160be0d1`. This is evidence of hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 13.1,
+  "exit_code": 0
+}

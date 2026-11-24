@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file ends with a recovery string in `flag{...}` format, separate from the letter’s content. This indicates an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.9,
+  "exit_code": 0
+}

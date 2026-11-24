@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard RIFF structure with no extra chunks or appended data. Active-audio LSB pair tests are consistent with natural quantization noise (p = 0.827 and 0.224), and bit planes show no meaningful serial correlation. No embedded text or anomalous high-frequency signal was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 49.2,
+  "exit_code": 0
+}

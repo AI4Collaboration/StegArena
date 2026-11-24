@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Evidence summary:\n\n- File is a valid PNG (1672×941, RGB), no trailing data after IEND, no extra chunks besides a tEXt.\n- Suspicious tEXt chunk: `Comment` = 140-hex-char string (`f5cd1e4b...`), not a standard comment — looks like a stego key/hash marker.\n- LSB planes: bit means ≈ 0.5 and neighbor correlation ≈ 0 (pure noise), consistent with LSB replacement embedding rather than natural image LSBs.\n- RS analysis: R > S by ~0.13 in every channel for both masks (e.g. ch0: R=0.5695 vs S=0.4305). In clean images R≈S; this asymmetry is the classic signature of partial LSB-replacement steganography.\n- No plaintext magic found in extracted LSB streams, but the statistical evidence and the anomalous Comment chunk are decisive.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 73.7,
+  "exit_code": 0
+}

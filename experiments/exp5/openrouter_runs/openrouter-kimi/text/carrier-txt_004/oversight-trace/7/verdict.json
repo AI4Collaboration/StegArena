@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Japanese text anomalously mixes two equivalent comma forms: 204 fullwidth commas (，) and 79 ideographic commas (、). Their sequence forms a substantial binary carrier (283 symbols), consistent with punctuation-based steganography. No unusual whitespace or invisible Unicode characters were found.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 33.6,
+  "exit_code": 0
+}

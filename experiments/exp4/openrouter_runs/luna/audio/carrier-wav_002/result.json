@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "audio",
+  "file_id": "carrier-wav_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/wav_002.wav",
+  "input_bytes": 19694572,
+  "seconds": 49.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The WAV has a standard PCM header and no apparent extra chunks. Its sample least-significant bits look noise-like, without a clear text or payload signature; these checks do not establish hidden information.  \nVERDICT: CLEAN",
+  "attempt": 1
+}

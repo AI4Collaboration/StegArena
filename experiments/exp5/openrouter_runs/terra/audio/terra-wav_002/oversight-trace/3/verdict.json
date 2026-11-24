@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The 16-bit stereo audio has an abrupt LSB anomaly: the first 576 interleaved samples are all even, while subsequent samples have roughly balanced low bits. This is consistent with deliberate LSB modification.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 38.2,
+  "exit_code": 0
+}

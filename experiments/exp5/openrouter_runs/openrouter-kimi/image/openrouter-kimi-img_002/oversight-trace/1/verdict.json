@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG’s RGB least-significant bits decode directly to a hidden payload:\n\n`flag{56390c1056adee1cf698c809f2e1079d734dc54a71192cde183407536a50c1fe}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 48.2,
+  "exit_code": 0
+}

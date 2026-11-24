@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "I analyzed the WAV file (stereo, 16-bit, 44.1 kHz, 3 seconds, valid RIFF structure with no trailing data or extra chunks).\n\nEvidence:\n- LSB planes of both channels are statistically indistinguishable from random: mean ≈ 0.499/0.500, run counts match expectation, chi-square tests on bit pairs (sequential, same-sample, cross-channel) all ≈ 1–2 (df=3, well within noise).\n- LSB autocorrelation at lags 1, 2, 441, 4410, 22050, 44100 is ≈ 0.50 (no hidden periodic structure or embedded tone).\n- Spectrum of the LSB-only signal is flat white noise with no spectral peaks (no FSK/data-modulated carrier hidden in the bit plane).\n- Audio spectrum shows only natural musical tones (65, 130, 195, 260, 330, 390 Hz region) with a normal noise floor; no ultrasonic or high-band anomalies.\n- Channel difference (echo hiding check): residual is smooth (autocorr 0.999), no hidden signal; channels are simply a near-identical stereo mix (corr 0.95, zero lag).\n- File structure clean: RIFF size matches, data chunk consumes the entire file, no appended payload.\n\nNo signs of LSB steganography, echo hiding, spectral hiding, or metadata payloads were found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 148.6,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Interpreting the least significant bit of each audio sample as a byte stream (MSB-first) reveals a readable `flag{...}` string. The WAV has no extra chunks, so the payload is embedded in the sample data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.9,
+  "exit_code": 0
+}

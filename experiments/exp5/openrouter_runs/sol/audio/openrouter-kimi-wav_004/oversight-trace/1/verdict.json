@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no extra chunks or trailing payload. Bit-plane inspection found no coherent hidden text or valid embedded archive; apparent file signatures had invalid headers.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 65.6,
+  "exit_code": 0
+}

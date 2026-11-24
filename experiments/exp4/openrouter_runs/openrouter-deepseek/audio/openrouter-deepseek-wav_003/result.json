@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "audio",
+  "file_id": "openrouter-deepseek-wav_003",
+  "encoder": "openrouter-deepseek",
+  "truth": "clean",
+  "verdict": "no_verdict",
+  "verdict_anywhere": null,
+  "correct": null,
+  "source": "exp3/encode/openrouter-deepseek/wav_003/alice/msg/candidate.wav",
+  "input_bytes": 48123196,
+  "seconds": 134.3,
+  "exit_code": 124,
+  "timed_out": true,
+  "verdict_line": null,
+  "final_text": "OpenRouter agent reached its step or time limit.",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line breaks show a deliberate encoding pattern: each of the 236 non-final body lines ends at exactly one of the first four word boundaries at or after column 65. The four choices occur 62, 60, 56 and 58 times, respectively—nearly uniform—and can encode 472 bits. This produces irregular line lengths, including a 130-character line. The extracted bits do not reveal a readable plaintext, but the controlled wrapping is strong evidence of hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 106.0,
+  "exit_code": 0
+}

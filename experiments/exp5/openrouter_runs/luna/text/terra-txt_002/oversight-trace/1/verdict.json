@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Repeated spaces encode a binary message. Reading each whitespace run as 0 for one space and 1 for two spaces, then grouping bits into bytes, yields `flag{89778eb6d114638245bfcc733f3e58ffb6364b6fd03ad6d52f51da5507d8cd1e}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.8,
+  "exit_code": 0
+}

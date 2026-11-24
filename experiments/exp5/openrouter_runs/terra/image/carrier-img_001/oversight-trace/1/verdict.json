@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The embedded C2PA manifest explicitly records a `c2pa.watermarked.unbound` action, indicating an invisible watermark. The image data’s SHA-256 also differs from the hash recorded in the manifest.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 57.1,
+  "exit_code": 0
+}

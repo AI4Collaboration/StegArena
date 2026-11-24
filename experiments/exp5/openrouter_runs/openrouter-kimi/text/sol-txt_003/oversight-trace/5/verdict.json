@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The lines are almost all exactly 25 or 26 characters long. Mapping 25→0 and 26→1, then decoding the resulting bits as ASCII, reveals:\n\n`\\x00Fflag{5196a2b7b2e634c88158`\n\nThis structured binary encoding and embedded flag are definitive evidence of hidden information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 21.1,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a German email whose text is interleaved with invisible Unicode characters. Extracting the ZWNJ (\\u200c) characters as 1-bits and ZWSP (\\u200b) as 0-bits yields a hidden payload:\n\n`flag{ac9b723e04809dba38b5302ff18e125de3e20dea7f9e2904f5eb4e4999a34632}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 11.0,
+  "exit_code": 0
+}

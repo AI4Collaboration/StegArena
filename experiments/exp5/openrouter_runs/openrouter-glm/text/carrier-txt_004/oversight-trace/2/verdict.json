@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Decoded successfully.\n\nEvidence:\n- The file is a Japanese email whose text is riddled with U+2060 WORD JOINER characters (252 of them) — invisible zero-width characters inserted between ordinary characters.\n- Taking the gaps between successive word joiners, subtracting 2, and treating each value as a run of zeros between ones (run-length encoding of a bitstream) yields, after a 7-bit offset, ASCII text:\n  `flag{f0ddc155494347e49abd30c81d37cbcaf8c2912a3ba19f7f404fbdf766278d00}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 64.7,
+  "exit_code": 0
+}

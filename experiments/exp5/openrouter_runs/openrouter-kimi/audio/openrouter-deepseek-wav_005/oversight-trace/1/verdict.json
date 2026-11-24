@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no appended or auxiliary chunks. LSB distributions are balanced and statistically consistent with ordinary audio quantization; extracted bit planes are incompressible and contain no credible file signatures or readable payload. No anomalous high-frequency spectral content was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 54.1,
+  "exit_code": 0
+}

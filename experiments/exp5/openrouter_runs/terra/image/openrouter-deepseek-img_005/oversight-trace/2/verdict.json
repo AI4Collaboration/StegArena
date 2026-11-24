@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant bits are nearly random across the image. Their parity and flip statistics are unusually balanced, consistent with a high-density hidden payload, although I could not recover a message.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 102.9,
+  "exit_code": 0
+}

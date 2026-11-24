@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has 143 consecutive non-final lines measuring 32–47 characters each, with irregular breaks even inside English words. This exact 16-value range strongly indicates that line lengths encode four-bit values rather than ordinary text wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.2,
+  "exit_code": 0
+}

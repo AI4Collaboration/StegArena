@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Evidence: The WAV is a standard 16-bit stereo PCM file with no extra chunks. Extracting the LSBs of the left channel samples yields a readable hidden payload beginning at the start of the channel: `flag{65abe7c39ba8a04c13180488x3cd64180=d7691f92ee01311a36e0d09ed278df}` (the right channel LSBs are all 1s, i.e. untouched). This is a clear LSB steganography payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 25.5,
+  "exit_code": 0
+}

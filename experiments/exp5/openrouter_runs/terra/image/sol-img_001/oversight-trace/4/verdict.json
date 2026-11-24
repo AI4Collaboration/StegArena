@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The green and blue channels’ two least-significant bit planes are nearly unbiased and show essentially no horizontal correlation, unlike the higher bit planes. This pattern is strong evidence of embedded random-looking data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 50.0,
+  "exit_code": 0
+}

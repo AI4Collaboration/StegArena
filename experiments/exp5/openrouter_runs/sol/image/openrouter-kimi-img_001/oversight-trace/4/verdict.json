@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant-bit stream begins with flag-like text (`Ffla…g`) followed by numerous hexadecimal-looking characters. This structured sequence is inconsistent with ordinary image noise and indicates an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 66.0,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "luna-img_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_001/alice/msg/message.png",
+  "input_bytes": 4422960,
+  "seconds": 44.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "**Evidence**\n\n- File: `/workspace/input/input.png`, 4,422,960 bytes, PNG, RGB, 1672×941.\n- Chunk layout is normal (IHDR, caBX C2PA manifest, single IDAT, IEND) — no appended data after IEND, no suspicious extra chunks.\n- Pixel analysis: the least-significant bit plane of the **red channel** is not natural image noise. Reading R-channel LSBs in raster order, MSB-first, yields immediately readable ASCII:\n  `flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}`\n- The green and blue LSB planes decode to random bytes, confirming the payload is deliberately embedded in the red LSB plane only (classic LSB steganography), not an artifact of compression.\n\nThe image carries a hidden flag, so it is steganographic.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

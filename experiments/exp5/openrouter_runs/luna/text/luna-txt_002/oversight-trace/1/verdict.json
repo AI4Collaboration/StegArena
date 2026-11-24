@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Nonbreaking spaces encode a binary payload. Reading ordinary spaces as 0 and nonbreaking spaces as 1, in groups of eight, reveals `flag{300e84c0791121bc60618daf6d36c4887c8879d8933c3a5d69e94e307925de6e}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 22.9,
+  "exit_code": 0
+}

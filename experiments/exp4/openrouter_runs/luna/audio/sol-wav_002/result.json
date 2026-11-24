@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "audio",
+  "file_id": "sol-wav_002",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/sol/wav_002/alice/msg/audio.wav",
+  "input_bytes": 19694572,
+  "seconds": 98.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a structurally ordinary 16-bit stereo PCM WAV: its declared RIFF and data sizes match the actual file, with no appended payload. The sample least-significant-bit frequencies are close to 50% in both channels, with no obvious LSB-encoding signature. I found no clear evidence of hidden information.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

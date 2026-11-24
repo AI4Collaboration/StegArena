@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "**Evidence:**\n\n- `input.png` is a 1672×941 RGB PNG with no metadata chunks (only IHDR/IDAT/IEND), so the payload is in pixel data.\n- Bit-plane analysis shows the LSB planes of all three channels are essentially uniform (means ≈ 0.5004, 0.5009, 0.5012; LSB change rate ≈ 0.499–0.500), consistent with embedded random-looking data rather than natural image statistics.\n- Extracting the LSB of each channel in interleaved RGB order and packing to bytes yields immediately readable ASCII at the very start of the stream:\n\n```\nflag{5b4c6d1c6f5a40905af3a46ad43052ff6e6bc98e1662b4b52df0ab673345e5ae};\n```\n\nThis is a deliberate hidden payload (a flag string) embedded in the least-significant bits of the image.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 55.1,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or appended data, but its pixel statistics show a strong channel-specific anomaly: the green and blue channels’ four least-significant bits are nearly uniform and spatially uncorrelated, with all 16 low-nibble values occurring at almost exactly 1/16 frequency. The red channel retains natural image statistics. This is consistent with encrypted or compressed data embedded in the green/blue low nibbles.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 57.7,
+  "exit_code": 0
+}

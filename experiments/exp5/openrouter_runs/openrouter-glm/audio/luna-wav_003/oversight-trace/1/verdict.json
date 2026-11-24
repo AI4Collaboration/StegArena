@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file's LSB plane (interleaved samples) decodes to a plaintext header.\n\nEvidence:\n- WAV, 44.1 kHz stereo 16-bit, ~48 MB.\n- LSBs of all samples (MSB-first bit packing) decode to ASCII starting with `STG1` followed by a flag: `Flag{54fe2ccee21f3f70b4d6c389dcf4c845090920fb4a7ca2f...`\n- LSB mean ≈ 0.5, consistent with embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.0,
+  "exit_code": 0
+}

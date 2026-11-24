@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "text",
+  "file_id": "terra-txt_004",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/terra/txt_004/alice/msg/message.txt",
+  "input_bytes": 17028,
+  "seconds": 22.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file is a Japanese business letter, and line 4 contains a plainly embedded flag string disguised as a \"管理番号\" (management/reference number):\n\n`管理番号：flag{64fb6686ec4e494c27a9101e433cfd535511a20136f73edbf7d067a060795660}`\n\nChecks performed: no zero-width/format characters (Cf/Cc/Mn/Zs categories empty), no trailing whitespace or tabs, no anomalous non-CJK characters, and line-length parity/ternary patterns show no structured bitstream — so the payload is the embedded flag itself rather than a covert channel.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

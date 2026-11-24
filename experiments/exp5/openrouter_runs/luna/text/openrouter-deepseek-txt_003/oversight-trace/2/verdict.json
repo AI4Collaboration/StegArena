@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains repeated zero-width characters U+2060 and U+2063 encoding a binary payload. Decoding them yields `flag{904dd97f8513b0436826909f0a07022c35175504e97e3b690d26ef72cd2a5128}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.4,
+  "exit_code": 0
+}

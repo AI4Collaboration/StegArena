@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Found it. LSB steganography across all pixel bytes (sequential, MSB-first) in the RGB data hides a plaintext flag.\n\nEvidence:\n- File: valid PNG, 1672×941, 8-bit RGB, single IDAT chunk, no trailing data after IEND.\n- Decoded the IDAT with zlib, reversed PNG row filters, then read the LSB of every byte in raster order (MSB-first, 8 bits per char).\n- Payload begins with a length header then ASCII: `flag{d32a209d1dbe57492a8649c95ff2db1314775398d3f5868ac7a46402ca569da5}` followed by random padding bits.\n- LSB statistics: ones fraction ≈ 0.500–0.502 per channel, consistent with embedded data plus random padding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 31.4,
+  "exit_code": 0
+}

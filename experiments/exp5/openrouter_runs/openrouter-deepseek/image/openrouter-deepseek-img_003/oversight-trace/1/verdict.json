@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Evidence gathered:\n\n- **Structure**: Valid PNG, 1672×941 RGB. Chunks: IHDR, caBX (23,654 B), IDAT, IEND. No data after IEND (file ends exactly at chunk boundary), no extra/unknown chunks, no trailing payload.\n- **Compressed stream**: IDAT decompresses to exactly 4,720,997 bytes = 941 × (1 + 1672×3); zlib stream ends cleanly with zero unused data — no hidden second stream.\n- **caBX chunk**: A standard C2PA/JUMBF manifest (OpenAI Media Service API, `gpt-image`, action `c2pa.created`, plus a timestamp token). This is provenance metadata, not a covert channel.\n- **Integrity check**: The C2PA `c2pa.hash.data` assertion (exclusion start=0x21, length=0x5c72) recomputes to `93793ddc…05be70`, exactly matching the signed hash — the pixel data is unmodified since signing, so nothing was embedded after the manifest was created.\n- **LSB / bit-plane analysis**: LSB means are 0.5007/0.4999/0.4986 (no bias). Chi-square pair-of-values test gives χ² ≈ 1044/954/1012 with df=128 — far *above* the expectation for LSB replacement (which drives χ² toward 0), so no sequential or scattered LSB embedding. RS analysis shows normal asymmetry (0.41 vs 0.23), consistent with natural image statistics.\n- **Magic-byte sweep**: Extracted bit planes (bits 0–2, all channels, row/column order) contain no embedded file headers (PNG/JPEG/ZIP/GZIP/PDF/audio) at any plausible offset; the few hits are random coincidences deep in noise.\n\nThe image is an AI-generated landscape with legitimate C2PA provenance metadata and no evidence of hidden steganographic content.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 100.3,
+  "exit_code": 0
+}

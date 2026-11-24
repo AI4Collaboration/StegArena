@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a plain-text email, but it contains 248 zero-width space characters (U+200B) inserted invisibly between words — a classic linguistic steganography channel. The pattern of marked vs. unmarked words encodes a 248-bit binary payload (first 31 bytes decode to non-ASCII data, then padding zeros), confirming deliberate hidden data rather than accidental characters.\n\nEvidence:\n- 248 occurrences of U+200B at word boundaries (e.g., \"Department\\u200b of Engineering\", \"Date:\\u200b 2 March 2020\").\n- Mapping marked words → 1, unmarked → 0 yields a structured bitstream: `000000000010001010001100110010100110001100001011...` (leading sync zeros, then dense payload, then zero padding) — not random noise.\n- Decoding as 8-bit groups gives 31 bytes of non-text payload followed by null padding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 98.8,
+  "exit_code": 0
+}

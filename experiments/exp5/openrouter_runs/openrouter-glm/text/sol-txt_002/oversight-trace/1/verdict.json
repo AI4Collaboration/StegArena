@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is a German email whose lines carry trailing whitespace (spaces and tabs). Decoding tabs as 1 and spaces as 0 in the trailing whitespace yields 8-bit chunks that spell a hidden message:\n\n`Flag{b76e84d63a37b2cf95fd35e8d254441cdc2831c472da13442d408495f19d700e}`\n\nEvidence: 576 whitespace bits at line ends decode to ASCII containing \"Flag{...}\".\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 78.5,
+  "exit_code": 0
+}

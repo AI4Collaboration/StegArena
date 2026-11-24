@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV is standard PCM with no extra chunks or data appended. Its low-order bits are nearly perfectly balanced and random across both channels, consistent with noise-like sample data rather than an identifiable hidden payload. This alone is not conclusive evidence of steganography.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 43.9,
+  "exit_code": 0
+}

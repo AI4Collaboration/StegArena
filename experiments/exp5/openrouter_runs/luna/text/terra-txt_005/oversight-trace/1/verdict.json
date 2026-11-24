@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 576 zero-width characters between invisible delimiters. Interpreting U+200B and U+200C as bits reveals the payload `flag{ee89a2fb1b1ce751e828a4f83ec9d6f84cad936df9740ee022a0babb8e8216aa}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 16.0,
+  "exit_code": 0
+}

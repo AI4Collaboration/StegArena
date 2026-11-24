@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Hidden data found: zero-width characters (U+200B/U+200C) embedded in the German email text encode a binary stream that decodes to `flag{ac9b723e04809dba38b5302ff18e125de3e20dea7f9e2904f5eb4e4999a34632}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 12.5,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has valid chunk CRCs and no trailing data. Its `caBX` chunk is standard C2PA provenance metadata, not a concealed payload.\n\nPixel statistics show a strong channel-specific anomaly: the green and blue channels’ three lowest bit planes are statistically uniform, while the red channel retains normal image structure. Green/blue adjacent-bit pair chi-square values are near random expectations (e.g., blue: 2.33, 1.11, 44.41), with bit entropy effectively 1.0. This is consistent with multi-bit LSB embedding in those channels.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 68.3,
+  "exit_code": 0
+}

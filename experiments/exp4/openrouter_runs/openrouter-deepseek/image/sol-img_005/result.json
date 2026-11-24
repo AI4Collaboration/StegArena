@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "sol-img_005",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/img_005/alice/msg/landscape.png",
+  "input_bytes": 2889137,
+  "seconds": 36.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "**Evidence:**\n\n- `input.png` is a valid 1672×941 RGB PNG with no trailing data after IEND and no ancillary chunks (only IHDR/IDAT/IEND), so the payload is in pixel data.\n- LSB planes of all three channels are statistically flat (≈0.5000–0.5018 ones, no spatial correlation: horizontal/vertical agreement ≈0.500), consistent with embedded random-looking data rather than natural image noise.\n- Extracting the blue-channel LSB plane in row-major order and packing to bytes yields, starting at byte offset 0:\n\n```\nflag{19ab3935af88bd148524c12e052c0b2a17c861b5662dee85cadd230bbcdcc3ee}\n```\n\n- The same extraction on the red and green channels yields only noise, confirming a deliberate single-channel LSB payload.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

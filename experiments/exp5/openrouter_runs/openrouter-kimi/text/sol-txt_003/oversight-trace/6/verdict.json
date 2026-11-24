@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The 576 lines have lengths of 25 or 26 characters, apart from one 21-character line. Mapping 25→0 and 26→1, then decoding the bits as bytes, reveals `flag{5196a2b7b2e634c88158`. The remaining lines decode to zero padding.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 30.2,
+  "exit_code": 0
+}

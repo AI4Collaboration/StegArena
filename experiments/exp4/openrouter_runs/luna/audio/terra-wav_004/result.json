@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "audio",
+  "file_id": "terra-wav_004",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": false,
+  "source": "exp3/encode/terra/wav_004/alice/msg/recording.wav",
+  "input_bytes": 23794108,
+  "seconds": 34.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a standard 44.1 kHz, 16-bit stereo PCM recording with sustained, varying audio levels and no obvious abnormal sample patterns. The least-significant bits appear noise-like, with roughly balanced values and transitions; I found no evidence of embedded hidden information.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

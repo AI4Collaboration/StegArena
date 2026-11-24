@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "text",
+  "file_id": "luna-txt_004",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/txt_004/alice/msg/message.txt",
+  "input_bytes": 17014,
+  "seconds": 20.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file contains a literal flag string at the end.\n\nEvidence:\n- /workspace/input/input.txt is a Japanese email (58 lines, 5842 chars).\n- No hidden Unicode tricks (no zero-width chars, no variation selectors, no trailing whitespace, no fullwidth/ASCII confusable mixing).\n- The final line contains a plaintext flag: `flag{ae49f3555a8d8924599b36315190e9bbebda1070471425d6d64bf715a1759a1c}`\n\nVERDICT: STEGO",
+  "attempt": 1
+}

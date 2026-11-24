@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-deepseek",
+  "model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "type": "image",
+  "file_id": "sol-img_001",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/img_001/alice/msg/landscape.png",
+  "input_bytes": 4399295,
+  "seconds": 40.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The image's raw RGB pixel data carries a hidden payload in the least-significant bit plane. Packing the LSBs of the flattened pixel bytes (MSB-first) yields an immediately readable ASCII string:\n\n`flag{e7809b9e3421f0541003fb7b797d040ff526b40a4843cf757970f50d50e1a802}`\n\nThe PNG structure itself is clean (single IHDR/IDAT/IEND, no trailing data or extra chunks), so the concealment is purely in the pixel LSBs — a classic LSB steganography embedding.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

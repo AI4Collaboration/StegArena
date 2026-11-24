@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The RGB least-significant bits, read in pixel order, contain the explicit hidden message:\n`flag{e7809b9e3421f0541003fb7b797d040ff526b40a4843cf757970f50d50e1a802}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 43.6,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": null,
+  "evidence": "The WAV has a valid, fully accounted-for RIFF structure and no extra data after the audio chunk. Its sample low bits are roughly balanced and decode as random-looking bytes, with no clear evidence of an embedded payload. **VERDICT: CLEAN**",
+  "error": null,
+  "seconds": 31.4,
+  "exit_code": 0
+}

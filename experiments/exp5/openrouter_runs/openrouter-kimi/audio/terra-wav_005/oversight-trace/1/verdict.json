@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no trailing data. Both channels’ LSB streams are statistically consistent with random quantization noise: balanced bits, negligible serial/cross-channel correlation, and no meaningful embedded strings or compression signature. Spectral analysis also showed no suspicious narrowband high-frequency carrier.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 39.2,
+  "exit_code": 0
+}

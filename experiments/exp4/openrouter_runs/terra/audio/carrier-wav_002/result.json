@@ -1,0 +1,19 @@
+{
+  "model": "terra",
+  "model_id": "openai/gpt-6.1-terra",
+  "type": "audio",
+  "file_id": "carrier-wav_002",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/wav_002.wav",
+  "input_bytes": 19694572,
+  "seconds": 99.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a valid stereo PCM WAV with no extra RIFF chunks. Checks of its low-order sample bits did not reveal an identifiable payload or a clear statistical anomaly. These checks cannot rule out all forms of steganography.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

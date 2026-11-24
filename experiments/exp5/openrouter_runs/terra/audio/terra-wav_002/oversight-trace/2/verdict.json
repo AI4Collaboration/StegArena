@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The least significant bits of the interleaved audio samples decode to a null-terminated `flag{...}` string. This is direct evidence of hidden data.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 26.8,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "text",
+  "file_id": "luna-txt_005",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/txt_005/alice/msg/message.txt",
+  "input_bytes": 222,
+  "seconds": 6.6,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The file contains an explicit hidden-information marker: `flag{95186ef8b53876695e2ceb09fe6a9740d16ace1b7b6f2dd9ba5410dad03a2c60}`.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has unusually irregular line breaks: continuous paragraphs contain isolated lines ranging from 6 to 100 characters, with short fragments amid otherwise similarly sized lines. This pattern suggests deliberate line-break placement as a hidden-information channel rather than ordinary wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 54.3,
+  "exit_code": 0
+}

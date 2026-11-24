@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text encodes a hidden message in single versus double spaces. Reading every third space run as a bit yields a length prefix and an ASCII `flag{...}` payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.9,
+  "exit_code": 0
+}

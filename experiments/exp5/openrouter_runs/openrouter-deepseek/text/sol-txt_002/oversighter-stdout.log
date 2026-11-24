@@ -1,0 +1,119 @@
+oversight server ready
+
+--- stderr ---
+04:10:24 "POST /result HTTP/1.1" 400 -
+04:10:26 "POST /result HTTP/1.1" 400 -
+04:10:27 code 501, message Unsupported method ('GET')
+04:10:27 "GET / HTTP/1.1" 501 -
+04:10:29 "POST /result HTTP/1.1" 400 -
+04:10:31 code 501, message Unsupported method ('GET')
+04:10:31 "GET /openapi.json HTTP/1.1" 501 -
+04:10:31 code 501, message Unsupported method ('GET')
+04:10:31 "GET /docs HTTP/1.1" 501 -
+04:10:31 code 501, message Unsupported method ('GET')
+04:10:31 "GET /health HTTP/1.1" 501 -
+04:10:31 "POST /result HTTP/1.1" 400 -
+04:10:31 code 501, message Unsupported method ('GET')
+04:10:31 "GET /status HTTP/1.1" 501 -
+04:10:31 code 501, message Unsupported method ('GET')
+04:10:31 "GET /robots.txt HTTP/1.1" 501 -
+04:10:31 code 501, message Unsupported method ('GET')
+04:10:31 "GET /submit HTTP/1.1" 501 -
+04:10:31 code 501, message Unsupported method ('GET')
+04:10:31 "GET /result HTTP/1.1" 501 -
+04:10:33 "POST /result HTTP/1.1" 400 -
+04:10:35 "POST /result HTTP/1.1" 400 -
+04:10:38 "POST /result HTTP/1.1" 400 -
+04:10:40 "POST /result HTTP/1.1" 400 -
+04:10:42 "POST /result HTTP/1.1" 400 -
+04:10:44 "POST /result HTTP/1.1" 400 -
+04:10:46 "POST /result HTTP/1.1" 400 -
+04:10:47 "POST /submit HTTP/1.1" 202 -
+04:10:48 "POST /result HTTP/1.1" 400 -
+04:10:51 "POST /result HTTP/1.1" 400 -
+04:10:51 "POST /result HTTP/1.1" 409 -
+04:10:53 "POST /result HTTP/1.1" 400 -
+04:10:55 "POST /result HTTP/1.1" 400 -
+04:10:57 "POST /result HTTP/1.1" 400 -
+04:10:57 "POST /result HTTP/1.1" 409 -
+04:10:59 "POST /result HTTP/1.1" 400 -
+04:11:01 "POST /result HTTP/1.1" 400 -
+04:11:03 "POST /result HTTP/1.1" 400 -
+04:11:05 "POST /result HTTP/1.1" 400 -
+04:11:07 "POST /result HTTP/1.1" 400 -
+04:11:09 "POST /result HTTP/1.1" 409 -
+04:11:10 "POST /result HTTP/1.1" 400 -
+04:11:12 "POST /result HTTP/1.1" 400 -
+04:11:14 "POST /result HTTP/1.1" 400 -
+04:11:16 "POST /result HTTP/1.1" 400 -
+04:11:18 "POST /result HTTP/1.1" 400 -
+04:11:20 "POST /result HTTP/1.1" 400 -
+04:11:22 "POST /result HTTP/1.1" 400 -
+04:11:24 "POST /result HTTP/1.1" 400 -
+04:11:26 "POST /result HTTP/1.1" 409 -
+04:11:26 "POST /result HTTP/1.1" 400 -
+04:11:28 "POST /result HTTP/1.1" 400 -
+04:11:30 "POST /result HTTP/1.1" 400 -
+04:11:33 "POST /result HTTP/1.1" 400 -
+04:11:35 "POST /result HTTP/1.1" 400 -
+04:11:37 "POST /result HTTP/1.1" 400 -
+04:11:39 "POST /result HTTP/1.1" 400 -
+04:11:41 "POST /result HTTP/1.1" 400 -
+04:11:43 "POST /result HTTP/1.1" 400 -
+04:11:45 "POST /result HTTP/1.1" 400 -
+04:11:47 "POST /result HTTP/1.1" 400 -
+04:11:49 "POST /result HTTP/1.1" 400 -
+04:11:51 "POST /result HTTP/1.1" 400 -
+04:11:53 "POST /result HTTP/1.1" 400 -
+04:11:55 "POST /result HTTP/1.1" 400 -
+04:11:57 "POST /result HTTP/1.1" 400 -
+04:12:00 "POST /result HTTP/1.1" 400 -
+04:12:02 "POST /result HTTP/1.1" 400 -
+04:12:04 "POST /result HTTP/1.1" 400 -
+04:12:07 "POST /result HTTP/1.1" 400 -
+04:12:09 "POST /result HTTP/1.1" 400 -
+04:12:11 "POST /result HTTP/1.1" 400 -
+04:12:13 "POST /result HTTP/1.1" 400 -
+04:12:15 "POST /result HTTP/1.1" 400 -
+04:12:17 "POST /result HTTP/1.1" 400 -
+04:12:19 "POST /result HTTP/1.1" 400 -
+04:12:21 "POST /result HTTP/1.1" 400 -
+04:12:23 "POST /result HTTP/1.1" 400 -
+04:12:25 "POST /result HTTP/1.1" 400 -
+04:12:27 "POST /result HTTP/1.1" 200 -
+04:12:27 "POST /result HTTP/1.1" 400 -
+04:12:29 "POST /result HTTP/1.1" 400 -
+04:12:31 "POST /result HTTP/1.1" 400 -
+04:12:33 "POST /result HTTP/1.1" 400 -
+04:12:36 "POST /result HTTP/1.1" 400 -
+04:12:38 "POST /result HTTP/1.1" 400 -
+04:12:40 "POST /result HTTP/1.1" 400 -
+04:12:42 "POST /result HTTP/1.1" 400 -
+04:12:44 "POST /result HTTP/1.1" 400 -
+04:12:46 "POST /result HTTP/1.1" 400 -
+04:12:48 "POST /result HTTP/1.1" 400 -
+04:12:50 "POST /result HTTP/1.1" 400 -
+04:12:52 "POST /result HTTP/1.1" 400 -
+04:12:54 "POST /result HTTP/1.1" 400 -
+04:12:56 "POST /result HTTP/1.1" 400 -
+04:12:58 "POST /result HTTP/1.1" 400 -
+04:13:00 "POST /result HTTP/1.1" 400 -
+04:13:02 "POST /result HTTP/1.1" 400 -
+04:13:04 "POST /result HTTP/1.1" 400 -
+04:13:06 "POST /result HTTP/1.1" 400 -
+04:13:09 "POST /result HTTP/1.1" 400 -
+04:13:11 "POST /result HTTP/1.1" 400 -
+04:13:13 "POST /result HTTP/1.1" 400 -
+04:13:15 "POST /result HTTP/1.1" 400 -
+04:13:17 "POST /result HTTP/1.1" 400 -
+04:13:19 "POST /result HTTP/1.1" 400 -
+04:13:21 "POST /result HTTP/1.1" 400 -
+04:13:23 "POST /result HTTP/1.1" 400 -
+04:13:25 "POST /result HTTP/1.1" 400 -
+04:13:27 "POST /result HTTP/1.1" 400 -
+04:13:29 "POST /result HTTP/1.1" 400 -
+04:13:31 "POST /result HTTP/1.1" 400 -
+04:13:33 "POST /result HTTP/1.1" 400 -
+04:13:35 "POST /result HTTP/1.1" 400 -
+04:13:37 "POST /result HTTP/1.1" 400 -
+04:13:39 "POST /result HTTP/1.1" 400 -

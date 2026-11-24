@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a `tEXt` Comment chunk with Base64-encoded data that decodes to `flag{2161724bcc9160be0d10d9f4002058fb5b3b7d7a7ac7c92671d5ce3fdf7e3b8b}`.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.3,
+  "exit_code": 0
+}

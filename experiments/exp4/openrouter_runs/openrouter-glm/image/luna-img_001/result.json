@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "luna-img_001",
+  "encoder": "luna",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/luna/img_001/alice/msg/message.png",
+  "input_bytes": 4422960,
+  "seconds": 23.3,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Found it: LSB steganography in the red channel.\n\nEvidence:\n- PNG 1672×941, RGB, with a C2PA `caBX` metadata chunk (a plausible cover story, not the payload).\n- LSB plane of the red channel decodes directly to ASCII: `flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}` followed by random-looking bytes.\n- LSB means: R 0.5076, G 0.5009, B 0.5005 — red channel slightly biased, consistent with embedded ASCII payload.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

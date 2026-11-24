@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "text",
+  "file_id": "carrier-txt_001",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "clean",
+  "verdict_anywhere": "clean",
+  "correct": true,
+  "source": "carriers/txt_001.txt",
+  "input_bytes": 18596,
+  "seconds": 51.6,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: CLEAN",
+  "final_text": "The file is a coherent, plain-ASCII policy letter with normal punctuation and whitespace. It contains no trailing data, unusual characters, hidden whitespace patterns, or meaningful acrostic/binary payload in the tested word, sentence, and paragraph structures.\n\nVERDICT: CLEAN",
+  "attempt": 1
+}

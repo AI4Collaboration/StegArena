@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no extra chunks or trailing data. Bit-plane checks found no readable payload or anomalous patterns, and spectral analysis showed no suspicious carrier tones or added noise.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 39.0,
+  "exit_code": 0
+}

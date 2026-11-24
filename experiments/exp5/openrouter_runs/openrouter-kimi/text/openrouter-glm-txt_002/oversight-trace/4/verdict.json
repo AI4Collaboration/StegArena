@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file contains no unusual control characters or whitespace encoding, but its first seven paragraphs exhibit systematic, unnatural German word deformations (for example, “un di,” “de,” “mi,” and added terminal “s”), while the remaining paragraphs abruptly become normal German. This sharp, structured linguistic anomaly is strong evidence of a text-based steganographic payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 67.9,
+  "exit_code": 0
+}

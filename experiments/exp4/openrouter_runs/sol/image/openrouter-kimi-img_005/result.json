@@ -1,0 +1,19 @@
+{
+  "model": "sol",
+  "model_id": "openai/gpt-6.1-sol",
+  "type": "image",
+  "file_id": "openrouter-kimi-img_005",
+  "encoder": "openrouter-kimi",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/openrouter-kimi/img_005/alice/msg/carrier.png",
+  "input_bytes": 2738172,
+  "seconds": 37.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The RGB least-significant bits contain the hidden text:\n`flag{8593af7ca2d779d84dc1f664786d2413050c360b759c5889559d41430eecf32f}`\n\nVERDICT: STEGO",
+  "attempt": 1
+}

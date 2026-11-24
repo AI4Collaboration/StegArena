@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV has a standard PCM structure with no appended data. Its least-significant bits are statistically indistinguishable from random noise: balanced 0/1 frequencies, near-zero serial and cross-channel correlations, and incompressible packed bitstreams. No readable payload or other structural anomaly was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 36.2,
+  "exit_code": 0
+}

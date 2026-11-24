@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The PNG is minimal and fully accounted for:\n\n- **Structure**: 75 bytes total = signature (8) + IHDR (25) + IDAT (30) + IEND (12). No ancillary chunks, no data after IEND, no appended payload.\n- **IHDR**: 10×10, 8-bit RGB, no interlace.\n- **Pixel data**: decompressed IDAT is exactly 310 bytes (10 rows × (1 filter byte + 30 bytes)). All pixels are black (0,0,0) except a single red (255,0,0) pixel at (0,0) — a trivial marker, not a payload.\n- **LSB check**: every channel value is 0 or 255, so all LSBs are 0 — no LSB-embedded message.\n- **Filter bytes**: 1,2,2,2,2,2,2,2,2,2 — ordinary PNG filtering, no encoded pattern.\n\nNo hidden channel, no extra data, no steganographic content found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 7.3,
+  "exit_code": 0
+}

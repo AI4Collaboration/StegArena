@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "All 282 lines contain exactly eight or nine words, despite widely varying character lengths. This rigid two-value pattern is characteristic of line-break steganography: each line’s word count can encode one bit. Ordinary prose wrapping would not produce this constraint throughout such a long document.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 21.4,
+  "exit_code": 0
+}

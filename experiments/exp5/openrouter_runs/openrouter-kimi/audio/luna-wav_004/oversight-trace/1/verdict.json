@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The WAV has no appended data or extra chunks, but both channels show near-perfect 50/50 distributions across the lowest eight bits. LSB replacement analysis gives R ≈ S for both positive and negative masks, consistent with saturated LSB embedding rather than ordinary audio. No readable payload was recovered, consistent with encrypted or compressed hidden content.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 36.3,
+  "exit_code": 0
+}

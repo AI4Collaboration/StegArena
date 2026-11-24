@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The line lengths encode a non-textual pattern: the first 132 lines vary between exactly 35–38 characters, then 24 consecutive lines are exactly 36 characters long before the final short line. This abrupt transition strongly indicates deliberate line-break steganography rather than ordinary text wrapping.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 92.5,
+  "exit_code": 0
+}

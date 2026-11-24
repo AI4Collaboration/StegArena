@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 560 embedded zero-width characters (U+200B and U+2060) encoding a bitstream. Decoding them yields `flag{300e84c0791121bc60618daf6d36c4887c8879d8933c3a5d69e94e307925de6e}`, distinct from the publicly stated checksum.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 18.8,
+  "exit_code": 0
+}

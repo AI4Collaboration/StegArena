@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording with no extra RIFF chunks or trailing data. Both channels show natural audio spectra and sample distributions. LSBs are approximately 50/50 with negligible serial correlation, and pair-of-values chi-square results are consistent with ordinary audio quantization noise. No embedded payload or statistical anomaly was found.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 115.1,
+  "exit_code": 0
+}

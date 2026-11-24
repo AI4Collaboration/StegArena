@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Every line ends with exactly 10 spaces or tabs. Interpreting spaces as 0 and tabs as 1, then grouping the bits into bytes, reveals:\n\n`flag{757cf544a42324ddbf659dfe6ca0300ab195bc55124e47a4d7a606c37cb396aa}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 83.3,
+  "exit_code": 0
+}

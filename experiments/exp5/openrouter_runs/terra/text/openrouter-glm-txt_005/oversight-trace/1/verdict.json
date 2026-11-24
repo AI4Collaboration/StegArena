@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text has highly irregular line breaks: some lines end after only a few words, while other paragraphs run hundreds of characters without a break. These breaks occur within ordinary prose and do not follow a consistent wrapping width, suggesting they encode information.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 28.0,
+  "exit_code": 0
+}

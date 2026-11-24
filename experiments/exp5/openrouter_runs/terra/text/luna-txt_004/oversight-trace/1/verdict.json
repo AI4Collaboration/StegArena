@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The Japanese text mixes two comma styles seemingly at random. The first 256 commas encode 32 bytes; all 27 subsequent commas use the same style. This sharp boundary is strong evidence of an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 19.5,
+  "exit_code": 0
+}

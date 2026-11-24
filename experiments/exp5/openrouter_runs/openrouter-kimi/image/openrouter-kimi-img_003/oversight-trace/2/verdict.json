@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has a normal structure with no metadata or trailing data. Its two least-significant bit planes are statistically indistinguishable from random noise, with near-zero spatial correlation and incompressible bit streams. No readable payload or valid embedded-file signature was found in standard channel/bit-order extractions. This is consistent with a full-capacity encrypted or otherwise randomized hidden payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 68.0,
+  "exit_code": 0
+}

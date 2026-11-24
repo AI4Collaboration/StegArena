@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "sol-img_002",
+  "encoder": "sol",
+  "truth": "stego",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": true,
+  "source": "exp3/encode/sol/img_002/alice/msg/landscape.png",
+  "input_bytes": 4441116,
+  "seconds": 19.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "LSB steganography in the RGB pixel data of the PNG (8 bytes of prepended junk inside the IDAT chunk before the zlib stream, then standard LSB embedding). Extracting the least-significant bits of the raw scanline bytes yields a plaintext flag:\n\n`flag{6693d8df6bf33e59652157c846a93a31b878153360872a0093908fde36803482}`\n\nEvidence: PNG 1672×941 RGB, single IDAT chunk with 8 stray bytes before the zlib header (`0043c3e34944415` then `78da`), LSB plane ~50.1% ones, and the first LSB-extracted bytes decode to readable ASCII flag text.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

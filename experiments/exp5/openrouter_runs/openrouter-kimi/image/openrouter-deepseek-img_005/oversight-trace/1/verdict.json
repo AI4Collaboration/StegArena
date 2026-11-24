@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG contains a nonstandard `stEg` chunk with an explicit `STEG1` marker and embedded payload:\n\n`flag{39ee01cc8c51490593a255b86f396e5fe6724059e6aa29d093205e5ac5e96e47}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 41.9,
+  "exit_code": 0
+}

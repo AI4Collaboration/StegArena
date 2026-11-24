@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The text contains 560 zero-width characters: 301 U+200B and 259 U+200C. Interpreting U+200B as 0 and U+200C as 1, then grouping the bits into bytes, yields:\n\n`flag{e42225373738cda3941d5335750eb6b5bfe6b30c98ea6252b74dcd7e225a3652}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 55.8,
+  "exit_code": 0
+}

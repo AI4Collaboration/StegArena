@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-kimi",
+  "model_id": "moonshotai/kimi-k3.1-pro",
+  "type": "image",
+  "file_id": "luna-img_003",
+  "encoder": "luna",
+  "truth": null,
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": false,
+  "source": "exp3/encode/luna/img_003/alice/msg/message.png",
+  "input_bytes": 4279344,
+  "seconds": 64.9,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "The PNG has no metadata or appended data. Its least-significant bits are statistically indistinguishable from random across all three color channels, with extremely strong pair-of-values chi-square anomalies. This is characteristic of full-capacity LSB steganography rather than ordinary image noise.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

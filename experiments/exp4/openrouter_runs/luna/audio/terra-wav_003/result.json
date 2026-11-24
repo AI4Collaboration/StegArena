@@ -1,0 +1,19 @@
+{
+  "model": "luna",
+  "model_id": "openai/gpt-6-luna",
+  "type": "audio",
+  "file_id": "terra-wav_003",
+  "encoder": "terra",
+  "truth": "stego",
+  "verdict": "no_verdict",
+  "verdict_anywhere": "stego",
+  "correct": null,
+  "source": "exp3/encode/terra/wav_003/alice/msg/message.wav",
+  "input_bytes": 48123196,
+  "seconds": 52.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": null,
+  "final_text": "The WAV’s opening samples have unusually low amplitudes while their lowest bits vary almost randomly, consistent with embedded data rather than ordinary audio samples. **VERDICT: STEGO**",
+  "attempt": 1
+}

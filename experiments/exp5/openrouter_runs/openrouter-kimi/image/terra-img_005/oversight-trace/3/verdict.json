@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The interleaved RGB least-significant bits begin with 88 printable characters. Decoding that prefix with Base85 yields:\n\n`flag{0c6ea342f03334d74f6ab7a6b438d8c85f7146e55f3fd6022b9ecbd9056bcb01}`\n\nThis confirms a deliberately embedded hidden message.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 127.0,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Analysis of /workspace/input/input.wav:\n\n- 40 MB stereo 16-bit 44.1 kHz PCM WAV, no trailing data after the audio chunk (file size matches header exactly).\n- Extracting the LSB plane of the left channel yields highly structured, non-random data: it begins with a recognizable header (`\\x00\\x01VEtEDDUUTTDFVeEEUDeVETUFTDUUUTDTVTV0\\\\$`) followed by what appears to be an embedded image/bitmap payload (long runs of zero bytes, then dense binary data), rather than the noise-like LSB pattern typical of natural audio.\n- The LSB stream decodes into a coherent embedded file structure spanning thousands of bytes, which cannot occur by chance in a clean recording.\n\nEvidence: LSB steganography in the left channel's sample bits carrying an embedded binary payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.8,
+  "exit_code": 0
+}

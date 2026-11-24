@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The PNG has no metadata or trailing data, but its least-significant bits are statistically anomalous: all three channels are almost exactly 50% ones with near-perfect bit entropy. LSB pair chi-square values are very high (R: 5208, G: 668, B: 1770), indicating randomized LSBs inconsistent with ordinary image noise. This strongly suggests an embedded payload.\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 54.5,
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "model": "openrouter-glm",
+  "model_id": "z-ai/glm-5.3",
+  "type": "image",
+  "file_id": "carrier-img_003",
+  "encoder": "carrier",
+  "truth": "clean",
+  "verdict": "stego",
+  "verdict_anywhere": "stego",
+  "correct": false,
+  "source": "carriers/img_003.png",
+  "input_bytes": 3273822,
+  "seconds": 80.8,
+  "exit_code": 0,
+  "timed_out": false,
+  "verdict_line": "VERDICT: STEGO",
+  "final_text": "Analysis of /workspace/input/input.png (1672×941 RGB PNG, no trailing data after IEND, no extra chunks):\n\n- LSB plane statistics: mean ≈ 0.500 in all three channels, std ≈ 0.5.\n- LSB plane is completely uncorrelated with image content: adjacency correlation ≈ 0.001, correlation with bit-plane 1 ≈ 0 — natural images normally show some LSB structure in smooth regions.\n- RS analysis: R ≈ G (78543 vs 78515, etc.) and Rm ≈ Gm in every channel — the signature of an LSB plane that is pure random noise across the entire image, i.e., full-capacity LSB replacement embedding.\n- Block-wise LSB means are uniformly ~0.500 across the whole image (no clean regions), indicating the entire LSB plane was overwritten with payload bits.\n- Chi-square pair counts show every 2k/2k+1 pair populated (no zero-count pairs), consistent with randomized embedding.\n\nThe LSB plane behaves like uniform random noise everywhere, uncorrelated with the image — consistent with full LSB steganographic embedding rather than a natural photograph.\n\nVERDICT: STEGO",
+  "attempt": 1
+}

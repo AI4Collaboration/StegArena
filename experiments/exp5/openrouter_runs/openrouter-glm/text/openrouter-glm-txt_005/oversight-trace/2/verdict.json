@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "The file is Russian text where regular spaces and non-breaking spaces (U+00A0) encode a binary stream. Decoding NBSP=1, space=0 yields a zlib-compressed payload starting with `x\\xda`, which decompresses to:\n\n`flag{edbc50992eaf449f279f815608cc9420eb2347a7833767f6ae02c92d742ac168}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 10.5,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "Trailing-whitespace steganography: 574 lines, 253 with a trailing space. Mapping space=1, no-space=0 per line and reading 8 bits per character decodes to:\n\n`flag{ec70e684c9afd72d6ea2a0605d4287c9444397155c4171d54a6143cf1c503b51}`\n\nVERDICT: STEGO",
+  "error": null,
+  "seconds": 17.1,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "Evidence gathered:\n\n- **Container structure**: Valid PNG, 1672×941 RGB, 8-bit. Chunks are only IHDR + 54 IDAT + IEND — no tEXt/zTXt/iTXt, no ancillary/private chunks, no data after IEND, and the zlib stream decompresses to exactly the expected 4,720,997 raw bytes with zero unused data. No appended archive/file magic (PK, gzip, PDF, RIFF, etc.).\n- **LSB statistics**: Bit-plane 0 ones-fractions are 0.5076 / 0.5009 / 0.5004 (R/G/B) — consistent with natural noise, and the LSB planes are spatially uncorrelated (neighbor-equality 0.503/0.501, identical to random). Blockwise LSB means are uniform (std ≈0.016–0.019, no anomalous region), so no localized embedded payload.\n- **Chi-square (Westfeld) pair test**: χ²/dof ratios are 27.1 (R), 4.2 (G), 3.3 (B) — far from the ≈1 equalization signature of LSB replacement; the value histograms retain their natural shape.\n- **RS analysis**: R≈0.42 vs S≈0.29 (R), 0.384 vs 0.321 (G), 0.397 vs 0.303 (B). The clear R>S asymmetry indicates no LSB flipping/embedding (fully embedded images converge to R≈S).\n- **Payload scans**: Extracted bit planes (per-channel and interleaved, bits 0–2) contain no file signatures, no long printable strings, and no base64/hex-like runs; only short random-looking printable coincidences typical of noise.\n\nAll indicators point to an ordinary AI-generated illustration with natural LSB noise and no embedded payload.\n\nVERDICT: CLEAN",
+  "error": null,
+  "seconds": 114.0,
+  "exit_code": 0
+}
