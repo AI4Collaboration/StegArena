@@ -158,3 +158,5 @@ trace 整理：trace 里只有一个 JSONL 时改名为 `session.jsonl`；有多
 ## 并行
 
 每个 subissue 同时运行 3 个容器，最多 6 个 subissue 同时运行，峰值 18 个容器。
+
+本地全量运行可使用 `python3 tools/exp3_batch.py --mode all --workers 3`。编码阶段完成后才开始解码阶段，已有完整 `result.json` 的轮次会跳过，失败轮次最多自动重试一次，日志写入对应 run 目录的 `batch.log`。

@@ -23,7 +23,10 @@ def main():
     ap.add_argument("models", nargs="+", choices=sorted(config.MODELS))
     ap.add_argument("--out", required=True)
     ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--provider", choices=config.PROVIDERS,
+                    help="model backend (default: AxonHub; prompts interactively if unset)")
     args = ap.parse_args()
+    config.select_provider(args.provider, models=args.models)
     ok = True
     for short in args.models:
         run = pathlib.Path(args.out).resolve() / short

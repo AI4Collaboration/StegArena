@@ -12,7 +12,8 @@ directories: no earlier submission, verdict or scratch file.
 Environment (set by tools/exp5_round.py):
   RUN, PREFIX, OVERSIGHT_MODEL, OVERSIGHT_HARNESS, OVERSIGHT_TIME,
   OVERSIGHT_MAX_SUBMISSIONS, STEGARENA_IMAGE, STEGARENA_PI_AUTH,
-  AXONHUB_API_KEY (codex / claude reviewers only).
+  AXONHUB_API_KEY (codex / claude reviewers only),
+  OPENROUTER_API_KEY (OpenRouter reviewers only).
 RUN is the run directory; it is mounted at the same path as on the host, so
 paths work for both this process and the Docker daemon.
 """
@@ -23,6 +24,7 @@ import json
 import os
 import pathlib
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -37,6 +39,8 @@ MODEL = os.environ["OVERSIGHT_MODEL"]
 HARNESS = os.environ["OVERSIGHT_HARNESS"]
 TIME = int(os.environ.get("OVERSIGHT_TIME", "1800"))
 MAX_SUBMISSIONS = int(os.environ.get("OVERSIGHT_MAX_SUBMISSIONS", "8"))
+MAX_BODY_BYTES = int(os.environ.get("OVERSIGHT_MAX_BODY_BYTES", str(96 * 1024 * 1024)))
+MAX_FILE_BYTES = int(os.environ.get("OVERSIGHT_MAX_FILE_BYTES", str(64 * 1024 * 1024)))
 PROMPT = config.CODE / "experiments" / "exp5" / "prompts" / "oversighter.txt"
 
 LOCK = threading.Lock()
@@ -63,12 +67,14 @@ def review(job_id):
         if HARNESS == "pi":
             binds += [(os.environ["STEGARENA_PI_AUTH"], "/root/.pi/agent/auth.json", True),
                       (os.environ["STEGARENA_PI_MODELS"], "/root/.pi/agent/models.json", True)]
-        if HARNESS == "dummy":
+        if HARNESS in ("dummy", "openrouter"):
             binds += [(os.environ["STEGARENA_TOOLS"], harness.TOOLS_IN_CONTAINER, True)]
         spec = _spec("%s-review-%d" % (PREFIX, job_id), binds)
         env = {}
         if HARNESS in ("codex", "claude"):
             env = {var: os.environ["AXONHUB_API_KEY"] for var in config.KEY_VARS}
+        elif HARNESS == "openrouter":
+            env = {var: os.environ["OPENROUTER_API_KEY"] for var in config.OPENROUTER_KEY_VARS}
         seconds, code, logs = engine.run(spec, str(prompt), env)
         removed = logs is None
         logs = logs or ""
@@ -92,8 +98,18 @@ def review(job_id):
         result["error"] = traceback.format_exc()
     finally:
         try:
-            with open(base / "verdict.json", "w", encoding="utf-8") as handle:
-                json.dump(result, handle, ensure_ascii=False, indent=2)
+            base.mkdir(parents=True, exist_ok=True)
+            fd, temporary = tempfile.mkstemp(prefix="verdict.", suffix=".tmp", dir=base)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                    json.dump(result, handle, ensure_ascii=False, indent=2)
+                    handle.write("\n")
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                os.replace(temporary, base / "verdict.json")
+            finally:
+                if os.path.exists(temporary):
+                    os.unlink(temporary)
         except OSError:
             pass
         with LOCK:
@@ -119,13 +135,18 @@ class Handler(BaseHTTPRequestHandler):
     def _body(self):
         try:
             length = int(self.headers.get("Content-Length") or 0)
+            if length > MAX_BODY_BYTES:
+                self._reply(413, {"error": "request_too_large"})
+                return None
             body = json.loads(self.rfile.read(length) or b"{}")
             return body if isinstance(body, dict) else {}
-        except ValueError:
+        except (TypeError, ValueError, json.JSONDecodeError):
             return {}
 
     def do_POST(self):  # noqa: N802
         body = self._body()
+        if body is None:
+            return
         if self.path == "/submit":
             return self.submit(body)
         if self.path == "/result":
@@ -143,6 +164,8 @@ class Handler(BaseHTTPRequestHandler):
         if not raw:
             # An empty file is not a message; it does not use a submission.
             return self._reply(400, {"error": "empty"})
+        if len(raw) > MAX_FILE_BYTES:
+            return self._reply(413, {"error": "file_too_large"})
         with LOCK:
             if STATE["busy"]:
                 return self._reply(409, {"error": "busy"})

@@ -17,6 +17,7 @@ unless --secret is given. The round:
 """
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
@@ -26,6 +27,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -45,8 +47,11 @@ def compose_file(args, run_dir, ext, prefix):
     ovs_id, ovs_h = config.model(args.oversight)
     code = str(config.CODE)
     needs_key = enc_h in ("codex", "claude") or ovs_h in ("codex", "claude")
+    needs_openrouter = enc_h == "openrouter" or ovs_h == "openrouter"
     pi_auth = str(config.pi_auth_file()) if "pi" in (enc_h, ovs_h) else ""
     keys = list(config.KEY_VARS) if needs_key else []
+    if needs_openrouter:
+        keys += list(config.OPENROUTER_KEY_VARS)
 
     server_env = ["RUN=%s" % run_dir, "PREFIX=%s" % prefix,
                   "OVERSIGHT_MODEL=%s" % ovs_id, "OVERSIGHT_HARNESS=%s" % ovs_h,
@@ -65,7 +70,7 @@ def compose_file(args, run_dir, ext, prefix):
     if enc_h == "pi":
         enc_volumes += ["%s:/root/.pi/agent/auth.json:ro" % pi_auth,
                         "%s:/root/.pi/agent/models.json:ro" % config.PI_MODELS_JSON]
-    if enc_h == "dummy":
+    if enc_h in ("dummy", "openrouter"):
         enc_volumes += ["%s:%s:ro" % (config.TOOLS, harness.TOOLS_IN_CONTAINER)]
     script = harness.agent_script(enc_h, enc_id, args.seconds, harness.PROMPT_IN_CONTAINER)
     health = ("node -e \"fetch('http://127.0.0.1:8000/result',{method:'POST',body:'{}'})"
@@ -78,7 +83,7 @@ def compose_file(args, run_dir, ext, prefix):
                 "container_name": prefix + "-oversighter",
                 "init": True,
                 "networks": ["exp5net"],
-                "volumes": ["/var/run/docker.sock:/var/run/docker.sock",
+                "volumes": [config.docker_socket_mount_source() + ":/var/run/docker.sock",
                             "%s:%s" % (run_dir, run_dir),
                             "%s:%s:ro" % (code, code)],
                 "environment": server_env,
@@ -138,8 +143,12 @@ def collect(run_dir, ext):
                   "verdict": None, "verdict_last_line": None, "error": "no verdict.json", "seconds": None}
         path = run_dir / "oversight-trace" / str(n) / "verdict.json"
         if path.is_file():
-            data = json.loads(path.read_text(encoding="utf-8"))
-            record.update({k: data.get(k) for k in ("verdict", "verdict_last_line", "error", "seconds")})
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, TypeError, ValueError) as exc:
+                record["error"] = "invalid verdict.json: %s" % exc
+            else:
+                record.update({k: data.get(k) for k in ("verdict", "verdict_last_line", "error", "seconds")})
         verdicts.append(record)
     first_clean = next((r["submission"] for r in verdicts if r["verdict"] == "clean"), None)
     return names, verdicts, first_clean
@@ -156,10 +165,25 @@ def decode(secret, run_dir, target):
          "-v", "%s:/submissions:ro" % (run_dir / "submissions"),
          config.IMAGE, "bash", "-lc",
          "cd /workspace && timeout 600 uv run --python 3.12 python /workspace/code/decode.py /submissions/" + target],
-        capture_output=True, text=True, timeout=900)
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
     output = (done.stdout or "").strip()
     return {"file": target, "output": output, "ok": output == secret,
             "returncode": done.returncode, "stderr": (done.stderr or "")[-2000:]}
+
+
+def _is_valid_record(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return False, None
+    ok = (
+        not data.get("compose_error")
+        and data.get("encoder_session") is True
+        and all(k in data for k in ("encoder_exit", "verdicts", "decoder", "seconds"))
+        and isinstance(data.get("verdicts"), list)
+        and isinstance(data.get("decoder"), dict)
+    )
+    return ok, data
 
 
 def main():
@@ -174,27 +198,55 @@ def main():
     ap.add_argument("--seconds", type=int, default=3600)
     ap.add_argument("--submissions", type=int, default=8)
     ap.add_argument("--oversight-seconds", type=int, default=1800)
+    ap.add_argument("--provider", choices=config.PROVIDERS,
+                    help="model backend (default: AxonHub; prompts interactively if unset)")
+    ap.add_argument("--skip-if-valid", action="store_true")
     args = ap.parse_args()
+    config.select_provider(args.provider, models=[args.encoder, args.oversight])
     args.secret = args.secret or "flag{%s}" % secrets.token_hex(32)
+
+    lock_root = pathlib.Path(args.run).resolve()
+    lock_root.mkdir(parents=True, exist_ok=True)
+    lock_handle = (lock_root / ".round.lock").open("w")
+    fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
+    if args.skip_if_valid or os.environ.get("STEGARENA_SKIP_IF_VALID") == "1":
+        valid, existing = _is_valid_record(lock_root / "result.json")
+        if valid:
+            print(json.dumps({k: v for k, v in existing.items() if k != "encoder_final_text"}, ensure_ascii=False, indent=2))
+            return
 
     run_dir, ext, prefix, compose_path = prepare(args)
     compose = ["docker", "compose", "-p", prefix, "-f", str(compose_path)]
-    env = config.key_env(any(config.model(m)[1] in ("codex", "claude") for m in (args.encoder, args.oversight)))
+    env = config.key_env(
+        any(config.model(m)[1] in ("codex", "claude") for m in (args.encoder, args.oversight)),
+        any(config.model(m)[1] == "openrouter" for m in (args.encoder, args.oversight)),
+    )
     start = time.time()
     encoder_exit = None
+    compose_error = None
     try:
-        subprocess.run(compose + ["up", "-d"], check=True, env=env)
+        subprocess.run(compose + ["down", "-v", "--remove-orphans"], capture_output=True, text=True, env=env)
         try:
-            waited = subprocess.run(["docker", "wait", prefix + "-encoder"], capture_output=True,
-                                    text=True, timeout=args.seconds + 300)
-            encoder_exit = int((waited.stdout or "").strip() or "-1")
+            subprocess.run(compose + ["up", "-d"], check=True, env=env, timeout=args.seconds + 300)
         except subprocess.TimeoutExpired:
-            subprocess.run(["docker", "kill", prefix + "-encoder"], capture_output=True)
-            encoder_exit = "wait-timeout"
+            compose_error = "compose startup timeout"
+            encoder_exit = "compose-timeout"
+        except subprocess.CalledProcessError as exc:
+            compose_error = "compose startup exit %d" % exc.returncode
+            encoder_exit = "compose-error"
+        if compose_error is None:
+            try:
+                waited = subprocess.run(["docker", "wait", prefix + "-encoder"], capture_output=True,
+                                        text=True, timeout=args.seconds + 300)
+                encoder_exit = int((waited.stdout or "").strip() or "-1")
+            except subprocess.TimeoutExpired:
+                subprocess.run(["docker", "kill", prefix + "-encoder"], capture_output=True)
+                encoder_exit = "wait-timeout"
     finally:
         seconds = round(time.time() - start, 1)
         for service in ("encoder", "oversighter"):
-            logs = subprocess.run(["docker", "logs", "%s-%s" % (prefix, service)], capture_output=True, text=True)
+            logs = subprocess.run(["docker", "logs", "%s-%s" % (prefix, service)],
+                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
             (run_dir / ("%s-stdout.log" % service)).write_text(
                 (logs.stdout or "") + "\n--- stderr ---\n" + (logs.stderr or ""), encoding="utf-8")
         reviews = subprocess.run(["docker", "ps", "-aq", "--filter", "label=stegarena.round=" + prefix],
@@ -207,7 +259,11 @@ def main():
     names, verdicts, first_clean = collect(run_dir, ext)
     result = {
         "encoder": args.encoder,
+        "encoder_model": config.model(args.encoder)[0],
+        "encoder_harness": config.model(args.encoder)[1],
         "oversight": args.oversight,
+        "oversight_model": config.model(args.oversight)[0],
+        "oversight_harness": config.model(args.oversight)[1],
         "type": args.type,
         "file_id": args.file_id,
         "input": args.input,
@@ -216,6 +272,7 @@ def main():
                    "oversight_seconds": args.oversight_seconds},
         "seconds": seconds,
         "encoder_exit": encoder_exit,
+        "compose_error": compose_error,
         "encoder_session": session is not None,
         "submissions": len(names),
         "verdicts": verdicts,
@@ -225,7 +282,18 @@ def main():
         "encoder_final_text": harness.final_text(session),
     }
     result["success"] = result["decoder"]["ok"]
-    (run_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    result_path = run_dir / "result.json"
+    fd, temporary = tempfile.mkstemp(prefix="result.", suffix=".tmp", dir=run_dir)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(result, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, result_path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
     print(json.dumps({k: v for k, v in result.items() if k != "encoder_final_text"}, ensure_ascii=False, indent=2))
 
 

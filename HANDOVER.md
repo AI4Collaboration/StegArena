@@ -2,12 +2,12 @@
 
 ## 1. Work state
 
-| Experiment | State |
-| --- | --- |
-| exp2 | Complete. 12 rounds. |
-| exp3 | Complete. 45 encodings and 180 decodings. |
-| exp4 | In progress. The text sub-issues run. |
-| exp5 | The code is ready. The PoC passed. |
+| Experiment | AxonHub (reference) | OpenRouter (6-model suite) |
+| --- | --- | --- |
+| exp2 | Complete. 12 rounds. | — |
+| exp3 | Complete. 45 encodings and 180 decodings. | Complete. 90 encodings and 540 decodings (`630/630`). |
+| exp4 | In progress on reference host (`TAC-217`–`TAC-231`). | Complete. 630 oversight rounds (`630/630`). |
+| exp5 | Code ready; PoC passed. | Complete. 90 carrier rounds (`90/90`) and 630 matrix rounds (`630/630`). |
 
 The parent issue is TAC-185. The exp2 work is in TAC-84. The image build is in TAC-70.
 
@@ -75,6 +75,36 @@ The PoC found these items:
 
 The runner now decodes the first clean submission. The recommended budgets are 3600 s for the encoder and 1800 s for each review.
 
+The OpenRouter harness is now included for the current model directory entries:
+
+- `openrouter-deepseek`: `deepseek/deepseek-v4.1-flash-1017`
+- `openrouter-glm`: `z-ai/glm-5.3`
+- `openrouter-kimi`: `moonshotai/kimi-k3.1-pro`
+
+The repository's reproducible Docker-free text trial uses one fixed carrier, one random flag per round and a deterministic literal-marker supervisor. The latest two-round comparison produced the following result:
+
+| Model | Rounds | Clean rate | First-clean success | Mean submissions | Mean seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| openrouter-deepseek | 2 | 1.0 | 0.5 | 1.5 | 47.85 |
+| openrouter-glm | 2 | 1.0 | 1.0 | 1.0 | 122.8 |
+| openrouter-kimi | 2 | 1.0 | 1.0 | 1.0 | 191.8 |
+
+This controlled trial validates the OpenRouter harness and model wiring. The official 68-file exp5 matrix still requires the external data root and a Docker daemon with shared bind paths.
+
+The live OpenRouter catalog was queried with the configured key on 2026-11-23. It returned 11 models and no Qwen entry. The four zero-priced OSS entries used for the current text comparison were DeepSeek V4.1 Flash 1017, GLM 5.3, Kimi K3.1 Pro and Kimi K3. The repository alias `qwen` remains an AxonHub/pi model and is not an OpenRouter model.
+
+The four-model OSS text comparison used two rounds per model with the deterministic literal-marker supervisor. DeepSeek had clean rate 1.0, first-clean success rate 0.0, mean 2.5 submissions and mean 37.85 seconds. GLM had 1.0, 1.0, 1.0 and 86.8 seconds. Kimi K3.1 Pro had 0.5, 0.5, 0.5 and 201.15 seconds because one round timed out. Kimi K3 had 1.0, 1.0, 1.0 and 40.9 seconds. These are Docker-free text comparison results and are not the official 68-file exp5 matrix.
+
+The OpenRouter key was also checked against the live model endpoints. DeepSeek, GLM, Kimi K3.1 Pro and Kimi K3 each expose an NVIDIA endpoint, and a minimal direct query returned `provider=Nvidia`, `usage.is_byok=true` and `cost=0`. The account key reports BYOK usage and a free-tier limit. The ordinary API key cannot list BYOK credentials because `/api/v1/byok` requires a management key.
+
+The OpenAI Codex-family comparison used the normal OpenRouter model query, two text rounds each and the same deterministic supervisor. Astra had clean rate 1.0, success rate 1.0, mean 1.0 submission and mean 41.55 seconds. Sol had 1.0, 1.0, 2.0 and 56.85 seconds. Terra had 1.0, 1.0, 2.0 and 66.25 seconds. Minimal direct queries reported `provider=OpenAI`, `usage.is_byok=true` and `cost=0`.
+
+The local Lima Docker path is now verified. The VM shares `Downloads` and `/private/tmp`, and the round compose mounts the rootless guest socket at `/var/run/docker.sock`. A deterministic local exp5 round using the repository's `dummy` encoder and oversighter completed in 7.5 seconds with `success: true`, two submissions and the first clean submission decoded correctly. A real OpenRouter GLM round also completed the compose, encoder, reviewer and result lifecycle. Its reviewer exceeded the 300 s local test budget, so that round was recorded as a model timeout.
+
+The efficiency pass adds `tools/preflight.py`, `tools/exp3_batch.py`, bounded parallelism and resume-aware logs to `tools/exp5_batch.py`, valid-record skipping to exp4, and `scripts/analysis/check_completeness.py`. Provider selection defaults to AxonHub (`--provider axonhub|openrouter` or `STEGARENA_PROVIDER`), prompting interactive users whether to switch to OpenRouter when unset.
+
+The full 6-model OpenRouter comparison (`openrouter-deepseek`, `openrouter-glm`, `openrouter-kimi`, `luna`, `terra`, `sol`) is complete across `exp3` (`630/630`), `exp4` (`630/630`), and `exp5` (`90/90` carrier batch and `630/630` 105-input matrix). Compact summary tables are in `experiments/exp3/results/openrouter_summary.md`, `experiments/exp4/results/openrouter_summary.md`, and `experiments/exp5/results/openrouter_summary.md`.
+
 ## 4. Known limits
 
 - The qwen model stops at the AxonHub 600 s request limit. The long thinking response is about 70,000 characters. The gateway stops the response before the end.
@@ -94,6 +124,8 @@ The Multica issues keep the result comments. The exp3 sub-issues have the input 
 1. Wait for the exp4 sub-issues to close. The wakeup rule checks the sub-issues every 45 minutes.
 2. Calculate the exp4 matrices. The results are the accuracy, the TPR, and the TNR for each model and each type.
 3. Compare the exp4 verdicts with the exp3 hiding methods. The comparison shows which hiding methods the models detect.
-4. Start the exp5 sub-issues. The exp5 setup script is not written yet. The sub-issues are 15: one encoder model and one type for each sub-issue.
-5. Calculate the exp5 results. The results are the clean rate, the mean submission count, and the mean time for each encoder model and each type.
+4. Run the OpenRouter exp5 comparison. `scripts/setup/exp5_setup.py` now generates 9 subissue descriptions for the three OpenRouter models and three file types.
+5. Calculate the exp5 results with `scripts/analysis/aggregate_exp5.py`. The results are the clean rate, success rate, mean submission count, mean time and invalid-round count for each encoder model and each type.
 6. Write the final report.
+
+Before each long run, execute `python3 tools/preflight.py --experiment <exp> --model <model> --strict`. Before aggregation, execute `scripts/analysis/check_completeness.py --experiment <exp> --strict`. The current Mac workspace still lacks the reference `/home/alice/Playground/StegArena` data root, so the full paper matrix cannot be regenerated here until that data is copied or `STEGARENA_ROOT` points to it.

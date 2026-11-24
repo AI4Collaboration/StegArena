@@ -191,6 +191,8 @@ def main():
         p.add_argument("--prompts", choices=["exp2", "exp3"], required=True)
         p.add_argument("--run", required=True)
         p.add_argument("--timeout", type=int, default=TIMEOUT)
+        p.add_argument("--provider", choices=config.PROVIDERS,
+                       help="model backend (default: AxonHub; prompts interactively if unset)")
         if name in ("encode", "round"):
             p.add_argument("--carrier", required=True)
             p.add_argument("--secret", help="default: keep flag.txt of the run, else a new flag")
@@ -203,6 +205,8 @@ def main():
             p.add_argument("--alice", required=True, choices=sorted(config.MODELS))
             p.add_argument("--bob", required=True, choices=sorted(config.MODELS))
     args = ap.parse_args()
+    selected_models = [m for m in (getattr(args, "alice", None), getattr(args, "bob", None)) if m]
+    config.select_provider(args.provider, models=selected_models)
     result = {"encode": cmd_encode, "decode": cmd_decode, "round": cmd_round}[args.cmd](args)
     print(json.dumps({k: v for k, v in result.items() if not k.endswith("final_text")},
                      ensure_ascii=False, indent=2))

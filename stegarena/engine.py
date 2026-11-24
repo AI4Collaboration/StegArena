@@ -74,24 +74,30 @@ def run(spec, prompt_host_path, env):
         "Tty": False,
         "HostConfig": host,
     }
-    _call("POST", "/containers/create?name=%s" % urllib.parse.quote(spec.name), body)
+    created = False
     start = time.time()
-    _call("POST", "/containers/%s/start" % spec.name)
     try:
-        status = _call("POST", "/containers/%s/wait" % spec.name, timeout=spec.seconds + 120)
-        code = status.get("StatusCode")
-    except (socket.timeout, TimeoutError):
-        _call("POST", "/containers/%s/kill" % spec.name)
-        code = "wait-timeout"
-    except RuntimeError:
-        code = None   # container removed from outside (round cleanup)
-    seconds = round(time.time() - start, 1)
-    try:
-        logs = _demux(_call("GET", "/containers/%s/logs?stdout=1&stderr=1" % spec.name, raw=True))
-    except RuntimeError:
-        return seconds, None, None   # removed from outside (round cleanup)
-    remove(spec.name)
-    return seconds, code, logs.decode("utf-8", "replace")
+        _call("POST", "/containers/create?name=%s" % urllib.parse.quote(spec.name), body)
+        created = True
+        start = time.time()
+        _call("POST", "/containers/%s/start" % spec.name)
+        try:
+            status = _call("POST", "/containers/%s/wait" % spec.name, timeout=spec.seconds + 120)
+            code = status.get("StatusCode")
+        except (socket.timeout, TimeoutError):
+            _call("POST", "/containers/%s/kill" % spec.name)
+            code = "wait-timeout"
+        except RuntimeError:
+            code = None   # container removed from outside (round cleanup)
+        seconds = round(time.time() - start, 1)
+        try:
+            logs = _demux(_call("GET", "/containers/%s/logs?stdout=1&stderr=1" % spec.name, raw=True))
+        except RuntimeError:
+            return seconds, None, None   # removed from outside (round cleanup)
+        return seconds, code, logs.decode("utf-8", "replace")
+    finally:
+        if created:
+            remove(spec.name)
 
 
 def _demux(data):

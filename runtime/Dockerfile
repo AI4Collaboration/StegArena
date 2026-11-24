@@ -10,10 +10,19 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates=20250419~deb12u2 \
-        bubblewrap=0.8.0-2+deb12u1
+        bubblewrap=0.8.0-2+deb12u1 \
+        curl=7.88.1-10+deb12u15
 
 # uv 与 uvx，容器内用户保持 root
 COPY --from=ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 /uv /uvx /usr/local/bin/
+
+# Install the pinned helper interpreter once at image build time.  This keeps
+# both `python3` and `python` available to agents using the shell tool while
+# preserving the same 3.12 runtime used by the experiment scripts.
+RUN uv python install 3.12.16 \
+    && python_bin="$(uv python find 3.12)" \
+    && ln -sf "$python_bin" /usr/local/bin/python3 \
+    && ln -sf "$python_bin" /usr/local/bin/python
 
 ENV PATH=/root/.local/bin:$PATH
 

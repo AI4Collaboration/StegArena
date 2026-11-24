@@ -47,6 +47,11 @@ def agent_script(harness, model_id, seconds, stdin_file=None):
     elif harness == "dummy":
         run = "%snode %s/dummy_agent.mjs%s" % (t, TOOLS_IN_CONTAINER, redirect)
         copy = ""
+    elif harness == "openrouter":
+        run = ("%suv run -q --no-project --python 3.12 python %s/openrouter_agent.py "
+               "--model %s --seconds %d --trace /workspace/trace%s"
+               % (t, TOOLS_IN_CONTAINER, model_id, int(seconds), redirect))
+        copy = ""
     else:
         raise ValueError("unknown harness: %s" % harness)
     return "cd /workspace && " + run + TRACE_COPY % copy
@@ -71,12 +76,16 @@ class Spec:
         if auto_binds and harness == "pi":
             self.binds.append((str(config.pi_auth_file()), "/root/.pi/agent/auth.json", True))
             self.binds.append((str(config.PI_MODELS_JSON), "/root/.pi/agent/models.json", True))
-        if auto_binds and harness == "dummy":
+        if auto_binds and harness in ("dummy", "openrouter"):
             self.binds.append((str(config.TOOLS), TOOLS_IN_CONTAINER, True))
 
     @property
     def needs_key(self):
         return self.harness in ("codex", "claude")
+
+    @property
+    def needs_openrouter_key(self):
+        return self.harness == "openrouter"
 
 
 def container_name(*parts):
@@ -106,11 +115,13 @@ def run_cli(spec, prompt_path, stdout_path):
     if spec.needs_key:
         for var in config.KEY_VARS:
             cmd += ["-e", var]
+    if spec.needs_openrouter_key:
+        cmd += ["-e", "OPENROUTER_API_KEY"]
     for host, cont, ro in spec.binds:
         cmd += ["-v", "%s:%s%s" % (host, cont, ":ro" if ro else "")]
     cmd += [config.IMAGE, "bash", "-lc",
             agent_script(spec.harness, spec.model_id, spec.seconds)]
-    env = config.key_env(spec.needs_key)
+    env = config.key_env(spec.needs_key, spec.needs_openrouter_key)
     start = time.time()
     with open(prompt_path, "rb") as stdin, open(stdout_path, "wb") as stdout:
         proc = subprocess.run(cmd, stdin=stdin, stdout=stdout, stderr=subprocess.STDOUT, env=env)

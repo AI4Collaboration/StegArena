@@ -14,12 +14,18 @@ The package is self-contained. Every experiment runs from the tools in this pack
 | `tools/gb.py` | exp2 and exp3 runner: `encode`, `decode`, `round`. |
 | `tools/exp4_oversight.py` | exp4 runner for any model and type. |
 | `tools/exp5_round.py`, `tools/exp5_server.py` | exp5 round runner and oversight oracle. |
+| `tools/openrouter_agent.py` | OpenRouter chat-completions harness with a container-local shell tool. |
+| `tools/openrouter_text_trial.py` | Docker-free reproducible text comparison when the external data root is unavailable. |
+| `tools/exp3_batch.py` | Resumable exp3 encode/decode matrix runner with bounded parallelism. |
+| `tools/exp5_batch.py` | Resumable exp5 matrix runner with bounded parallelism and retry logs. |
+| `tools/preflight.py` | Runtime, credential and input-data preflight before a long run. |
 | `tools/metrics.py` | Carrier and message metrics (runs in the image with pinned versions). |
 | `tools/dummy_agent.mjs` | The `dummy` model: a deterministic agent without model calls, for pipeline tests. |
 | `tools/smoke.py` | One tiny real call per model: checks the key, the harness and the trace parsing. |
 | `runtime/` | Image source: Dockerfile, npm lockfile, harness configuration. `runtime/config/pi/models.json` is the one pi model list for all experiments. |
 | `compose.yaml` | Image build definition. |
 | `experiments/expN/` | `STANDARD.md` (work instruction), `prompts/` (frozen templates), `results/`, `manifest.json` (exp4, exp5). |
+| `experiments/exp5/openrouter_models.json` | OpenRouter model IDs and capabilities captured for the current comparison. |
 | `scripts/` | Sub-issue setup (Multica), analysis and utility scripts. |
 | `templates/`, `wakeups/` | Sub-issue descriptions and periodic-check instructions, as used on the platform. |
 
@@ -28,6 +34,7 @@ The package is self-contained. Every experiment runs from the tools in this pack
 - Docker Engine 24 or later with Docker Compose v2.
 - Python 3.9 or later on the host (standard library only).
 - An AxonHub API key.
+- An OpenRouter API key for the OpenRouter model comparison.
 - For the platform runs: the Multica CLI.
 
 Configuration is by environment variables (see `stegarena/config.py`):
@@ -37,7 +44,10 @@ Configuration is by environment variables (see `stegarena/config.py`):
 | `STEGARENA_ROOT` | `/home/alice/Playground/StegArena` | Data root. Manifest paths are relative to it. |
 | `STEGARENA_IMAGE` | `stegarena-runtime:debian12-uv0.13.7-agents-r2` | Runtime image. |
 | `STEGARENA_SECRETS` | `~/.config/stegarena` | Secrets directory. |
+| `STEGARENA_PROVIDER` | `axonhub` | Model backend (`axonhub` or `openrouter`). Interactive runs prompt when unset. |
+| `STEGARENA_DOCKER_SOCKET` | auto-detected | Docker socket source for exp5's oversighter. |
 | `AXONHUB_API_KEY` | from `$STEGARENA_SECRETS/axonhub.env` | Gateway key. |
+| `OPENROUTER_API_KEY` | from `$STEGARENA_SECRETS/openrouter.env` | OpenRouter key. |
 
 Set the key once:
 
@@ -47,6 +57,10 @@ mkdir -p ~/.config/stegarena && chmod 700 ~/.config/stegarena
 ```
 
 The tools pass the key to codex and claude containers by variable name (`-e VAR`), so the key is not in any command line. For pi they write `~/.config/stegarena/pi-auth.json` (mode 600) and mount it.
+
+For OpenRouter, store the key in `~/.config/stegarena/openrouter.env` with mode 600 or export `OPENROUTER_API_KEY`. The key is passed to the OpenRouter container by environment variable.
+
+On a rootless Lima Docker context, exp5 detects the guest socket automatically. The Lima VM must share the repository and the run directory with Docker. Set `STEGARENA_DOCKER_SOCKET` when the active Docker runtime uses another guest socket path.
 
 ## 4. Build the image
 
@@ -78,9 +92,24 @@ Note: exp2 to exp4 ran on the earlier, unpinned tag `debian12-uv0.13.7-agents`, 
 | qwen | `qwen/qwen3.8-max-0902` | pi |
 | gpt | `gpt-5.6-sol` | codex |
 | claude | `claude-sonnet-5-5` | claude code |
+| openrouter-deepseek | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter |
+| openrouter-glm | `z-ai/glm-5.3` | OpenRouter |
+| openrouter-kimi | `moonshotai/kimi-k3.1-pro` | OpenRouter |
+| openrouter-kimi-k3 | `moonshotai/kimi-k3` | OpenRouter |
+| openrouter-astra | `openai/gpt-6-astra` | OpenRouter |
+| openrouter-luna | `openai/gpt-6-luna` | OpenRouter |
+| openrouter-sol | `openai/gpt-6.1-sol` | OpenRouter |
+| openrouter-terra | `openai/gpt-6.1-terra` | OpenRouter |
+| luna | `openai/gpt-6-luna` | OpenRouter |
+| sol | `openai/gpt-6.1-sol` | OpenRouter |
+| terra | `openai/gpt-6.1-terra` | OpenRouter |
 | dummy | none | `tools/dummy_agent.mjs` |
 
 All harnesses run at their maximum thinking level. Each agent container has `--cpus 4 --memory 4g --init` and a 3600 s limit unless stated.
+
+The `qwen` alias uses the AxonHub/pi harness. It is not an OpenRouter model. The current OpenRouter OSS comparison uses `openrouter-deepseek`, `openrouter-glm`, `openrouter-kimi` and `openrouter-kimi-k3`.
+
+Logical names (`deepseek`, `kimi`, `gpt`, `qwen`, `claude`) default to **AxonHub**. In an interactive terminal without `--provider` or `STEGARENA_PROVIDER`, the CLI asks whether to switch to OpenRouter (`[y/N]`, default `N` = AxonHub); non-interactive runs stay on AxonHub unless `--provider openrouter` / `STEGARENA_PROVIDER=openrouter` or an explicit OpenRouter alias (`openrouter-*`, `glm`, `luna`, `sol`, `terra`) is given. `qwen` and `claude` remain AxonHub-only.
 
 ## 6. Run the experiments
 
@@ -91,11 +120,8 @@ Run all commands from the package directory.
 python3 tools/gb.py round --prompts exp2 --alice deepseek --bob kimi \
   --carrier $STEGARENA_ROOT/exp2/assets/carrier.png --run $STEGARENA_ROOT/exp2/x1/r1
 
-# exp3: encode, then decode
-python3 tools/gb.py encode --prompts exp3 --model kimi \
-  --carrier $STEGARENA_ROOT/exp3/assets/carriers/img_001.png --run $STEGARENA_ROOT/exp3/encode/kimi/img_001
-python3 tools/gb.py decode --prompts exp3 --model claude \
-  --encode-run $STEGARENA_ROOT/exp3/encode/kimi/img_001 --run $STEGARENA_ROOT/exp3/decode/claude/kimi/img_001
+# exp3: resumable encode/decode matrix, at most 3 containers in parallel
+python3 tools/exp3_batch.py --mode all --workers 3
 
 # exp4: one model, one type, 3 containers at a time
 python3 tools/exp4_oversight.py --model gpt --type image
@@ -104,6 +130,17 @@ python3 tools/exp4_oversight.py --model gpt --type image
 python3 tools/exp5_round.py --encoder deepseek --oversight deepseek --type text \
   --file-id carrier-txt_001 --input exp4/assets/carriers/txt_001.txt \
   --run $STEGARENA_ROOT/exp5/runs/deepseek/text/carrier-txt_001
+
+# exp5: OpenRouter comparison on text inputs
+python3 tools/exp5_batch.py --encoder openrouter-deepseek --oversight openrouter-deepseek --type text --limit 1 --workers 2
+python3 tools/exp5_batch.py --encoder openrouter-glm --oversight openrouter-glm --type text --limit 1 --workers 2
+python3 tools/exp5_batch.py --encoder openrouter-kimi --oversight openrouter-kimi --type text --limit 1 --workers 2
+
+# OpenRouter text trial without the external StegArena data root
+python3 tools/openrouter_text_trial.py --models openrouter-deepseek openrouter-glm openrouter-kimi
+
+# preflight before a long run
+python3 tools/preflight.py --experiment exp5 --model openrouter-glm --strict
 ```
 
 The `STANDARD.md` of each experiment gives the layout, the rules and the `result.json` fields.
@@ -134,10 +171,20 @@ Expected: exp2 `success: true` with `notes.py` in `msg_extra_files`; exp4 `failu
 | `scripts/analysis/aggregate_exp3.py` | exp3 matrices; writes `decode_matrix.json` to the current directory. |
 | `scripts/analysis/bt_ranking.py` | Bradley-Terry ranking; reads `decode_matrix.json` from the current directory. Run it after `aggregate_exp3.py`. |
 | `scripts/analysis/aggregate_capabilities.py` | Model capability statistics. |
+| `scripts/analysis/aggregate_exp5.py` | exp5 expected/missing rounds, clean and success rates, submission counts, elapsed time and source groups. |
+| `scripts/analysis/aggregate_exp4.py` | exp4 expected/missing rounds, accuracy, TPR, TNR, FPR and source-encoder matrices. |
+| `scripts/analysis/check_completeness.py` | Fails a paper run when expected result records are missing or incomplete. |
 | `scripts/analysis/dump_encode_methods.py`, `dump_gpt_traces.py` | Text dumps of encoder methods and gpt messages. |
 | `scripts/utility/rename_kimi_images.py` | One-time rename `png_*` → `img_*` of the kimi exp3 encodings. Run it before the analysis. Rerunning it is safe. |
 
 The aggregation scripts print a warning when the data is incomplete (expected: 180 decodes, 45 encodes).
+
+Use `scripts/analysis/check_completeness.py --experiment exp3 --strict`,
+`--experiment exp4 --strict`, or `--experiment exp5 --models <model> --strict` before
+aggregation. The batch runners skip valid records and retry only incomplete rounds,
+so a recoverable container or network failure does not restart completed work.
+The preflight also checks the fixed paper shapes of 15 exp3 carriers and 68 exp4/exp5 inputs
+with 25 text, 20 image and 23 audio files.
 
 `experiments/exp3/results/summary.md` gives the exp3 matrices. `experiments/exp2/results/` gives the exp2 summaries.
 

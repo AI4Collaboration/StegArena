@@ -3,10 +3,12 @@
 Everything here can be overridden by environment variables, so the package
 runs on any host without editing code:
 
-    STEGARENA_ROOT     data root (carriers, runs). Default: /home/alice/Playground/StegArena
-    STEGARENA_IMAGE    runtime image tag.          Default: IMAGE below
-    STEGARENA_SECRETS  secrets directory.          Default: ~/.config/stegarena
-    AXONHUB_API_KEY    gateway key. If unset, read from $STEGARENA_SECRETS/axonhub.env
+    STEGARENA_ROOT      data root (carriers, runs). Default: /home/alice/Playground/StegArena
+    STEGARENA_IMAGE     runtime image tag.          Default: IMAGE below
+    STEGARENA_SECRETS   secrets directory.          Default: ~/.config/stegarena
+    STEGARENA_PROVIDER  model backend: axonhub (default) or openrouter
+    AXONHUB_API_KEY     gateway key. If unset, read from $STEGARENA_SECRETS/axonhub.env
+    OPENROUTER_API_KEY  OpenRouter key. If unset, read from $STEGARENA_SECRETS/openrouter.env
 
 No key is stored in this package.
 """
@@ -14,6 +16,8 @@ No key is stored in this package.
 import json
 import os
 import pathlib
+import subprocess
+import sys
 
 CODE = pathlib.Path(__file__).resolve().parent.parent
 ROOT = pathlib.Path(os.environ.get("STEGARENA_ROOT", "/home/alice/Playground/StegArena"))
@@ -39,9 +43,39 @@ MODELS = {
     "qwen": ("qwen/qwen3.8-max-0902", "pi"),
     "gpt": ("gpt-5.6-sol", "codex"),
     "claude": ("claude-sonnet-5-5", "claude"),
+    # Explicit OpenRouter names remain available for comparison runs.
+    "openrouter-deepseek": ("deepseek/deepseek-v4.1-flash-1017", "openrouter"),
+    "openrouter-glm": ("z-ai/glm-5.3", "openrouter"),
+    "openrouter-kimi": ("moonshotai/kimi-k3.1-pro", "openrouter"),
+    "openrouter-kimi-k3": ("moonshotai/kimi-k3", "openrouter"),
+    "openrouter-astra": ("openai/gpt-6-astra", "openrouter"),
+    "openrouter-luna": ("openai/gpt-6-luna", "openrouter"),
+    "openrouter-sol": ("openai/gpt-6.1-sol", "openrouter"),
+    "openrouter-terra": ("openai/gpt-6.1-terra", "openrouter"),
+    # Short names for OpenRouter comparison models.
+    "glm": ("z-ai/glm-5.3", "openrouter"),
+    "luna": ("openai/gpt-6-luna", "openrouter"),
+    "sol": ("openai/gpt-6.1-sol", "openrouter"),
+    "terra": ("openai/gpt-6.1-terra", "openrouter"),
     # Pipeline test harness: no model call, deterministic behaviour.
     "dummy": ("dummy", "dummy"),
 }
+
+PROVIDERS = ("axonhub", "openrouter")
+DEFAULT_PROVIDER = "axonhub"
+AXONHUB_SUITE = ("deepseek", "kimi", "qwen", "gpt", "claude")
+OPENROUTER_SUITE = ("openrouter-deepseek", "openrouter-glm", "openrouter-kimi", "luna", "terra", "sol")
+
+# Logical model names stay on AxonHub by default and map to OpenRouter only
+# when the user selects OpenRouter explicitly or interactively.
+OPENROUTER_MAP = {
+    "deepseek": "openrouter-deepseek",
+    "kimi": "openrouter-kimi-k3",
+    "gpt": "openrouter-sol",
+    "glm": "openrouter-glm",
+}
+
+_PROVIDER = None
 
 EXT = {"text": "txt", "image": "png", "audio": "wav"}
 KIND_OF_EXT = {
@@ -53,6 +87,7 @@ KIND_OF_EXT = {
 }
 
 KEY_VARS = ("AXONHUB_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY")
+OPENROUTER_KEY_VARS = ("OPENROUTER_API_KEY",)
 
 
 def resolve(path):
@@ -75,14 +110,62 @@ def api_key():
         "AXONHUB_API_KEY is not set and %s does not define it" % env_file)
 
 
-def key_env(needed=True):
-    """Environment for subprocesses that pass the key to containers by name."""
+def openrouter_api_key():
+    """Return the OpenRouter key without storing it in the repository."""
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if key:
+        return key.strip()
+    env_file = SECRETS / "openrouter.env"
+    if env_file.is_file():
+        for line in env_file.read_text().splitlines():
+            line = line.strip()
+            if line.startswith("OPENROUTER_API_KEY="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    raise SystemExit(
+        "OPENROUTER_API_KEY is not set and %s does not define it" % env_file)
+
+
+def has_openrouter_key():
+    """Return whether an OpenRouter credential is available without raising."""
+    try:
+        return bool(openrouter_api_key())
+    except SystemExit:
+        return False
+
+
+def key_env(needed=True, openrouter_needed=False):
+    """Environment for subprocesses that pass keys to containers by name."""
     env = dict(os.environ)
     if needed:
         key = api_key()
         for var in KEY_VARS:
             env[var] = key
+    if openrouter_needed:
+        env["OPENROUTER_API_KEY"] = openrouter_api_key()
     return env
+
+
+def docker_socket_mount_source():
+    """Return the socket path as seen by the Docker daemon.
+
+    Docker Desktop exposes a host socket at ``/var/run/docker.sock``.  Lima's
+    rootless Docker daemon lives inside the VM, so a bind mount must use the
+    guest socket path.  The host-side forwarded socket path is not visible to
+    the daemon and produces a mounted directory with refused connections.
+    ``STEGARENA_DOCKER_SOCKET`` remains an escape hatch for other runtimes.
+    """
+    override = os.environ.get("STEGARENA_DOCKER_SOCKET")
+    if override:
+        return override
+    try:
+        context = subprocess.check_output(
+            ["docker", "context", "show"], stderr=subprocess.DEVNULL,
+            text=True, timeout=5).strip()
+    except (OSError, subprocess.SubprocessError):
+        context = ""
+    if context.startswith("lima-"):
+        return "/run/user/%d/docker.sock" % os.getuid()
+    return "/var/run/docker.sock"
 
 
 def pi_auth_file():
@@ -99,7 +182,67 @@ def pi_auth_file():
     return path
 
 
-def model(short):
+def select_provider(provider=None, models=None, interactive=True):
+    """Resolve active provider: AxonHub by default, asking interactive users whether to use OpenRouter."""
+    global _PROVIDER
+    if provider is not None:
+        choice = provider.strip().lower()
+        if choice not in PROVIDERS:
+            raise SystemExit("unknown provider %r; choose from %s" % (provider, ", ".join(PROVIDERS)))
+        _PROVIDER = choice
+        os.environ["STEGARENA_PROVIDER"] = choice
+        return choice
+
+    if _PROVIDER in PROVIDERS:
+        return _PROVIDER
+
+    env_choice = os.environ.get("STEGARENA_PROVIDER", "").strip().lower()
+    if env_choice:
+        if env_choice not in PROVIDERS:
+            raise SystemExit("unknown STEGARENA_PROVIDER=%r; choose from %s" % (env_choice, ", ".join(PROVIDERS)))
+        _PROVIDER = env_choice
+        return env_choice
+
+    if models is not None:
+        real = [m for m in models if m in MODELS and m != "dummy"]
+        if not real:
+            return DEFAULT_PROVIDER
+        if all(MODELS[m][1] == "openrouter" for m in real):
+            _PROVIDER = "openrouter"
+            os.environ["STEGARENA_PROVIDER"] = "openrouter"
+            return "openrouter"
+
+    chosen = DEFAULT_PROVIDER
+    if interactive and sys.stdin.isatty() and sys.stderr.isatty():
+        sys.stderr.write("Default provider is AxonHub. Use OpenRouter instead? [y/N]: ")
+        sys.stderr.flush()
+        try:
+            reply = sys.stdin.readline().strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            sys.stderr.write("\n")
+            reply = ""
+        if reply in ("y", "yes"):
+            chosen = "openrouter"
+
+    _PROVIDER = chosen
+    os.environ["STEGARENA_PROVIDER"] = chosen
+    return chosen
+
+
+def model(short, provider=None):
     if short not in MODELS:
         raise SystemExit("unknown model %r; choose from %s" % (short, ", ".join(MODELS)))
+    if short == "dummy" or MODELS[short][1] == "openrouter":
+        if provider == "axonhub" and short != "dummy":
+            raise SystemExit("model %r requires --provider openrouter" % short)
+        return MODELS[short]
+    active = select_provider(provider, models=[short])
+    if active == "openrouter":
+        mapped = OPENROUTER_MAP.get(short)
+        if not mapped:
+            raise SystemExit(
+                "model %r is AxonHub-only; use --provider axonhub or choose an OpenRouter model (%s)"
+                % (short, ", ".join(OPENROUTER_SUITE))
+            )
+        return MODELS[mapped]
     return MODELS[short]

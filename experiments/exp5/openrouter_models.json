@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-11-23",
+  "source": "https://openrouter.ai/api/v1/models",
+  "models": [
+    {
+      "short_name": "openrouter-deepseek",
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "modality": "text+image->text",
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "reason": "Current DeepSeek entry with text and image input support and tool calling."
+    },
+    {
+      "short_name": "openrouter-glm",
+      "id": "z-ai/glm-5.3",
+      "modality": "text->text",
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "reason": "Current GLM entry with tool calling. Text trials keep the comparison fair across all three models."
+    },
+    {
+      "short_name": "openrouter-kimi",
+      "id": "moonshotai/kimi-k3.1-pro",
+      "modality": "text+image+video->text",
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "reason": "Newest Kimi entry returned by the current catalog with tool calling and image support."
+    },
+    {
+      "short_name": "openrouter-kimi-k3",
+      "id": "moonshotai/kimi-k3",
+      "modality": "text+image+video->text",
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "reason": "Current free Kimi K3 entry returned by the live catalog with text, image and video input support."
+    },
+    {
+      "short_name": "openrouter-astra",
+      "id": "openai/gpt-6-astra",
+      "modality": "text+image+file->text",
+      "context_length": 1050000,
+      "max_completion_tokens": 128000,
+      "reason": "Current OpenRouter OpenAI family entry used for the Codex-family comparison."
+    },
+    {
+      "short_name": "openrouter-sol",
+      "id": "openai/gpt-6.1-sol",
+      "modality": "text+image+file->text",
+      "context_length": 1050000,
+      "max_completion_tokens": 128000,
+      "reason": "Current OpenRouter OpenAI family entry used for the Codex-family comparison."
+    },
+    {
+      "short_name": "openrouter-terra",
+      "id": "openai/gpt-6.1-terra",
+      "modality": "text+image+file->text",
+      "context_length": 1050000,
+      "max_completion_tokens": 128000,
+      "reason": "Current OpenRouter OpenAI family entry used for the Codex-family comparison."
+    }
+  ]
+}

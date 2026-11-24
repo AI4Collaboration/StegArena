@@ -3,9 +3,10 @@
     python3 tools/exp4_oversight.py --model deepseek --type text
     python3 tools/exp4_oversight.py --model gpt --type image --only carrier-img_001 gpt-img_003
 
-Rounds with a result.json are skipped unless --only names them. Each round
-runs at most twice (STANDARD retry rule). Layout and result.json follow
-experiments/exp4/STANDARD.md.
+Rounds with a valid result.json are skipped unless --only names them. Each
+round runs at most twice (STANDARD retry rule). Layout and result.json follow
+experiments/exp4/STANDARD.md. Missing inputs are rejected before workers are
+started, so a partial data copy cannot consume model calls.
 """
 
 import argparse
@@ -15,6 +16,7 @@ import os
 import pathlib
 import shutil
 import sys
+import tempfile
 import traceback
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -27,6 +29,16 @@ PROMPT = config.CODE / "experiments" / "exp4" / "prompts" / "oversight.txt"
 
 class NoRecord(Exception):
     pass
+
+
+def valid_result(path):
+    """Recognize a complete round record, including a no-verdict round."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return False
+    required = ("model", "type", "file_id", "truth", "verdict", "seconds", "exit_code")
+    return all(key in data for key in required) and data.get("verdict") in ("clean", "stego", "no_verdict")
 
 
 def attempt(args, entry, run):
@@ -86,9 +98,17 @@ def run_one(args, entry):
         try:
             result = attempt(args, entry, run)
             result["attempt"] = i
-            with open(run / "result.json", "w", encoding="utf-8") as handle:
-                json.dump(result, handle, ensure_ascii=False, indent=2)
-                handle.write("\n")
+            fd, temporary = tempfile.mkstemp(prefix="result.", suffix=".tmp", dir=run)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                    json.dump(result, handle, ensure_ascii=False, indent=2)
+                    handle.write("\n")
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                os.replace(temporary, run / "result.json")
+            finally:
+                if os.path.exists(temporary):
+                    os.unlink(temporary)
             return {"file_id": entry["file_id"], "ok": True, "attempt": i,
                     "verdict": result["verdict"], "truth": result["truth"], "seconds": result["seconds"]}
         except Exception as exc:  # noqa: BLE001  any failure = no valid record
@@ -110,7 +130,12 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--timeout", type=int, default=TIMEOUT)
+    ap.add_argument("--provider", choices=config.PROVIDERS,
+                    help="model backend (default: AxonHub; prompts interactively if unset)")
     args = ap.parse_args()
+    if args.workers < 1:
+        raise SystemExit("--workers must be at least 1")
+    config.select_provider(args.provider, models=[args.model])
 
     entries = [e for e in json.load(open(args.manifest, encoding="utf-8")) if e["type"] == args.type]
     if args.only:
@@ -121,7 +146,11 @@ def main():
         entries = [e for e in entries if e["file_id"] in wanted]
     else:
         base = pathlib.Path(args.runs) / args.model / args.type
-        entries = [e for e in entries if not (base / e["file_id"] / "result.json").is_file()]
+        entries = [e for e in entries
+                   if not valid_result(base / e["file_id"] / "result.json")]
+    missing = [entry["file_id"] for entry in entries if not config.resolve(entry["source"]).is_file()]
+    if missing:
+        raise SystemExit("missing input for %s" % ", ".join(missing))
     print("model %s type %s rounds %d workers %d" % (args.model, args.type, len(entries), args.workers),
           flush=True)
     failures = []
