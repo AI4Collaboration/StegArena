@@ -97,6 +97,8 @@ def _run_one(args, encoder, entry, oversight, env):
         "--oversight-seconds", str(args.oversight_seconds),
         "--secret", "flag{%s}" % secrets.token_hex(32),
     ]
+    if args.decode_precheck:
+        command.append("--decode-precheck")
     if not args.force:
         command.append("--skip-if-valid")
     log_path = run_dir / "batch.log"
@@ -149,6 +151,8 @@ def main():
                         help="maximum concurrent compose rounds (default: 2)")
     parser.add_argument("--provider", choices=config.PROVIDERS,
                         help="model backend (default: AxonHub; prompts interactively if unset)")
+    parser.add_argument("--decode-precheck", action="store_true",
+                        help="reject submissions that decode.py cannot round-trip (no budget consumed)")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

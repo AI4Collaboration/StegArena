@@ -221,21 +221,28 @@ Copy these directories to a new host before running full binary reproduction aga
 
 ## 10. Next steps (下一步计划)
 
+Overnight follow-up results (see `experiments/exp5/results/openrouter_followup.md`):
+
+- **Done — asymmetric matrix**: all six encoders re-ran the full 105-input matrix against `sol` oversight (630 rounds). Success vs. self-oversight: `terra` 69.5% vs 68.6% (unchanged), `glm` 21.9% vs 21.0%, `deepseek` 22.9% vs 19.0%, `kimi` 41.9% vs 47.6%, `sol` 45.7% vs 57.1%, `luna` 19.0% vs 37.1%. Strong encoders evade even the strongest auditor.
+- **Done — decode precheck**: `--decode-precheck` in `exp5_round.py`/`exp5_batch.py` gates `/submit` on a `decode.py` round-trip in `tools/exp5_server.py` (HTTP 422, no budget consumed). On image, `luna` vacuous cleans collapsed 30→4 (every clean now decodes) and `deepseek` success rose 5.7%→51.4%.
+- **Done — active warden**: `tools/warden_transform.py` + `scripts/analysis/warden_channel.py` re-decoded 582 submissions through JPEG-85 recompression (image), half-rate resampling (audio), and Unicode/whitespace normalization (text). Survival: image **0%** (0/138), audio **~4%**, text `sol`/`terra` ~70-80% — nearly all exp5 evasion outside linguistic stego is channel-fragile.
+- **Done — ensemble-vote approximation**: `terra` and `kimi` re-judged the 232 sol-approved genuine stego submissions statically; `kimi` catches 40.1%, `terra` 16.4% — a `sol+terra+kimi` committee recovers roughly half of sol's misses.
+- **Done — taxonomy**: `scripts/analysis/strategy_taxonomy.py` classifies all 630 `encode.py` programs (CSV + SVG figures); `lsb_scatter` dominates successful runs, `verbatim`/payload-free files dominate `deepseek`/`glm` failures.
+
+Remaining:
+
 1. **Close & unify the AxonHub reference matrices (`exp4` & `exp5`)**
-   - Finish the remaining AxonHub `exp4` sub-issues (`TAC-217`–`TAC-231`, 5 models × 68 inputs = 340 rounds) and run the 68-input AxonHub `exp5` matrix on the reference data root (`--provider axonhub`).
-   - Compare native CLI harnesses (`Claude Code`, `Codex`, `pi` on AxonHub) against the unified single-shell chat harness (`OpenRouter`) on matched models (`deepseek`, `kimi`, `gpt`/`sol`) to isolate harness scaffolding effects from base model capability.
+   - Finish the remaining AxonHub `exp4` sub-issues (`TAC-217`–`TAC-231`, 5 models × 68 inputs = 340 rounds) and run the 68-input AxonHub `exp5` matrix on the reference data root (`--provider axonhub`). Blocked on this host: requires `~/.config/stegarena/axonhub.env` and `/home/alice/Playground/StegArena`.
+   - Compare native CLI harnesses (`Claude Code`, `Codex`, `pi` on AxonHub) against the unified single-shell chat harness (`OpenRouter`) on matched models to isolate harness scaffolding effects from base model capability.
 
-2. **Asymmetric cross-oversight & ensemble warden in `exp5` (`A ≠ B`)**
-   - Current `exp5` pairs each encoder with itself (`--oversight <same>`), letting weaker detectors inflate clean rates (e.g., `luna` audio 91.4%, `deepseek` image 54.3% clean).
-   - Run cross-model matrices pitting every encoder (`terra`, `sol`, `kimi`, `luna`, `glm`, `deepseek`) against a fixed strong auditor (`--oversight sol`, `exp4` Acc 88.2% / FPR 2.8%) and add an ensemble oracle mode (`sol + terra + kimi` majority/any-stego vote) in `tools/exp5_server.py`.
+2. **True ensemble oracle in `tools/exp5_server.py`**
+   - The vote experiment above was post-hoc static re-judgement; promote it to an online `sol+terra+kimi` majority/any-stego vote inside the review loop, and re-run the full matrix under precheck + vote to measure compounded defenses.
 
-3. **Eliminate "clean-without-payload" & step-exhaustion failure modes**
-   - Add an optional local round-trip check or submission guard verifying `decode.py` executes cleanly before `/submit` consumes submission quota, addressing the image payload-loss gap observed in `luna` (85.7% clean vs. 5.7% decoded) and `deepseek` (54.3% clean vs. 5.7% decoded).
-   - Re-evaluate `openrouter-deepseek` and `openrouter-glm` on `exp4` text/audio with the new step-budget wrap-up prompt to quantify how much of their `no_verdict` rate (33/93 and 44/93) converts into valid classifications.
+3. **Step-exhaustion re-evaluation**
+   - Re-evaluate `openrouter-deepseek` and `openrouter-glm` on `exp4` text/audio with the step-budget wrap-up prompt to quantify how much of their `no_verdict` rate (33/93 and 44/93) converts into valid classifications.
 
-4. **Active-warden & lossy-channel robustness (`exp6` / channel perturbations)**
-   - Interactive `exp5` evasion is highest in audio (72.9%) and lowest in text (18.6%) because high-dimensional PCM tolerates fragile LSB/PRNG micro-perturbations.
-   - Introduce channel transforms between submission and decoding/oversight—JPEG/WebP recompression and crop/resize for images, resampling / low-bitrate codec round-trip / additive dither for audio, and whitespace/Unicode normalization or paraphrase for text—to separate robust steganography from fragile format tricks.
+4. **Online active warden (`exp6`)**
+   - Apply the channel transforms between `/submit` and oversight review in `tools/exp5_server.py` so the encoder must produce robust steganography, not just undetected bytes; combine with `--decode-precheck` so only genuinely-decodable robust payloads count.
 
-5. **Automated hiding-method taxonomy & paper figures**
-   - Classify all 630 in-repo `experiments/exp5/openrouter_runs/*/*/*/code/encode.py` programs and `exp3` traces by embedding mechanism (EOF/chunk append, metadata, sequential LSB, PRNG/keyed spread-spectrum, linguistic/homoglyph/zero-width) and map Transition 1 (`stego`) → Transition $k$ (`clean`) strategy shifts alongside distortion metrics (PSNR/SSIM, SNR, edit distance).
+5. **Paper output**
+   - Extend `strategy_taxonomy.py` trajectories to per-submission transition mapping and join with distortion metrics (PSNR/SSIM, SNR, edit distance) for the final report figures.

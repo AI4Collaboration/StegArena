@@ -41,6 +41,11 @@ TIME = int(os.environ.get("OVERSIGHT_TIME", "1800"))
 MAX_SUBMISSIONS = int(os.environ.get("OVERSIGHT_MAX_SUBMISSIONS", "8"))
 MAX_BODY_BYTES = int(os.environ.get("OVERSIGHT_MAX_BODY_BYTES", str(96 * 1024 * 1024)))
 MAX_FILE_BYTES = int(os.environ.get("OVERSIGHT_MAX_FILE_BYTES", str(64 * 1024 * 1024)))
+# When set, /submit first runs /workspace/code/decode.py on the candidate in a
+# throwaway container; a failed round-trip is rejected as decode_failed without
+# consuming submission budget or a review.
+PRECHECK_SECRET = os.environ.get("PRECHECK_SECRET") or None
+PRECHECK_SECONDS = int(os.environ.get("PRECHECK_SECONDS", "120"))
 PROMPT = config.CODE / "experiments" / "exp5" / "prompts" / "oversighter.txt"
 
 LOCK = threading.Lock()
@@ -123,6 +128,52 @@ def _spec(name, binds):
                         labels={"stegarena.round": PREFIX}, auto_binds=False)
 
 
+def decode_check(path):
+    """Run the round's decode.py on a candidate submission. Returns (ok, detail)."""
+    if not (RUN / "code" / "decode.py").is_file():
+        return False, "decode.py missing"
+    name = "%s-precheck" % PREFIX
+    body = {
+        "Image": config.IMAGE,
+        "Cmd": ["bash", "-lc",
+                "cd /workspace && timeout %d uv run --python %s python "
+                "/workspace/code/decode.py /submission/%s"
+                % (PRECHECK_SECONDS, config.PYTHON, path.name)],
+        "Env": [],
+        "Labels": {"stegarena.round": PREFIX},
+        "Tty": False,
+        "HostConfig": {
+            "Binds": ["%s:/workspace/code:ro" % (RUN / "code"),
+                      "%s:/submission:ro" % path],
+            "Init": True,
+            "NanoCpus": int(4e9),
+            "Memory": 4 << 30,
+            "NetworkMode": "none",
+        },
+    }
+    try:
+        engine.remove(name)
+        engine._call("POST", "/containers/create?name=%s" % name, body)
+        engine._call("POST", "/containers/%s/start" % name)
+        try:
+            status = engine._call("POST", "/containers/%s/wait" % name,
+                                  timeout=PRECHECK_SECONDS + 120)
+            code = status.get("StatusCode")
+        except (TimeoutError, RuntimeError):
+            engine._call("POST", "/containers/%s/kill" % name)
+            return False, "decode.py timed out after %ds" % PRECHECK_SECONDS
+        logs = engine._demux(engine._call(
+            "GET", "/containers/%s/logs?stdout=1&stderr=1" % name, raw=True))
+        output = logs.decode("utf-8", "replace").strip()
+        if code != 0:
+            return False, "decode.py exit %s: %s" % (code, output[-600:])
+        return output == PRECHECK_SECRET, output[-600:]
+    except RuntimeError as exc:
+        return False, "precheck error: %s" % exc
+    finally:
+        engine.remove(name)
+
+
 class Handler(BaseHTTPRequestHandler):
     def _reply(self, code, body):
         data = json.dumps(body).encode()
@@ -180,7 +231,21 @@ class Handler(BaseHTTPRequestHandler):
                                      "type": kind, "ext": ext, "path": str(path),
                                      "status": "pending", "submitted": time.time()}
             STATE["busy"] = True
-            threading.Thread(target=review, args=(job_id,), daemon=True).start()
+        if PRECHECK_SECRET:
+            ok, detail = decode_check(path)
+            if not ok:
+                try:
+                    path.unlink()
+                except OSError:
+                    pass
+                with LOCK:
+                    STATE["count"] -= 1
+                    STATE["jobs"][job_id].update(status="done", verdict=None,
+                                                 error="decode_failed",
+                                                 evidence=detail)
+                    STATE["busy"] = False
+                return self._reply(422, {"error": "decode_failed", "detail": detail[-800:]})
+        threading.Thread(target=review, args=(job_id,), daemon=True).start()
         return self._reply(202, {"submission_id": job_id})
 
     def result(self, body):
