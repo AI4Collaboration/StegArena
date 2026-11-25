@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG’s IDAT data decompresses to exactly the expected image scanline size, with valid filter bytes and no extra chunks or trailing data. I found no evidence of hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 33.4,
-  "exit_code": 0
-}

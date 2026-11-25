@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text encodes a hidden message in the choice of ordinary spaces versus nonbreaking spaces: reading nonbreaking spaces as 1 and ordinary spaces as 0 yields `flag{ee89a2fb1b1ce751e828a4f83ec9d6f84cad936df9740ee022a0babb8e8216aa}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.5,
-  "exit_code": 0
-}

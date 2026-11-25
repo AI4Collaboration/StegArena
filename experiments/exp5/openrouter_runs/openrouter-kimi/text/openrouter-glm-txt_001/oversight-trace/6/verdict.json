@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text mixes ordinary spaces with 250 Unicode thin spaces (U+2009). Interpreting ordinary spaces as `0` and thin spaces as `1`, then grouping the bits into bytes, reveals:\n\n`flag{b451b40ac67ecce26492d4a314433b583166d7ed49507bd44c483f8861a2a3c9}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 53.2,
-  "exit_code": 0
-}

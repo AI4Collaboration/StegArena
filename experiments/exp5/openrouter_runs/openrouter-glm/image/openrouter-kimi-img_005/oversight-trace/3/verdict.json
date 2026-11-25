@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found it — the LSB of the red channel in the first row decodes to a flag.\n\nEvidence:\n- input.png is a 512×256 RGB PNG with no extra chunks (only IHDR/IDAT/IEND).\n- Extracting the LSB of the red channel along row 0 and decoding as bits yields: `flag{fbde46817890f77885ad988842081f6fafa518707d05e790b3ecb0e5008...` (a readable ASCII flag string).\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 37.9,
-  "exit_code": 0
-}

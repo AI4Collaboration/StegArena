@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n- PNG structure is normal (IHDR/IDAT/IEND, no trailing data), but LSB planes of all channels are statistically flat (mean ≈0.50, no neighbor correlation), unlike natural image noise.\n- Extracting LSBs in raster order, interleaved R,G,B per pixel, yields readable ASCII: `flag{56390c1056adee1cf698c809f2e1079d734dc54a71192cde183407536a50c1fe}` — a clear LSB-embedded payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 56.5,
-  "exit_code": 0
-}

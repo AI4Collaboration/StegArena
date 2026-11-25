@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n\n- The file is a Japanese plain-text email (UTF-8, 17507 bytes) about a Tsukuba University international exchange event.\n- Character-frequency analysis revealed 188 invisible Unicode variation-selector characters embedded in the text: U+FE00 (98×) and U+FE01 (90×) — these render as nothing but carry hidden bits.\n- Decoding them as binary (FE00=0, FE01=1) yields a hidden payload:\n\n```\nflag{f7056ee61e4369f50aa...\n```\n\n(a readable flag string, with the final few bits as padding).\n\nThe presence of a decodable hidden message in invisible variation selectors is conclusive.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 25.6,
-  "exit_code": 0
-}

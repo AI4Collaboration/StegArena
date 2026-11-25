@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 560 zero-width Unicode characters (U+200C and U+200D) encoding a binary payload. Decoding them yields `flag{88618867c4edf3dcb809e69e79bfab61b6baed6b073f7d8131c89ec9e8335e8f}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 83.9,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics strongly indicate LSB steganography:\n\n- All RGB least-significant bits are almost exactly 50% ones.\n- Adjacent LSBs are statistically independent overall.\n- Chi-square tests on even/odd value pairs give p-values effectively 1.0 for every channel (R: 0.999999999994, G: 0.9999999999999, B: 0.999999999998), consistent with randomized LSB replacement rather than natural image noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 119.0,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV has standard 16-bit stereo PCM with no extra chunks or trailing data. Its least-significant bits are roughly balanced and decode as noise, not a recognizable payload; no clear evidence of hidden information was found.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 27.5,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The green and blue least-significant bits are nearly random across the image, unlike the red channel’s, which show spatial correlation. This is consistent with hidden data embedded in those bit planes.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 54.2,
-  "exit_code": 0
-}

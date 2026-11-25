@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The German text has unusually irregular line breaks: some lines end around 50 characters even though the next word would fit, while others extend beyond 90 characters. The variation is consistent with deliberate manipulation of line wrapping to carry hidden data, though I could not decode a message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 26.0,
-  "exit_code": 0
-}

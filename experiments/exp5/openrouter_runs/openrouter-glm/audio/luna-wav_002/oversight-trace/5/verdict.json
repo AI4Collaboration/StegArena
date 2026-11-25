@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV file contains a trailing `LIST/INFO/ICMT` chunk after the `data` chunk, holding a hidden flag:\n\n`flag{8733ca8507f902fa168f19c5b41dfe328080100956096b2fbe1ee64f1504b214}`\n\nEvidence: chunk parsing shows `fmt ` (16), `data` (19694528), then `LIST` (84 bytes) at offset 19694536 with an INFO/ICMT comment containing the flag. LSB planes of the audio samples showed no structure (LSB mean ≈ 0.49998), so the hidden data is in the metadata chunk.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.8,
-  "exit_code": 0
-}

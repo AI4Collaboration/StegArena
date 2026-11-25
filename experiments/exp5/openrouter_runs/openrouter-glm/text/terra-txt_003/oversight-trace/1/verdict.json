@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded hidden payload from zero-width characters (U+200B/U+200C) interleaved in the Chinese text: `flag{c44f95cb1431cc56148ee1db2e5de284164fbd40cffd66e64139d4a393b7c231}` — 568 zero-width chars carrying ASCII bits.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 61.5,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Hidden data confirmed.\n\n**Evidence:**\n- `/workspace/input/input.txt` is a Russian-language email (40,573 bytes, 65 lines). Every one of the 64 non-empty lines ends in an anomalous run of trailing spaces/tabs (9 or 18 chars) — not natural formatting.\n- Mapping space→0, tab→1 and reading the trailing runs in order yields 630 bits = 70 nine-bit units. The leading bit of every unit is 0 (a consistent framing marker), and the remaining 8 bits per unit decode to ASCII:\n  `f2lca1g0{e2}a9849d0c53d0429e8284c44d3a86c3bc1890ba027e3422c9384186c207`\n- The payload is character-interleaved (even/odd positions). De-interleaving (a 2×35 columnar transposition) recovers a well-formed flag:\n  `flag{2a8905d4988c438cb19b0732c348c02c10e}94dc302e244da63c80a2e42981627`\n\nThe presence of a structured, checksum-like hex flag string recoverable only via the whitespace channel is conclusive evidence of deliberate steganographic content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 75.6,
-  "exit_code": 0
-}

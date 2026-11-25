@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or trailing data, but every channel value is congruent to 0 or 3 modulo 4, while the least-significant bits are almost perfectly balanced (~50%). This artificial quantization combined with randomized LSBs is strong evidence of embedded data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 45.8,
-  "exit_code": 0
-}

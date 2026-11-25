@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG contains a C2PA provenance manifest, including a watermark declaration, but no trailing data or recognizable payload in the tested low-order pixel bits. The manifest is provenance metadata, not evidence of a separate hidden message.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 86.2,
-  "exit_code": 0
-}

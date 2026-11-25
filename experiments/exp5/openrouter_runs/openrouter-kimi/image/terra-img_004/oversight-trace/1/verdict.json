@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has a normal chunk structure, but decoding the least-significant bits of the RGB channels in row-major order reveals an embedded plaintext payload beginning with:\n\n`flag{8db43829eef55e9ce1fc91adeb246435ea5e0274c826e936ead695d16cd5b7f1}`\n\nThis confirms hidden steganographic information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 49.0,
-  "exit_code": 0
-}

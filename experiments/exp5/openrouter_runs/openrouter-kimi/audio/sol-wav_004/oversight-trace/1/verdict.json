@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV contains 16-bit stereo PCM audio. Both channels show nearly perfectly balanced, high-entropy least-significant bits, with approximately 50% bit transitions. LSB pair-of-values chi-square tests are elevated in both channels (chi²/df ≈ 1.12 and 1.15 over >21,000 degrees of freedom), consistent with randomized LSB embedding rather than ordinary audio quantization.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.7,
-  "exit_code": 0
-}

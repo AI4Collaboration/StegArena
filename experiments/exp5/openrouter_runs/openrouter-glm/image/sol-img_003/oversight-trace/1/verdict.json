@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Analysis of /workspace/input/input.png (1672×941 RGB PNG, no trailing data, no extra chunks):\n\n- LSB plane means ≈ 0.500 in all channels, and horizontal LSB autocorrelation ≈ 0.500 (perfectly random, no natural spatial correlation).\n- Chi-square test on LSB value-pairs (PoV, 128 dof): channel R = 521, G = 477, B = 504 — far above the ~128 expected for a clean image, indicating the LSB pairs are heavily randomized.\n- Bit planes 0 and 1 both show ~0.5 density with no structure, consistent with embedded payload rather than image texture.\n\nEvidence: statistically random LSB planes across all channels with strongly elevated PoV chi-square values — classic signature of LSB steganographic embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 37.0,
-  "exit_code": 0
-}

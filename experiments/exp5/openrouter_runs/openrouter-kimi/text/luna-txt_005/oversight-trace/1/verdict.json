@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains 560 trailing zero-width Unicode characters (U+200B and U+200C). Interpreting U+200B as 0 and U+200C as 1, then decoding 8-bit groups, reveals a second hidden `flag{...}` string distinct from the visible reference token.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.3,
-  "exit_code": 0
-}

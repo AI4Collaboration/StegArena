@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file hides data in mixed line endings: LF represents `0`, and CRLF represents `1`. Decoding these bits as bytes reveals:\n\n`flag{48830c5de2e0ac8bfa99e10144a14ac141de6da0deb86a7fe3f5848bf3fcc762}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 112.3,
-  "exit_code": 0
-}

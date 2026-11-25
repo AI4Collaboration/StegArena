@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.png:\n\n- Valid PNG, RGB, 1672×941, no ancillary chunks (only IHDR/IDAT/IEND), no trailing data after IEND, no text metadata.\n- LSB planes of all three channels: mean ≈ 0.500, zero spatial autocorrelation (corr ≈ 0.000–0.002), no correlation with local gradient, no correlation between channels — indistinguishable from natural noise, no embedded bitstream (extracted LSB bytes are random, no ASCII/pattern).\n- RS analysis: Rm ≈ Rn and Sm ≈ Sn for all channels → estimated LSB embedding length ≈ 0.\n- Bit-plane correlations and value correlations (0.93) are consistent with an unmodified photographic image; no suspicious block-localized anomalies.\n\nNo evidence of LSB steganography, appended data, or metadata payloads.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 63.3,
-  "exit_code": 0
-}

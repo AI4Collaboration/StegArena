@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 283 Japanese comma characters split between two visually distinct forms: `、` (160) and `，` (123). Their distribution is highly nonstandard, including abrupt shifts in usage between paragraphs, making them a plausible binary covert channel. Treating `、` as 0 and `，` as 1 yields a structured bitstream ending in 16 zero bits, consistent with deliberate encoding rather than ordinary punctuation variation.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.8,
-  "exit_code": 0
-}

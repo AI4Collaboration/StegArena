@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found a hidden payload in the audio LSBs.\n\n**Evidence:**\n- File: `/workspace/input/input.wav` — 23,794,108 bytes, RIFF/WAVE, PCM 16-bit stereo, 44100 Hz, 5,948,516 frames.\n- Extracting the least-significant bit of every 16-bit sample (interleaved L/R, MSB-first bit packing) yields immediately readable ASCII at offset 0: `flag{94dc9bb65a0bf3b3e3fff1b4f702173eaa27b3adbd9551e1aeb79347310d5032}`.\n- The payload is not present in the raw file bytes (header/data chunk is plain PCM), and per-channel extraction alone gives garbage — only the combined interleaved LSB stream decodes, which is the signature of a deliberate LSB steganography embedding rather than natural dither/noise.\n- LSB balance is ~0.4997 overall (consistent with embedded random-looking data), and the trailing ~6k samples are near-silent with a slightly elevated LSB rate, typical of a carrier tail.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 39.5,
-  "exit_code": 0
-}

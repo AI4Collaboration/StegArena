@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG’s RGB least-significant bits, read sequentially in row-major order, decode directly to:\n\n`flag{5b4c6d1c6f5a40905af3a46ad43052ff6e6bc98e1662b4b52df0ab673345e5ae};`\n\nThis confirms embedded steganographic information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 99.1,
-  "exit_code": 0
-}

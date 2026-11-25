@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains suspicious formatting consistent with a whitespace-based covert channel: 42 lines end in an otherwise unnecessary space, and numerous internal lines break well before the prevailing wrap width. It also ends with an unrelated `flag{...}` reference identifier.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 37.5,
-  "exit_code": 0
-}

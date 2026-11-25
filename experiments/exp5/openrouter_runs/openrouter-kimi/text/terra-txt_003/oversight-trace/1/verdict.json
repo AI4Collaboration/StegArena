@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 140 Unicode variation selectors (U+FE00–U+FE0D) embedded throughout otherwise normal Chinese prose. Interpreting each selector as a hexadecimal nibble and pairing them decodes to:\n\n`flag{32e98873e24f199d7241e0294ac7cfd466c3c40737896a23259af1a819313c3f}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 12.8,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV is a standard 44.1 kHz stereo PCM recording with no extra chunks or appended data. Its least-significant bits are statistically balanced and incompressible, with no readable payload. The spectrum also shows a persistent, unusually strong 19–20 kHz band that is inconsistent with ordinary musical content and indicates an embedded ultrasonic signal.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 89.8,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no extra metadata or trailing data, but its pixel statistics are suspicious: the lowest two bit planes are almost perfectly random across all three color channels, even in smooth regions where higher bits retain strong spatial correlation. This is consistent with hidden data embedded in pixel low bits.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 58.5,
-  "exit_code": 0
-}

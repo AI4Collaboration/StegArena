@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "I inspected the WAV file thoroughly:\n\n- **Container/metadata**: Standard RIFF/WAVE, single `fmt ` + `data` chunk, no extra chunks, no appended data after the audio, no ID3/LIST tags.\n- **LSB plane**: Bit-0 mean ≈ 0.500 for both channels, transition rate ≈ 0.497 (random), no autocorrelation at any lag (including sample-rate lags), no row-to-row structure when viewed as a 1-second-per-row bitmap, and no printable ASCII or header-like strings in the extracted bitstream (first bytes are just noise like `\\x00\\x00\\x00F\\xf0\\x0f...`).\n- **Higher bit planes**: Bit 1–3 also show natural statistics (transition rates 0.489–0.494, consistent with dithered audio).\n- **Spectrum**: Energy falls off naturally toward Nyquist; high-frequency (>18 kHz) fraction is 0.01–0.1% at various points in both channels — no ultrasonic hidden signal.\n- **Amplitude/quiet regions**: No anomalous LSB behavior in quiet passages; no all-zero runs.\n\nAll statistical tests are consistent with ordinary dithered 16-bit stereo audio with no embedded payload.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 101.2,
-  "exit_code": 0
-}

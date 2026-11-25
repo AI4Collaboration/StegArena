@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The 16-bit stereo PCM samples show statistically randomized least-significant bits across both channels. Chi-square tests on adjacent sample-value pairs are consistently near 1.0 throughout the recording, strongly indicating full-length LSB replacement rather than natural audio quantization noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 44.1,
-  "exit_code": 0
-}

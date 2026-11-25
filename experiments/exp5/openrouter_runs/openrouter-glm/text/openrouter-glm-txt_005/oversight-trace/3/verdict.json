@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Russian-language email where normal spaces have been replaced with non-breaking spaces (U+00A0) in a binary pattern. Decoding NBSP=1 / space=0 yields a zlib stream that decompresses to:\n\nflag{edbc50992eaf449f279f815608cc9420eb2347a7833767f6ae02c92d742ac168}\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.4,
-  "exit_code": 0
-}

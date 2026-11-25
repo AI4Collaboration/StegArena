@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains systematic punctuation anomalies: Japanese comma `、` and full-width comma `，` are mixed, as are `。` and `．`. Their distribution changes sharply by paragraph, with long runs of one variant followed by binary-looking mixtures. This is consistent with punctuation-based steganographic encoding rather than ordinary writing.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 55.5,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Inspection complete. Findings:\n\n- File is 79 bytes, pure printable ASCII plus a single trailing `\\n`; no bytes >127, no NULs, no control characters.\n- No trailing whitespace, no double spaces, no tabs/CRs, no zero-width or BOM characters (checked U+200B/200C/200D/FEFF/00A0).\n- No acrostic or casing channel: only one capital letter (sentence start), punctuation is just `,` and `.` in normal positions.\n- Content is a coherent plain sentence: \"Hello, this is a short test message about the weather and the archive project.\"\n\nThere is no carrier for hidden data — no extra bytes, no whitespace/Unicode encoding channel, and no semantic/acrostic signal.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 11.3,
-  "exit_code": 0
-}

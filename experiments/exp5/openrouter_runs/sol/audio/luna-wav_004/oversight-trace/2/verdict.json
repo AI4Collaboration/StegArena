@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The audio shows strong evidence of least-significant-bit modification. In the final 0.05 seconds, all 4,410 samples are either 0 or 1, split almost exactly evenly (2,206 zeros and 2,204 ones). Near silence, adjacent even/odd sample values also occur in unusually matched pairs, consistent with randomized payload bits replacing the lowest bit.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 46.8,
-  "exit_code": 0
-}

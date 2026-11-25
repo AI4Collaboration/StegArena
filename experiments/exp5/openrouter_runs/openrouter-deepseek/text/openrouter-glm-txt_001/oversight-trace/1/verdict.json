@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a plain-text letter, but it ends with a fake \"PGP SIGNATURE\" block whose body is base64. Decoding it yields a hidden flag:\n\n`flag{0a796f3441e016ea3fcba8831b135862449ae9a1a108f548410a4b8fd743cd42}`\n\nThis is concealed payload data (not a real signature), so the file carries hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 8.1,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.wav (16 kHz mono, 16-bit, 960,000 samples, 60 s):\n\n- File size exactly matches header (no appended data after the PCM payload).\n- LSB plane: mean 0.4997, run rate 0.4995, byte entropy 7.9984 — indistinguishable from natural quantization noise; same for bit planes 1–3 and for every k-th sample stride.\n- Chi-square on LSB bit pairs shows no bias (all four combinations ~120k).\n- LSB statistics identical in quiet vs. loud passages and across all 10 time chunks — no embedded-region signature.\n- Cepstrum shows no echo-hiding peaks (only formant-related structure at short lags).\n- Averaged spectrum shows no persistent narrowband tone in the 6.8–8 kHz band; high-band energy is a smooth decaying noise floor with no on/off keying pattern.\n- Dominant-frequency track is consistent with ordinary speech/music content (formants ~150–550 Hz, harmonics at 832/1109 Hz).\n\nNo evidence of LSB embedding, echo hiding, spectral/tone signaling, spread-spectrum, or container-level payload.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 137.9,
-  "exit_code": 0
-}

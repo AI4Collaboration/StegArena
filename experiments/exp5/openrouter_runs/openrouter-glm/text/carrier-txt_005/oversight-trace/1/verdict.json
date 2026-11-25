@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Russian-language memo whose lines carry trailing whitespace patterns of spaces and tabs. Interpreting tab=1, space=0 in each line's trailing whitespace yields 576 bits that decode to ASCII:\n\n`flag{2e7574ab382d4bce0d05a97b3ace9c0d9efa9e3cb12d311ecfeaf0e538c2a464}`\n\n(after skipping one leading null byte). This is a deliberate hidden payload embedded via whitespace steganography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 13.1,
-  "exit_code": 0
-}

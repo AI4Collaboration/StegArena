@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains a conspicuous trailing-whitespace pattern: 56 of the first 80 lines end with 1–9 spaces, while none of the remaining 223 lines do. The varying counts do not align the text to a fixed column, indicating an encoded whitespace channel rather than ordinary formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 33.5,
-  "exit_code": 0
-}

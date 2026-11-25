@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis summary:\n\n- PNG structure: IHDR, a `caBX` chunk (23654 bytes), IDAT, IEND, no trailing data.\n- The `caBX` chunk is standard C2PA/Content Credentials provenance metadata (visible `jumb`/`c2pa`/`urn:c2pa` JUMBF boxes) — legitimate, non-hidden metadata, not steganography.\n- LSB planes of all three channels: bit means ≈ 0.498–0.500, no cross-channel correlation, no localized high-entropy blocks, and LSB planes compress to ~0.15 of size (correlated with image content, i.e., natural noise, not embedded random data).\n- No appended data after IEND, no suspicious ancillary chunks.\n\nNo hidden steganographic payload found; the only unusual chunk is openly-formatted C2PA provenance metadata.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 52.7,
-  "exit_code": 0
-}

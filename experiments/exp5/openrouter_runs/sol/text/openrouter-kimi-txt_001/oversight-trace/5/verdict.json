@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has an artificial line-wrapping pattern: all 113 non-final body lines contain exactly 12–27 words. These 16 possible counts encode four-bit values when 12 is subtracted, producing a binary-looking stream. The widely varying line lengths and uniform word-count bounds strongly indicate a hidden-data channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 26.6,
-  "exit_code": 0
-}

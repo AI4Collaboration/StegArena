@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file uses zero-width spaces (U+200B) and zero-width non-joiners (U+200C) interleaved between characters as a binary encoding. Decoding 568 bits yields:\n\n`flag{ac9b723e04809dba38b5302ff18e125de3e20dea7f9e2904f5eb4e4999a34632}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 9.2,
-  "exit_code": 0
-}

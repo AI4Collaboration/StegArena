@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics strongly indicate LSB embedding:\n\n- All three channels have almost exactly 50% zero/one least-significant bits.\n- Pair-of-values chi-square statistics are extremely high: R = 7058, G = 3437, B = 2778, versus roughly 127 expected for unmodified natural pixel distributions.\n- LSB sequences show negligible spatial correlation and no readable header, consistent with a compressed or encrypted payload embedded across the image.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 29.7,
-  "exit_code": 0
-}

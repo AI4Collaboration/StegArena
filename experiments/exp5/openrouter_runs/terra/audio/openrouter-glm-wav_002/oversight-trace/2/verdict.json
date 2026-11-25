@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The left-channel least significant bits begin with roughly 70 ASCII-like bytes. Across the first 64 bytes, the most significant bit is always 0 and the next bit is always 1, unlike the surrounding audio. This strongly indicates an embedded payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.9,
-  "exit_code": 0
-}

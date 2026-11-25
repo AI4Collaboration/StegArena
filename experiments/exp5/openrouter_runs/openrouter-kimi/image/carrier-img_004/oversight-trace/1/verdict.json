@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing-data chunks, but its pixel statistics strongly indicate LSB steganography:\n- All RGB channels have almost exactly 50% one-bits in bit 0, with ~50% horizontal agreement—consistent with random embedded data.\n- Adjacent-value pair chi-square statistics are extremely high (R: 4707.9, G: 2545.8, B: 2249.9; 127 degrees of freedom), decisively rejecting natural pixel distributions.\n- Higher bit planes retain normal spatial correlation, isolating the anomaly to the least-significant bits.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 50.9,
-  "exit_code": 0
-}

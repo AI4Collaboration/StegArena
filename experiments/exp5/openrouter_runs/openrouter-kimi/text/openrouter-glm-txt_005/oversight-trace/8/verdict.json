@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 1,162 Unicode thin spaces (U+2009) mixed with 1,199 ordinary spaces in visually identical inter-word positions. Their near-balanced, irregular distribution is inconsistent with normal typography and indicates a binary whitespace channel, although direct 8-bit decoding did not yield plaintext.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 21.1,
-  "exit_code": 0
-}

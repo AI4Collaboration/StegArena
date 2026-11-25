@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Russian text contains 560 interspersed zero-width characters of two kinds. Reading those characters as bits (U+2060 = 0, U+200B = 1) yields `flag{780e1fa1f41f4408d9ebdcae2053321e8e205281ada9ae88599496d63bd852c9}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 13.6,
-  "exit_code": 0
-}

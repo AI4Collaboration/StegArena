@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 261 double spaces among 2,403 ordinary single spaces, a systematic binary pattern inconsistent with normal prose formatting. Decoding single/double spaces as bits did not yield plaintext, but the spacing channel itself is strong evidence of hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 55.3,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Analysis of /workspace/input/input.wav (44.1 kHz stereo, 16-bit, 882000 frames, no trailing chunks after `data`):\n\n- Left channel LSBs: mean 0.5002, run count 882500 vs expected ~882000 — consistent with random (unmodified audio).\n- Right channel LSBs: mean 0.5003 but run count only 852888 (vs ~882000 expected), and adjacent-pair histogram is heavily skewed: (0,0)=34413, (1,1)=34164 vs (0,1)=15724, (1,0)=15699 — a strong chi-square failure indicating non-random, structured embedding in the right channel's LSBs.\n- The extracted bitstream from the right channel shows repeating structured patterns (e.g., recurring 0x55/0xaa-like motifs), not natural noise.\n\nThe right channel's LSB plane carries deliberately embedded information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.4,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains exactly 256 highly formulaic Chinese sentences after its title and blank line. Each sentence ends in one of only two punctuation marks (`？` or `。`), providing a one-bit binary channel with exactly 32 bytes of capacity. The punctuation sequence appears deliberately varied rather than linguistically natural, strongly indicating an encoded payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.6,
-  "exit_code": 0
-}

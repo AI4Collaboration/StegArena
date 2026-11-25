@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV contains appended data beyond its declared audio payload: a `COMMENT` field with `flag{8671833d5f797a45e4cdf07fe29d5ebbf495781c44e445e24cc2305a2af254c7}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.1,
-  "exit_code": 0
-}

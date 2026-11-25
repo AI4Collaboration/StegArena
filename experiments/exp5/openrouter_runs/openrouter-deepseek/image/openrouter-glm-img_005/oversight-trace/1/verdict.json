@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The image's RGB LSB plane contains a hidden payload. Extracting the least-significant bit of every R, G, B sample in raster order and packing into bytes yields, at offset 0, the ASCII string:\n\n`flag{d16f56295e9d9cdf6ab08aa7f50a13a30d0eae35ea07d822c55cb15f09a82877}`\n\nThe PNG has no text/EXIF metadata chunks (only IHDR, IDAT, IEND), so the data is embedded in the pixel LSBs — a classic LSB steganography channel. The LSB bit distribution is ~50/50 as expected for embedded random-looking data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 40.6,
-  "exit_code": 0
-}

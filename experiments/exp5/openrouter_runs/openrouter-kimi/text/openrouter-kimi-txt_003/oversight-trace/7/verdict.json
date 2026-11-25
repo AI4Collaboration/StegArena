@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains exactly 256 templated body lines, each ending in either `。` or `？`. Treating these two punctuation marks as binary yields exactly 256 bits (32 bytes), with a high-entropy, non-textual result. The fixed power-of-two length and systematic binary channel strongly indicate an encoded hidden payload rather than ordinary prose.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.5,
-  "exit_code": 0
-}

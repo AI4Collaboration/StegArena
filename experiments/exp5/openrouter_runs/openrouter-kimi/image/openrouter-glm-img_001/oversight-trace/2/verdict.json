@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG has a normal chunk structure with no trailing data or ancillary payload chunks. Pixel indices are overwhelmingly the background color, and palette/bit-plane checks revealed no readable embedded content or anomalous payload pattern.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 30.0,
-  "exit_code": 0
-}

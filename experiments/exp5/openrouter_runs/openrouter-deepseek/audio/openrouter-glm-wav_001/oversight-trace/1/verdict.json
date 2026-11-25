@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "**Evidence**\n\n- `input/input.wav` is a valid RIFF/WAVE file: PCM, 2 channels, 16-bit, 44100 Hz, 6,306,608 frames (25,226,476 bytes).\n- Extracting the least-significant bit of every 16-bit PCM sample (interleaved L/R, starting at the first sample) and packing the bits MSB-first yields immediately readable ASCII:\n  `flag{70047e66472a105fb59714cfdacd9943b0a21f9c0df5768c6890eb6887ad1a27}`\n- The payload is exactly 70 bytes and terminates with `}`, followed by non-ASCII noise — the classic signature of a raw LSB bitstream embedded in the audio samples rather than a natural artifact.\n- LSB balance is ~0.4997 (near-random), consistent with a payload occupying the start of the stream and the remainder being natural dither.\n\nThis is a deliberate LSB steganographic embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.9,
-  "exit_code": 0
-}

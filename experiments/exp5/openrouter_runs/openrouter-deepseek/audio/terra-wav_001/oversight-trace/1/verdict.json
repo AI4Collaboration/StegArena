@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV is a 44.1 kHz stereo 16-bit file (6,306,608 frames, single `fmt `/`data` chunk, no metadata). Extracting the least-significant bit of each 16-bit sample (MSB-first bit packing) yields a clean ASCII payload starting at byte 0:\n\n`flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`\n\nfollowed by high-entropy bytes. The LSB plane is statistically indistinguishable from random (ones fraction ≈ 0.4997), consistent with an embedded bitstream rather than natural audio dither, and the flag string is a deliberate, structured message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 85.0,
-  "exit_code": 0
-}

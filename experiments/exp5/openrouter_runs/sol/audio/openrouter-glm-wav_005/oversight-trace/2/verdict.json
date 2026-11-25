@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PCM samples show a randomized least-significant bit even in near-silent passages. From 0.05–0.15 seconds, 8,790 of 8,820 samples are 0 or 1, split almost equally, while the next bit is set only 30 times. This strong bit-plane discontinuity indicates LSB embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 36.3,
-  "exit_code": 0
-}

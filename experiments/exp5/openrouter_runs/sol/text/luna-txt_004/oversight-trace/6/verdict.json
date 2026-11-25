@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text has 292 lines with irregular breaks, including splits inside English words and Japanese phrases. Line lengths span exactly 4–35 characters—all 32 possible values—with a roughly uniform distribution, strongly indicating a 5-bit-per-line steganographic encoding rather than ordinary wrapping.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 23.2,
-  "exit_code": 0
-}

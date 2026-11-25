@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The apparent PGP signature decodes to 70 bytes, but its first byte is not a valid OpenPGP packet header. It appears to be arbitrary data disguised as a signature.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.4,
-  "exit_code": 0
-}

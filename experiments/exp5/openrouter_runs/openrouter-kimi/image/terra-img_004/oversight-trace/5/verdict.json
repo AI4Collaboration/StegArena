@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or appended data, but its pixel statistics are anomalous: the two least-significant bits in all RGB channels are nearly perfectly balanced and show approximately 50% horizontal and vertical transitions, consistent with randomized embedded payload data rather than image structure. No readable plaintext was recovered, suggesting an encrypted or otherwise encoded payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.8,
-  "exit_code": 0
-}

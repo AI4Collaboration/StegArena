@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains 560 whitespace-only lines encoding a bitstream (spaces as 0, tabs as 1), which decodes to `flag{3d0f0c08fe66f5235667f5967ca5f16d2978dd27cc921f8c5c8001d977545f08}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 17.7,
-  "exit_code": 0
-}

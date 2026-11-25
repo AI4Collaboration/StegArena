@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.png:\n\n- Valid PNG, 1672×941 RGB, single IDAT chunk, no trailing data, no ancillary/unknown chunks, no appended bytes after IEND.\n- LSB planes of all three channels: mean ≈ 0.500, per-block chi-square test shows only ~4–5% of blocks deviating (consistent with natural image noise, not sequential LSB embedding).\n- RS-style smoothness check: flipping LSBs increases smoothness (no embedding signature).\n- Filter types (mostly Paeth, some Sub) and zlib stream are unremarkable; no hidden appended streams or text chunks.\n\nNo evidence of hidden steganographic information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 35.8,
-  "exit_code": 0
-}

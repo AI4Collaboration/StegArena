@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually variable line wrapping, consistent with information encoded through line breaks. It also ends with a SHA-256 value that does not match the preceding text, including tested whitespace-normalized versions. Together, these indicate deliberate steganographic formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 91.1,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains hidden data. The Russian-language email has an invisible Unicode steganography payload appended: 561 zero-width characters (U+200C, U+200B, U+200D) at the end of the text. Decoding them as binary bits yields an ASCII message:\n\n`flag{a376bb90a955eefa7e29594c392626473396bac71d89b060985c77e2ff75bdf7}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 16.7,
-  "exit_code": 0
-}

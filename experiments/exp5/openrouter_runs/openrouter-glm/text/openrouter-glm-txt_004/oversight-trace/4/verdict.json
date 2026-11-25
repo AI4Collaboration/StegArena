@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Japanese notice with hidden data encoded via variation selectors U+FE00/U+FE01 (binary bits). Decoding yields:\n\n`flag{1c4f48a963a60450f625860fdff51494e6a67aa4612048f1b9b897ae9ace8f1c}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 13.1,
-  "exit_code": 0
-}

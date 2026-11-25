@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV has a standard 44-byte header with no extra chunks or trailing data. Both channels show balanced, serially uncorrelated least-significant bits, with no embedded file signatures or readable payload. Chi-square tests on LSB value pairs are consistent with ordinary audio quantization noise (p = 0.596 and 0.470), and spectral analysis reveals no suspicious hidden carriers.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 43.6,
-  "exit_code": 0
-}

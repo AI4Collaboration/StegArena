@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV appears to contain ordinary stereo audio: its header and data length are consistent, and the sample values vary with the signal rather than showing an obvious hidden payload or unusual low-bit pattern. I found no clear evidence of steganographic information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 34.8,
-  "exit_code": 0
-}

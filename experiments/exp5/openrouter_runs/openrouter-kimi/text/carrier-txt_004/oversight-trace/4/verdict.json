@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text contains systematic punctuation anomalies: `。` and `、` frequently replace one another in grammatically inappropriate positions, including sentence-final commas and periods mid-clause. There are 402 such marks (168 `。`, 234 `、`), consistent with a binary punctuation channel rather than ordinary writing. No unusual whitespace or control characters were found.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 14.9,
-  "exit_code": 0
-}

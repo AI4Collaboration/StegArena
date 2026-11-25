@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The first 144 lines vary from exactly 22 to 37 characters—a 16-value range capable of encoding hexadecimal digits through line lengths. Immediately afterward, wrapping switches to consistent 68-character lines. This sharp boundary and constrained variation strongly indicate a hidden line-length payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 21.5,
-  "exit_code": 0
-}

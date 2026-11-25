@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV has a standard 44-byte header with no trailing data or extra chunks. All samples are even, consistent with 15-bit audio stored in 16-bit PCM. The effective LSBs are approximately balanced and show no meaningful periodicity, inter-channel correlation, readable payload, or pair-of-values signature of LSB replacement. Spectral analysis also revealed no suspicious narrowband ultrasonic carrier.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 45.2,
-  "exit_code": 0
-}

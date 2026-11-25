@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV has a standard PCM structure with no extra chunks. Sample-bit checks did not reveal a recognizable embedded payload or a clear statistical anomaly; the unusual initial bit pattern occurs during quiet audio.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 48.0,
-  "exit_code": 0
-}

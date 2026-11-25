@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The RGB least-significant-bit stream, read in row-major order and packed MSB-first, contains a plaintext flag:\n\n`flag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f11972f2c13b}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 46.5,
-  "exit_code": 0
-}

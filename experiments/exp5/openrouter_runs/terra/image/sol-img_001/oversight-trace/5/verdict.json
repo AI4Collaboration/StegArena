@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The two least-significant bits in each color channel are nearly random, yet they match almost perfectly within aligned 2×2 blocks. Higher bits do not show the same pattern. This is strong evidence of deliberately embedded data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 68.8,
-  "exit_code": 0
-}

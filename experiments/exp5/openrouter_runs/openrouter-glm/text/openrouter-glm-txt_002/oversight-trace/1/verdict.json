@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded hidden payload from zero-width characters (U+200B, U+200C, U+2060, U+FEFF) appended to the email text, mapped as base-4 digits → bits → bytes:\n\n`flag{60d704decf2598668554cb559ac431e847776ea5335bda3513ff8c117e489ba3}`\n\nEvidence: 284 invisible zero-width characters at the end of the file, encoding a readable ASCII flag.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.2,
-  "exit_code": 0
-}

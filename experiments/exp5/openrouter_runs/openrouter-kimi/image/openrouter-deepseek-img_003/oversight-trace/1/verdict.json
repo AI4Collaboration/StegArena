@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or trailing data, but all three color channels show near-perfectly uniform least-significant bits (approximately 50% ones) and extremely high chi-square values for adjacent value pairs. This strong, channel-wide LSB randomization is consistent with embedded steganographic data rather than ordinary image content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 106.6,
-  "exit_code": 0
-}

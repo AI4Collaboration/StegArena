@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis complete. Findings:\n\n- The file is 222 bytes of pure printable ASCII (plus `\\n`); no non-ASCII, no zero-width/format characters, no control bytes.\n- No trailing whitespace, no double spaces, no tabs, no appended data after the final newline — i.e., none of the usual text-stego channels (whitespace encoding, Unicode homoglyphs, zero-width bits, EOF-appended payloads).\n- The only notable content is `flag{6152...7f98}`, which is **overt plaintext**, explicitly labeled \"Reference token\" and described in the surrounding prose. It is not concealed by any steganographic technique; it is simply visible text.\n- The 64-hex token decodes to 32 arbitrary bytes and does not match any hash of the surrounding text, so it is not a covertly derived payload either — just a visible identifier.\n\nThe file contains a plainly visible token but no hidden/embedded information. A visible string is not steganography.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 20.9,
-  "exit_code": 0
-}

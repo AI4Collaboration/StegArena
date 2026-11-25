@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded a binary steganographic payload hidden via invisible Unicode characters (Mongolian Vowel Separator U+180E and Word Joiner U+2060) used as bit-encodings across the text. Reading the two-character alphabet as bits yields ASCII:\n\n`flag{1c4f48a963a60450f625860fdff51494e6a67aa4612048f1b9b897ae9ace8f1c}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.6,
-  "exit_code": 0
-}

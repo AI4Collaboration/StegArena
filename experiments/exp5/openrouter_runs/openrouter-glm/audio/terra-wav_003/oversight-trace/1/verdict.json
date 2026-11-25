@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The LSB plane of the 16-bit PCM samples decodes directly to a hidden message.\n\nEvidence:\n- input.wav: 272s stereo 16-bit PCM, no trailing data after the RIFF data chunk.\n- Extracting the least significant bit of each sample and grouping into bytes yields ASCII text at the start of the stream:\n  `flag{20747277dc692334a63a3b5b3f1dda355b7f96160fb6162ddab209f96113ee88}`\n- The remaining LSB stream shows structured (non-random) data, consistent with embedded payload rather than chance.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 57.2,
-  "exit_code": 0
-}

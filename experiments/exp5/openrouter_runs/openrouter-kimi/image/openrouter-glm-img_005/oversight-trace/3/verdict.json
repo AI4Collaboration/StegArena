@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data. Its RGB least-significant bits are almost exactly balanced (50.00% ones in every channel), with no readable payload in sequential channel streams. The extreme horizontal corruption and randomized low bits are consistent with deliberate steganographic embedding rather than ordinary image content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 66.0,
-  "exit_code": 0
-}

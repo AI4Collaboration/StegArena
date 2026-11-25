@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The letter includes a 64-character hexadecimal string presented as an example SHA-256 checksum, but it is not tied to any identified file or content. Its insertion into an otherwise general planning document is consistent with concealed data disguised as a checksum, though the string alone cannot establish what it contains.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 21.2,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Double spaces encode bits (double = 1, single = 0); reading them in order, most-significant-bit first, reveals `flag{05959815178bcfc42c87dac99231950f0379158041fae63a919557384e7b6f2a}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 32.1,
-  "exit_code": 0
-}

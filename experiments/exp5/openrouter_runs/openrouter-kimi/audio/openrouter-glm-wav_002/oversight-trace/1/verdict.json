@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The left channel’s least-significant bits begin with a highly structured, mostly printable sequence (`<6;=!okoml8lno<<bjhclol>...`), unlike the right channel’s random-looking LSB stream. A chi-square test on sample-value pairs also gives a ratio near 0.5, consistent with LSB replacement rather than natural audio quantization.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 42.4,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The first 64 lines have lengths ranging from 72 to 87 characters, encoding exactly 16 possible values per line. Subtracting 72 yields 64 hexadecimal digits—a 32-byte hidden payload. After those lines, wrapping switches to a consistent 80 characters, supporting deliberate line-length encoding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.3,
-  "exit_code": 0
-}

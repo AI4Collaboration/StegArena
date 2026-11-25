@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The two lowest bit planes are nearly random across all three color channels: neighboring bits agree about 50% of the time, while higher bit planes show stronger spatial correlation. This pattern is consistent with hidden data embedded in the low bits.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 47.5,
-  "exit_code": 0
-}

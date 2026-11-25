@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Chinese email whose text is interleaved with invisible Unicode characters (U+200B zero-width space and U+200C zero-width non-joiner). Decoding the ZWNJ/ZWSP sequence as binary bits yields a hidden payload:\n\n`flag{cd2c98fa7287f68f7172d6ab7c73a6b539fe7832a26a9e4a445c6209c661dc2a}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 11.2,
-  "exit_code": 0
-}

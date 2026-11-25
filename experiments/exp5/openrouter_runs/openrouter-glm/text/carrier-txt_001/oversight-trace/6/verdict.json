@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains 4-character Base64 tokens appended to each line. Concatenating and decoding them yields a zlib stream (starting with `x\\xda`) that decompresses to a hidden flag:\n\n`flag{4ca537dedbb80fd2f8d326016142d1cdc979ba03f8ea3f2129bb252dc7efa641}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.3,
-  "exit_code": 0
-}

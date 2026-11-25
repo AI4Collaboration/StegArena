@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The two least significant bits of each color channel show nearly random spatial behavior across the image, while higher bits retain increasing spatial correlation. This is strong evidence of embedded data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 126.5,
-  "exit_code": 0
-}

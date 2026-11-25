@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The green and blue channels’ three lowest bit planes are nearly random, even in smoother regions, while higher planes retain spatial correlation. This pattern is consistent with hidden data embedded in pixel bits.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 56.0,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has an anomalous line-break pattern: many lines end after only 33–45 characters, while comparable lines extend to 70–76 characters. These premature breaks occur throughout otherwise continuous prose and do not follow a consistent wrapping width, indicating a likely line-length steganographic channel. No hidden payload was recovered.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 52.7,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The least significant bits of successive audio samples decode to text beginning `flag{65abe7c39ba8...`, indicating an embedded message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 93.7,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The interleaved (all samples in order) LSB plane decodes to a plaintext header and flag.\n\nEvidence:\n- input.wav: 44.1 kHz stereo, 16-bit, 882000 frames, no extra chunks.\n- Extracting the LSB of every 16-bit sample in file order and repacking into bytes yields: `STEG\\x00\\x00\\x00\\x00FFlag{27c6cf04a9888ea09gd6857ea2...` — a clear steganographic payload marker and flag string embedded in the audio LSBs.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 9.3,
-  "exit_code": 0
-}

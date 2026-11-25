@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found it: the per-scanline PNG filter-type bits encode ASCII.\n\n- File is a valid PNG (1672×941, RGB8, single IDAT, no trailing data, no extra chunks).\n- Scanline filter types are mostly 0 with 253 rows using filter 1; reading the filter-type bits (0→0, 1→1) as MSB-first bytes yields:\n  `flag{7f22ae266f7f01ed80c52af2b315e220c355bcd515959c8bbb2dfdc0fb6d9ac4}` followed by zero padding.\n- LSB planes and chunk structure show no other anomalies, but the filter-bit channel is a deliberate covert channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 30.8,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text uses conspicuously variable line widths, yet all 196 body lines contain exactly 9–16 words—an eight-value range consistent with encoding three bits per line. Line breaks occur mid-sentence rather than following paragraphs or a fixed width. This systematic formatting strongly indicates a hidden information channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 70.9,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Chinese text has irregular line breaks that split words and names. Across all 24 body paragraphs, every nonfinal line is exactly 22–37 characters long, with all 16 lengths represented. This consistent 16-value pattern strongly indicates information encoded through line lengths rather than ordinary text wrapping.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 30.0,
-  "exit_code": 0
-}

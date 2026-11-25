@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has a standard chunk structure with no metadata or appended payload. However, all three color channels have near-perfectly balanced, spatially independent least-significant bits, and the packed LSB planes are incompressible. This is strongly inconsistent with ordinary image texture and indicates embedded high-entropy data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 50.8,
-  "exit_code": 0
-}

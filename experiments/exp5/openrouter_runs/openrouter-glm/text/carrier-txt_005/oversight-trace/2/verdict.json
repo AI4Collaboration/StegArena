@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Russian-language memo where many Cyrillic letters \"о\" have been replaced with Latin \"o\" (255 occurrences). Treating Latin o = 1 and Cyrillic о = 0 as a bitstream and decoding as 8-bit ASCII yields a hidden message:\n\n`Flag{2e7574ab382d4bce0d05a97b3ace9c0d9efa9e3cb12d311ecfeaf0e538c2a464}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.9,
-  "exit_code": 0
-}

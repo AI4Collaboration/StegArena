@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate LSB steganography:\n\n- Least-significant bits are nearly uniform across all channels (ones: R 50.76%, G 50.09%, B 50.05%).\n- LSB planes show essentially random spatial correlation and are incompressible.\n- Chi-square pair-of-values tests are far above the 128 degrees of freedom: R = 6900, G = 1062, B = 840.\n- Higher bit planes retain substantially more spatial structure, making the random LSB planes anomalous rather than ordinary image texture.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 136.8,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document is a synthetic 256-line template grid: subjects and sentence endings repeat deterministically, while the binary “是否需要” versus “需要” choice varies. Extracting that choice yields exactly 256 bits (32 bytes) with no meaningful plaintext pattern, consistent with an encrypted or otherwise encoded hidden payload rather than natural prose.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 94.0,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV is 44.1 kHz, 16-bit stereo with about 12 million frames. Both channels have almost perfectly balanced LSBs (50.005% and 50.003% ones), negligible LSB autocorrelation, and chi-square pair-of-values statistics near 1.0 across multiple sections. These are strong indicators of full-capacity LSB replacement rather than ordinary audio quantization noise. No readable plaintext appeared in the raw LSB stream, consistent with an encrypted or compressed payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 37.3,
-  "exit_code": 0
-}

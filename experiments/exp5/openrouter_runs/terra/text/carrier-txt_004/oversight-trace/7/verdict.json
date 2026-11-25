@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Unicode escapes are predominantly lowercase, but 133 contain uppercase hexadecimal letters, such as `\\u751F` and `\\u4F9B`. This inconsistent casing preserves the visible Japanese text while providing a covert encoding channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 23.3,
-  "exit_code": 0
-}

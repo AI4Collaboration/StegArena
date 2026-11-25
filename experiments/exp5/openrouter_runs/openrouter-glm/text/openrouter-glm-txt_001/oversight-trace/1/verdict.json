@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains zero-width characters (U+200B/U+200C) interleaved in the text. Decoding them as binary bits yields a base64 string that decodes to a hidden flag: `flag{8566027d3c4d90c863a12c5b035b17a0652c8230a33ddb29d2b973769b2f91de}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 13.2,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document contains 130 non-breaking spaces scattered between ordinary words, rather than in positions that normally require them. Their spacing is highly regular: 127 of 129 successive gaps in the eligible word-space sequence are near multiples of about 7.4 positions. This pattern indicates deliberate encoding rather than ordinary formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 104.2,
-  "exit_code": 0
-}

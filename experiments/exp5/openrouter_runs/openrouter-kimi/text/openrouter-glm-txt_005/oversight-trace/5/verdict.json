@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 279 non-breaking spaces mixed with ordinary spaces. They occur only in the opening portion; after the final one, the bitstream length is exactly 560 bits (70 bytes). Decoding ordinary spaces as 0 and non-breaking spaces as 1 yields a high-entropy binary payload (5.95 bits/byte), followed by ordinary text with no further non-breaking spaces. This precise binary boundary and abrupt termination strongly indicate deliberate whitespace steganography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 32.8,
-  "exit_code": 0
-}

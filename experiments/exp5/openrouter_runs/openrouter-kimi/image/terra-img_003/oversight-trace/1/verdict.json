@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG contains a `tEXt` metadata chunk with the key `Comment` and value:\n\n`flag{4737fcd8b1d56bf6752c5bc7d172efc8d6e71995fe465726cab446c08e60db11}`\n\nThis is explicit hidden information embedded in the file.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.9,
-  "exit_code": 0
-}

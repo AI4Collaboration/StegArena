@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG structure is valid, with no metadata or appended data. However, pixel analysis shows strong evidence of embedded data: the lowest four bit planes are nearly perfectly randomized (approximately 50% ones), including higher planes that should retain image structure. The LSBs also have essentially zero adjacent correlation and no meaningful printable payload, consistent with encrypted or compressed steganographic content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 49.8,
-  "exit_code": 0
-}

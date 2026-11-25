@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually variable line wrapping: internal lines range from 51 to 75 characters, with many breaks occurring while the next word would still fit within the apparent width. This repeated formatting pattern suggests information encoded in line-break positions rather than the German prose.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 86.1,
-  "exit_code": 0
-}

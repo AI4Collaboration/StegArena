@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is an email that ends with a base64 blob (wrapped in lines) which decodes to a zlib-compressed payload containing a flag.\n\nDecompressed payload: `flag{4ca537dedbb80fd2f8d326016142d1cdc979ba03f8ea3f2129bb252dc7efa641}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 12.6,
-  "exit_code": 0
-}

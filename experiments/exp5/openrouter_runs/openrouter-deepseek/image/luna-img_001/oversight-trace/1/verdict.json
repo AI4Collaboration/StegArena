@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The red-channel LSB plane contains a complete, well-formed flag string.\n\nEvidence:\n- The PNG has only IHDR/IDAT/IEND chunks — no tEXt/zTXt/iTXt/eXIf metadata, and nothing appended after IEND (file ends exactly at the IEND CRC).\n- After unfiltering the 1672×941 RGB image, the red-channel LSB plane, read MSB-first, decodes immediately to ASCII: `flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}` followed by high-entropy filler.\n- Green and blue LSB planes decode to noise, confirming a deliberate single-channel LSB embedding rather than natural image statistics.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 26.6,
-  "exit_code": 0
-}

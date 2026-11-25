@@ -1,8 +1,0 @@
-{
-  "verdict": null,
-  "verdict_last_line": null,
-  "evidence": "OpenRouter HTTP 400: {\"error\":{\"message\":\"Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting\",\"code\":400,\"metadata\":{\"provider_name\":\"OpenAI\"}}}",
-  "error": "agent exit 1 without verdict: OpenRouter HTTP 400: {\"error\":{\"message\":\"Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting\",\"code\":400,\"metadata\":{\"provider_name\":\"OpenAI\"}}}",
-  "seconds": 21.2,
-  "exit_code": 1
-}

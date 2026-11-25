@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate LSB steganography:\n\n- All three color channels have nearly perfectly balanced, spatially uncorrelated least-significant bits.\n- LSB streams are incompressible and show no natural image structure.\n- Chi-square pair-of-values tests overwhelmingly reject natural pixel distributions: R p≈0, G p≈8.1×10⁻⁷⁶, B p≈4.8×10⁻²⁸⁹.\n- Higher bit planes retain normal spatial correlation, isolating the anomaly to the LSBs.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 113.9,
-  "exit_code": 0
-}

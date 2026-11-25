@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n\n- The PNG has no metadata chunks (only IHDR/IDAT/IEND), so the payload is in pixel data.\n- LSB planes of all three channels are statistically uniform (mean ≈ 0.500) and spatially uncorrelated (|corr| < 0.002), while higher bit planes retain image structure — a signature of LSB replacement.\n- Packing the raw LSBs in row-major order yields immediately readable ASCII at the very start of the stream:\n  `\\x00Fflag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f11972f2c13b}`\n- The embedded flag is followed by high-entropy data, confirming a deliberate hidden payload rather than coincidence.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 36.2,
-  "exit_code": 0
-}

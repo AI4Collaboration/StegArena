@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually variable line wrapping: internal lines range from roughly 56 to 100 characters, often breaking well before the next word would exceed a conventional margin. This pattern persists across otherwise regular paragraphs and suggests information encoded through line-break placement. No unusual Unicode or trailing whitespace was found.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.9,
-  "exit_code": 0
-}

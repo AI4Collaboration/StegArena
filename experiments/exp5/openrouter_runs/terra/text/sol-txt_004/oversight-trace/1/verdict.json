@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Each of the 56 lines ends with exactly 10 spaces or tabs. Reading spaces as 0 and tabs as 1 produces a 70-byte ASCII string in the form `flag{...}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.6,
-  "exit_code": 0
-}

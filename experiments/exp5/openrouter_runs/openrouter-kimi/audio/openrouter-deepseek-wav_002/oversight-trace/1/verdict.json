@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The left channel contains an anomalous full-band noise component during the first ~60 seconds: its spectral power remains flat through 20–22 kHz, while the right channel’s high-frequency power falls sharply. This noise is absent afterward, indicating a time-limited embedded signal. The LSB streams are statistically random and show no obvious plaintext or file header, consistent with encrypted or encoded hidden data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 56.9,
-  "exit_code": 0
-}

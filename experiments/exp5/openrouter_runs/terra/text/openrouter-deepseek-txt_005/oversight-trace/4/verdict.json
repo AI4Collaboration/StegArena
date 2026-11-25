@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping is unusually irregular: 141 nonfinal lines could accommodate the next word within the observed 58-character maximum. Line lengths modulo four are almost perfectly balanced (102, 97, 98, 96), consistent with encoded data in the wrapping.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 50.9,
-  "exit_code": 0
-}

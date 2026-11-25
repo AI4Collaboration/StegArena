@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or trailing data, but its pixel statistics are anomalous: every channel contains only 64 distinct values, while the least-significant bits are nearly balanced and spatially independent. Packing the LSBs produces a high-entropy stream (approximately 7.996 bits/byte), consistent with randomized or encrypted hidden payload data rather than ordinary image texture.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 47.4,
-  "exit_code": 0
-}

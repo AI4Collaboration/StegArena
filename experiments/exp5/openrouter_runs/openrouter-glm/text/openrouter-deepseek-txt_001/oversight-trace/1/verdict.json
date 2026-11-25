@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains hidden data: 97 zero-width word-joiner (U+2060) characters embedded in the text, with the character following each joiner spelling out a base64 string that decodes to:\n\n`flag{e5d8e00fce64c7bab822e7bf6e7e53e47ec10c0bb2dec9f7892a77b365466536}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 95.3,
-  "exit_code": 0
-}

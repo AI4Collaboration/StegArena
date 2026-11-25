@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The first 128 lines contain a patterned sequence of 0–3 trailing spaces; all subsequent lines have none. Interpreting these counts as two-bit symbols yields exactly 256 bits, consistent with a hidden binary payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 16.8,
-  "exit_code": 0
-}

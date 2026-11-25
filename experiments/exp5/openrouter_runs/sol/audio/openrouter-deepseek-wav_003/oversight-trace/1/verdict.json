@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The file is a standard 16-bit stereo PCM WAV with only audio-format and audio-data chunks, and no appended payload. Sampled low-bit extractions revealed no recognizable hidden message or payload signature; low-bit statistics were consistent with ordinary audio.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 79.2,
-  "exit_code": 0
-}

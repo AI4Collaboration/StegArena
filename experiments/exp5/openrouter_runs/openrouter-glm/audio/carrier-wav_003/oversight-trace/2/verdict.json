@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found it. The left channel's LSB plane decodes to a plaintext payload:\n\n```\nSTEG\\x00\\x00\\x00Fflag{f8637fa3bab96c62554558a4707be200159c20e00fbc991bbb8ae83826dcc5e4}\n```\n\nEvidence: 16-bit stereo PCM WAV, 220500 frames; extracting the least-significant bit of each left-channel sample (MSB-first byte packing) yields a \"STEG\" magic header followed by a flag string. The right channel LSBs are noise, confirming the payload was embedded only in the left channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.2,
-  "exit_code": 0
-}

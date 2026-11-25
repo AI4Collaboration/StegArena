@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The audio’s least significant bit is randomized even during near-silence. The first 20,000 samples contain 9,161 zeros and 9,269 ones, while the final 1,200 samples consist entirely of randomly varying zeros and ones. Paired sample-value counts are also closely equalized, consistent with LSB replacement.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 40.0,
-  "exit_code": 0
-}

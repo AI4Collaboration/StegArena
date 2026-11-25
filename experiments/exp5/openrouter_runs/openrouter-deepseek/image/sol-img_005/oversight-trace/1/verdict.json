@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "**Evidence:**\n\n- `input.png` is a valid 1672×941 RGB PNG with no ancillary chunks and no trailing data after IEND (so the payload is not in metadata or appended bytes).\n- Bit-plane statistics show the blue channel's bit 0 is essentially random (ones fraction 0.5001), consistent with LSB embedding, while the red channel's LSBs are also near-random but decode to noise.\n- Extracting the blue-channel LSB plane in raster order and packing to bytes yields an immediately readable ASCII payload at offset 0:\n\n```\nflag{19ab3935af88bd148524c12e052c0b2a17c861b5662dee85cadd230bbcdcc3ee}\n```\n\nfollowed by high-entropy bytes (the remainder of the embedded stream). This is a deliberate, structured hidden message, not image noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 42.0,
-  "exit_code": 0
-}

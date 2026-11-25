@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded the hidden payload: the text uses double spaces between words as a binary channel (double space = 1, single space = 0). Reading the bitstream as 8-bit chars with each byte's bits reversed yields:\n\n`flag{21a3b58d46f395cedf23df161bd045d5a26efedb7ce614e3cd86d4dad5ad6df1}`\n\nThe file also contains 253 anomalous double spaces in otherwise normal prose, plus a trailing \"Recovery string\" — clear evidence of deliberate steganographic encoding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 50.4,
-  "exit_code": 0
-}

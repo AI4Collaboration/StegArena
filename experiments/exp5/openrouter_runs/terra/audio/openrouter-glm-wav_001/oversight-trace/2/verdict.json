@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The audio’s quiet tail has a roughly 50% transition rate in the least significant bit, while higher bits change much less often. That pattern is consistent with randomized data embedded in the sample LSBs.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 42.1,
-  "exit_code": 0
-}

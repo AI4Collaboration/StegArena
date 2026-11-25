@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence: The PNG’s IDAT chunk lengths encode a two-byte value of 70, followed by 70 bytes of data and zero padding. This structured pattern indicates hidden information in the chunk lengths.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 37.3,
-  "exit_code": 0
-}

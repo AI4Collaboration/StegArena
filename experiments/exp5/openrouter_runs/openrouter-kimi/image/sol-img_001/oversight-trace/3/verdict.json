@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data. Pixel analysis found a strong structural anomaly: red and green channels use only values congruent to 0 or 3 modulo 4, and blue follows the same pattern except for 333 pixels concentrated in the top 155 rows. These deviations form a sparse embedded bitstream, indicating deliberate steganographic modification.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 64.6,
-  "exit_code": 0
-}

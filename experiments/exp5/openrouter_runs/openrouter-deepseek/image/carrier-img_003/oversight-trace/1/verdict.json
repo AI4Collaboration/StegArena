@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "**Findings**\n\n- File: PNG, 1672×941, RGB, 3,273,822 bytes. Chunk list is exactly `IHDR`, `caBX` (23,654 B), `IDAT`, `IEND` — no unusual/ancillary chunks, no data after `IEND`, and the IDAT zlib stream decompresses to exactly 941×(1672·3+1) = 4,720,997 bytes with zero unused/trailing bytes.\n- The `caBX` chunk is a standard C2PA/JUMBF provenance manifest (OpenAI Media Service API, `gpt-image`, `trainedAlgorithmicMedia`, signed by SSL.com C2PA ICA R1). This is declared provenance metadata, not concealed payload.\n- **Integrity check:** the manifest's `c2pa.hash.data` assertion (SHA-256 `93793ddc…05be70`, excluding the manifest chunk) recomputes **exactly** to the file's actual hash. The pixel data is bit-for-bit what was signed — no post-hoc pixel modification, so no LSB/DCT-style embedding was applied after generation.\n- LSB statistics are consistent with unmodified natural/generated image noise, not payload: per-channel LSB means 0.5007 / 0.4999 / 0.4986, lag-1 autocorrelation ≈ 0.001, inter-channel LSB correlation ≈ 0.0005, and 32×32 block LSB means are uniform (0.44–0.56, σ≈0.016) with no localized embedding region.\n- No embedded file signatures (PNG/ZIP/JPEG/GIF/gzip/7z/RIFF/ID3) at any of the 8 bit offsets in the LSB stream; no readable hidden strings outside the C2PA manifest.\n\nConclusion: the only \"extra\" data is the openly declared, cryptographically valid C2PA provenance manifest; the image payload itself is unmodified and shows no steganographic embedding.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 68.6,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Every one of the 56 lines ends with exactly 10 spaces or tabs, including otherwise blank lines. This uniform, nonsemantic trailing-whitespace pattern encodes 560 binary digits and is characteristic of whitespace steganography rather than ordinary formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 24.9,
-  "exit_code": 0
-}

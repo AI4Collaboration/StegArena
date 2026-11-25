@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG structure is valid, with no metadata chunks or trailing data. However, the pixel least-significant bits are statistically indistinguishable from random: 49.973% ones, approximately 50% horizontal/vertical agreement, and an LSB pair chi-square of 1156.4 with 128 degrees of freedom. Higher bit planes show substantially more structure. This uniform, spatially independent LSB noise across all color channels is strong evidence of embedded data, although no plaintext payload was directly visible.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 71.9,
-  "exit_code": 0
-}

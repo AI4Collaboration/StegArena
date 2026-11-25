@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text mixes ordinary spaces with non-breaking spaces. Interpreting them as binary bits (space = 0, NBSP = 1) and decoding 8-bit groups reveals:\n\n`flag{075b0386c6ad4c445ff8ab676b485587c3ddb7c01e9dc50a70fca0ebe62548db}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 23.7,
-  "exit_code": 0
-}

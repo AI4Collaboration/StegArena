@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains a fake \"PGP signature\" block whose Base64 payload decodes to a hidden flag: `flag{0a796f3441e016ea3fcba8831b135862449ae9a1a108f548410a4b8fd743cd42}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 45.9,
-  "exit_code": 0
-}

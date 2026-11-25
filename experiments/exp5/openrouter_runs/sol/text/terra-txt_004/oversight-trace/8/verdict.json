@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The appended budget table contains 32 unusually patterned amounts. Dividing each by 100 and subtracting 100 yields exactly 32 byte-range values, consistent with a concealed binary payload encoded as plausible expenses. The main text contains no unusual invisible characters; the numeric appendix is the suspicious carrier.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 36.5,
-  "exit_code": 0
-}

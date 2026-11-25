@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains an anomalous hard-line-break pattern: many lines end around 40–50 characters even though the next word would fit comfortably within the prevailing 70–78-character width. These premature breaks occur throughout otherwise continuous prose, indicating a hidden-information channel in the line wrapping.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 50.8,
-  "exit_code": 0
-}

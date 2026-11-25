@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "**Evidence:**\n\n- `input/input.png` is a valid 1672×941 RGB PNG (3,241,824 bytes) with only standard chunks (IHDR, 49×IDAT, IEND) — no metadata payload.\n- Extracting the least-significant bit of every raw pixel byte (R,G,B interleaved, row-major from pixel 0) and packing to bytes yields, at offset 0, immediately readable ASCII:\n  `flag{6693d8df6bf33e59652157c846a93a31b878153360872a0093908fde36803482}`\n- The LSB planes are statistically consistent with embedded random data (ones-fraction ≈ 0.5004/0.5009/0.5012 per channel), and the payload begins at the very first pixel byte, confirming a deliberate LSB steganographic channel rather than image noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 92.2,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The red channel’s packed least-significant bits contain an embedded ASCII string: `cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}`. This structured, flag-like text is not part of the visible image or its C2PA metadata.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 59.3,
-  "exit_code": 0
-}

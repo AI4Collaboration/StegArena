@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The sequential RGB least-significant-bit stream begins with a plaintext flag:\n\n`flag{8593af7ca2d779d84dc1f664786d2413050c360b759c5889559d41430eecf32f}`\n\nThis confirms deliberate LSB steganography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 98.5,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 129 anomalous ASCII spaces immediately after Japanese punctuation, in addition to ordinary spaces inside English phrases. Treating `、` and `。` as binary symbols yields a 25-character 5-bit message: `CONGRATULATIONS YOU FOUND IT`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 38.1,
-  "exit_code": 0
-}

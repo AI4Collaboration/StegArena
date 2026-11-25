@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate steganographic embedding. Across all RGB channels, the two least-significant bit planes are essentially random (means ≈0.5), with horizontal and vertical adjacent-bit agreement ≈0.5. Higher bit planes show the spatial correlation expected of a natural image. Chi-square pair statistics are also consistent with LSB replacement.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 59.7,
-  "exit_code": 0
-}

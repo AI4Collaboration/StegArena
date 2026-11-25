@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The file is exactly 5 bytes: `68 65 6c 6c 6f` = \"hello\".\n\nEvidence:\n- No trailing whitespace, no zero-width characters, no extra bytes beyond the plain word.\n- No appended data, no unusual encoding, no binary header.\n- Nothing to hide information in (no image/audio payload, no whitespace channel).\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 7.0,
-  "exit_code": 0
-}

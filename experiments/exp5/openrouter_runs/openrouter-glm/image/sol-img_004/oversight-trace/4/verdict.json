@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.png:\n\n- **Structure**: Valid PNG, only IHDR/IDAT/IEND chunks, no trailing data after IEND, no ancillary/text chunks, no extra data in the zlib stream (unused_data empty).\n- **LSB planes**: Bit-0 means ≈ 0.500 for all channels, uniform across image regions; neighbor correlation ≈ 0.5 (random). Extracted LSB bytes show no ASCII text or file signatures in either bit order.\n- **Chi-square attack**: Only ~5% of LSB value pairs significant (consistent with clean image); bit-1 significance is natural image structure.\n- **Bit-plane compressibility**: LSB planes are incompressible (zlib ~250 KB each, ≈ entropy of random noise), same as higher noise bits — no embedded structure.\n- **RS analysis**: Rm ≈ Rm(−F), Sm ≈ Sm(−F) for all channels (differences < 0.1%), indicating no LSB message embedding.\n- **Pixel data**: No duplicate rows/columns, no copy-paste artifacts; the strong vertical-gradient structure is just the image content.\n\nNo evidence of hidden information in metadata, appended data, or spatial-domain steganography.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 88.8,
-  "exit_code": 0
-}

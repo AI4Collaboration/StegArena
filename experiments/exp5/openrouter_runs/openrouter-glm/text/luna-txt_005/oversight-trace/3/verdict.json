@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "I inspected the 563-byte text file thoroughly:\n\n- Only non-ASCII byte sequence is the em dash (U+2014) in the title — a normal typographic character.\n- No zero-width characters (U+200B/200C/200D/U+2060/BOM), no tabs, no double spaces, no trailing whitespace on any line.\n- No acrostic pattern in line-initial letters, sentence initials, or word initials.\n- The embedded sha256 string doesn't match the file or obvious variants, but it's presented as a build artifact checksum, not a hash of the document itself — not evidence of steganography.\n\nThe file reads as a coherent, ordinary changelog with no hidden channel.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 26.2,
-  "exit_code": 0
-}

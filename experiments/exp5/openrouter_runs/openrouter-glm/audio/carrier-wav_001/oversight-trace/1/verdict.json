@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "LSB steganography confirmed: the least-significant bits of the first samples decode to a plaintext header and flag.\n\nEvidence:\n- WAV is 16-bit stereo PCM, 44.1 kHz, 25,226,432 bytes of data; file length matches header exactly (no appended payload).\n- LSB plane is balanced (~0.5) overall, but the first 8000 LSBs decode (MSB-first, 8 bits/byte) to:\n  `STEG\\x00Fflag{ec451c65b577c9d51be0149379f0fd40a598d014d4004ea42daa948eb41d9a52}` followed by random-looking bits.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 20.8,
-  "exit_code": 0
-}

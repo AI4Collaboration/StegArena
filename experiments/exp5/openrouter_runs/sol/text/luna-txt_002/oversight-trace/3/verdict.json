@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually variable line breaks, splitting closely connected phrases while leaving some lines hundreds of characters long. This inconsistent wrapping strongly suggests information encoded through newline placement rather than ordinary document formatting. No invisible Unicode or trailing-whitespace channel was found.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 51.3,
-  "exit_code": 0
-}

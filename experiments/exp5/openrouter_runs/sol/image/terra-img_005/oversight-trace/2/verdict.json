@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata payload or appended data. However, all three color channels have nearly unbiased, spatially uncorrelated least-significant bits, with unusually well-equalized adjacent-value frequencies. Higher bit planes retain image structure. This pattern strongly suggests randomized data embedded in the lowest bit plane.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 79.0,
-  "exit_code": 0
-}

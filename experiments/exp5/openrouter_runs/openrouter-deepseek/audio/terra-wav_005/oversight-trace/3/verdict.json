@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "I've gathered sufficient evidence. Summary of findings:\n\n- **Container structure**: Valid RIFF/WAVE, 2ch/16-bit/44100 Hz, 132300 frames. Only `fmt ` and `data` chunks; `data` size (529200) exactly fills the file — **no appended/extra data**.\n- **LSB replacement tests**: Sample-pair chi-square ratio ≈ 0.996–0.999 (expected ~1.0 for clean audio; LSB replacement drives it toward 0). Sliding-window chi-square stays ~1.0 across the whole file.\n- **RS analysis** (Fridrich): Rm≈Sm and Rm⁻≈Sm⁻ (d0, d1 ≈ 0), indicating **no LSB embedding**.\n- **Bit-plane statistics**: LSB ones-fraction ≈ 0.498–0.499, transition rate ≈ 0.50, mutual information between L/R LSBs ≈ 2e-6 — consistent with natural noise, not payload.\n- **Payload search**: No printable ASCII runs, no file magics (RIFF/PNG/JPEG/ZIP/GIF/BM) at any bit offset in either channel.\n- **Signal content**: A synthetic musical tone (stable f0 ≈ 62 Hz with harmonics at ~129/172/258/991 Hz); the 991 Hz amplitude varies smoothly and continuously (natural tremolo), not in discrete stego-like steps.\n\nNo steganographic carrier was detected.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 130.1,
-  "exit_code": 0
-}

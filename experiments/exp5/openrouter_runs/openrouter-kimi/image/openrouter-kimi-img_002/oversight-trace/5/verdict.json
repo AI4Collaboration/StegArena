@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has a normal chunk structure with no metadata or trailing data. However, its pixel values are almost entirely restricted to a small set of residues modulo 5, while the two least-significant bits are statistically random and incompressible. This is a strong, image-wide anomaly consistent with deliberate base-5 steganographic encoding rather than ordinary image content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 53.0,
-  "exit_code": 0
-}

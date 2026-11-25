@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded the trailing whitespace (spaces/tabs) on each line as binary (tab=1, space=0, MSB-last per byte) and recovered a hidden message:\n\n`Flag{ab8ae8cf382af4ad0ae64d32baf4dbf7069d58f09baee27fdd9fe7553c898979}`\n\nEvidence: every line of the Russian memo carries exactly 18 or 9 trailing whitespace characters (630 bits total), which is a deliberate binary encoding of a flag string.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.7,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually inconsistent line wrapping: within paragraphs, lines range from about 60 to 94 characters, with some breaking well before the next word would reach the typical margin. This pattern is consistent with information encoded through line-break placement, though I could not recover a payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 38.9,
-  "exit_code": 0
-}

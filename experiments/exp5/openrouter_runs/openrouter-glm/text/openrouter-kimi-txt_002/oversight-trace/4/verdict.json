@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a plain-text email (German) with a flag appended at the end:\n\n```\nflag{316f74f510af59c962bdd540d83ad2629\n1ea7bc2242c59fbbf7d214c9bf28c4d}\n```\n\nNo zero-width characters or whitespace stego needed — the hidden information is an embedded flag string at the end of the file.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 9.2,
-  "exit_code": 0
-}

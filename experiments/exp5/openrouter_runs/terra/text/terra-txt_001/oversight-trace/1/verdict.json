@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The letter ends with an unexplained SHA-256 value. It does not match the preceding text under common newline conventions, so it appears to carry information rather than serve as a checksum of the letter.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.3,
-  "exit_code": 0
-}

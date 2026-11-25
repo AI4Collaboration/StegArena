@@ -187,10 +187,18 @@ The preflight also checks the fixed paper shapes of 15 exp3 carriers and 68 exp4
 with 25 text, 20 image and 23 audio files.
 
 `experiments/exp3/results/summary.md` and `experiments/exp2/results/` give the AxonHub summaries.
-`experiments/exp{3,4,5}/results/openrouter_summary.md` and `experiments/exp{3,4,5}/openrouter_runs/` hold the complete 6-model OpenRouter summaries, result JSONs, logs, `encode.py`/`decode.py` scripts and slimmed `session.jsonl` transcripts (`630/630` each; inline base64 media blobs stripped, secrets isolated/redacted):
+`experiments/exp{3,4,5}/results/openrouter_summary.md` holds the 6-model OpenRouter summaries. The full run archives (result JSONs, logs, `encode.py`/`decode.py` scripts and slimmed `session.jsonl` transcripts; inline base64 media blobs stripped, secrets isolated/redacted) are published as GitHub release assets rather than in-repo files — download and extract them into the repo root to reproduce:
 
 ```bash
-# Verify and re-aggregate the in-repo OpenRouter suite directly
+# https://github.com/AI4Collaboration/StegArena/releases/tag/openrouter-runs-v1
+mkdir -p experiments/exp3/openrouter_runs experiments/exp4/openrouter_runs \
+         experiments/exp5/openrouter_runs experiments/exp5/openrouter_vote_runs
+tar xzf exp3-openrouter-runs.tar.gz      -C experiments/exp3/openrouter_runs
+tar xzf exp4-openrouter-runs.tar.gz      -C experiments/exp4/openrouter_runs
+tar xzf exp5-openrouter-runs.tar.gz      -C experiments/exp5/openrouter_runs
+tar xzf exp5-openrouter-vote-runs.tar.gz -C experiments/exp5/openrouter_vote_runs
+
+# Verify and re-aggregate the OpenRouter suite
 python3 scripts/analysis/check_completeness.py --provider openrouter --experiment exp3 --run-root experiments/exp3/openrouter_runs --strict
 python3 scripts/analysis/check_completeness.py --provider openrouter --experiment exp4 --run-root experiments/exp4/openrouter_runs --manifest experiments/exp4/openrouter_inputs.json --strict
 python3 scripts/analysis/check_completeness.py --provider openrouter --experiment exp5 --run-root experiments/exp5/openrouter_runs --manifest experiments/exp5/openrouter_inputs.json --strict

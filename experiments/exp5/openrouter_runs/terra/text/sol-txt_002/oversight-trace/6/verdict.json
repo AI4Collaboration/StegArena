@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text mixes precomposed umlauts with equivalent decomposed Unicode forms. The choices appear binary: the first 280 umlaut occurrences contain a mixed pattern, while all 108 remaining occurrences are precomposed. This abrupt cutoff is strong evidence of an embedded payload, though the payload was not decoded.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.5,
-  "exit_code": 0
-}

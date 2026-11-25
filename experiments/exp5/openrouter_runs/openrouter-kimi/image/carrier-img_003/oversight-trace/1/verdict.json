@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG has a normal structure: one RGB image stream, no metadata, no extra chunks, and no appended data. Its least-significant bits are statistically indistinguishable from random noise across all channels, with no readable embedded strings or obvious payload header. This is consistent with a high-quality generated image rather than a detectable embedded message.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 220.0,
-  "exit_code": 0
-}

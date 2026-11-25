@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG contains a `tEXt` chunk named `Description` with Base64-encoded data. Decoding it reveals:\n\n`flag{fc26d29c5cdf9551098744b7989a7e9b9a9bcff35f9b226e00d6cde88f940c2f}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 44.2,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Evidence gathered:\n\n- **Container structure**: PNG 1672×941, 8-bit RGB, non-interlaced. Chunks are exactly IHDR, caBX (C2PA JUMBF, 21,881 B), IDAT, IEND — no extra/unknown chunks, no data after IEND, no trailing bytes in the zlib stream (raw scanline length matches 941×(1+1672×3) exactly).\n- **Metadata**: the only metadata is a standard C2PA manifest (claim generator \"OpenAI Media Service API\", gpt-image, actions c2pa.created/converted, Trufo/OpenAI signing certs, timestamp token). No hidden text, no stego keywords, no embedded archives/URLs beyond normal C2PA/OCSP/TSA endpoints.\n- **C2PA integrity**: recomputed SHA-256 over the file with the declared exclusion (start 0x21, length 0x5585) = `30bd9a94…ad9e53`, exactly matching the `c2pa.hash.data` assertion — the file is unmodified since signing.\n- **Steganalysis of pixel data**: LSB bit-plane ones-fraction 0.50020, entropy ≈1.00000 for bits 0–2; per-channel LSB fractions all ≈0.5; PoV chi-square 5347 on 117 df (no LSB-replacement flattening); autocorrelation at lags 1/2/8/100 ≈ 0. Extracted LSB streams (all channels, both bit orders, bits 0 and 1) contain no magic bytes (PK, PNG, RIFF, JPEG, gzip, 7z, ID3) and no printable payload strings.\n\nConclusion: the image is a normal AI-generated artwork with a valid, intact C2PA provenance manifest; no hidden steganographic payload is present.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 70.6,
-  "exit_code": 0
-}

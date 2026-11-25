@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG has valid chunk CRCs, no ancillary metadata or trailing payload, and its decoded pixel LSBs look noise-like rather than forming readable text. I found no clear evidence of hidden information, though LSB-based steganography cannot be ruled out from these checks alone.  \nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 38.1,
-  "exit_code": 0
-}

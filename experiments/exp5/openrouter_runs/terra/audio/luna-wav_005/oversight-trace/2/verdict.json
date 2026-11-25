@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV’s quiet final section shows unusually balanced sample values in the least-significant bit compared with the next two bits, consistent with LSB modification. This is statistical evidence rather than a recovered payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 37.7,
-  "exit_code": 0
-}

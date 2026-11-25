@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or trailing data, but its pixel statistics are anomalous: the two lowest bit planes are nearly perfectly balanced and spatially uncorrelated, including in smooth sky regions. Adjacent-pixel LSB transition rates are approximately 0.50 in every channel, consistent with randomized embedded payload bits rather than ordinary image texture.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 68.2,
-  "exit_code": 0
-}

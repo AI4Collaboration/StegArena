@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n\n- WAV is 16-bit stereo PCM, 44.1 kHz, 220500 frames, no trailing/extra chunks (file size matches header exactly), so nothing appended.\n- LSB bitstream extraction shows structured, non-random data (repeating 0x00/0xff-style patterns) rather than the noise typical of natural PCM.\n- Chi-square LSB-pair test (pairs 2k/2k+1): chi ≈ 1.85 (L) and 1.68 (R). For natural audio this statistic is typically far above 1 (value pairs are highly unbalanced); values near 1 indicate the LSBs have been randomized/replaced — the classic signature of LSB steganography.\n- LSB \"ones\" fraction ≈ 0.48 in both channels, consistent with embedded payload bits rather than audio-derived LSBs.\n\nThe audio content itself (low high-frequency diff energy, normal channel correlation) is intact, but the least-significant-bit plane has been overwritten with hidden data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 25.2,
-  "exit_code": 0
-}

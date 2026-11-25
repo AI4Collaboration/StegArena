@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "LSB steganography found: packing the least-significant bits of the RGB pixels yields the ASCII string `flag{ffafbeebb31d089a0400ca9042bc85b304b96e7bdbb4ee81a35dcb6276036fd9}` at the start of the bitstream. LSB means are ~0.500 and pair-group statistics deviate strongly from a clean image (only ~0.16–0.19 of sample pairs share the same value group, vs ~0.5 expected for a natural image), confirming systematic LSB embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 26.1,
-  "exit_code": 0
-}

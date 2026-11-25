@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG contains a `tEXt` chunk with the keyword `stego_data` and a flag-like payload, indicating hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 17.0,
-  "exit_code": 0
-}

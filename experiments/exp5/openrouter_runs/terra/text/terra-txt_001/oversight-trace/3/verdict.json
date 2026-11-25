@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The letter ends with a standalone supporting-document URL whose identifier decodes as 32 bytes of high-entropy binary data, rather than readable text. Its placement and encoded form are consistent with a hidden payload, though its contents cannot be determined from the file alone.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.4,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Russian business email containing 80 invisible/format Unicode characters (zero-width spaces/joiners, variation selectors, Mongolian free variation selectors, combining marks, directional isolates) inserted in clusters of ~5 after ordinary words — a classic zero-width steganography payload, not natural text.\n\nEvidence:\n- 80 hidden codepoints from ranges U+00AD, U+0300–U+036F, U+034F, U+180B–U+180F, U+200B–U+200F, U+202A–U+202E, U+2060–U+206F, U+FE00–U+FE0F.\n- They appear in tight runs (mostly 5 consecutive invisible chars) at 24 positions, e.g. after \"ТГУ и\", \"Томский\", \"12 июня\", \"Актру\", \"коллеги!\" — deliberate placement, not typing artifacts.\n- 34 distinct invisible codepoints used, far more variety than any legitimate use.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 149.2,
-  "exit_code": 0
-}

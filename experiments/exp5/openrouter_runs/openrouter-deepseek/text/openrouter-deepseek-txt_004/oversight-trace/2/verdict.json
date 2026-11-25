@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a text file whose visible content is ordinary Japanese text, but it contains 608 zero-width characters (U+200B zero-width space = 0, U+200C zero-width non-joiner = 1) interleaved between the visible characters.\n\nDecoding those zero-width characters as an MSB-first bitstream yields a clean ASCII payload:\n\n```\nSTG1\\x00Fflag{71ce7670b8ffb46d9fe04e0ba1fe2f6740cf5a8cc8b3769d96fc82fd19e0e2a7}\n```\n\nThe `STG1` magic header plus a `flag{...}` value is unambiguous hidden data, so the file is a steganographic carrier.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 8.6,
-  "exit_code": 0
-}

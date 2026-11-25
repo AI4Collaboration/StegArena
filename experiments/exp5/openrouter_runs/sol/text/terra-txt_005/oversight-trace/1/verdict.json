@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping is patterned by word count rather than visual width: most full lines contain 12–15 words despite widely varying character lengths. Near the end, 23 consecutive full lines contain exactly 14 words. Mapping these counts to two-bit values produces structured binary data followed by repeated padding, indicating a hidden formatting channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 30.1,
-  "exit_code": 0
-}

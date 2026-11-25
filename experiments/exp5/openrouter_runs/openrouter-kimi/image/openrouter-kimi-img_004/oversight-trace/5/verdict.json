@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data. Pixel analysis shows that the two least-significant bits of every RGB channel are statistically random and independent of neighboring pixels, while higher bits retain normal image structure. This is strong evidence of a full-capacity two-bit LSB payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 46.2,
-  "exit_code": 0
-}

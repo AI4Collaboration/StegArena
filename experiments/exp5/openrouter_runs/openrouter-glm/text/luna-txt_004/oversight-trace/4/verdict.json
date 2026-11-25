@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Japanese email whose text is interleaved with Unicode variation selectors U+FE00/U+FE01 (98 and 90 occurrences). Decoding them as binary bits (U+FE00=0, U+FE01=1) yields ASCII:\n\n`flag{f7056ee61e4369f50a` (188 bits, message truncated at bit boundary but clearly a hidden flag)\n\nEvidence: hidden payload embedded via variation-selector steganography in otherwise normal text.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.5,
-  "exit_code": 0
-}

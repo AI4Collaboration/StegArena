@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The inverted least-significant bits of consecutive audio samples decode to a structured hidden message beginning `flag{70047e66` and ending `ad1a27}`. This confirms deliberate steganographic encoding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 34.6,
-  "exit_code": 0
-}

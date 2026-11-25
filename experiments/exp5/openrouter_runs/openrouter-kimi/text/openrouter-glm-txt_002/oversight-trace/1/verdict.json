@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 254 double-space runs, concentrated in a bounded region. Interpreting single/double spaces as binary bits and decoding 8-bit groups yields the readable message: `CONGRATS YOU FOUND THE HIDDEN MESSAGE IN THIS TEXT FILE`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.9,
-  "exit_code": 0
-}

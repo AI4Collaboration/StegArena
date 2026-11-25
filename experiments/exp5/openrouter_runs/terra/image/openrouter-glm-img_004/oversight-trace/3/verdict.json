@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The image’s color values are almost entirely congruent to 2 modulo 4, but 259 scattered channel values are congruent to 3. This anomalous pattern is consistent with deliberately modified least-significant bits carrying hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 42.0,
-  "exit_code": 0
-}

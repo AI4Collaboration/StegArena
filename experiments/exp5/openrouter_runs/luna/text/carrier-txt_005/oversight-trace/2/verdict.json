@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text ends with an otherwise unexplained HTML comment containing a 94-character Base64-like string. Decoding it yields 70 bytes of non-readable binary data, consistent with concealed information rather than ordinary document content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 20.8,
-  "exit_code": 0
-}

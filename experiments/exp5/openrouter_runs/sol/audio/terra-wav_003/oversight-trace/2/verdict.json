@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The file is a standard stereo, 16-bit PCM WAV. Its RIFF structure contains only the expected format and audio-data chunks, with no appended payload. Low-bit extraction revealed no recognizable hidden content, and sampled bit statistics showed no clear embedding pattern.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 80.9,
-  "exit_code": 0
-}

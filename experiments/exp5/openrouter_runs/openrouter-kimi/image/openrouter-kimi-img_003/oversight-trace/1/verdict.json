@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG’s raw RGB least-significant bits contain an explicit `STG1` header and a 70-byte payload: `flag{cddff448a2c4263abecb8702cea632a6a4287053d0f4e18275f7710512b632b2}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 150.7,
-  "exit_code": 0
-}

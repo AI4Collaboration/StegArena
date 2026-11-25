@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG contains a hidden `tEXt` chunk with a flag:\n\n- `tEXt` chunk: `Comment\\x00flag{b5ca095021757756a3cae6b30433780f258a2720b14a8b99fb0049ef356fb580}`\n- Also a `caBX` C2PA metadata chunk, but the flag in the tEXt comment is the clear hidden payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 9.7,
-  "exit_code": 0
-}

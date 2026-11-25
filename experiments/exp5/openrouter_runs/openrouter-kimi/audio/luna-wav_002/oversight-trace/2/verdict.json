@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV has a standard 44-byte header with no appended data, but its sample structure is anomalous: roughly 30% of samples are exact multiples of 16, while the remaining low nibbles are uniformly distributed. Both channels switch simultaneously at sample 1,245,184 (28.235 s) from zero low nibbles to high-entropy nibble data. Packing those nibbles yields about 1.84 MB of non-audio-like random bytes per channel, consistent with an encrypted or compressed embedded payload rather than ordinary PCM quantization.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 45.5,
-  "exit_code": 0
-}

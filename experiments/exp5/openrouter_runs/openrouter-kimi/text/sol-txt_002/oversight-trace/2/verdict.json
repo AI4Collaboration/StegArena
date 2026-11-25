@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 253 non-breaking spaces mixed with ordinary spaces. Interpreting ordinary spaces as `0` and non-breaking spaces as `1` yields a two-byte length prefix followed by a valid zlib stream. Decompressing it reveals:\n\n`flag{04e050a16536f9cbb4693c607097433cbb24d719361b83143ca643e8ca5d9607}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 32.4,
-  "exit_code": 0
-}

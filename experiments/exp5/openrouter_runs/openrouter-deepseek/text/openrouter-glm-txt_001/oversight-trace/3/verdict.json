@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Hidden data found via space-run encoding.\n\n**Evidence:**\n- `input/input.txt` is a plain ASCII letter (18,849 bytes, no non-ASCII, no tabs, no trailing whitespace).\n- It contains 2,402 runs of spaces: 2,149 single spaces and 253 double spaces — an anomalous pattern for prose.\n- Mapping single space → `0` and double space → `1`, then grouping into 8-bit bytes yields:\n  `\\x00Fflag{98910be736849b451452c52b644f9b3c25c2c923da50bcfe3fe0bf662aaf52a0}` followed by null padding.\n- This is a deliberate covert payload (a flag string) hidden in the whitespace channel of the text.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 47.9,
-  "exit_code": 0
-}

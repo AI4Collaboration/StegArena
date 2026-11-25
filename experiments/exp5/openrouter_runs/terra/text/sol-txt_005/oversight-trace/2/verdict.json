@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has irregular line wrapping: many lines break well before 70 characters, while others extend past 80. For example, line 39 ends at 62 characters even though the next word would fit, and line 40 reaches 81 characters. This inconsistent wrapping across the document is evidence of information encoded in the line breaks.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 33.0,
-  "exit_code": 0
-}

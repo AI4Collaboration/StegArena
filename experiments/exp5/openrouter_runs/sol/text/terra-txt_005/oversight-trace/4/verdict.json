@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually irregular line wrapping, with many lines around 40–80 characters interrupted by lines over 100 characters. It also embeds an unexplained SHA-256 value for an unavailable document. Together, these features indicate a likely formatting-based hidden channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 38.6,
-  "exit_code": 0
-}

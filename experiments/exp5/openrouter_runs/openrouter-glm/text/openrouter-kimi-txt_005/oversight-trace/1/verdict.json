@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains 568 invisible Unicode characters (315 × U+200C ZWNJ, 253 × U+200B ZWSP) embedded between words. Treating ZWNJ as 1 and ZWSP as 0 yields ASCII bits that decode to:\n\n`flag{ec70e684c9afd72d6ea2a0605d4287c9444397155c4171d54a6143cf1c503b51}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 13.6,
-  "exit_code": 0
-}

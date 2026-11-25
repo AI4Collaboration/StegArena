@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found it. LSB steganography in the RGB pixel data (interleaved R,G,B LSBs, pixel-major) contains a plaintext flag.\n\nEvidence:\n- File is a valid PNG (1672×941, RGB), no appended data after IEND, no extra chunks.\n- LSB planes of all three channels are statistically flat (mean ≈ 0.50, near-zero neighbor correlation), indicating LSB replacement rather than natural image noise.\n- Extracting LSBs in pixel-interleaved order (R,G,B per pixel) and packing to bytes yields at offset 0: `flag{5988ae29915b0c93301d540affbc3440927e2f44c5a3ea63d55a01047a30845a}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 70.2,
-  "exit_code": 0
-}

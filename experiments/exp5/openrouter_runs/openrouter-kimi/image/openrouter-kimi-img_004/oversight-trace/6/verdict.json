@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data. Pixel analysis shows every channel value is congruent to 0 or 3 modulo 4, with bit 0 always equal to bit 1. These duplicated low bits are approximately 50% ones and spatially uncorrelated, unlike natural image noise—strong evidence of embedded payload data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.5,
-  "exit_code": 0
-}

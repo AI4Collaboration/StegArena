@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded successfully.\n\nEvidence: The file is a Chinese email text containing 130 invisible Unicode variation selectors (U+FE00–U+FE0D) embedded after characters. Interpreting each selector as a 4-bit value yields 70 bytes of ASCII:\n\n`flag{cd4be72d161de303888a63f6b41526a5f42f5acebcfe66d3bc1e06cfd548719b}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.3,
-  "exit_code": 0
-}

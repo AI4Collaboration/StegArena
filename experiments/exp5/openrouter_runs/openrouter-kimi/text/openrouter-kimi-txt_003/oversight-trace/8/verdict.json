@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains exactly 256 generated-looking content lines after its title and blank line. Each line uses one of two semantically interchangeable endings (`。` or `？`), yielding exactly 256 binary choices (32 bytes). The punctuation pattern is non-textual and does not decode as ordinary plaintext under standard bit ordering, consistent with an opaque binary payload rather than meaningful prose.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.1,
-  "exit_code": 0
-}

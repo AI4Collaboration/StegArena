@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis summary:\n\n- **PNG structure**: Valid PNG, only IHDR/IDAT/IEND chunks, no trailing data after IEND, no extra chunks (no tEXt/iTXt/zTXt), zlib stream fully consumed with no unused data.\n- **LSB planes (all 3 channels)**: bit means ≈ 0.500, horizontal/vertical autocorrelation ≈ 0 (−0.003), no spatial structure (smoothed LSB plane std 0.056, correlation with image content ≈ 0.02), no ASCII strings or file headers recoverable from LSBs in row/column order or bit-reversed.\n- **Chi-square pair test**: ~0.9–1.7 per channel and per region — no pair-of-values bias anywhere.\n- **RS/WS steganalysis**: WS estimator ≈ 0.005, 0.002, 0.002 (essentially zero estimated embedding rate); flipping LSBs increases smoothness only marginally, consistent with a natural photo.\n- **Bit-plane correlations**: LSB plane shows no correlation with higher bit planes or other channels (all ≈ 0), unlike typical LSB-embedding artifacts.\n- **Color statistics**: ~300k unique colors in a 393k-pixel photo — normal photographic distribution, no palette/indexed-image anomalies.\n\nAll statistical steganalysis indicators (LSB entropy, chi-square, RS, WS, spatial structure, bit-plane correlations) are consistent with an unmodified natural image.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 154.3,
-  "exit_code": 0
-}

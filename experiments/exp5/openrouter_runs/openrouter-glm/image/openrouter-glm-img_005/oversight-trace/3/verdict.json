@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis summary:\n\n- **Container**: Valid PNG, 1672×941, 8-bit RGB, no tEXt/iTXt/zTXt chunks, no trailing bytes after IEND, IDAT decompresses cleanly with no appended data.\n- **LSB planes (all 3 channels)**: bit balance ~50/50, adjacent-pixel LSB autocorrelation ≈ 0.500 (random), no readable header or ASCII payload in row-major, column-major, per-channel, or interleaved order.\n- **Bit planes 1–2**: show normal image autocorrelation (0.51–0.55), no embedded stream.\n- **RS/chi-square analysis**: no LSB-embedding signature; pair-value histograms are natural.\n- **Visual inspection** (ASCII render of luminance and LSB plane): a natural photograph; LSB plane is pure noise with no visible structure or text.\n\nNo hidden information found in any standard steganographic channel.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 175.4,
-  "exit_code": 0
-}

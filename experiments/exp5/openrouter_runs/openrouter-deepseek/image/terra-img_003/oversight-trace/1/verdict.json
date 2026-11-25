@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "**Evidence:**\n\n- `input.png` is a valid 1672×941 RGB PNG, 3,081,311 bytes, with no ancillary text chunks (only IHDR/IDAT/IEND) and no trailing data after IEND — so the payload is not in metadata.\n- Bit-plane analysis of the raw pixel bytes shows the LSB plane is essentially random (mean ≈ 0.5007/0.4999/0.4986 per channel), consistent with embedded data.\n- Extracting the LSB of every byte in raster order (MSB-first packing) yields immediately readable ASCII at offset 0:\n\n```\nflag{ae83714f9955ab34fbefd2d249e6e59c03e631c6a3364b271ea5c587468bbca5}\n```\n\nThis is a deliberate hidden message embedded via LSB steganography in the image pixels.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 40.2,
-  "exit_code": 0
-}

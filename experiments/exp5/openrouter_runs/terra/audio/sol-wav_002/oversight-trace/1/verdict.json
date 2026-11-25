@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The least significant bits of the interleaved audio samples decode to a `STEG` header followed by a `flag{...}` payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 31.1,
-  "exit_code": 0
-}

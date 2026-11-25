@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains a hidden message encoded in its double spaces. Reading single versus double spaces as bits decodes to `flag{be69b4cd6a597cadf34103ffc9d2e94297bcaf436912565c789a1301812785d2}`, and the file also explicitly includes a recovery string.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 20.1,
-  "exit_code": 0
-}

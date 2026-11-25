@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found a hidden PNG chunk `prIv` (private/ancillary chunk) after IEND-adjacent data containing a flag.\n\nEvidence: chunk type `prIv`, length 70, payload: `flag{fbde46817890f77885ad988842081f6fafa518707d05e790b3ecb0e500867252}` — steganographic data embedded in a non-standard PNG chunk.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 77.9,
-  "exit_code": 0
-}

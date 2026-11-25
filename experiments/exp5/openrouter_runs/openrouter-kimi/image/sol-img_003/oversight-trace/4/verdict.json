@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or appended data, but its least-significant bits are statistically anomalous: all channels are almost exactly 50% ones, with essentially zero horizontal or vertical correlation. Higher bit planes retain normal spatial correlation. This is consistent with full-capacity LSB steganographic embedding rather than ordinary image content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 93.5,
-  "exit_code": 0
-}

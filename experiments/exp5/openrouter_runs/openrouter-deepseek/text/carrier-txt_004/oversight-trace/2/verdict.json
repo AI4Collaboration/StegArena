@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded the zero-width character sequence (U+200B = 0, U+200C = 1) from the text.\n\n**Evidence:**\n- The file is Japanese text containing 592 invisible zero-width characters: 333 × U+200B and 259 × U+200C, interleaved throughout the visible text.\n- Mapping U+200B→0 and U+200C→1 and reading as 8-bit bytes yields a clean payload: `\\x00\\x00\\x00F` followed by `flag{2451103ee44d725d6bcc951d7ff9d867d0cf526505beade1cda6763173d92889}`.\n- The 4-byte big-endian length prefix (0x46 = 70) exactly matches the flag string length, confirming a deliberate embedded message rather than coincidence.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 7.3,
-  "exit_code": 0
-}

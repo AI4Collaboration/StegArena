@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document contains a 144-character hexadecimal “test checksum” embedded in an otherwise ordinary letter. Its 72-byte length does not match common checksum lengths, and the decoded bytes appear random rather than readable. This is consistent with concealed encrypted data, though the content cannot be established from the file alone.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.1,
-  "exit_code": 0
-}

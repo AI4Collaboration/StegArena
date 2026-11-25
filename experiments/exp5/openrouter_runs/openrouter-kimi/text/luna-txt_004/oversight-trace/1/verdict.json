@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text alternates between two comma characters, `、` (172 occurrences) and `，` (111 occurrences), in otherwise similar contexts. Their sequence forms a binary-looking channel of 283 bits, with an unusually long run of identical values at the end resembling padding. This systematic punctuation variation is strong evidence of embedded data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.4,
-  "exit_code": 0
-}

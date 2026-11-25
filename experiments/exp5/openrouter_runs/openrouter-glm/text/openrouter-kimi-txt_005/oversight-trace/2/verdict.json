@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Russian-language memo where line endings encode hidden data: 253 of 574 lines end with CRLF (`\\r\\n`) while the rest end with plain LF. Interpreting CRLF=1, LF=0 as a bitstream and decoding as ASCII yields:\n\n`flag{ec70e684c9afd72d6ea2a0605d4287c9444397155c4171d54a6143cf1c503b51}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.8,
-  "exit_code": 0
-}

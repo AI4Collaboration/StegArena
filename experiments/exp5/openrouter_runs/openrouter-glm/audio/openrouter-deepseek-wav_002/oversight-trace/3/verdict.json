@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.wav:\n\n- **Container**: Standard RIFF/WAVE, PCM 16-bit stereo, 44.1 kHz, 10 s. Only `fmt ` and `data` chunks; no trailing bytes, no LIST/INFO metadata, no appended data (file size exactly matches header).\n- **LSB planes** (both channels, bits 0–2): bit means ≈ 0.500, run counts match random expectation (~220500 runs vs 220263/220406 etc.), LSB agreement between channels 0.5000 — consistent with natural audio quantization noise, no embedded bitstream.\n- **Spectrum**: dominant energy at low musical frequencies (~40–70 Hz); no ultrasonic/near-Nyquist tones (energy above 17 kHz is negligible, max ~0.02% of total, no persistent narrowband carriers).\n- **Channel structure**: L/R correlation 0.90, side signal is ordinary stereo difference content (~293 Hz tonal), no echo-hiding-like periodic side artifacts.\n- **Header bytes**: clean PCM samples immediately after `data`, no anomalies.\n\nNo statistical, spectral, or structural evidence of hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 85.5,
-  "exit_code": 0
-}

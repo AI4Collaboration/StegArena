@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n\n- LSB plane of the RGB pixels (row-major, all channels) decodes directly to ASCII: `flag{e7809b9e3421f0541003fb7b797d040ff526b40a4843cf757970f50d50e...`\n- The PNG also contains a non-standard ancillary chunk named `stEg` (70 bytes) between IDAT and IEND.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.7,
-  "exit_code": 0
-}

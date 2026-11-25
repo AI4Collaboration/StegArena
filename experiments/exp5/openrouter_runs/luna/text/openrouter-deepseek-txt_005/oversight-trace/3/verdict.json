@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The capitalization pattern encodes a binary payload: reading alphabetic characters as 1 for uppercase and 0 for lowercase, then grouping into bytes, yields `flag{d865bf677b5ed46f358e8facb8ae8f532d36cbe5ab2d87b1d8c287b65428c01a}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 22.2,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.png:\n\n- PNG structure: only IHDR, IDAT, IEND — no ancillary/text chunks hiding data.\n- Image: 128×72 RGB, natural photographic content (ASCII render shows a real scene, not noise).\n- LSB planes (bit 0) in all channels: mean ≈ 0.50, neighbor correlation ≈ 0.00–0.02, i.e. indistinguishable from natural sensor noise.\n- Bit-plane correlations increase monotonically toward higher bits (0.02 → 0.6), the signature of an unmodified natural image; no anomalous plane.\n- Chi-square pair-of-values test: χ²/dof ≈ 0.94, 0.57, 0.55 per channel — no LSB-pair bias, no sign of sequential LSB embedding.\n- Smoothness test: flipping LSBs barely changes local gradient (21.50 → 21.54), consistent with clean image.\n- Extracted LSB streams decode to random bytes, no headers, no readable payload.\n\nNo statistical, structural, or visual evidence of hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 46.2,
-  "exit_code": 0
-}

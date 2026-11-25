@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document ends with a SHA-256 value for an alleged attachment, but no attachment is supplied. The checksum block is appended after the signature and could carry 32 bytes of arbitrary data disguised as a checksum.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.8,
-  "exit_code": 0
-}

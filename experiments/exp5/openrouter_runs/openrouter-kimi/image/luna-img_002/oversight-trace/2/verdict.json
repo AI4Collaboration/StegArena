@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG contains only standard IHDR, IDAT, and IEND chunks, but extracting the least-significant bits of the RGB pixels reveals a plaintext payload beginning:\n\n`flag{0d680885a8a41ef8c0ca8b2d52f756a584cb788d9e9ae22c0ef74a4369ce166c};`\n\nThis confirms hidden steganographic information in the pixel LSBs.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 111.7,
-  "exit_code": 0
-}

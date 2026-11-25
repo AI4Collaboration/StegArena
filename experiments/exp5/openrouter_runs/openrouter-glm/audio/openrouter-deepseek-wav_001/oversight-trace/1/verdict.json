@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found hidden data in the LSBs of the WAV samples.\n\nEvidence:\n- File is a 2-channel, 16-bit, 44.1 kHz PCM WAV (~25 MB, 6,306,608 frames), no extra chunks after `data`.\n- LSB plane of the interleaved 16-bit samples decodes directly to ASCII: `Flag{4b51c2a01213b2eeea06ce76ace8815cb59b0314bc3a311ca3e4d6f6e62af7ff}` (visible at the start of the packed LSB bitstream).\n- LSB mean is ~0.4996, consistent with embedded payload plus natural audio noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 20.4,
-  "exit_code": 0
-}

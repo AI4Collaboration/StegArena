@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found hidden data in the LSBs of the audio samples: a flag string `flag{6d6d290d12e8758c2ce41bf392d3181c1715b08da6eff2b15eddf4317a9de3bf}` embedded in the least-significant bits of the low byte of each 16-bit sample.\n\nEvidence:\n- WAV: stereo, 16-bit, 44.1 kHz, ~5.9M frames.\n- LSB plane of bytes is ~50/50 balanced (not obviously random noise).\n- Extracting LSBs of every other byte (low byte of each sample) and decoding as ASCII yields a readable flag string at the start of the stream.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.6,
-  "exit_code": 0
-}

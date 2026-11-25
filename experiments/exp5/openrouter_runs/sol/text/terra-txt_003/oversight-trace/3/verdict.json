@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Chinese text contains 576 irregular space runs: 294 single spaces and 282 double spaces. These interrupt words, names, and even digits, rather than following normal formatting. Their near-balanced binary pattern and exact 72-byte capacity strongly indicate a whitespace-based hidden payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.7,
-  "exit_code": 0
-}

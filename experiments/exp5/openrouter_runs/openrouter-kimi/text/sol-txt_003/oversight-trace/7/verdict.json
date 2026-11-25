@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file has 576 lines, almost all exactly 25 or 26 characters long. Mapping 25→0 and 26→1, then decoding the bits as ASCII, reveals:\n\n`flag{5196a2b7b2e634c881585099b80f55a1ef2725204df0632179bf6eb4b327d2d}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 24.7,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has a normal structure with no metadata or appended payload. Its green and blue channels show near-perfect LSB randomization and strong even/odd pair equalization, unlike the red channel; this is characteristic of embedded data rather than ordinary image texture. No readable header was found, consistent with encrypted or compressed hidden content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 58.2,
-  "exit_code": 0
-}

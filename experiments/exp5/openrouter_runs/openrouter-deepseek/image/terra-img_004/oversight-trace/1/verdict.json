@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n\n- `input.png` is a 1672×941 RGB PNG with no ancillary metadata chunks (only IHDR/IDAT/IEND), so the payload is in pixel data.\n- LSB plane analysis: bit-0 of all three channels is ~50/50 random, while higher bit planes show normal image structure — consistent with LSB embedding.\n- Extracting bit 0 of R,G,B in row-major order and packing MSB-first yields immediately readable ASCII at the very start of the stream: `flag{8db43829eef55e9ce1fc91adeb246435ea5e0274c826e936ead695d16cd5b7f1}` followed by random data.\n\nA hidden message is embedded via LSB steganography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 114.3,
-  "exit_code": 0
-}

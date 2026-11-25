@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The left channel's LSB plane decodes to a header `STEG` followed by a length field and a payload containing `flag{7ca450546e8038dd9bcf3ec5c7fa96c5fe5972bdac02b6558325f2982efdc775}` — clear LSB steganography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 14.2,
-  "exit_code": 0
-}

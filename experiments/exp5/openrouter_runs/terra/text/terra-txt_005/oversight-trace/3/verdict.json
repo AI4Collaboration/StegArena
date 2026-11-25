@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping is highly irregular in the main body: 44 lines are shorter than 40 characters, while 41 exceed 85 characters, including one of 214 characters. The final paragraphs return to consistent wrapping near 78 characters. This abrupt contrast suggests the earlier line breaks encode hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 25.4,
-  "exit_code": 0
-}

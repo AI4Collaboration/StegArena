@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording. LSB distributions are near-uniform, but pair-of-values chi-square tests show no significant embedding anomaly (left p=0.907; right p=0.030, marginal for the full-file test). Windowed statistics are consistent with ordinary audio, and no structured payload was found in the initial LSB stream. Overall, the evidence does not establish hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 60.7,
-  "exit_code": 0
-}

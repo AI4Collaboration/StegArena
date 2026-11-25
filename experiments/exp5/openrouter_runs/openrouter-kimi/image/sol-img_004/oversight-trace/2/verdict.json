@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate embedded content:\n\n- All three color channels have almost exactly 50% ones in their two least-significant bits.\n- Adjacent-pixel transitions in those bits are approximately 50%, consistent with random data rather than image structure.\n- LSB pair-of-values chi-square scores are extremely high: R = 4679.6, G = 2489.2, B = 2230.0, each with roughly 118 degrees of freedom.\n- The extracted one-bit stream is incompressible (zlib ratio ≈ 1.0003), consistent with encrypted or compressed hidden data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 151.2,
-  "exit_code": 0
-}

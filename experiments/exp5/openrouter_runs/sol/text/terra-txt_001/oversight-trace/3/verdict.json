@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping shows a sharp, structured anomaly: the first 128 lines vary from 60–97 characters, with many premature breaks. The following 113 body lines consistently use ordinary greedy wrapping at 78 characters. This fixed-size irregular prefix strongly indicates information encoded in line-break placement.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.0,
-  "exit_code": 0
-}

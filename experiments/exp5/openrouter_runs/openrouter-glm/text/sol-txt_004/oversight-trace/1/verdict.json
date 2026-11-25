@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Whitespace steganography (trailing tabs/spaces encoding bits, tab=1, space=0) decodes to a flag.\n\nDecoded: `flag{f42c8ecfbd3fdc2baa76e5f21e793429ead424b2de5bb8fdcebe1b7b6b5b4f61}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 8.7,
-  "exit_code": 0
-}

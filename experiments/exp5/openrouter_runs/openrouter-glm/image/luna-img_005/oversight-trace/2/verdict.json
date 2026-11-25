@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis summary:\n\n- File is a valid PNG (1672×941, RGB), single IDAT chunk, no appended data or extra chunks.\n- LSB planes: mean ≈ 0.500 in all channels, std ≈ 0.5, no correlation with higher bit planes, no inter-channel correlation, no spatial structure — all bit planes (LSB through bit 2) are incompressible (zlib ratio ≈ 1.000), so no embedded payload structure.\n- The chi-square pair-histogram anomaly in the red channel (rows 200–300, columns 1100–1600) was localized and explained: that region is a bright/saturated highlight (73% of pixels ≥ 250, histogram clipped at 255), producing the odd/even imbalance naturally. The rest of the image shows chi-square ≈ 1 (expected for clean images).\n- No readable data in LSBs (bytes are random noise), no metadata, no trailing bytes.\n\nNo evidence of hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 70.9,
-  "exit_code": 0
-}

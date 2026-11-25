@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 1,162 non-breaking spaces (U+00A0) interspersed with 1,199 ordinary spaces throughout otherwise normal Russian prose. This systematic two-symbol whitespace pattern is not normal typography and provides a 2,361-bit covert channel, although straightforward 8-bit decoding did not reveal plaintext.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 22.5,
-  "exit_code": 0
-}

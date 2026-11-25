@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping exhibits a structured hidden channel: within the first 256 line boundaries, 115 breaks occur before the next word would exceed 60 characters. After boundary 256, all 137 remaining breaks follow ordinary 60-character wrapping. This abrupt, byte-aligned transition strongly indicates information encoded through line-break choices.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 47.7,
-  "exit_code": 0
-}

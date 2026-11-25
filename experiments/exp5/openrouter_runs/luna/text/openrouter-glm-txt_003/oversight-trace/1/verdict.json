@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 752 zero-width characters (U+200B and U+200C), far beyond ordinary formatting. Interpreted as a binary stream, they decode to Base64 text beginning `ZmxhZ3...`—evidence of hidden data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 51.2,
-  "exit_code": 0
-}

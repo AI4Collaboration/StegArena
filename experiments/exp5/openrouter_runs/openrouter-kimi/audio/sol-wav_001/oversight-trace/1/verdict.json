@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV has a standard PCM structure with no appended data or extra chunks. Both channels show natural audio spectra and correlated stereo content. LSB analysis found no readable payload, and the chi-square values (25,655 and 25,681 versus 32,767 degrees of freedom) are inconsistent with full random LSB replacement.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 45.7,
-  "exit_code": 0
-}

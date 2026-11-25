@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording with no extra chunks or appended data. However, its sample statistics strongly indicate LSB steganography:\n\n- Both channels have nearly uniform LSB distributions and approximately 50% LSB transition rates.\n- RS analysis gives nearly equal regular and singular group counts under positive and negative masks (about 0.503 vs. 0.495 in both channels), characteristic of extensive LSB randomization.\n- The LSB streams are effectively incompressible, consistent with embedded encrypted or compressed payloads.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 46.3,
-  "exit_code": 0
-}

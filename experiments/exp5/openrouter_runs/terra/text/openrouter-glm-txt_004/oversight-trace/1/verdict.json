@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text inconsistently alternates between “、” and “，” in a pattern that resembles encoded bits. The alternation stops abruptly: the final 30 commas are all “、”. The hidden content itself was not decoded.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.6,
-  "exit_code": 0
-}

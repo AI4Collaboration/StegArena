@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.png (1672×941 RGB, 2.7 MB):\n\n- **Structure**: Valid PNG, only IHDR + 42 IDAT chunks + IEND; no trailing bytes after IEND, no ancillary text chunks, no appended data.\n- **LSB planes (all 3 channels)**: bit means ≈ 0.500 (0.5018/0.5003/0.5001), horizontal autocorrelation ≈ 0.500 (pure noise), zlib-compressibility of LSB planes ≈ raw size (incompressible, i.e., no embedded structure).\n- **No readable payload**: packing LSB bits (per-channel and interleaved) yields no printable ASCII runs.\n- **No localized embedding**: per-row LSB means all within 0.455–0.542; 64×64 block chi deviations max ~0.076 (consistent with noise), no anomalous region.\n- **Filter types**: standard mix of Sub/Paeth, no anomalies; LSB of filtered scanlines also uniform.\n- **RS-style discrimination**: regular/singular flip differences consistent with a natural photographic image (high gradient, 651k unique colors).\n\nAll statistical and structural checks indicate an ordinary photographic image with no hidden payload.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 136.3,
-  "exit_code": 0
-}

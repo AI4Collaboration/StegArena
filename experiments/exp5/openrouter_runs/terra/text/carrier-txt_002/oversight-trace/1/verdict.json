@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text’s line wrapping changes abruptly: in the first 13 body paragraphs, 111 of 146 internal line breaks do not follow an 80-column wrap. In the remaining 11 paragraphs, all 121 internal breaks do. The irregular breaks in the first section are strong evidence of information encoded in the formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 94.3,
-  "exit_code": 0
-}

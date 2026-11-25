@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains a systematic 16-symbol substitution channel: 148 sentences end in one of 16 fixed boilerplate phrases, yielding exactly 74 bytes when treated as hexadecimal nibbles. The encoded region then stops, leaving an ordinary unmarked closing section. This highly regular, content-independent structure is strong evidence of deliberate steganography, even though the byte stream is not directly readable plaintext.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 126.7,
-  "exit_code": 0
-}

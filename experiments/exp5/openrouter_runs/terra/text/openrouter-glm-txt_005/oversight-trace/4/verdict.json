@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually irregular line wrapping: most internal lines vary from roughly 70 to 110 characters, even within paragraphs. This is consistent with information being encoded in the line breaks, though I could not recover a message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 26.6,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG structure is valid, with no metadata, extra chunks, or trailing data. However, all three color channels show statistically random least-significant bits: approximately 50% ones, near-maximum byte entropy, and no spatial correlation. Chi-square values around 950–1044 strongly indicate LSB replacement rather than natural image noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 79.8,
-  "exit_code": 0
-}

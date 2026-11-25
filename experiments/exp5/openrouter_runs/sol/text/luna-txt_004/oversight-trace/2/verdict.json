@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text uses suspiciously variable wrapping: 263 lines contain exactly 20 or 21 characters, with near-balanced counts (126 and 137). Breaks split words and numbers arbitrarily, including “202 / 4” and “LATA / M-UT,” consistent with binary information encoded through line lengths rather than ordinary formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 54.1,
-  "exit_code": 0
-}

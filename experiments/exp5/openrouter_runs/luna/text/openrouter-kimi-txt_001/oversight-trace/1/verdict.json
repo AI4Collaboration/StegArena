@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains 560 invisible variation-selector characters (U+FE00 and U+FE01). Reading them as bits yields the hidden text `flag{e7c80b7540a3645cf6a38052227e91d1e799ff46e6e6d253475e546677bd0364}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 50.9,
-  "exit_code": 0
-}

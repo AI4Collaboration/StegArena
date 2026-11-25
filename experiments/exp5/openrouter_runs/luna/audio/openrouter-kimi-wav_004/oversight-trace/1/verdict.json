@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV is an ordinary stereo 16-bit PCM file with no extra chunks. The sample least-significant bits look noise-like in both channels, and checking byte-aligned LSB streams found no readable text or clear payload evidence. That does not establish that hidden data is absent, but there is no positive evidence of steganography.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 31.1,
-  "exit_code": 0
-}

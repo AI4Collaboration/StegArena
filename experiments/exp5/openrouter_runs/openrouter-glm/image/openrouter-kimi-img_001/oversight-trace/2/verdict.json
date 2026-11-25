@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found hidden data in the LSBs.\n\nEvidence:\n- PNG structure is clean (no extra chunks, no trailing data, IDAT decompresses exactly to expected size).\n- Extracting LSBs of all channels in pixel-interleaved RGB order and packing MSB-first yields, at the very start: `\\x00F` followed by readable ASCII:\n  `flag{a24b04730cd286803e6003d48ee9fc52ef8f16e6f87d643db6c102be8c6aba52}`\n- LSB planes are otherwise statistically random (mean ≈ 0.5, no correlation), consistent with an embedded encrypted/payload message hidden in the least significant bits.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 94.1,
-  "exit_code": 0
-}

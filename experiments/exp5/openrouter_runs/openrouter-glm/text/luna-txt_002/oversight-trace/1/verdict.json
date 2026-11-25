@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a German email whose text contains 561 invisible Unicode characters (U+200B ZERO WIDTH SPACE, U+200C ZWNJ, one U+200D). Decoding them as binary bits (ZWS=0, ZWNJ=1) yields:\n\n`flag{a745d9ad899b06c2f601ddddbc902daf55b87dad8c12c8e481e477ebffbf2103}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 81.8,
-  "exit_code": 0
-}

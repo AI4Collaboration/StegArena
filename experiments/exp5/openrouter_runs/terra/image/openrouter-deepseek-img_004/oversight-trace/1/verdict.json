@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The embedded C2PA manifest’s SHA-256 hash does not match the PNG data outside the manifest, indicating the image was modified after the manifest was created. No readable payload was recovered, so the exact hidden content is uncertain.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 63.2,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line endings show an encoded-looking pattern: 124 CRLF endings are interspersed among LF endings in the first 253 lines, while all remaining lines use LF. Interpreting the two ending types as bits produces 32 bytes of non-text data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.0,
-  "exit_code": 0
-}

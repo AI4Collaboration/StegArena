@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document ends with a SHA-256 “file checksum,” but it does not match the file’s actual SHA-256 hash. It also does not match the preceding text with common trailing-newline variations. The unexplained 64-character hex value appears to be hidden data disguised as a checksum.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.8,
-  "exit_code": 0
-}

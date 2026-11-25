@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains a hidden payload encoded in the two kinds of thin spaces (U+2009 and U+200A). Reading them as bits produces `flag{748d56a518eb9ef709309e78456d1f8ddf46a41ac8b597c536fac986301d9950}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.9,
-  "exit_code": 0
-}

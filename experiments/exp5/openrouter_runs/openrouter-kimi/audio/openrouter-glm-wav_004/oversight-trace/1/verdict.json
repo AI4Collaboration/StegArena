@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The 16-bit stereo PCM samples show statistically randomized least-significant bits throughout the recording: approximately 50% ones, 50% bit transitions, and pair-of-values chi-square/dof consistently near 1.0 across 10-second windows. This is characteristic of LSB steganographic embedding. Direct bitstream extraction produced no readable plaintext, consistent with an encrypted or compressed payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 64.2,
-  "exit_code": 0
-}

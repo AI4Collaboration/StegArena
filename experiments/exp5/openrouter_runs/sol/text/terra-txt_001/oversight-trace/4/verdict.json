@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has unusually variable line wrapping: adjacent lines range from about 60 to 100 characters, repeatedly breaking well before the available width. This pattern is consistent with a line-break steganographic channel. No payload was recovered.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 91.7,
-  "exit_code": 0
-}

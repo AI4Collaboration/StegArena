@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The first 64 lines vary between 64 and 79 characters, encoding one hexadecimal digit per line when 64 is subtracted from each length. This yields a 32-byte payload:\n`38549f087ace225cfbf31c7fac9f0df45126fdb6d3aaa1d30389320b7304a954`\n\nThe following 15 full lines are uniformly 72 characters long, strongly indicating deliberate payload-bearing line wrapping.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.3,
-  "exit_code": 0
-}

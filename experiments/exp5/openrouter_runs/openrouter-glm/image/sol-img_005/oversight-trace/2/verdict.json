@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "LSB steganography in RGB channels, row-major, MSB-first, reveals a flag.\n\nEvidence: Extracting the least significant bit of each R,G,B pixel value in row-major order and grouping 8 bits MSB-first yields ASCII text at the very start of the image: `flag{2ef3c3144e397145abc7c2b4b8c0e1c1d27bfeccf1bc5d369432aed64f2b72f3}` followed by a NUL terminator. LSB bit ratios were ~0.50, consistent with embedded payload rather than natural noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 26.4,
-  "exit_code": 0
-}

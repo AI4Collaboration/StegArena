@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has a non-standard ancillary chunk `prVt` after IEND containing a flag string.\n\nEvidence: chunk `prVt` (70 bytes) after IEND contains `flag{6967135d70477030c9e9adef3de472c71ba7e59829e72ca600d654c8e54a9282}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 14.5,
-  "exit_code": 0
-}

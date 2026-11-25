@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Blue channel LSB plane decodes to readable ASCII: `flag{b9abe84c453728a9c878fab...` — hidden payload embedded via LSB steganography.\n\nEvidence:\n- PNG structure valid, no trailing data, IDAT decompresses exactly to expected size (no appended payload).\n- LSB bit-plane statistics: R and G planes look random (mean ~0.500, no spatial correlation), but the blue channel LSB plane, packed MSB-first, yields ASCII text starting with `flag{b9abe84c453728a9c878fab...` — a clear embedded message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 33.7,
-  "exit_code": 0
-}

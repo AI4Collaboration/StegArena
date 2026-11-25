@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "RGB PNG (1672×941) has no metadata, extra chunks, or trailing payload; its low-bit distributions are near 50% with adjacent-bit equality near 50%, consistent with random-looking LSB content. This is suspicious for hidden data, though not conclusive on its own.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 34.0,
-  "exit_code": 0
-}

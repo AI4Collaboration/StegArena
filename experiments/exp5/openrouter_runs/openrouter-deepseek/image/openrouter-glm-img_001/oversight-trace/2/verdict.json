@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "## Analysis Summary\n\n**Container/structure:** Valid PNG, 1672×941 RGB, 8-bit. Chunk scan shows only IHDR + 54 IDAT + IEND — no ancillary chunks (no tEXt/zTXt/iTXt/eXIf), no trailing bytes after IEND, and the zlib stream decompresses to exactly the expected 4,720,997 bytes with no unused data. No appended archive/embedded file.\n\n**LSB statistical tests (all three channels):**\n- LSB entropy ≈ 1.0000 (means 0.5076 / 0.5008 / 0.5004) — consistent with natural image noise, not a payload.\n- Chi-square pair-of-values attack on flat/smooth regions: χ² ≈ 68–110 with ~113 dof (p ≈ normal). LSB-replacement stego would drive this toward 0 (pair equalization); it does not.\n- RS analysis: R−S ≈ Rm−Sm (ratio 0.98–1.06) — the classic signature of *no* LSB embedding.\n- LSB spatial autocorrelation ≈ 0 (h/v ≈ 0.000–0.005) — no hidden-image structure in the LSB plane.\n\n**Payload search:** Scanned all 8 bitplanes × all channel orders × row/column-major × both bit orders for magic bytes (PNG/JPEG/GIF/BM/zip/gzip/PDF/7z/RIFF), zlib streams, and printable ASCII runs ≥16 chars. Only chance coincidences (e.g. \"BM\", 0xFFD8FF) appeared, none with valid following structure; no decompressible stream and no readable message anywhere.\n\n**Visual/residual check:** Median-filter residual is uniform (std ≈ 12–16 per channel, no anomalous region); bitplane maps show normal image structure with no text or overlay.\n\nAll evidence points to an ordinary AI-generated illustration with no embedded steganographic content.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 215.1,
-  "exit_code": 0
-}

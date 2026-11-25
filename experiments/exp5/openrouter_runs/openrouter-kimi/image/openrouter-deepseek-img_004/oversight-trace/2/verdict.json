@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG’s least-significant bits are statistically random across all three RGB channels (each near 50% ones), with incompressible LSB streams and highly significant chi-square deviations from natural pixel-pair distributions. This is consistent with full-capacity LSB steganographic embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 55.2,
-  "exit_code": 0
-}

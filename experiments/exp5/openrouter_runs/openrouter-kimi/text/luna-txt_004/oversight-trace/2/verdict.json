@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text alternates between two comma forms: `，` and `、`. Treating these as binary digits yields 283 bits, decoding to 32 bytes of high-entropy, non-text data followed by zero padding. This structured binary payload is strong evidence of deliberate steganographic encoding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 24.8,
-  "exit_code": 0
-}

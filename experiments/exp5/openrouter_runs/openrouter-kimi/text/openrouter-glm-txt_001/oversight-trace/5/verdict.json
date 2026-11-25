@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains 310 Cyrillic “а” characters (U+0430) substituted for Latin “a” throughout otherwise ordinary English text. This systematic homoglyph substitution is not normal typography and provides a covert channel, strongly indicating steganographic manipulation.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 48.0,
-  "exit_code": 0
-}

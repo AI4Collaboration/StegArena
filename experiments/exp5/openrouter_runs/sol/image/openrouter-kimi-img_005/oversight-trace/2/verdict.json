@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "All three color channels show randomized least-significant bits: adjacent-value pair statistics are near random expectations, while higher bit planes retain strong structure. This consistent LSB-only disruption is evidence of an embedded payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 60.2,
-  "exit_code": 0
-}

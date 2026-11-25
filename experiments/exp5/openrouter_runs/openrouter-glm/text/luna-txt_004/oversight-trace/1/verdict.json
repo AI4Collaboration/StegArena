@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains hidden data: zero-width characters (U+200B/U+200C) at the end of the Japanese text encode 560 bits of binary, which decode to:\n\n`flag{f7056ee61e4369f50abc1996be1d6d372290372fe9e76c7880b137b1e2e5574d}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.9,
-  "exit_code": 0
-}

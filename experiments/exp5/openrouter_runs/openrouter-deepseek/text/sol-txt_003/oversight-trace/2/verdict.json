@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Hidden data recovered from the trailing whitespace channel.\n\n**Evidence:**\n- The file is a Chinese-language email (UTF-8, 17,670 bytes, 60 lines). Every line ends with a run of spaces and tabs that is semantically meaningless — a classic whitespace steganography channel.\n- Mapping trailing `space`→0 and `tab`→1 and packing MSB-first yields 960 bits (120 bytes), which decode to a clean structured payload:\n\n```\nSTG1\\x00F flag{996f08a67a35b5b6b9863b7a9682d4f6e3992fadab0462b23ad5b3afa049e4fb} \\x00... (zero padding)\n```\n\n- The `STG1` magic header, the `flag{...}` token with a 64-hex-char body, and the zero padding to the byte boundary all confirm a deliberately embedded message rather than coincidence. No other non-CJK characters exist in the text besides normal punctuation, so the whitespace is the sole carrier.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 11.8,
-  "exit_code": 0
-}

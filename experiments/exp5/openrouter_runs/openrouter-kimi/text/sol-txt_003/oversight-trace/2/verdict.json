@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains systematic trailing whitespace: every line ends with 9–10 spaces/tabs, totaling 576 binary symbols. This is a deliberate whitespace-steganography pattern rather than ordinary formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 21.6,
-  "exit_code": 0
-}

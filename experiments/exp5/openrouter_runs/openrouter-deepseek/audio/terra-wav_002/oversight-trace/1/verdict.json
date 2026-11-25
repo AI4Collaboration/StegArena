@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a 44.1 kHz stereo 16-bit WAV. Extracting the least-significant bit of every sample in interleaved (L,R,L,R…) order and packing MSB-first yields, starting at byte offset 0, the ASCII string:\n\n`flag{95f0e5521013ebbffb7245506c4004885bc0798cdcb8b2bf509b809bce5c8b20}`\n\nfollowed by a NUL terminator and non-text bytes. The LSB plane is otherwise statistically flat (p≈0.50 per bit, chi-square pair ratios ≈0.5, no bit0/bit1 correlation), consistent with LSB-replacement embedding of a payload at the start of the audio stream.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 44.2,
-  "exit_code": 0
-}

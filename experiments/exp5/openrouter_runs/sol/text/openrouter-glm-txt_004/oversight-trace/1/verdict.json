@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The first 144 line lengths encode hidden data: subtracting 24 from each character count and combining consecutive values as hexadecimal nibbles yields a length prefix followed by:\n\n`flag{d6bdfc51fa2d70d7743b02e2edf9d02fd2450cb13a9e98ff4d3fd47c085c82fa}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.0,
-  "exit_code": 0
-}

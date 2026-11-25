@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The audio’s quiet ending has a suspicious two-bit noise floor: the final 100 samples vary randomly among exactly −4, −3, −2, and −1, while all higher bits remain constant. Across both channels, the lowest two bits are nearly uniform even within fixed higher-bit values. This pattern strongly suggests two-bit LSB payload embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 47.5,
-  "exit_code": 0
-}

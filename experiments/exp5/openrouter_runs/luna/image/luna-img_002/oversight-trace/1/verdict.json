@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The image’s decoded RGB least-significant bits contain a clear ASCII payload beginning `flag{0d680885a8a41ef8c0ca8b2d52f756a584cb788d9e9ae22c0ef74a4...`, indicating hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.6,
-  "exit_code": 0
-}

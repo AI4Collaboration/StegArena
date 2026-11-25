@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text uses lines of 8 or 9 characters as binary digits. Decoding these lengths (8 = 0, 9 = 1) yields:\n\n`flag{32E98873e24f199d7241e0294ac7cfd466c3c40737896a23259af1a819313c#f}`\n\nThis confirms deliberately embedded hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 17.0,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The red channel’s least-significant bits, read in row-major order and packed MSB-first, contain the plaintext:\n\n`flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}`\n\nThe PNG’s `caBX` chunk is ordinary C2PA provenance metadata and does not explain this embedded message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 51.4,
-  "exit_code": 0
-}

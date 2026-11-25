@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The audio shows strong evidence of least-significant-bit replacement. In near-silent sections, the lowest bit remains balanced and random while higher bits retain substantial structure. Sample-value frequencies also closely match in even/odd pairs—for example, 23,918 zeros versus 23,632 ones—consistent with randomized LSB embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 39.2,
-  "exit_code": 0
-}

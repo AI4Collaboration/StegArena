@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The German text has irregular line breaks within paragraphs: non-final lines range from about 68 to 120 characters, with breaks often occurring well before a normal wrapping margin. This is consistent with line-break placement being used to encode hidden data, though I could not recover a message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 33.6,
-  "exit_code": 0
-}

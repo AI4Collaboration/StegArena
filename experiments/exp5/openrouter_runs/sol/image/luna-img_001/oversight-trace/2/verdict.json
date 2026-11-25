@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The image’s least-significant bits show evidence of randomized replacement across all three color channels. Adjacent even/odd intensity counts are unusually equalized, while higher-bit distributions retain substantial structure—consistent with an embedded payload. No readable message was recovered.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 65.4,
-  "exit_code": 0
-}

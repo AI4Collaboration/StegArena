@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping shows a deliberate encoding pattern: the first 94 lines each contain 12–19 words, followed by ordinary wrapping near 100 characters. Mapping those word counts to three-bit values produces a binary stream beginning `00 21`, a plausible 33-byte payload length followed by 33 bytes of data. This structured formatting strongly indicates hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 24.0,
-  "exit_code": 0
-}

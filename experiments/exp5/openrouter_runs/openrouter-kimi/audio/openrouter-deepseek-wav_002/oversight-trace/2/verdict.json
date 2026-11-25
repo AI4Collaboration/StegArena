@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV has a standard PCM stereo structure with no extra chunks or appended data. LSB distributions are balanced across both channels and throughout the recording, with no meaningful serial correlation. Extracted bitstreams contain no credible embedded-file signatures or structured text, and the spectrum shows no anomalous high-frequency carrier. These findings are consistent with ordinary 16-bit audio.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 32.0,
-  "exit_code": 0
-}

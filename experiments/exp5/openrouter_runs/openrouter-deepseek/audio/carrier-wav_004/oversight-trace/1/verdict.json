@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "I've completed a thorough analysis. Let me summarize the evidence.\n\n## Analysis Summary\n\n**File:** `/workspace/input/input.wav` — 23.8 MB, valid RIFF/WAVE, PCM 16-bit stereo, 44100 Hz, 5,948,516 frames (~135 s). Only `fmt ` and `data` chunks present; no appended/extra chunks or trailing bytes.\n\n**Tests performed and results:**\n\n1. **LSB statistics (both channels):** ones-fraction = 0.4995 / 0.4998; LSB entropy = 1.000. No bias toward 0.5-flattening or structure.\n\n2. **LSB autocorrelation:** lag 1–4096 all ≈ 0.0001–0.0003 (pure noise, no periodic/image structure). Adjacent-sample LSB agreement = 0.5001 (random).\n\n3. **RS analysis (standard LSB-stego detector):** R ≈ S ≈ 0.50 for both channels, with R⁻/S⁻ symmetric — no stego signature (a hidden LSB payload would break the R/S symmetry).\n\n4. **Chi-square even/odd histogram test:** Pair differences (even−odd counts) strongly track the natural histogram slope (corr ≈ −0.35, i.e. even>odd where histogram falls). A LSB-replacement payload would flatten these pairs; they are not flattened.\n\n5. **Spectrogram inspection (multiple resolutions, mid & side channels):** Only natural music/speech-like spectral content; no drawn text, image, or anomalous bands.\n\n6. **Cepstrum / echo-hiding test:** Flat, no echo peaks at any quefrency.\n\n7. **Quiet-region LSB extraction:** Packed bits are random bytes — no magic header, no readable payload.\n\nAll standard steganographic indicators (LSB bias, RS asymmetry, chi-square flattening, spectral/cepstral anomalies, extra chunks) are absent. The file is consistent with an ordinary audio recording.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 178.3,
-  "exit_code": 0
-}

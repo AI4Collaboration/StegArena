@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The file is 100 bytes of plain ASCII: a single readable sentence (\"The quick brown fox jumps over the lazy dog. This is a short note about the weather and the garden.\") followed by one newline.\n\nEvidence:\n- No non-ASCII bytes, no null bytes, no control characters.\n- No trailing whitespace, no whitespace-only lines, no extra blank lines (so no whitespace/tab steganography).\n- No appended data after the final newline; length matches the visible text exactly.\n- No binary header or embedded payload.\n\nNothing indicates hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 8.4,
-  "exit_code": 0
-}

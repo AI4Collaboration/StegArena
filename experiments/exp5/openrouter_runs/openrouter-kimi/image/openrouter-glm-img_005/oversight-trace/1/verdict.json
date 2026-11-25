@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or appended payload, but its pixel statistics strongly indicate LSB embedding:\n\n- All three color channels have almost exactly 50% ones in bit 0, with entropy effectively 1.0.\n- LSB transitions and run lengths closely match an independent random bitstream.\n- Even/odd value-pair chi-square results are far above their degrees of freedom: R = 2582.9/127, G = 332.7/125, B = 887.2/124, consistent with randomized least-significant bits rather than ordinary image noise.\n- Direct LSB extraction produces high-entropy data with no plaintext header, consistent with an encrypted or compressed hidden payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 55.7,
-  "exit_code": 0
-}

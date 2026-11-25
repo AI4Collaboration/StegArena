@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The final paragraph contains four unusually random 16-digit hexadecimal “reference” values. Together they encode 32 bytes of high-entropy data, suggesting a hidden payload disguised as document identifiers.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 12.3,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has a normal chunk structure with no metadata or trailing data. However, its three lowest bit planes are statistically indistinguishable from random noise, with near-zero spatial correlation. This is highly anomalous for a natural image and strongly indicates embedded randomized/encrypted payload data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 147.3,
-  "exit_code": 0
-}

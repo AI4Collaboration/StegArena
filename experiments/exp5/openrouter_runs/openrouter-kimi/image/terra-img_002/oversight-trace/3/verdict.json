@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics strongly indicate LSB steganography:\n\n- The three lowest bit planes of every RGB channel are approximately 50% ones with ~50% neighbor agreement and near-minimal compressibility.\n- Chi-square pair-of-values tests show extensive even/odd value equalization, with many block p-values extremely close to 1.\n- These patterns are characteristic of randomized LSB replacement rather than natural image noise.\n- No recognizable plaintext or file signature was recovered, consistent with a compressed or encrypted payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 89.5,
-  "exit_code": 0
-}

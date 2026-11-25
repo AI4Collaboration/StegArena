@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV has ordinary 16-bit stereo PCM, but the least-significant sample bits are almost perfectly balanced and switch at nearly a 50% rate in both channels—consistent with hidden data replacing audio LSBs. The final 11,978 bytes are zero, but that alone does not explain the LSB pattern throughout the recording.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 37.7,
-  "exit_code": 0
-}

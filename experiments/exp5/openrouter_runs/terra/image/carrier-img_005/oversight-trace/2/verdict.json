@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The image’s C2PA manifest contains a SHA-256 hash that does not match the image data when the manifest chunk is excluded. This indicates the image was modified after the manifest was created, consistent with hidden-data embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 72.5,
-  "exit_code": 0
-}

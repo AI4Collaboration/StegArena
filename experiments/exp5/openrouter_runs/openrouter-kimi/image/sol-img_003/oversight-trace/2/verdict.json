@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or appended data. Its least-significant bits are statistically indistinguishable from random noise across all three channels, with strong chi-square anomalies in the red and green channels and no meaningful spatial correlation. This is consistent with embedded steganographic data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 53.8,
-  "exit_code": 0
-}

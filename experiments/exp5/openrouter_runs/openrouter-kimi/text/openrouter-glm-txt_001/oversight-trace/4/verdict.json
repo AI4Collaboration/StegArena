@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file ends with a purported PGP signature, but its Base64 payload decodes to only 70 bytes of high-entropy binary data. This is not a valid self-contained OpenPGP signature packet and is anomalous for an ordinary detached signature, making it a likely covert data carrier.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 12.3,
-  "exit_code": 0
-}

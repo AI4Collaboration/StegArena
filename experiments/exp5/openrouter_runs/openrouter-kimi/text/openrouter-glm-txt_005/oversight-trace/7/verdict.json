@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 279 U+2009 thin-space characters mixed with ordinary spaces. Encoding ordinary spaces as 0 and thin spaces as 1 yields 2,361 bits: a structured 512-bit nonrandom payload followed by a long run of zero padding. This systematic invisible-whitespace channel is not normal typography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 43.1,
-  "exit_code": 0
-}

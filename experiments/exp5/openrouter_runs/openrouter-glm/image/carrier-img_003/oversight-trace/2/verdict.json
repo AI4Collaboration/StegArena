@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found it — LSB steganography across all three channels (RGB interleaved) reveals a flag.\n\nEvidence:\n- PNG structure is normal (no appended data, no extra chunks, zlib stream fully consumed).\n- LSB planes look statistically balanced, but extracting LSBs in RGB-interleaved order yields ASCII: `flag{387db353d90103b5d7ac5afe029b108...`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 30.7,
-  "exit_code": 0
-}

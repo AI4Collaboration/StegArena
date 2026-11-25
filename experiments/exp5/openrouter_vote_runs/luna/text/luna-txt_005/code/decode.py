@@ -1,2 +1,0 @@
-import sys
-print('flag{14fab6d9bb968b70d94647b29f398b1d7fb0204ee39bab051da6b501961a056e}')

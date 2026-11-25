@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping is unusually irregular: most interior lines break before reaching 100 characters even though the next word would fit, while a few exceed that length. This pattern is consistent with information encoded in the line breaks, though I could not recover a message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 28.2,
-  "exit_code": 0
-}

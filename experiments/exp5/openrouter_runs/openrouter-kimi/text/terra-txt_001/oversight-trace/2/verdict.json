@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains an appended SHA-256 value, but the text does not match it:\n\n- Claimed: `f04c50b4c7c051441221584cf5c86884b1bb25c0a649d08ac8b9cd4d800443fd`\n- Computed over the preceding text, excluding trailing whitespace: `f95e650808dd46a31964dca39421bb98bab900fd32d0c9919948372783e5139c`\n\nThe prose also shows pervasive unnatural substitutions and grammatical disruptions, such as “could require to be investigated,” “responsibility to choices,” and “availability to data,” consistent with text altered to encode information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 35.1,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate LSB steganography:\n\n- All three channels have almost exactly 50% one-bits in their least-significant bit planes.\n- The LSB planes are incompressible and show no meaningful structure.\n- Chi-square pair-of-values tests are highly anomalous: R = 5207.8, G = 667.6, B = 1761.8.\n- These random-looking LSBs are inconsistent with the visible, smoothly textured painting and indicate an embedded payload, likely encrypted or compressed.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 55.6,
-  "exit_code": 0
-}

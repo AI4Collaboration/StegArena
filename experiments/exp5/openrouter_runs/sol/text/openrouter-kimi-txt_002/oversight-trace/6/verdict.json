@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains repeated, anomalous mid-paragraph line breaks: many lines stop around 40–50 characters even though the next word would fit within the otherwise prevalent 65–80-character width. This systematic variation in wrapping indicates a hidden formatting channel rather than ordinary paragraph layout.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 69.1,
-  "exit_code": 0
-}

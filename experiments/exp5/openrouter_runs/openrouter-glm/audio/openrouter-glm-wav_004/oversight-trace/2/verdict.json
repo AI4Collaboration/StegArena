@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV's LSB plane (all samples, MSB-first) decodes directly to a plaintext header and flag: `STEG\\x00\\x00\\x00F` followed by `Flag{4da597f2620a5d756907b107b181ca0bc88d5d9f88635ec901b48b337ab0f730}`.\n\nEvidence:\n- 44.1 kHz stereo 16-bit PCM, 1764000 data bytes; LSB mean ≈ 0.4997 (near-random, consistent with embedded payload).\n- Reading bit 0 of every sample byte yields ASCII \"STEG\" magic, a length field, and a readable flag string.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 16.3,
-  "exit_code": 0
-}

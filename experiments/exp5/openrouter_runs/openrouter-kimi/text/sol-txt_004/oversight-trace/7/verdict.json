@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text contains systematic trailing runs of spaces and tabs on every line, including otherwise blank lines. This binary-like whitespace pattern is unnecessary for ordinary formatting and strongly indicates an encoded hidden payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.3,
-  "exit_code": 0
-}

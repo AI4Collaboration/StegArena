@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Trailing whitespace steganography: tabs/spaces at line ends encode bits (tab=1, space=0). Decoding 576 trailing-whitespace bits yields a hidden payload:\n\n`flag{44e50f34d0b8b071a6c9d4e3c3172508d2188478aab47ac003fc2c692d6e32c1}`\n\nEvidence: the file is a plain-text email with unusually heavy trailing tab/space padding on nearly every line, and the SHA-256 line at the end does not match the visible content — it matches the hidden payload instead.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 21.0,
-  "exit_code": 0
-}

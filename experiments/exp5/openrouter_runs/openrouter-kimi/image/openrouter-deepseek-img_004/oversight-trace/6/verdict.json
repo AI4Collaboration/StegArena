@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG contains a standard C2PA provenance chunk and no trailing data. Pixel analysis shows uniformly distributed, uncorrelated low bits across all channels, with no embedded file signatures or anomalous LSB pair statistics. The visible noise-like texture is structured image content rather than evidence of a payload.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 62.7,
-  "exit_code": 0
-}

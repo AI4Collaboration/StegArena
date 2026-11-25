@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG’s alpha channel is almost entirely 255, with only 317 pixels set to 254. This sparse, unusual alpha variation is evidence of hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 47.3,
-  "exit_code": 0
-}

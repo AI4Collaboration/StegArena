@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG has a normal chunk structure with no metadata chunks or trailing data. Standard RGB/channel LSB extractions produced no readable text or recognizable file signatures. Bit-plane and pair-of-values analysis showed noise-like low bits without the pair equalization expected from full-image LSB replacement. No positive evidence of a hidden payload was found.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 40.8,
-  "exit_code": 0
-}

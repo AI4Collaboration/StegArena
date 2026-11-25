@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text lines have lengths of 24 or 25 characters. Mapping 24→0 and 25→1, then decoding the bits as ASCII, yields `\\x00Fflag{5196a2b7b2e634c881587`, a clear hidden flag prefix.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 31.4,
-  "exit_code": 0
-}

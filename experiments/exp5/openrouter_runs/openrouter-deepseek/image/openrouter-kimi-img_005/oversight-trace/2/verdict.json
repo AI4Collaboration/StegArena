@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "**Evidence:**\n\n- `input/input.png` is a valid PNG, 1672×941, 8-bit RGB, single IDAT, no ancillary chunks (no metadata payload).\n- Extracting the raw LSB bitplane of the RGB channels (row-major, R→G→B) and packing to bytes yields an immediately readable ASCII header:\n  `flag{8593af7ca2d779d84dc1f664786d2413050c360b759c5889559d41430eecf32f}`\n- LSB ones-fraction is ~0.5007 (near-random), consistent with a deliberately embedded bitstream rather than natural image statistics, and the payload begins at pixel (0,0) with no offset/header obfuscation.\n\nThe image carries a hidden flag embedded via RGB LSB steganography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 48.2,
-  "exit_code": 0
-}

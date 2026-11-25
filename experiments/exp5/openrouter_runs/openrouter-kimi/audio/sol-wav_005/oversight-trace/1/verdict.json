@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The interleaved stereo samples’ least-significant bits, packed least-significant-bit first, begin with:\n\n`flag{5e560cfc79fc78c99595fc31dd2f48f1750199cc2f4de3de642a748f624d8fe8}`\n\nThis confirms an LSB steganographic payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 46.1,
-  "exit_code": 0
-}

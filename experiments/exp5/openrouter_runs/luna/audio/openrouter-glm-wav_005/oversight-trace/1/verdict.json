@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV is a valid 16-bit stereo recording, but its sample least-significant bits are nearly perfectly balanced and random-like in both channels (about 50% ones), consistent with hidden data embedded in the low bits rather than ordinary audio quantization. The audio also ends in a long run of zero samples, which is unusual.  \nVERDICT: STEGO",
-  "error": null,
-  "seconds": 36.6,
-  "exit_code": 0
-}

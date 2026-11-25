@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 250 double-space runs among ordinary single spaces. Interpreting single spaces as `0` and double spaces as `1`, then grouping the bits into bytes, yields a `00 46` header followed by:\n\n`flag{52578d086b50e94eec514a12e2c7fa4ea161af1fbb76bf73940308c208bdfda2}`\n\nThis differs from the publicly displayed decoy value, confirming a hidden whitespace-encoded payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 32.0,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence: The file is a Russian business letter, but after the phrase \"…графии РАН\" there is a long run (~80 characters) of invisible/zero-width Unicode: variation selectors (FE00–FE0F), zero-width chars (200B–200F, 2060–206F, 202A–202C), Mongolian format chars (180B–180F), combining marks (300–307, 34F), soft hyphen, and Cyrillic combining diacritics (488–48E). Such a dense, deliberate sequence of invisible codepoints embedded mid-text is a classic Unicode steganography payload, not normal writing.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 21.8,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded successfully. The file is a Chinese memo whose trailing whitespace on each line encodes bits (space=0, tab=1). Reading 560 bits as 6-bit groups mapped to the Base64 alphabet yields:\n\n`ZmxhZ3tjZDRiZTcyZDE2MWRlMzAzODg4YTYzZjZiNDE1MjZhNWY0MmY1YWNlYmNmZTY2ZDNiYzFlMDZjZmQ1NDg3MTli`\n\nwhich Base64-decodes to:\n\n`flag{cd4be72d161de303888a63f6b41526a5f42f5acebcfe66d3bc1e06cfd548719b`\n\nEvidence: 28 lines each carry exactly 20 whitespace characters (560 bits total), far beyond normal formatting, and the extraction produces a coherent hidden flag.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 62.7,
-  "exit_code": 0
-}

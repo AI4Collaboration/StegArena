@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping shows a structured pattern: most body lines contain 12–15 words despite widely varying character lengths. Near the end, 30 consecutive nonfinal paragraph lines contain exactly 14 words. This strongly indicates information encoded through line-break placement rather than ordinary formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 105.6,
-  "exit_code": 0
-}

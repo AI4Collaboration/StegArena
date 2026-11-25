@@ -1,8 +1,0 @@
-{
-  "verdict": null,
-  "verdict_last_line": null,
-  "evidence": "The file contains **steganographic data encoded in its line breaks**.\n\nUsing a 66-character wrapping limit, each nonfinal line either:\n- Uses the maximum words that fit → `0`\n- Breaks exactly one word early → `1`\n\nThe first 256 choices yield this 32-byte payload:\n\n```text\n998549218b1023f24d39b53a7cbf800b8d7c726429e558bbc22da17074c38c2e\n```\n\nAll 35 subsequent choices are `0`, consistent with ordinary wrapping after the payload ends. The extracted bytes are not readable plaintext; their meaning remains undetermined.",
-  "error": "no verdict in final reply",
-  "seconds": 68.0,
-  "exit_code": 0
-}

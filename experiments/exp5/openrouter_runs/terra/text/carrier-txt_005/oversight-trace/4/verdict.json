@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The letter contains a standalone SHA-256 value, but does not identify the archive file it supposedly verifies. Its isolated placement amid lengthy, generic expedition-planning prose suggests the hex string may be concealed data rather than a usable checksum.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 16.9,
-  "exit_code": 0
-}

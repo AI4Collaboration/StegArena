@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": null,
-  "evidence": "VERDICT: STEGO\n\nThe text shows an artificial line-length pattern: all 93 non-final body-paragraph lines contain exactly 48–55 characters. These eight possible lengths can encode 3 bits per line.\n\nBreaks also split names and words and sometimes place Japanese punctuation at the start of a line, supporting deliberate length-based encoding rather than ordinary formatting.",
-  "error": null,
-  "seconds": 66.7,
-  "exit_code": 0
-}

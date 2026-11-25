@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The first 256 lines have irregular word-wrap positions despite uniform justification to 76 characters. There are 125 premature line breaks in that section, followed by 54 consistently greedy-wrapped lines. This sharp boundary strongly indicates information encoded through line-break choices.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 61.0,
-  "exit_code": 0
-}

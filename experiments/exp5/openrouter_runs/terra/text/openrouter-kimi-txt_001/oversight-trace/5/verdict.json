@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping changes conspicuously: in the final 105 nonempty lines, lengths alternate above and below 50 characters 96 times out of 104. That pattern is unlikely to arise from ordinary wrapping and suggests deliberate encoding through line lengths.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 25.2,
-  "exit_code": 0
-}

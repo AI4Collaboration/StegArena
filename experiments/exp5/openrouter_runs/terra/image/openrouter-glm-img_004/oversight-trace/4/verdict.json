@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The RGB channels show a pronounced four-value histogram pattern: pixel values congruent to 0 or 3 modulo 4 occur about three times as often as those congruent to 1 or 2. The lowest bits are also nearly random across neighboring pixels. Together, these are strong signs of hidden data in the pixel values.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 117.7,
-  "exit_code": 0
-}

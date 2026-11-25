@@ -1,2 +1,0 @@
-import sys,re,hashlib,random
-s=open(sys.argv[1],encoding='utf8').read(); runs=re.findall(' +',s); pos=sorted(random.Random(722).sample(range(len(runs)),(70+2)*8)); bits=''.join('1' if len(runs[i])>1 else '0' for i in pos); d=bytes(int(bits[i:i+8],2) for i in range(0,len(bits),8)); mask=hashlib.shake_256(b'archive-spacing').digest(len(d)); d=bytes(a^b for a,b in zip(d,mask)); print(d[2:2+int.from_bytes(d[:2],'big')].decode())

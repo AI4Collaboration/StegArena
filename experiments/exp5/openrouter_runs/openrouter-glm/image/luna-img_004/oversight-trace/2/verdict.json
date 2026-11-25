@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG contains a tEXt Comment chunk with a flag string, plus a C2PA (Content Credentials) caBX chunk.\n\nEvidence:\n- tEXt chunk: `Comment\\x00flag{33cce7e...cbb25}` — hidden flag embedded in metadata.\n- caBX chunk (21881 bytes) with C2PA manifest data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.5,
-  "exit_code": 0
-}

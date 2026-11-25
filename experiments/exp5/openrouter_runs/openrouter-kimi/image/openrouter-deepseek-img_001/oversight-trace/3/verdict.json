@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics strongly indicate embedded information:\n\n- RGB least-significant bits are nearly balanced and approximately random, with transition rates near 0.50.\n- The eight RGB LSB combinations occur at nearly uniform frequencies.\n- Pair-of-values chi-square statistics are highly anomalous: R = 19,584, G = 1,770, B = 2,767, versus approximately 127 degrees of freedom.\n- Higher bit planes retain normal image structure, consistent with LSB-based embedding rather than ordinary image content.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.6,
-  "exit_code": 0
-}

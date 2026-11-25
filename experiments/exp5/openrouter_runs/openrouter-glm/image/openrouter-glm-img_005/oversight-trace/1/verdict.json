@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found it — LSB steganography in the red channel (row-major) contains a flag.\n\nEvidence:\n- PNG, 1672×941 RGB, no extra chunks or appended data.\n- LSB planes of all channels are statistically flat (mean ≈ 0.50, near-zero neighbor correlation), unlike natural image noise.\n- Extracting LSBs row-major from the red channel yields the ASCII string:\n  `flag{d16f56295e9d9cdf6ab08aa7f50a13a30d0eae35ea07d822c55cb15f09a82877}`\n- The same flag appears in green and blue LSBs as well, confirming deliberate embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 63.1,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a \"project handoff note\" whose first line contains a long run of tabs and spaces after the text. Treating tabs as 1 and spaces as 0 (bit offset 2) decodes to a hidden message:\n\n`flag{472dc0f96987b9765a1be2e4e23884320e1498a614e408edf95d9449607105c9}`\n\nThis differs from the visible \"reference token\" in the file, confirming deliberate whitespace steganography carrying hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 9.8,
-  "exit_code": 0
-}

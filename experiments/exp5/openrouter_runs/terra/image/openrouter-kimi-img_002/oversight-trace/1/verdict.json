@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The RGB least-significant bits, read in pixel order, decode to a hidden `flag{...}` string.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 47.3,
-  "exit_code": 0
-}

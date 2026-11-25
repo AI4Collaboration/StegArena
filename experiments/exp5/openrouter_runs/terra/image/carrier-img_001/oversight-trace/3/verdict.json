@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The pixel values are quantized to multiples of eight almost everywhere, but 262 scattered color-channel values have their least significant bit set. This sparse, deliberate-looking pattern is evidence of hidden information.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 39.9,
-  "exit_code": 0
-}

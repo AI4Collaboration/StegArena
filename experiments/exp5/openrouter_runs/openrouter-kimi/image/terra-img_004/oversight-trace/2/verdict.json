@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG structure is valid, with no metadata or trailing data. However, all three color channels show strongly randomized least-significant bits: approximately 50% ones, ~0.5 adjacent-bit equality, and extreme LSB pair chi-square statistics (R: 4682, G: 2489, B: 2216 with ~114 degrees of freedom). This is highly inconsistent with natural image noise and indicates full-channel LSB embedding. No plaintext or common file signature was recovered from basic extraction orders.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 156.0,
-  "exit_code": 0
-}

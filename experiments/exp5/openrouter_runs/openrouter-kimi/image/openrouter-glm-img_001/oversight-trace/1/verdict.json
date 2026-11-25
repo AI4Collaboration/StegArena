@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata, extra chunks, or trailing data. Statistical tests show near-uniform, spatially independent low bits in the green and blue channels, with the four lowest green bits and three lowest blue bits behaving like random data. This is inconsistent with ordinary image noise and strongly indicates embedded payload data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 71.0,
-  "exit_code": 0
-}

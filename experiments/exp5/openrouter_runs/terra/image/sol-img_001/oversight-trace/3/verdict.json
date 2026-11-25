@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The RGB values are almost entirely multiples of eight, but 259 scattered pixels each have exactly one channel incremented by one. This sparse, isolated pattern is strong evidence of deliberate bit-level embedding.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 27.6,
-  "exit_code": 0
-}

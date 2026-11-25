@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains 632 Unicode variation selectors: U+FE00 and U+FE01. Interpreting them as binary 0/1 and decoding in 8-bit groups yields:\n\n`VS1\\x00Fflag{81d7312b1b64ccc3d5c5f4d0c117b0ebecffa51016253afa11db7d80521ae9f7}`\n\nThis is an explicit hidden payload embedded in the document.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 52.3,
-  "exit_code": 0
-}

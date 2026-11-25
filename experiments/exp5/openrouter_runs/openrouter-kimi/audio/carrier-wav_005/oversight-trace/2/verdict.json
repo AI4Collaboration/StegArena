@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV has a standard PCM structure with no appended chunks, but its sample statistics strongly indicate LSB steganography:\n\n- Across 20,286,616 interleaved samples, the LSB one-frequency is **0.49999931**, almost exactly 50%.\n- The LSB pair-of-values chi-square statistic is **53.998 with 19,500 degrees of freedom**, an extraordinarily low value indicating systematic equalization of even/odd sample pairs.\n- The extracted LSB stream is incompressible and byte-uniform, consistent with encrypted or compressed embedded data rather than ordinary audio quantization noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 120.7,
-  "exit_code": 0
-}

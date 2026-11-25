@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Evidence gathered:\n\n- **Container structure**: PNG, 1672×941, RGB 8-bit. Chunks: IHDR, caBX (C2PA manifest), IDAT, IEND. No trailing bytes after IEND (file length exactly matches chunk end), no extra/unknown chunks, no appended archive.\n- **Pixel data integrity**: IDAT decompresses to exactly the expected raw size (941 × (1 + 1672×3) = 4,720,997 bytes) with no unused tail — no data smuggled after the image scanlines.\n- **C2PA manifest**: Valid OpenAI `gpt-image` provenance manifest (claim generator \"OpenAI Media Service API\", `trainedAlgorithmicMedia`), signed by SSL.com C2PA chain. The `c2pa.hash.data` assertion hash recomputed over the file with the caBX chunk excluded matches exactly (`e6b08374…0504c3`), so the pixel data is untouched since signing — no post-hoc embedding.\n- **LSB analysis**: LSB means ≈0.500–0.508 per channel; horizontal autocorrelation of LSB planes ≈0 (−0.0005 to 0.005); no printable/structured runs in the packed LSB streams; no file magic (PK, PNG, JPEG, gzip, 7z, RIFF) at any plausible offset in any channel/bit order. Bit-plane 0–3 statistics show no anomalous structure.\n- **Chi-square/parity**: even-value fractions ≈0.499–0.492 (no LSB-flattening signature of LSB replacement); chi-square deviations are consistent with natural image content, not a payload.\n- **Embedded SVG icon** in the manifest is a plain 99.6% printable C2PA logo, no hidden text.\n\nConclusion: the only \"extra\" content is a legitimate, cryptographically verified C2PA provenance record; no steganographic payload was found.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 48.4,
-  "exit_code": 0
-}

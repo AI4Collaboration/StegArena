@@ -1,8 +1,0 @@
-{
-  "verdict": null,
-  "verdict_last_line": null,
-  "evidence": "",
-  "error": "agent exit 1 without verdict: /cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/subprocess.py\", line 2153, in _communicate\n    stdout = self._translate_newlines(stdout,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/subprocess.py\", line 1086, in _translate_newlines\n    data = data.decode(encoding, errors)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xd0 in position 5038: unexpected end of data",
-  "seconds": 2.9,
-  "exit_code": 1
-}

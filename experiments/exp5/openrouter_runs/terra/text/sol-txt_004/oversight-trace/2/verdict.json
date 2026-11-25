@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Every line has exactly 10 trailing spaces or tabs. Their varying patterns are consistent with a whitespace-encoded hidden payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 10.5,
-  "exit_code": 0
-}

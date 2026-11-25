@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The image shows strong evidence of LSB steganography: adjacent even/odd pixel values are unusually balanced across all three color channels, consistent with randomized least-significant-bit replacement. Higher-bit distributions retain substantial image structure. No extra PNG chunks or trailing data were found.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 76.0,
-  "exit_code": 0
-}

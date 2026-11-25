@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.png (1672×941 RGB PNG):\n\n- **PNG structure**: only IHDR/IDAT/IEND chunks, all CRCs valid, no trailing data, no extra chunks, IDAT decompresses to exactly the expected scanline size with no unused data.\n- **LSB planes**: all three channels have LSB mean ≈ 0.500, no autocorrelation at any lag (including row pitch), 2×2 block uniformity ≈ 0.125 (pure random), no row/column bias, no recoverable text when packing LSBs.\n- **Chi-square / RS analysis**: pair-value statistics uniform across all image blocks; no localized embedding regions.\n- **Bit planes 0–1**: all behave as natural sensor noise; higher bit planes show expected natural image structure.\n\nNo statistical, structural, or metadata evidence of hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 90.0,
-  "exit_code": 0
-}

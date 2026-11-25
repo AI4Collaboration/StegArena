@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has artificial line breaks, including splits inside English words and dates. All 292 nonfinal lines contain exactly 12–27 characters—a 16-value range consistent with encoding four bits per line. This tightly bounded, irregular wrapping strongly indicates a hidden line-length channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 17.7,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG has no metadata, extra chunks, or appended data. However, its color-channel low bits are statistically anomalous: the green and blue channels have near-perfect 50% ones and negligible adjacent-bit correlation across multiple low bit planes, unlike the more structured red channel. This is consistent with randomized payload data embedded in the least-significant bits rather than ordinary image structure.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 44.4,
-  "exit_code": 0
-}

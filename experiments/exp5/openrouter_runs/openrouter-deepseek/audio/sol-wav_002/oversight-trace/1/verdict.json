@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The interleaved 16-bit sample LSBs decode to a clear payload:\n\n- Magic header: `STEG\\x00\\x00\\x00`\n- Followed by: `flag{7ca450546e8038dd9bcf3ec5c7fa96c5fe5972bdac02b6558325f2982efdc775}`\n\nThe file is a 44.1 kHz stereo WAV (4,923,632 frames, no trailing bytes). Reading the least-significant bit of every 16-bit sample in stream order and packing 8 bits per byte yields the ASCII `STEG` marker plus a flag string, which is not plausible audio content. Per-channel LSB extraction yields noise, confirming the payload is embedded across the interleaved sample stream.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 17.9,
-  "exit_code": 0
-}

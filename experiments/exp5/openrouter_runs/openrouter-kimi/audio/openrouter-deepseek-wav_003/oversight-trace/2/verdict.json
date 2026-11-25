@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV is a 272.8-second, 44.1 kHz stereo PCM recording. Both channels have essentially uniform, independent-looking least-significant bits (50.005% and 50.004% ones), with approximately 50% LSB transitions and no cross-channel LSB correlation. Even/odd sample-value pair counts are also consistent with LSB replacement rather than showing a detectable structured payload or header.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 33.0,
-  "exit_code": 0
-}

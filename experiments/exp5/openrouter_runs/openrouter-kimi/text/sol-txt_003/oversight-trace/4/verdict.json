@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The lines are consistently 25 or 26 characters long. Interpreting 25 as bit 0 and 26 as bit 1, then grouping the bits into bytes, reveals the hidden ASCII text:\n\n`flag{5196a2b7b2e634c88158`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 19.8,
-  "exit_code": 0
-}

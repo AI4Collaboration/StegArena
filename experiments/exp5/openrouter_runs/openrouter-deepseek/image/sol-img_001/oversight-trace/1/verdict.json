@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n\n- `input/input.png` is a 1672×941 8-bit RGB PNG with only IHDR/IDAT/IEND chunks (no metadata payload), so the payload is in pixel data.\n- Extracting the LSBs of the R, G, B channels in row-major order and packing them yields an immediately readable ASCII header at bit offset 0:\n  `flag{e7809b9e3421f0541003fb7b797d040ff526b40a4843cf757970f50d50e1a802}`\n- The same extraction in BGR order yields noise, confirming the intentional RGB LSB channel ordering.\n- Statistical check: LSB planes are near-balanced (means 0.5076/0.5009/0.5004), consistent with embedded data rather than natural image noise.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 32.8,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording with no extra RIFF chunks. Both channels have nearly uniform least-significant bits, negligible LSB autocorrelation, and LSB pair chi-square statistics consistent with random replacement (ratios 1.005 and 0.993). Direct bit-plane extraction produced no recognizable payload or structured header. These findings strongly indicate embedded data in the audio LSBs.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 33.5,
-  "exit_code": 0
-}

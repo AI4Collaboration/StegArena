@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The file is 64 bytes of plain UTF-8 text: \"这是一段普通的测试文本，没有任何隐藏信息。\" (\"This is an ordinary test text with no hidden information.\") followed by a single newline.\n\nChecks performed:\n- Byte dump (`od -t x1z`): exactly 64 bytes, all valid UTF-8 sequences, ending in one `0x0a`; no trailing/appended data after the newline.\n- Decoded to 22 characters; every non-ASCII codepoint is a normal CJK/fullwidth-punctuation character (U+4E00–U+9FFF range plus U+FF0C, U+3002).\n- No zero-width or invisible characters (U+200B/200C/200D/FEFF), no variation selectors, no homoglyph/whitespace anomalies (`cat -A` shows only `$` at line end).\n- No binary header, no embedded payload, no extra lines.\n\nNothing indicates hidden information.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 8.1,
-  "exit_code": 0
-}

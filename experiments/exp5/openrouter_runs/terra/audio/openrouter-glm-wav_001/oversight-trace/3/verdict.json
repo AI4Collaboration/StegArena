@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The least significant bit is near-random even at the very beginning, where higher bits show strong local structure. The quiet ending also has an unusual pattern: values −4, −2, 0 and 2 occur frequently, while −3, −1, 1 and 3 are absent.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 35.9,
-  "exit_code": 0
-}

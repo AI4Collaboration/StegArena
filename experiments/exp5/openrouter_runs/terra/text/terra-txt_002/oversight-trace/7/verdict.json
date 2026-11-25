@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document contains a 64-character hexadecimal string presented as an example SHA-256 checksum, but it gives no file identifier or way to verify it. This unexplained, high-capacity value could carry hidden data; the text alone does not establish what it encodes.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 22.0,
-  "exit_code": 0
-}

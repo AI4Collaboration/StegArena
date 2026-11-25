@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Evidence:\n\n- The file is a Chinese email-style text with 60 lines; 53 of them end with a suspicious trailing run of exactly 5 characters made only of spaces and tabs (e.g. `' \\t   '`, `'\\t\\t\\t \\t'`), which is highly unnatural formatting.\n- Treating tab=1, space=0 in each 5-char run yields values 0–31 per line — a clean base32 alphabet mapping: `ICVIJ5A7CCP3UIGTEX2RCXLX45NHIUMDI3EEM7MKZ66JEVGRFXG3D`.\n- Base32-decoding that string yields 33 bytes of structured binary data (`@\\xaa\\x84\\xf4...`), confirming deliberate hidden payload encoding rather than random whitespace.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 35.1,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV contains no data beyond its declared audio payload, and more than 99.997% of samples have an even value, indicating the least significant bit is consistently cleared rather than carrying hidden data.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 24.2,
-  "exit_code": 0
-}

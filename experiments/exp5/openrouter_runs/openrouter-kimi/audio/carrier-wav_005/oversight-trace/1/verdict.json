@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV contains 16-bit stereo PCM audio. Both channels show statistically significant LSB pair-of-values anomalies: chi-square p-values of \\(3.68\\times10^{-156}\\) and \\(8.31\\times10^{-169}\\). The LSB distributions are nearly exactly balanced with negligible serial correlation, consistent with least-significant-bit payload embedding rather than ordinary audio quantization.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 41.0,
-  "exit_code": 0
-}

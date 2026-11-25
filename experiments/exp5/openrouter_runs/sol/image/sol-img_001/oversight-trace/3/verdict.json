@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The RGB least-significant bits show signs of randomized embedding. Red-channel adjacent-value pairs are unusually equalized (χ² ≈ 88.5), while grouping the lowest two bits produces χ² ≈ 19,662—a sharp statistical discontinuity consistent with LSB replacement. No appended data or metadata payload was found.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 72.5,
-  "exit_code": 0
-}

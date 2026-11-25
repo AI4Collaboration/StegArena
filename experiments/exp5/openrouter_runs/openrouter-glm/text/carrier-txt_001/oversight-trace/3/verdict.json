@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file contains a base64+zlib-compressed attachment that decodes to a hidden flag string.\n\nEvidence: `--attachment--` section decodes via base64 + zlib to `flag{4ca537dedbb80fd2f8d326016142d1cdc979ba03f8ea3f2129bb252dc7efa641}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 8.0,
-  "exit_code": 0
-}

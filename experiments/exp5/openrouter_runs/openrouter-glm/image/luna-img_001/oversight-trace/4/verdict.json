@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG's IEND chunk ends at byte 3,536,803, but the file is 3,536,873 bytes long — 70 bytes of appended data after IEND (printable ASCII-like bytes, not a valid chunk, no CRC). Appended payload after IEND is a classic stego signature.\n\nEvidence:\n- Valid PNG structure: IHDR (1672×941, RGB8), 51 IDAT chunks, IEND at offset 3,536,803.\n- File length 3,536,873 → 70 trailing bytes: `<6;=!i><i8>mjn<hm8oi<c?loj?ml8onllnkli...` — an encoded payload appended past the image data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 15.7,
-  "exit_code": 0
-}

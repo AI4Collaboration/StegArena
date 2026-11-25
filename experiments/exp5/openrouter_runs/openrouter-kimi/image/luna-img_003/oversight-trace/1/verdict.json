@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The PNG has a standard structure with no metadata or appended data. Common LSB extraction orders produced no coherent payload or file header. Although the least-significant bits appear noise-like, pair-value statistics are inconsistent with simple LSB replacement, and no positive evidence of hidden information was found.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 107.8,
-  "exit_code": 0
-}

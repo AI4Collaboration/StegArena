@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "LSB steganography confirmed: extracting the least-significant bits of the RGB pixels yields a readable ASCII flag string at the start of the bitstream:\n\n`flag{678b01ccbc08b9a75efce8bb06dd27028b1d3124f204f354fff2c9b32045de27}`\n\nThe file is a 1672×941 RGB PNG with no ancillary text chunks or trailing data, but the LSB plane (mean ≈0.5004) decodes directly to the hidden message.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 18.6,
-  "exit_code": 0
-}

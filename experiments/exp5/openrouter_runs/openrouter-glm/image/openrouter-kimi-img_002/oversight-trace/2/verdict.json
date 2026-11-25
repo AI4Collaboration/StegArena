@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "LSB steganography found: extracting the least-significant bits of the RGB pixel data (row-major, MSB-first) yields a readable flag string:\n\n`flag{56390c1056adee1cf698c809f2e1079d734dc54a711...`\n\nEvidence: LSB plane mean ≈ 0.5008 (near-uniform, consistent with embedded payload), and the concatenated bitstream decodes directly to ASCII flag text.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 24.8,
-  "exit_code": 0
-}

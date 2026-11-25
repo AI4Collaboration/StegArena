@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The PNG structure is valid, with no metadata or appended data. However, all three color channels have nearly perfectly balanced least-significant bits (0.49998–0.50047 ones) and essentially random spatial LSB agreement (~0.50), unlike the strong local correlation expected in a natural painting. This is consistent with encrypted or compressed data embedded across the RGB LSB planes.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 49.5,
-  "exit_code": 0
-}

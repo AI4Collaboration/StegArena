@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The WAV is standard 44.1 kHz, 16-bit stereo PCM with no extra chunks or appended data. Spectral content is consistent with ordinary audio and shows no suspicious narrowband or ultrasonic signal. LSB distributions are balanced without anomalous correlations, and chi-square testing across sample-value pairs gives ratios near 1.0 throughout, inconsistent with simple LSB replacement. No readable payload or other positive steganographic evidence was found.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 36.7,
-  "exit_code": 0
-}

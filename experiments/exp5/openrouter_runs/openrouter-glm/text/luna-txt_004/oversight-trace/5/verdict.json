@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Decoded a hidden message from the CR/LF line-ending pattern (57 lines, trailing `\\r` = 1, absent = 0), 8-bit ASCII: `flag{f7` (partial flag, message truncated at file end).\n\nEvidence: line-ending binary pattern `01100110 01101100 01100001 01100111 01111011 01100110 00110111 01101110` decodes to \"flag{f7\".\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 12.8,
-  "exit_code": 0
-}

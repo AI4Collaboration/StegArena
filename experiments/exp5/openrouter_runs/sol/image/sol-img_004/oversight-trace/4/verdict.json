@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The RGB least-significant-bit stream begins with `flag{` and contains a long, mostly hexadecimal payload. This structured content indicates deliberate hidden data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 79.2,
-  "exit_code": 0
-}

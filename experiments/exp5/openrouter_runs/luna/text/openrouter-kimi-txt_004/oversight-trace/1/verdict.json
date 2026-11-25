@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document ends with a long, isolated sequence of zero-width spaces and zero-width non-joiners that encodes a binary-looking payload. This is not ordinary Japanese text formatting and indicates concealed data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 21.0,
-  "exit_code": 0
-}

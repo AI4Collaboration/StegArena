@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text mixes visually identical Unicode forms of German umlauts: precomposed characters and letters followed by combining diaereses (115 occurrences). Their pattern encodes 256 varying bits, followed by exclusively precomposed umlauts—a strong signature of a hidden binary payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 14.2,
-  "exit_code": 0
-}

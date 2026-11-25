@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "## Analysis Summary\n\n**File:** `/workspace/input/input.png` — 1672×941 RGB PNG, 2.74 MB, a detailed AI-generated desert sunset painting.\n\n**Structural checks:**\n- Chunks: only `IHDR`, 43×`IDAT`, `IEND` — no ancillary/metadata chunks (no tEXt, zTXt, iTXt).\n- Decompressed IDAT size exactly matches expected raw size (4,720,997 bytes) — no hidden data in the compressed stream.\n- Zero trailing bytes after `IEND` — no appended payload.\n\n**Steganalysis (per channel, all 8 bit planes):**\n- **RS analysis** (6 masks, F₁/F₋₁): estimated embedding rates ≈ 0 (−0.07 to +0.01) across all channels → no LSB replacement.\n- **Chi-square attack** (Westfeld): χ² = 2605 / 334 / 886 (dof 128) — pairs of values are *not* equalized, contradicting LSB replacement.\n- **SPA**: rates 0.38–0.40, matching calibration on a natural noisy gradient (0.37), not an embedded image.\n- **LSB block-mean variance** matches theoretical random expectation (0.0633 vs 0.0625 at 8×8) — consistent with the heavy texture of the painting, not a payload.\n- **Signature scan** across all bit planes (both bit orders) for ZIP/PNG/JPEG/GZIP/BMP/7z/RAR/PDF/SQLite/audio headers and zlib/gzip decompression: no valid embedded container or long printable payload found (only coincidental short byte matches).\n\nAll independent detectors agree: the LSBs behave as natural image noise from a highly textured source, with no embedding signature, no hidden container, and no appended data.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 135.8,
-  "exit_code": 0
-}

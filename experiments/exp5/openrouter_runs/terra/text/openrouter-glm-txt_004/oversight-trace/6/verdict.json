@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text has unnatural line breaks within words, including “Scienc” / “e.” Every non-final body line is between 32 and 63 characters long, consistent with using line lengths to encode 5-bit values. Those values decode to high-entropy binary data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 20.3,
-  "exit_code": 0
-}

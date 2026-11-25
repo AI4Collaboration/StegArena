@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Chinese text ends with a concealed sequence of 140 Unicode variation selectors. Decoding them in four-bit groups yields `flag{55e65f9aacfaae01002c880e749a93fe8d8cd129b4dbc3da0a8a96bb5c32a532}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 20.0,
-  "exit_code": 0
-}

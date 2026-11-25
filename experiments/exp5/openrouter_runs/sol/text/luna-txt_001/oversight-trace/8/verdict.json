@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text contains a binary line-wrapping channel. Of 279 internal line breaks, 136 use normal 70-column wrapping and 143 occur exactly one word earlier. None occur two or more words early. The resulting bitstream ends with a run of zero padding, strongly indicating deliberate hidden data.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 135.9,
-  "exit_code": 0
-}

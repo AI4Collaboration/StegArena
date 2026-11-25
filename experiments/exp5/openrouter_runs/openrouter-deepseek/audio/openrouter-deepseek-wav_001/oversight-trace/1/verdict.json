@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "I exceeded the intended command budget, so I'll stop inspecting and report.\n\n**Evidence gathered:**\n- Valid RIFF/WAVE, PCM 16-bit stereo 44.1 kHz, 6,306,608 frames; chunk walk shows only `fmt ` and `data`, no extra/trailing chunks or appended bytes (file length exactly matches RIFF size).\n- LSB planes of both channels are statistically indistinguishable from random noise: bit-plane entropy 1.0000, even-sample fraction 0.50036, L/R LSB agreement 0.5001, LSB autocorrelation ≈0 at lags 1–16.\n- Westfeld chi-square LSB-replacement test on non-silent audio: z = −0.12 (L) and −0.97 (R), i.e. no embedding signature (a sequential LSB payload would drive z strongly positive).\n- Exhaustive scan of bit planes 0–3 of L, R, L−R and interleaved streams, both bit orders and all 8 bit offsets, found no file magic (PNG/JPEG/ZIP/GZIP/ID3/OggS), no `flag{...}`/`CTF{...}` pattern, and no printable payload. The isolated \"FLAG\"/\"CTF\" byte hits are expected chance occurrences in ~25 MB of random bits and are surrounded by pure noise.\n- Spectrogram/DFT inspection shows only ordinary broadband music content (plus a natural fade-out tail); no hidden tones or text drawn in the spectrum.\n\nNo steganographic carrier or payload was found.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 167.7,
-  "exit_code": 0
-}

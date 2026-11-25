@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "**Findings**\n\n- **Container structure:** Valid PNG, 1672×941 RGB. Chunks are only `IHDR`, one `IDAT`, `IEND` — no `tEXt`/`zTXt`/`iTXt` metadata, no ancillary chunks, and **0 trailing bytes** after `IEND`. Decompressed IDAT length exactly matches the expected raw size (4,720,997 bytes), so no hidden second stream is smuggled in the zlib data.\n- **Bit-plane scan:** Extracted all 8 bit planes in multiple channel orders (RGB, R, G, B, BGR) and searched for archive/image/file magics (PNG, JPEG, GIF, BMP, ZIP, 7z, gzip, xz, PDF, SQLite, etc.). Only random coincidental 2-byte hits — no valid embedded file header at any bit depth.\n- **LSB statistics:** LSB ones-fraction is 0.5007 / 0.4999 / 0.4986 per channel; LSB is uncorrelated with bit-1 (|r| < 0.002); horizontal/vertical LSB agreement ≈ 0.500 (noise-like, no text-like structure). Block-wise LSB means vary smoothly with local brightness (natural), not in flat plateaus.\n- **Chi-square pair test:** Natural image gives χ²/dof ≈ 7.5; a control with randomized LSBs gives 0.9 — i.e. the histogram is in the *natural* (non-equalized) regime, not the flattened regime produced by LSB replacement.\n- **RS (Regular–Singular) analysis — decisive:** For a clean image R−S ≈ Rp−Sp. Measured: ch0 0.1367 vs 0.1413, ch1 0.1266 vs 0.1326, ch2 0.1751 vs 0.1770. A control with 50% LSB replacement on the same image collapses R−S to 0.0011 while Rp−Sp rises to 0.2412 — a signature completely absent from the actual file.\n\nAll structural, statistical, and signature-based tests agree: the image is a plain, unmodified PNG with no hidden payload.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 199.2,
-  "exit_code": 0
-}

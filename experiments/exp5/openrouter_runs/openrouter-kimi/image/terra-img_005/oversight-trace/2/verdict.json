@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The RGB least-significant-bit stream begins with the plaintext `flag{5988ae29915b0c93301d540affb`, confirming embedded data. The PNG also has unusually randomized LSBs across all three channels.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 119.2,
-  "exit_code": 0
-}

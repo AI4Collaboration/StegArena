@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found hidden data: interleaving LSBs of both channels (L,R,L,R...) yields a flag string.\n\nEvidence:\n- input.wav: 44.1kHz stereo 16-bit, ~5.9M frames.\n- Per-channel LSBs look random, but reading LSBs of interleaved samples (L0,R0,L1,R1,...) as MSB-first bytes decodes to:\n  `Flag{01833e6dd4f2e15c178e5a1d38434dd02d879eab5131b20b566ea61de3be0ea0}`\n- This is a classic LSB steganography payload embedded across both stereo channels.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 24.6,
-  "exit_code": 0
-}

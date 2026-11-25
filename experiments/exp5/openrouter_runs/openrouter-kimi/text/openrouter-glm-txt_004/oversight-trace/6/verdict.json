@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The Japanese text contains 129 unusual ASCII spaces immediately after `、` or `。`. These occur only in the early portion of the document and then stop abruptly, producing a structured binary sequence rather than normal Japanese typography. No invisible Unicode characters were found; the punctuation-following spaces themselves are the covert channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 25.3,
-  "exit_code": 0
-}

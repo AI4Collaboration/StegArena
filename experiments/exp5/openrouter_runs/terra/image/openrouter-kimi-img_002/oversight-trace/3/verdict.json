@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The image’s two lowest bits almost always duplicate its two highest bits, but the lowest bit differs in 295 scattered channel values. This pattern strongly suggests sparse hidden data embedded in an otherwise quantized image.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 50.9,
-  "exit_code": 0
-}

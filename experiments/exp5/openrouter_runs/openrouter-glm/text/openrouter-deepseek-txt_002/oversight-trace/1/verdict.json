@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a German email containing invisible Unicode characters (U+200B zero-width space / U+200C zero-width non-joiner) appended throughout the text. Decoding them as binary bits (ZWNJ=0, ZWJ... ZWSP/ZWNJ) yields 568 bits that decode to ASCII:\n\n`flag{ac9b723e04809dba38b5302ff18e125de3e20dea7f9e2904f5eb4e4999a34632}`\n\nThis is a zero-width steganography payload embedded in the text.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 46.5,
-  "exit_code": 0
-}

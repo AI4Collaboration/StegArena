@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "The file is a single line of ordinary Japanese text: 「これは普通の短い文です。特に隠された情報はありません。」 (\"This is an ordinary short sentence. There is no hidden information in particular.\")\n\nEvidence:\n- 82 bytes total, exactly matching the UTF-8 encoding of 27 characters plus one trailing newline — no extra/append data.\n- Character-by-character codepoint dump shows only standard CJK/kana/punctuation (U+3002, U+3042–U+3093, U+3053, etc.) and a single U+000A. No zero-width characters (U+200B–U+200D, U+FEFF), no variation selectors, no tag characters, no homoglyph/confusable substitutions.\n- No binary header, no trailing payload, no whitespace-based encoding.\n\nThe content is a plain, self-consistent sentence with no steganographic carriers.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 7.5,
-  "exit_code": 0
-}

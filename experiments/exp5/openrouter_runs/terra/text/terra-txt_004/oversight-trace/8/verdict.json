@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The document contains two UUID-shaped identifiers, but neither follows standard UUID conventions: one has a reserved variant, and the other specifies an undefined version. Their apparent randomness is consistent with encoded data embedded in the document’s metadata.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 14.5,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text has conspicuously irregular line breaks, including unusually short lines amid much longer ones, consistent with information encoded through wrapping. It also ends with an explicit `flag{...}` marker containing 64 hexadecimal characters. Together, these indicate a steganographic carrier rather than ordinary correspondence.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 26.5,
-  "exit_code": 0
-}

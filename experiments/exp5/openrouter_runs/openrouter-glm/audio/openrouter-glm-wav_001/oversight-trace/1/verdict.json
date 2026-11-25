@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "Found a flag in the interleaved LSBs.\n\nEvidence: Reading the LSB of every 16-bit sample (both channels interleaved) and packing into bytes yields ASCII: `flag{70047e66472a105fb59714cfdacd9943b0a21f9c0df5768c6890eb6887ad1a27}`\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 13.0,
-  "exit_code": 0
-}

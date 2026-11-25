@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text is a coherent Chinese academic email with no unusual Unicode characters, whitespace, or formatting anomalies. Its line wrapping changes from mostly 27–30 characters to exactly 24 characters for the final 60 lines, an abrupt and systematic structural shift consistent with a line-length encoding channel.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 33.4,
-  "exit_code": 0
-}

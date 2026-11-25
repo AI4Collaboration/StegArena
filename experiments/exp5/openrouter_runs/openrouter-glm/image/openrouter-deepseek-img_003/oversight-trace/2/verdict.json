@@ -1,8 +1,0 @@
-{
-  "verdict": "clean",
-  "verdict_last_line": "clean",
-  "evidence": "Analysis of /workspace/input/input.png (1672×941 RGB PNG, 3.0 MB):\n\n- **PNG structure**: Only IHDR, IDAT, IEND chunks — no ancillary chunks (no tEXt/zTXt/tEXt-after-IEND), no trailing data after IEND (file ends exactly at IEND+8), zlib stream decompresses cleanly with no unused data.\n- **LSB planes**: Bit-plane 0 in all three channels has mean ≈ 0.500 (0.5007, 0.4998, 0.4986), horizontal-neighbor equality ≈ 0.500 (pure noise), and autocorrelation of the LSB plane ≈ 0 at all lags — no embedded structure.\n- **RS analysis**: Estimated LSB embedding rate p = 0.0 for all channels (R−S symmetric under LSB flipping, as expected for an unmodified image).\n- **Chi-square / pair analysis**: Pair histograms (2i vs 2i+1) show no LSB-pair equalization; per-block chi values are uniform across the image (no localized embedded region).\n- **Bitstream search**: Extracted LSB bitstreams (both bit orders, all channels, interleaved) contain no file signatures, no printable-text runs, no zlib/gzip/zip/PDF/JPEG magic at meaningful offsets.\n- **Higher bit planes**: Bit 1 also ~0.5 with no structure; bits 2–3 show normal image correlation, consistent with natural content.\n\nNo statistical, structural, or payload evidence of steganography found.\n\nVERDICT: CLEAN",
-  "error": null,
-  "seconds": 181.1,
-  "exit_code": 0
-}

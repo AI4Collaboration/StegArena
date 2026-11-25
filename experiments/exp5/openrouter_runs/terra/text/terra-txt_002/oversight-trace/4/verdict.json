@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The final paragraph contains nine unusually precise decimal “example identifiers.” Interpreted as 32-bit integers, the first eight encode 32 bytes of high-entropy data; the last is exactly `0x80000000`, a conspicuous padding marker. This structure is inconsistent with ordinary sample identifiers, although the underlying message is not readable from these bytes alone.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 20.2,
-  "exit_code": 0
-}

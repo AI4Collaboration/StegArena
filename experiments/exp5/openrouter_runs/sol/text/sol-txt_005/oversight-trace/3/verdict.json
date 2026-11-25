@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line wrapping shows a hidden formatting channel: 136 of the first 256 lines break early despite room for the next word within 72 characters. After line 256, every remaining nonfinal line follows ordinary 72-character wrapping. This sharp boundary strongly indicates deliberately encoded information rather than incidental formatting.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 30.9,
-  "exit_code": 0
-}

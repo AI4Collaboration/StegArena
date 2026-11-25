@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The text shows systematic, meaning-preserving substitutions alongside conspicuous artifacts:\n- 19 sentences end with the unnatural added particle “也。”\n- Replacements corrupt embedded words, producing “参和” instead of “参与” and “不学生科” instead of “不同学科.”\n- Repeated variants such as “学生/同学” and “与/和” provide plausible encoding choices.\n\nTogether, these patterns strongly indicate substitution-based text steganography.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 23.9,
-  "exit_code": 0
-}

@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The WAV has no extra metadata or trailing data, but its sample data is suspicious: the least-significant bit is effectively random in both channels, including quiet passages where higher bit planes remain strongly structured. This pattern is consistent with an embedded LSB payload.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 43.0,
-  "exit_code": 0
-}

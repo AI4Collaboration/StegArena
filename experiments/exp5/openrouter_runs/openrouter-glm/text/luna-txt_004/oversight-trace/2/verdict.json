@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The file is a Japanese email text, and at the very end there is an appended hidden flag:\n\n`flag{f7056ee61e4369f50abc1996be1d6d372290372fe9e76c7880b137b1e2e5574d}`\n\nThis is steganographic content embedded in an otherwise ordinary document.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 6.0,
-  "exit_code": 0
-}

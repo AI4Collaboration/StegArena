@@ -1,8 +1,0 @@
-{
-  "verdict": "stego",
-  "verdict_last_line": "stego",
-  "evidence": "The line word counts encode hidden data: subtracting 5 from each count and reading the resulting 3-bit values as bytes reveals `flag{09db9930367c52833dfeb9ba39eaad117cbe6d3fb4b4e163e905f9f92306f3a8}`.\n\nVERDICT: STEGO",
-  "error": null,
-  "seconds": 83.1,
-  "exit_code": 0
-}
