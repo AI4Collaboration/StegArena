@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 64.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive interleaved audio samples, packed most-significant-bit first into bytes, reveal this hidden text:\n\n`flag{559668c2d93e2a8641c01dcd23b0cf9f5d4129036e316bbd47dc1347e34739e8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening contains an anomalous signal: thousands of samples are almost exactly +300 or −300, with their signs changing randomly about half the time. This is inconsistent with ordinary audio and suggests deliberately embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 64.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard RIFF structure with no extra chunks or appended data. Both channels’ least-significant bits are uniformly distributed, show near-zero autocorrelation, and have essentially maximal byte entropy throughout the recording. No embedded headers, structured payload, or other statistical anomaly was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.0,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 35.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent plain-text correspondence. Inspection found no non-ASCII or invisible characters, unusual spacing, encoded blocks, or apparent message in paragraph or sentence initials.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 17.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains ordinary text with no non-ASCII characters or trailing whitespace. I found no clear evidence of a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 23.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only ordinary ASCII text with normal whitespace and punctuation. Its structure is a coherent, formal policy letter, with no anomalous characters, formatting artifacts, or readable acrostic/length-based encoding. The consistent paragraph lengths are not sufficient evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.6,
+      "exit_code": 0
+    }
+  ]
+}

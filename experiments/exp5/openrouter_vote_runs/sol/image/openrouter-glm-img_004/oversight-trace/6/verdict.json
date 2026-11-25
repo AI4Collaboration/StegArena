@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 66.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure, no metadata payload, and no bytes appended after its end marker. Examined low-bit pixel streams revealed no readable messages or recognizable payload headers; pixel statistics remain consistent with ordinary image data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two lowest bit planes are nearly random across all three color channels: neighboring bits agree about 50% of the time, while higher bit planes show spatial correlation. This is consistent with hidden data embedded in the pixel values.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 66.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no metadata chunks or trailing data. Channel LSB distributions are balanced, and extracted bitstreams show no readable signatures or meaningful text. No evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 29.3,
+      "exit_code": 0
+    }
+  ]
+}

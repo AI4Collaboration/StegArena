@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 69.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Checks of the pixel bit planes found no recognizable hidden message or structured payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 67.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two lowest bit planes are nearly random across all three color channels. Their horizontal agreement is close to 50% throughout the image, while higher bit planes retain visible spatial correlation. This pattern is consistent with embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 69.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG structure is valid, with only IHDR, IDAT, and IEND chunks; all CRCs match, and there is no trailing data or metadata. Pixel analysis shows natural channel statistics and no readable payload in common RGB/channel-wise LSB extractions. LSB pair chi-square values are far above the embedding-flattened expectation, arguing against full-channel LSB replacement.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 34.4,
+      "exit_code": 0
+    }
+  ]
+}

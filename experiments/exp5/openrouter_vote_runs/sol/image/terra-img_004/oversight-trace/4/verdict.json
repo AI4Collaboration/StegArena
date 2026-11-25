@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 55.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or appended data. Checks of pixel bit planes found no recognizable hidden message or embedded file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 48.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Its least-significant bits retain strong, spatially varying correlations between color channels, with no clear sign of embedded data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal structure: only IHDR, IDAT, and IEND chunks, with no metadata or trailing data. Pixel LSB distributions are balanced, and basic channel/bit-plane extraction produced no readable payload or recognizable header. No evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 36.1,
+      "exit_code": 0
+    }
+  ]
+}

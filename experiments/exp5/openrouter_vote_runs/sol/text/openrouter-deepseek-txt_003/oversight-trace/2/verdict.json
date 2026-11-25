@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 55.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The appended “virtual scores” table is suspicious: all 64 values fall between 65 and 98, with repeated patterns and gaps consistent with character-coded data rather than ordinary assessment scores. This structured numeric appendix appears to be the hidden-information carrier, although I could not recover a readable message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The appendix’s 64 scores, read as ASCII character codes, produce a 64-character encoded-looking string beginning `TUP`H_VEbQN]`. Every score falls in the narrow code range 65–98, which is consistent with an encoded payload rather than ordinary evaluation data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is valid UTF-8 Chinese text with no unusual Unicode characters, hidden whitespace, or formatting anomalies. The appended scores are plausible virtual evaluation data; tests of their parity, bit planes, ordering, and common base encodings produced no readable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.1,
+      "exit_code": 0
+    }
+  ]
+}

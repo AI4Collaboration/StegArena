@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 55.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo 16-bit PCM WAV. Its audio data accounts for the entire file, with no extra chunks or appended payload. Bit-plane checks revealed no recognizable hidden content or clear embedding artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 54.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains stereo audio. Its low-order bits show no clear embedded header or sustained anomaly; changes near the end coincide with the audio fading toward silence.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 48.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is a 143-second, 44.1 kHz stereo PCM recording. Its least-significant bits appear statistically random, with no readable embedded byte stream or significant pair-of-values anomaly. However, both channels contain an anomalous narrowband carrier at approximately 16.0 kHz, standing about 8 dB above neighboring high-frequency components. This isolated ultrasonic tone is consistent with a deliberately embedded signal.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.7,
+      "exit_code": 0
+    }
+  ]
+}

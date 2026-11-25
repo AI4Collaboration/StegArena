@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 62.1,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 62.1,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no unusual chunks or trailing data. Basic checks of the pixel least-significant bits found no recognizable payload. These checks do not rule out all steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics are anomalous: the green and blue channels’ three least-significant bits are nearly balanced and spatially uncorrelated, unlike their higher bits. The red channel shows similar randomization in its lowest two bits. This pattern strongly indicates embedded high-entropy data rather than ordinary image content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.9,
+      "exit_code": 0
+    }
+  ]
+}

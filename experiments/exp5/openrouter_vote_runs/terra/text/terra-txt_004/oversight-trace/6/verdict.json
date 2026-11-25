@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 25.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Japanese administrative memo. I found no zero-width characters, unusual whitespace patterns, or anomalous Unicode substitutions. The Google Drive identifier decodes to opaque bytes, which alone does not establish hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 25.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with a Google Drive link whose 43-character file ID decodes as exactly 32 bytes of high-entropy binary data. Its unusual length and encoding suggest a payload disguised as a file identifier.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with an unusual “document verification” Google Drive link. Its 43-character identifier is valid Base64URL and decodes to exactly 32 bytes of opaque, high-entropy data rather than readable content. This appended encoded blob is the likely hidden payload; no invisible Unicode characters or trailing-whitespace encoding were found elsewhere.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.8,
+      "exit_code": 0
+    }
+  ]
+}

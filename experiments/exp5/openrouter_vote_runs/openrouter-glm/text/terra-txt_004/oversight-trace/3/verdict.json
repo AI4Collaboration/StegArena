@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 15.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Japanese planning memo. Inspection found no zero-width characters, unusual whitespace, appended data, or other identifiable hidden encoding. The hexadecimal management number is explicitly labeled, not concealed.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 12.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese letter contains an anomalous 64-character hexadecimal “management number.” It encodes 32 seemingly random bytes, an unusual format for a routine administrative reference and a plausible concealed payload. Its contents could not be decoded.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Japanese text: a coherent university notice about international exchange events. Inspection found no zero-width characters, unusual whitespace, trailing data, control characters, or anomalous line structure. The 64-character hexadecimal management number is consistent with a document identifier, and paragraph initials do not form an apparent message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    }
+  ]
+}

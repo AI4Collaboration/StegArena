@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 38.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an anomalous Google Docs identifier: `kgrXv99Jgjb48QVHbR1FqtoHmXACFBg7VlGpJjvn4AE`. It decodes as exactly 32 binary bytes, suggesting an embedded payload disguised as a document reference. No unusual Unicode or whitespace encoding was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains a Google Docs URL with an unusually random-looking 43-character identifier. It decodes as 32 bytes of binary data, consistent with an encoded payload rather than readable text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 34.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an anomalous Google Docs URL with a 43-character, high-entropy document ID, unlike the standard 44-character format. This opaque, malformed identifier is the likely covert data carrier; no suspicious whitespace or non-ASCII encoding was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.4,
+      "exit_code": 0
+    }
+  ]
+}

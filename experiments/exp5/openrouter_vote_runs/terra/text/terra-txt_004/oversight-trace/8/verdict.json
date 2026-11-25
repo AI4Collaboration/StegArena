@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 22.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Japanese university memorandum. I found no invisible Unicode characters, unusual whitespace, readable encoded payload, or clear acrostic. The document link has a plausible identifier and is not, by itself, evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 22.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The Japanese text is coherent, and inspection found no unusual invisible characters or whitespace patterns. The document URL alone is not evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 22.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese administrative memo contains an anomalous external Google Docs URL with a long, high-entropy document identifier. This unrelated embedded link is the likely carrier of hidden information; no suspicious whitespace or Unicode formatting was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.9,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 32.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 123 double-space gaps amid otherwise single-spaced prose. Their placement is strongly patterned: 36 successive gaps are exactly nine word separators apart, with many others near multiples of nine. This systematic whitespace pattern indicates a hidden encoding rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 123 double spaces scattered through the body. Their spacing is unusually regular—often about nine word gaps apart—suggesting deliberate encoding rather than ordinary formatting. I did not recover a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The text contains 123 anomalous double spaces, but treating single/double spaces as binary yields only sparse, non-printable data with no recognizable message or valid compressed payload. The anomalies are consistent with formatting artifacts rather than a demonstrated hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 17.4,
+      "exit_code": 0
+    }
+  ]
+}

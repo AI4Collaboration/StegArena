@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 23.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains hidden data encoded in spaces and tabs. Reading trailing whitespace as binary (space = 0, tab = 1) reveals the payload:\n\n`flag{9bd49b49de580630cf74a183772d0b3af6b89391756ef41d3e0cbf824339201d}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The trailing spaces and tabs encode a hidden message. Reading space as 0 and tab as 1 produces a flag-shaped string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains systematic trailing space/tab patterns. Interpreting spaces as 0 and tabs as 1, then decoding the bits as bytes, reveals:\n\n`flag{9bd49b49de580630cf74a183772d0b3af6b89391756ef41d3e0cbf824339201d}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.0,
+      "exit_code": 0
+    }
+  ]
+}

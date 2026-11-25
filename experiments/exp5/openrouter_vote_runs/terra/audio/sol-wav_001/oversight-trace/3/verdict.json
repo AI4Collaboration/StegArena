@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 87.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits decode to this hidden message:\n`flag{fd7b190937335178a7bcd1c6094ed5de242392c8e59431d367a063e66b507d0a}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 87.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a clear `flag{...}` string, indicating hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM audio shows statistically anomalous least-significant bits:\n\n- LSBs are almost exactly balanced in both channels (approximately 49.96% ones).\n- Pair-of-values chi-square tests give 25,652 and 25,676 with 18,719 and 19,103 degrees of freedom—far above natural-audio expectations.\n- The anomaly is consistent across the recording, while higher bit planes and spectral content show no comparable irregularity.\n\nThis strongly indicates LSB steganographic embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.5,
+      "exit_code": 0
+    }
+  ]
+}

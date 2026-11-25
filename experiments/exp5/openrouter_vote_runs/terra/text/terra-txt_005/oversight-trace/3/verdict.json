@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 29.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 122 non-breaking spaces (U+00A0) mixed with 2,247 ordinary spaces. They appear throughout ordinary prose, including places with no typographic need for non-breaking spaces.\n\nTheir spacing is highly structured: no two occur fewer than seven space positions apart, with repeated gaps of eight and nine. This strongly indicates deliberate whitespace encoding rather than normal formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 122 non-breaking spaces scattered between ordinary words, including places where they serve no apparent typographic purpose. Their irregular placement is consistent with a hidden whitespace channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text contains 122 non-breaking spaces (U+00A0) mixed irregularly with ordinary spaces, often between words where normal typography would use a regular space. This systematic invisible-character substitution is consistent with whitespace-based steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.4,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 47.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit mono PCM WAV recording at 16 kHz. Its declared audio data accounts for the entire file, with no appended payload. Checks of low-order sample bits found no recognizable embedded headers or text, and their statistics showed no clear steganographic anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains only standard audio data. Examination of the low-order sample bits found no recognizable embedded message or clear statistical evidence of modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit PCM samples show strong evidence of least-significant-bit replacement:\n\n- LSBs are almost exactly balanced: 893,274 ones versus 893,078 zeros.\n- Adjacent-LSB correlation is effectively zero (0.0000476), with a 0.499976 transition rate.\n- Chi-square testing of even/odd sample-value pairs gives p = 0.420, consistent with randomized LSBs.\n- Packed LSB data is incompressible and contains no obvious plaintext header.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.1,
+      "exit_code": 0
+    }
+  ]
+}

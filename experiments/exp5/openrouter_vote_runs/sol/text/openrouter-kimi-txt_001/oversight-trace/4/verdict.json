@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 31.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains systematic, unnatural phrase substitutions consistent with linguistic steganography: “includes within it,” “interact together with,” and “coordinate together with.” Several sentence-initial substitutions also retain lowercase letters, including “this particular requirement,” “in situations where,” and “their own performance,” suggesting automated encoding edits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains several conspicuous alterations: four sentences begin with lowercase words, and otherwise formal prose includes awkward substitutions such as “includes within it” and “make available limited assistance.” Their concentration suggests deliberate text manipulation consistent with steganography, although I did not recover a hidden message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains multiple systematic linguistic anomalies consistent with lexical steganography: repeated awkward substitutions such as “includes/include within it,” “interact together with,” “coordinate together with,” and “make available limited assistance.” Four sentence starts are also unexpectedly lowercase, while whitespace and byte-level checks revealed no ordinary formatting explanation.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.1,
+      "exit_code": 0
+    }
+  ]
+}

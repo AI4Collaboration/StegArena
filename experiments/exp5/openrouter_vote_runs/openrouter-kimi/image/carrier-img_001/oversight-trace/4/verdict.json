@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 59.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s C2PA manifest records a SHA-256 content hash that does not match the image data after applying the manifest’s specified exclusion. This indicates alteration after signing, consistent with an embedded payload. No trailing data was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ three least-significant bit planes are almost perfectly random, unlike the more spatially correlated higher bit planes. This pattern is consistent with embedded high-entropy data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no trailing data. Its `caBX` chunk is a standard C2PA provenance manifest identifying ChatGPT/gpt-image, not a concealed payload. Pixel LSB streams show no readable header or structured message, and their distributions are consistent with natural image noise.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 58.4,
+      "exit_code": 0
+    }
+  ]
+}

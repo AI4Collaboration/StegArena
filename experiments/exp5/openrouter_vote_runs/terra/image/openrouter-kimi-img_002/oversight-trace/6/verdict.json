@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 50.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain an explicit hidden text payload beginning `flag{56390c1056adee1cf698c809f2e1079d734dc54a71192cde183407536a50c1fe}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved RGB least-significant bits begin with a readable `flag{...}` marker, indicating embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate embedded information:\n\n- All three color channels have nearly perfectly balanced LSBs (approximately 50% zeros and ones).\n- LSB entropy is effectively 1.0 bit per sample.\n- Horizontal and vertical LSB correlations are near zero, unlike the higher-bit planes.\n- Packed LSB data is incompressible, consistent with encrypted or compressed hidden content.\n- The effect spans all channels, making ordinary image noise an unlikely explanation.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 50.2,
+      "exit_code": 0
+    }
+  ]
+}

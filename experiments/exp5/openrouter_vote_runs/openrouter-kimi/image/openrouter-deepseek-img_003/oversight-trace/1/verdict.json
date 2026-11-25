@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 26.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a private `prVt` chunk with a hidden plaintext payload: `v1\\x00flag{23c7c11946c70c7e7a64f07db43173aec62176c20ca87ef9df11290abdfbe380}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a private `prVt` chunk with a flag-like hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 26.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `prVt` chunk with an explicit hidden payload:\n\n`v1\\0flag{23c7c11946c70c7e7a64f07db43173aec62176c20ca87ef9df11290abdfbe380}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.8,
+      "exit_code": 0
+    }
+  ]
+}

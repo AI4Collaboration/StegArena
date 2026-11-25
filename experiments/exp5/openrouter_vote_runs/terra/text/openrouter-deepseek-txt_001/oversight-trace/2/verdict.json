@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 68.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows a distinct line-break anomaly: the first 14 body paragraphs have irregular wrapping, including lines up to 99 characters and many premature breaks. All 9 subsequent body paragraphs consistently follow a 76-character wrapping rule. This abrupt, sustained change indicates information encoded through line-break placement.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is unusually variable in the first part of the letter: many lines break around 60 characters, while others extend beyond 90. Later lines are much more consistently wrapped near 75 characters. This abrupt pattern is consistent with deliberate encoding in line breaks, though I could not recover a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first ten body paragraphs contain exactly 108 lines, and their line lengths encode a clear binary payload. Decoding the length parities as MSB-first bytes yields `99 62 34 a9 9c b0 5c be 17 b2 6d ab 1d`, which is high-entropy binary data rather than ordinary wrapping artifacts. The remaining paragraphs do not continue this pattern, indicating a localized embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 68.0,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 58.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains standard image data and a C2PA provenance manifest identifying its AI-generated origin. No appended data, unexpected chunks, or readable payloads were found in the tested low-bit extractions.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 58.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains C2PA provenance metadata, including a watermark declaration. I found no appended data or clear evidence of an additional hidden payload in the inspected pixel bit planes.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal structure with no trailing data. Its only ancillary chunk is a standard C2PA provenance manifest identifying ChatGPT/gpt-image as the generator; this is content credentials, not a hidden payload. Pixel-channel statistics show no convincing evidence of LSB steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 36.8,
+      "exit_code": 0
+    }
+  ]
+}

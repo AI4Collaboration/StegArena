@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 54.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bit of each RGB channel in pixel order reveals the hidden text:\n`flag{6693d8df6bf33e59652157c846a93a31b878153360872a0093908fde36803482};`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The image’s lowest two bit planes are essentially random across the image, including in otherwise recognizable scenery. The lower portion also contains near-uniform random pixel values, unlike ordinary image detail. These patterns are strong evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant-bit stream begins with a plaintext flag: `flag{6693d8df6bf33e59652157c846a93a31b878153360872a0093908fde368`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.3,
+      "exit_code": 0
+    }
+  ]
+}

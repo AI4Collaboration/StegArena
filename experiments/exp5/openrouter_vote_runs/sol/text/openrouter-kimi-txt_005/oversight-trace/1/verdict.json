@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 58.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows a distinct word-count encoding pattern: its first 96 lines each contain 8–15 words, permitting three bits per line. Subtracting eight and packing these values yields 36 bytes beginning `00 21 01`, consistent with a 33-byte payload and a format marker.\n\nAfter that boundary, the text abruptly switches to ordinary wrapping at approximately 80–94 characters per line. This supports deliberate hidden encoding rather than incidental formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line breaks are unusually irregular: many early lines end well before or beyond the roughly 94-character wrapping used consistently later in the file. This abrupt change in formatting is evidence that the early line breaks carry hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Russian prose with no unusual Unicode characters, trailing whitespace, or anomalous line endings. Its line lengths and word counts show no clear encoded payload, and the text reads as a coherent expedition-planning letter.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 58.2,
+      "exit_code": 0
+    }
+  ]
+}

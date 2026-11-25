@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 42.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits decode to an explicit hidden message beginning `flag{56390c1056adee1cf698c809f2e1079d...}`, confirming steganographic content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits decode to a readable `flag{...}` string, demonstrating hidden information in the image.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has only standard IHDR, IDAT, and IEND chunks, with no metadata or trailing data. Statistical analysis shows near-perfectly uniform, spatially uncorrelated low bits: the lowest three bit planes of every RGB channel have approximately 50% ones and ~50% adjacent-bit equality. This is strongly inconsistent with natural image noise and indicates embedded random-looking payload data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.1,
+      "exit_code": 0
+    }
+  ]
+}

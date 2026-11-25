@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 106.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains only standard PCM format and audio-data chunks, with no appended data or extra metadata. Low-bit checks found no recognizable payload or suspicious patterns; the ending fades naturally to silence.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 54.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a conventional RIFF structure with no extra chunks or appended data. Sample-bit checks did not reveal a clear embedded payload or a sustained LSB anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 52.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 44.1 kHz stereo PCM WAV with no extra chunks or trailing data. LSB distributions are approximately uniform and show no suspicious serial correlation. Direct bitstream extraction from interleaved and per-channel samples, in both bit orders, produced no readable text or recognizable file signatures.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 106.5,
+      "exit_code": 0
+    }
+  ]
+}

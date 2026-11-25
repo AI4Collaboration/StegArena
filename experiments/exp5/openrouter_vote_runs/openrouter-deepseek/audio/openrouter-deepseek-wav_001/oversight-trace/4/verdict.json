@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 95.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 16-bit stereo PCM WAV with no extra chunks or trailing data. Checks of low-order sample bits found no recognizable payload signatures or meaningful encoded text. No convincing evidence of hidden information was detected.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 95.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains only standard audio chunks, with no appended data. Sample and least-significant-bit checks did not reveal a clear embedded payload or anomalous pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 36.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data or unusual metadata. Both channels show natural audio correlation and spectral decay, with negligible energy above 20 kHz. LSB distributions are balanced but fail the pair-of-values signature expected from simple LSB replacement, and packed low-bit streams contain no meaningful text or structured payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.7,
+      "exit_code": 0
+    }
+  ]
+}

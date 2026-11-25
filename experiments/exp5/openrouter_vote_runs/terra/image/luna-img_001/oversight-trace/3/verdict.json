@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 90.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Pixel-bit checks found no readable hidden message or clear statistical signs of steganographic modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 65.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Basic bit-plane checks found no recognizable hidden payload or clear evidence of modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 90.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics are strongly anomalous: the lowest 2–3 bits in every channel are effectively incompressible and show almost no horizontal or vertical correlation, unlike natural image noise. The green channel’s fourth bit is also random. This is consistent with multi-bit pixel-value embedding rather than ordinary image content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.3,
+      "exit_code": 0
+    }
+  ]
+}

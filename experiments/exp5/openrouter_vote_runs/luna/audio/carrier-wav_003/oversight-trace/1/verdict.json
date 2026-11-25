@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 53.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV. Its chunk sizes match the file length, with no extra metadata or trailing payload. Sample and low-bit checks revealed no recognizable hidden content or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 32.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV’s sample-bit statistics and stereo behavior showed no clear indication of an embedded payload. No recognizable hidden data was found in the inspected bit planes.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 43.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM audio shows strong statistical evidence of LSB embedding:\n\n- LSBs are almost exactly balanced in both channels (50.005% and 50.004% ones).\n- Chi-square pair analysis gives ratios near 1.0 (1.0007 and 0.9898), consistent with randomized LSBs.\n- RS-style analysis yields nearly equal regular and singular group rates, unlike ordinary audio.\n- No readable payload was recovered, consistent with encrypted or compressed embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.6,
+      "exit_code": 0
+    }
+  ]
+}

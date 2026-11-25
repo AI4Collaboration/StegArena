@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 32.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `tEXt` metadata chunk labeled `Comment` with a hidden flag: `flag{dde8041984e0f14b4a033a954f159123374bafa1d12e1a93fa3b70c67c42a5a8}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 26.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a text metadata chunk with a flag-like payload in its `Comment` field.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `tEXt` metadata chunk with keyword `Comment` and the hidden value:\n\n`flag{dde8041984e0f14b4a033a954f159123374bafa1d12e1a93fa3b70c67c42a5a8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.4,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 63.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata payloads, and no data appended after its image or compressed stream. Examination of low-order pixel bits revealed no readable hidden message or recognizable payload structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra metadata chunks or trailing data. Tests of the low-order pixel bits found no recognizable embedded content or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 44.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG structure is valid, with no ancillary metadata, trailing data, or CRC anomalies. LSB streams across RGB channels and bit orders contain no readable payload or recognizable header. Chi-square tests show no LSB pair-equalization signature, and spatial LSB correlations are negligible. The statistical noise is consistent with ordinary image dithering rather than a detected embedded message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.9,
+      "exit_code": 0
+    }
+  ]
+}

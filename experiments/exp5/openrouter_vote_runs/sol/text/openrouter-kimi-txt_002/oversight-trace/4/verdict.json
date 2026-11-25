@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 32.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with a 64-character hexadecimal string presented as a filing-system reference. It encodes 32 opaque bytes and is the apparent hidden-data carrier, disguised as routine administrative metadata. No unusual Unicode characters or whitespace encoding were found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with a 64-character hexadecimal “digital case reference.” Its high-entropy value could encode 32 bytes of hidden data, and the administrative wrapper provides a plausible way to conceal it. The value does not match the SHA-256 hash of the preceding document text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter about digitizing the Lautarchiv. Formatting is regular: UTF-8 text, normal German characters, no control characters, tabs, trailing whitespace, or double spaces. Paragraph and sentence structures show no meaningful acrostic or binary encoding. The final 64-character reference is consistent with an ordinary SHA-256-style document identifier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 32.2,
+      "exit_code": 0
+    }
+  ]
+}

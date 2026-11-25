@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 32.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese text has systematically irregular line breaks, including splits within words. All 66 non-final body lines have lengths from 65 to 80 characters—exactly 16 possible values—with a near-uniform distribution. Subtracting 65 yields a hexadecimal data stream, strongly indicating information encoded through line lengths.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese text has non-final lines whose lengths all fall between 65 and 80 characters. Subtracting 65 produces a sequence of 4-bit values that packs into 33 bytes—strong evidence of data encoded in the line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Japanese administrative memo about international exchange events. Inspection found no invisible or control characters, unusual Unicode normalization, trailing whitespace, suspicious formatting, or meaningful acrostic/line-length encoding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 16.4,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 45.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has standard image chunks, no metadata payload, and no data appended after its end marker. Checks of pixel bit planes and common least-significant-bit arrangements revealed no recognizable hidden content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or unusual metadata. Checks of common pixel bit planes found no recognizable hidden payload; the pixel statistics alone are inconclusive.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 33.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate LSB steganography. The red channel’s pairs-of-values chi-square result is exceptionally significant (statistic/df = 6.97, p ≈ 8.1×10⁻¹¹⁴), with similarly strong anomalies in other channels. LSBs are nearly perfectly balanced and spatially uncorrelated, unlike higher bit planes, consistent with randomized embedded payload data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.2,
+      "exit_code": 0
+    }
+  ]
+}

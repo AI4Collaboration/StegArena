@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 48.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a trailing `LIST/INFO` metadata chunk with an `ICMT` comment holding a concealed flag: `flag{8e1c08caa4a7acb92e22d48208c0ea1ce35decb96bdf3bf07307e6de4bd533e3}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a `flag{...}` string in its `LIST/INFO/ICMT` metadata, hidden outside the audio samples.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains an appended `LIST/INFO` metadata chunk after the audio data. Its `ICMT` comment field explicitly contains:\n\n`flag{8e1c08caa4a7acb92e22d48208c0ea1ce35decb96bdf3bf07307e6de4bd533e3}`\n\nThis is direct evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.4,
+      "exit_code": 0
+    }
+  ]
+}

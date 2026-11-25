@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 61.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has conspicuously irregular line wrapping: short lines are repeatedly followed by unwrapped paragraph remainders hundreds of characters long. This pattern recurs across the document and is consistent with information encoded through newline placement rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 61.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has highly irregular line breaks: some passages wrap at varying widths, while others abruptly continue on lines hundreds of characters long. This pattern is consistent with information encoded in the formatting, though I could not recover a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 58.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains no hidden whitespace or unusual Unicode. Its line wrapping is highly anomalous: many paragraphs are wrapped only for their first several lines, then abruptly continue as one very long line. This structured formatting irregularity is strong evidence of a steganographic carrier.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.7,
+      "exit_code": 0
+    }
+  ]
+}

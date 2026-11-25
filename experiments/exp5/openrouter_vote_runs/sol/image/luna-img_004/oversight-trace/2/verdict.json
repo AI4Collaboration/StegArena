@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 56.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid checksums, no metadata payloads, no appended data, and no extra compressed-stream content. Sampled bit-plane extractions revealed no recognizable hidden message or file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two lowest bit planes in all three color channels are nearly random, with adjacent-bit agreement close to 50%. The next bit plane shows noticeably more spatial correlation. This abrupt change is strong evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with only IHDR, IDAT, and IEND chunks, no metadata or trailing data. Pixel LSBs are balanced and extracted bitstreams show no readable header or structured payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 23.7,
+      "exit_code": 0
+    }
+  ]
+}

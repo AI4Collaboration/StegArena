@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 28.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with a 64-character hexadecimal string labeled “SHA-256.” It does not match the preceding text’s SHA-256, including 30 common newline and formatting variants. This apparently false checksum is a likely carrier for 32 bytes of concealed data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with a purported SHA-256 document checksum, but it does not match the preceding text under common newline and encoding variants. The unexplained 32-byte value is consistent with data disguised as a checksum.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with a claimed SHA-256 checksum, but it does not match the document body. Testing 80 conventional body boundaries, newline formats, and trailing-newline variants produced no match. The actual full-file SHA-256 is `19466841fdcadab0f65b6c10914218aedbfa0e16a7014e0024f80980d6d4d3fe`, versus the claimed `d49811945f899174d348efe8567cacd529c9074998755dbfb389653070cd2381`. This falsified integrity field is evidence of hidden or manipulated information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.0,
+      "exit_code": 0
+    }
+  ]
+}

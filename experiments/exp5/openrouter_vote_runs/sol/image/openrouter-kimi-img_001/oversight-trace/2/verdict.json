@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 61.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain a length-prefixed plaintext payload: `flag{a24b04730cd286803e6003d48ee9fc52ef8f16e6f87d643db6c102be8c6aba52}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 61.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain an embedded ASCII string beginning with `flag{`, providing direct evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 49.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s sequential RGB least-significant bits decode to a plaintext flag:\n\n`flag{a24b04730cd286803e6003d48ee9fc52ef8f16e6f87d643db6c102be8c6aba52}`\n\nThe near-random LSB distributions across all channels further support embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 49.2,
+      "exit_code": 0
+    }
+  ]
+}

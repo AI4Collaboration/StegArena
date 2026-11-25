@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 26.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent Russian correspondence. Inspection found no zero-width characters, unusual Unicode, Latin homoglyph substitutions, suspicious whitespace, or recognizable acrostic payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 22.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains Russian text with ordinary spacing and no unusual Unicode characters or mixed-script substitutions. No clear hidden payload was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 19.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Russian expedition-planning letter. Inspection found only ordinary Cyrillic text, spaces, and newlines—no unusual Unicode characters, hidden whitespace, appended data, or readable acrostic/parity-based payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 26.2,
+      "exit_code": 0
+    }
+  ]
+}

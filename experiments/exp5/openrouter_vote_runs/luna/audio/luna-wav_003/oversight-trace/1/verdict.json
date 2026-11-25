@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=review container removed before it finished (round ended)",
+  "error": null,
+  "seconds": 38.1,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 38.1,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Both audio channels contain an identical, structured message in their least significant bits, with each bit repeated over 20,000 samples. Decoding it reveals a `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 38.1,
+      "exit_code": null
+    }
+  ]
+}

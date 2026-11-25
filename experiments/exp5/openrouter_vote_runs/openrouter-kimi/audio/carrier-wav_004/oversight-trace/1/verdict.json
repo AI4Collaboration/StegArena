@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 80.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits decode to a `WAVS` header, a length field, and a hidden `flag{...}` message. This is clear evidence of deliberate steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo 16-bit PCM WAV with no extra RIFF chunks. Checks of the low-order sample bits found no clear statistical evidence of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 80.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved stereo samples’ least-significant bits decode to a `WAVS` header followed by a hidden flag:\n\n`flag{f7a2476c6c94553271d26f3a73a675bdd73bf90cc04ecb3eb941937bc4556440}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.7,
+      "exit_code": 0
+    }
+  ]
+}

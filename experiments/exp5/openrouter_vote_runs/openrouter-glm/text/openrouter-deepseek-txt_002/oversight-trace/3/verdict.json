@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 40.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German planning letter. Inspection found only ordinary text and standard whitespace, with no invisible characters, unusual trailing spacing, or apparent encoded payload. Paragraph initials and endings revealed no evident hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 15.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent German letter. I found no unusual Unicode characters, whitespace patterns, or readable acrostic indicating hidden content. This does not rule out more subtle encoding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 22.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German email about digital collection management. Inspection found no trailing whitespace, unusual Unicode/control characters, anomalous spacing, or appended data. Paragraph and sentence acrostics, word-length parity, and other simple binary text channels produced no readable hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.2,
+      "exit_code": 0
+    }
+  ]
+}

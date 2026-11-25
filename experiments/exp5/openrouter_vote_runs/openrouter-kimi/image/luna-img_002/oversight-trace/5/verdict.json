@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 63.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing payload. However, its two lowest pixel bit planes are nearly uniformly random across all RGB channels, with negligible spatial correlation despite clear structure in higher planes. This is consistent with hidden data embedded in pixel low bits; no readable message was recovered.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 63.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains no ancillary data or appended bytes. Basic least-significant-bit checks found no recognizable payload or clear evidence of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal structure with no metadata or appended payload. However, all three color channels show near-perfect 50/50 least-significant-bit distributions and approximately 50% spatial bit transitions. Chi-square pair-of-values tests are strongly significant (R: 250.8, G: 417.6, B: 952.5; 127 df), consistent with LSB replacement rather than ordinary image noise. Direct bit extraction appears random, suggesting an encrypted or otherwise non-plaintext payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.6,
+      "exit_code": 0
+    }
+  ]
+}

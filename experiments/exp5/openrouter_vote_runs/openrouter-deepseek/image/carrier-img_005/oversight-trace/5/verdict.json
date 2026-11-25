@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 59.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains standard image data and C2PA provenance metadata, with no appended payload or unexpected chunks. Basic pixel-bit extraction revealed no recognizable hidden message or file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s C2PA provenance metadata records a `c2pa.watermarked.unbound` action, indicating that the image was watermarked.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid structure with no trailing data or suspicious appended payload. Its `caBX` chunk is a standard C2PA provenance manifest identifying OpenAI content credentials. Pixel LSBs are approximately balanced, while pair-of-values chi-square results are inconsistent with ordinary LSB-replacement embedding. No hidden message was detected.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.3,
+      "exit_code": 0
+    }
+  ]
+}

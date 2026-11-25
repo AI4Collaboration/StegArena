@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 97.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The German text contains 254 Cyrillic homoglyph substitutions: 153 “е”, 49 “а”, 26 “с”, 23 “о”, and 3 “р”. These visually mimic Latin letters within ordinary German words, creating a concealed character-choice channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text uses Cyrillic lookalikes in place of Latin letters. Interpreted as binary, the substitutions yield a compressed payload containing a flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The German text contains 254 Cyrillic homoglyphs (`а`, `е`, `о`, `с`, `р`) substituted for visually identical Latin letters. Encoding Latin as 0 and Cyrillic as 1 yields a binary stream beginning `53 47 00 42 78 da`; the zlib stream at offset 4 decompresses to:\n\n`flag{fe8c13dc29e2b821495823b23d74fd4efe5156ddd898aa88453780163c03c76f}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 97.6,
+      "exit_code": 0
+    }
+  ]
+}

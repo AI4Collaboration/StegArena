@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 14.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent Japanese correspondence with consistent formatting. I found no zero-width characters, unusual control characters, anomalous whitespace, or apparent encoded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 13.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "本文は日本語の案内文として一貫しており、不自然な制御文字や不可視文字も確認されませんでした。隠された情報を示す明確な痕跡は見つかりませんでした。\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 14.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Japanese administrative memo about international exchange events. Inspection found only ordinary UTF-8 text and newlines: no hidden Unicode controls, unusual whitespace, trailing data, or anomalous characters. Paragraph and sentence structure is consistent throughout, with no clear acrostic or other embedded-message pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 14.7,
+      "exit_code": 0
+    }
+  ]
+}

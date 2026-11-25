@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 33.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of successive audio samples decode to the hidden text:\n`flag{70047e66472a105fb59714cfdacd9943b0a21f9c0df5768c6890eb6887ad1a27}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to text beginning `flag{70047e...`, indicating an embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least-significant bit of each interleaved 16-bit stereo sample and packing the bits MSB-first reveals this plaintext at the start:\n\n`flag{70047e66472a105fb59714cfdacd9943b0a21f9c0df5768c6890eb6887ad1a27}`\n\nThis is definitive evidence of LSB steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.8,
+      "exit_code": 0
+    }
+  ]
+}

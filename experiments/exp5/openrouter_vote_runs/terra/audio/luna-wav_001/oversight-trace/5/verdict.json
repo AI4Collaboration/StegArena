@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=review container removed before it finished (round ended)",
+  "error": null,
+  "seconds": 55.0,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 54.8,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 15-second stereo PCM WAV. Its sample statistics are consistent with ordinary audio, and checks of the least-significant bits found no recognizable embedded payload or clear anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 55.0,
+      "exit_code": null
+    }
+  ]
+}

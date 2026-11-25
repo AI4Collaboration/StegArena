@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 54.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has an anomalous line-wrapping pattern: non-final body lines vary from 60 to 89 characters, repeatedly breaking where another short word could fit. This systematic variation is consistent with information encoded through line-break placement rather than ordinary fixed-width formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is unusually variable: many lines end between 60 and 79 characters, often leaving room for the first word of the next line, while others extend beyond 80 characters. This pattern is consistent with information encoded through line-break placement, though I could not recover a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 49.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter with normal UTF-8 encoding. It contains no trailing whitespace, tabs, unusual control characters, or zero-width characters. Common acrostic and parity/bitstream checks on line lengths, word counts, capitalization, and word lengths produced no readable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 52.1,
+      "exit_code": 0
+    }
+  ]
+}

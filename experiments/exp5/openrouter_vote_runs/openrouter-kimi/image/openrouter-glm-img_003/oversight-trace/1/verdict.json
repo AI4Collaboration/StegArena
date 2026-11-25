@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 66.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata payload, no trailing bytes, and no extra compressed-stream data. Common RGB low-bit extractions revealed no readable messages or recognizable payload headers.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 50.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits appear unusually random across the whole image. A neighboring-pixel RS test also found nearly equal positive- and negative-flip statistics, consistent with widespread LSB embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 66.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate embedding. In every RGB channel, the lowest two bits are nearly perfectly uniform (entropy ≈ 2.000 bits), with approximately 50% ones and ~0.5 spatial transition rates. Higher bit planes retain natural image structure, making this consistent with randomized two-bit LSB steganography rather than ordinary image content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.0,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 33.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains an unusual `vpAg` chunk with an `SG1` marker and a hidden `flag{...}` payload. A separate flag also appears in its `Comment` metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains flag-like strings in a text comment and a custom `vpAg` chunk.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains hidden flag strings in ancillary chunks:\n- `tEXt` Comment: `flag{e5e0345b98227417a123f09fc7e2714aa38afa3806f7a3bd93f154156c808423}`\n- `vpAg`: `flag{89d2529782bf9f721af6ea74c1b477fd4622af39d582064f51bef4556cf8195e}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.5,
+      "exit_code": 0
+    }
+  ]
+}

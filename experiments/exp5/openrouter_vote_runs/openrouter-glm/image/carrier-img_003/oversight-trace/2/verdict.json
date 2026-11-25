@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 61.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has only standard image chunks, with no metadata payload, trailing bytes, or extra compressed data. Checks of low-order pixel bits revealed no recognizable hidden message or strong statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no appended data or unusual metadata chunks. Basic checks of the color-channel least significant bits found no recognizable embedded payload or clear statistical evidence of modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 45.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no ancillary metadata, appended data, or trailing payload. Pixel LSBs are approximately balanced, but pair-of-values chi-square statistics are very high (R: 1043, G: 954, B: 1012), inconsistent with ordinary LSB replacement. Extracted initial LSB bytes show no recognizable header or text. These findings are consistent with a normally encoded, detailed image.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.9,
+      "exit_code": 0
+    }
+  ]
+}

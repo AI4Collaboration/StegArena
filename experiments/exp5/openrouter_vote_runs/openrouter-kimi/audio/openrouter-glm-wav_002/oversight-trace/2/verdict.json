@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 69.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left-channel sample LSBs contain a hidden message. Packing them into bytes and XORing with `0x5A` reveals:\n`flag{51576b645ff8029656d487fe5a5455e894d0e9f3ed56731d4e4be5ca9a779fe3}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s least significant bits show a strong eight-sample pattern in the first 560 samples: one bit position is always 0 and another always 1. The pattern disappears afterward and is absent from the right channel, indicating deliberately embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 69.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM audio shows strong statistical evidence of LSB embedding:\n\n- LSBs are almost exactly balanced (left: 0.50032 ones; right: 0.49951).\n- Adjacent LSB transitions are approximately 0.5, with negligible autocorrelation.\n- Even/odd sample-value pairs have frequencies consistent with randomized LSB replacement.\n- RS analysis gives nearly identical regular and singular group rates under positive and negative flipping, unlike ordinary correlated audio.\n- No meaningful plaintext was recovered from direct LSB extraction, consistent with an encrypted or encoded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 66.3,
+      "exit_code": 0
+    }
+  ]
+}

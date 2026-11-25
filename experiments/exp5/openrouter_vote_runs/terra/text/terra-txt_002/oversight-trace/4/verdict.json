@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 28.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text mixes precomposed German umlauts with visually identical decomposed forms (letter plus U+0308). Reading these alternatives as binary produces a 264-bit patterned region followed by 128 zero bits—a strong sign of deliberate Unicode steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The German text mixes precomposed umlauts with visually identical decomposed Unicode forms. Their sequence varies across the first part of the file, then switches entirely to precomposed forms for the final 130 umlauts—strong evidence of an encoded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text mixes precomposed German umlauts (`ä`, `ö`, `ü`) with decomposed forms (`a`/`o`/`u` plus U+0308) in a deliberate binary pattern: 392 umlaut tokens yield 123 decomposed and 269 precomposed forms. Interpreting these as bits produces 33 nontrivial binary bytes followed by exactly 128 zero bits, strongly indicating an embedded payload rather than ordinary Unicode normalization.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.3,
+      "exit_code": 0
+    }
+  ]
+}

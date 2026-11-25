@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 55.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows a pronounced line-wrapping anomaly: its first half contains 101 breaks inconsistent with a 76-character wrapping rule, including lines over 100 characters. The remaining half follows that rule without exceptions. This abrupt shift strongly indicates information encoded through line-break placement rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text’s line wrapping changes abruptly: in the first substantive section, many lines exceed 76 characters, including lines over 100 characters; in the later section, none do. This systematic, localized irregularity is consistent with information encoded through line breaks rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter with ordinary UTF-8 text and line wrapping. Checks found no trailing whitespace, unusual Unicode characters, appended data, or readable encodings in line-length, word-count, and character-parity patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 24.4,
+      "exit_code": 0
+    }
+  ]
+}

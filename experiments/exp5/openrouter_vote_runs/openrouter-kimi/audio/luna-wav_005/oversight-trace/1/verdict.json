@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 66.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 230-second stereo PCM WAV, with no extra trailing data. Checks of sample least-significant bits found no recognizable payload headers or coherent hidden text. Sample statistics showed no clear embedding anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 33.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV. Its sample values and low-bit patterns showed no clear evidence of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 66.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is a standard 44.1 kHz stereo PCM file with no extra chunks. Both channels’ least-significant bits are almost exactly balanced (49.95–49.97% ones) and show essentially random adjacency (~50.05% unchanged), consistent with a randomized embedded bitstream rather than ordinary correlated audio noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.3,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 87.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a hidden flag in its RIFF `LIST/INFO/ICMT` metadata:\n`flag{befbd44dc986ae632d74731be89f333275698d6f42287526c5a7bff06d4e9248}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo PCM WAV with no apparent appended data. Its sample-bit statistics show no clear anomaly or recognizable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 12,030,788 stereo PCM frames with no extra chunks. Both channels show statistically randomized least-significant bits throughout: approximately 50% ones, 50% bit transitions, and uniform low-bit distributions. Chi-square tests on sample-value pairs are consistent with full-length LSB replacement (p=0.489 and p=0.799), rather than retaining natural audio correlations. This is strong evidence of LSB steganography, likely with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 87.2,
+      "exit_code": 0
+    }
+  ]
+}

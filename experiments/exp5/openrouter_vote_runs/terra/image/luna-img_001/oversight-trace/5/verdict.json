@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 78.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata chunks, and no trailing data. Pixel bit-plane checks found no readable payload or recognizable hidden-file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 78.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ three least significant bits are nearly uniformly distributed and show almost no correlation between neighboring pixels, unlike the red channel. This is strong evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 74.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure and no metadata or appended payload, but its pixel statistics are strongly anomalous. Green and blue bits 0–2 have essentially perfect entropy (≈1.0) and only ≈0.50 horizontal/vertical neighbor agreement, indicating independent random bits rather than natural image texture. Red bits 0–1 show the same pattern. This is consistent with multi-bit pixel-channel steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.9,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 79.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload, trailing bytes, or extra compressed data. Checks of low-order pixel bits found no readable hidden message or recognizable payload structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 79.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green channel’s three lowest bit planes and the blue channel’s two lowest bit planes are unusually close to random throughout the image. Neighboring bits agree about 50% of the time, consistent with embedded high-entropy data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 60.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics are anomalous: the green and blue channels have essentially perfectly uniform low-bit distributions (4-bit entropy ≈3.99999 and 3.99997), unlike the red channel (≈3.96247). Their least-significant bits also show near-zero spatial correlation. This is consistent with randomized data embedded in the green and blue channels.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 65.9,
+      "exit_code": 0
+    }
+  ]
+}

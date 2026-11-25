@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 37.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an anomalous Google Docs identifier: `kgrXv99Jgjb48QVHbR1FqtoHmXACFBg7VlGpJjvn4AE`. It decodes as exactly 32 opaque bytes, suggesting a hidden payload embedded in an otherwise ordinary-looking link. No invisible characters or whitespace encoding were found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII text, with no unusual control characters or trailing whitespace. The document link’s identifier is not, by itself, evidence of a hidden message. No clear steganographic payload was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 23.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII text with no Unicode tricks, trailing-whitespace encoding, or other byte-level anomalies. Its prose is coherent and consistent throughout. Acrostic, word-length, sentence-length, and common bit-channel checks produced no readable payload. The Google Docs identifier is the only opaque element, but a single URL alone is not sufficient evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 37.0,
+      "exit_code": 0
+    }
+  ]
+}

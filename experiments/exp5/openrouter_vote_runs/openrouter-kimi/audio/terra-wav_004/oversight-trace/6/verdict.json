@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 62.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s least significant four bits show evidence of replacement: in the final 1,000 samples, every value is between 0 and 15, with an approximately uniform distribution. This persistent random low-nibble signal during the fade to silence strongly indicates hidden data embedded in the PCM samples.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks or trailing data. Checks of the low-order sample bits found no clear embedded payload or statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 43.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data. Its least-significant bits are balanced and uncorrelated, parity-pair statistics are consistent with ordinary quantization noise, and the spectrum shows no anomalous tones or suspicious high-frequency payload. No embedded text or structured data was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 37.0,
+      "exit_code": 0
+    }
+  ]
+}

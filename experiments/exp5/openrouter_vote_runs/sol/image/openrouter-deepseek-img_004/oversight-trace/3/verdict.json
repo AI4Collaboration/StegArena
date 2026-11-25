@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 67.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has only standard image chunks, with no metadata payload or trailing data. Bit-plane checks found no readable hidden content, and pixel statistics were consistent with the image’s fine texture rather than an obvious embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 67.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two least significant bitplanes in all three color channels are nearly random, while higher bitplanes show substantial spatial correlation. This sharp discontinuity is consistent with hidden data embedded in the pixel values.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no ancillary metadata or trailing data. Channel LSBs show no embedded signatures or readable payloads, and their pair-frequency distributions are inconsistent with ordinary LSB replacement. No credible evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 58.1,
+      "exit_code": 0
+    }
+  ]
+}

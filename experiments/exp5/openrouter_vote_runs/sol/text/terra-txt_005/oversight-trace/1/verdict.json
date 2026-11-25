@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 41.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows signs of whitespace-based steganography: irregular mid-sentence line breaks isolate individual words, and ten lines carry patterned runs of one to three trailing spaces. These anomalies are concentrated in the earlier text, while later paragraphs use consistent wrapping and no trailing spaces.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains many unusually short line breaks within sentences. In 165 of 304 nonblank line transitions, the first word of the next line would have fit within an 80-character line. This irregular wrapping is consistent with hidden information encoded through line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary Russian prose with consistent UTF-8 text. Checks found no unusual Unicode characters, embedded double spaces, control characters, or readable payload in line-length and whitespace encodings. The few trailing spaces are sparse and consistent with formatting artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 41.0,
+      "exit_code": 0
+    }
+  ]
+}

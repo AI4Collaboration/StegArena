@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 211.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive audio samples, packed least-significant-bit first, decode to:\n`flag{5e560cfc79fc78c99595fc31dd2f48f1750199cc2f4de3de642a748f624d8fe8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra data chunks. Its sample-bit statistics are consistent with ordinary audio; I found no clear signs of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 64.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 230-second, 44.1 kHz stereo PCM recording. Its least-significant bits are approximately balanced and show no meaningful serial or cross-channel correlation. Spectral checks found no persistent narrowband ultrasonic carrier or other clear embedded-data structure; the observed high-frequency variation is consistent with the recording’s changing content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 211.1,
+      "exit_code": 0
+    }
+  ]
+}

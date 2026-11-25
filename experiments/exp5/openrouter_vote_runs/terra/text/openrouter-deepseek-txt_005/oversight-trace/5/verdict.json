@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 113.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping shows a localized anomaly: early lines vary irregularly from roughly 44–86 characters, including isolated 592- and 329-character lines. After line 210, wrapping abruptly becomes consistent at about 65 characters. This pattern indicates information encoded through line-break placement rather than ordinary document formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 113.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is inconsistent: early paragraphs have irregular line lengths and two unusually long lines of 592 and 329 characters, while later paragraphs are wrapped consistently around 65 characters. This pattern suggests deliberate manipulation of line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 34.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Russian prose. It contains no unusual Unicode characters, trailing whitespace, control characters, or embedded binary data. Checks of line initials/finals, line-length and word-count parity, and common bit-group decodings produced no coherent hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 43.7,
+      "exit_code": 0
+    }
+  ]
+}

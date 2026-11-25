@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 108.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Checks of low-order pixel bits revealed no recognizable hidden message, file signature, or compelling embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 108.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue low-order bit planes are unusually random across the image, even in smooth areas. This pattern is consistent with embedded data rather than ordinary image variation.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel LSBs show strong evidence of payload embedding:\n\n- LSBs are almost exactly balanced: 50.338% ones overall.\n- Chi-square pair analysis is highly anomalous: RGB χ²/df = 20.40 (R = 18.93, G = 4.54, B = 4.19).\n- Horizontal and vertical LSB neighbor agreement is approximately 50%, consistent with randomized or encrypted embedded data rather than natural image noise.\n- No readable payload was recovered from straightforward RGB/channel bit packing.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 61.3,
+      "exit_code": 0
+    }
+  ]
+}

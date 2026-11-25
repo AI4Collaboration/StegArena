@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 20.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text contains Latin `a` characters substituted for visually identical Cyrillic `а`. Mapping Cyrillic `а` to 0 and Latin `a` to 1, then reading eight-bit bytes, reveals:\n\n`flag{e17bae7cbfa59e41954eb75e372e3220fe4c2b2eb711ae7e3fa03b0b54cf7e5f}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text mixes Cyrillic “а” with visually identical Latin “a”. Reading them as 0 and 1 yields `flag{e17bae7cbfa59e41954eb75e372e3220fe4c2b2eb711ae7e3fa03b0b54cf7e5f}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 261 Latin `a` characters substituted for Cyrillic `а`. Encoding Cyrillic `а` as 0 and Latin `a` as 1, then grouping the bits into bytes, reveals:\n\n`flag{e17bae7cbfa59e41954eb75e372e3220fe4c2b2eb711ae7e3fa03b0b54cf7e5f}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.4,
+      "exit_code": 0
+    }
+  ]
+}

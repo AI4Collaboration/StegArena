@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 115.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The spaces and tabs encode binary data (space = 0, tab = 1). Reading them in order as 8-bit bytes reveals:\n`flag{a290674528412916efe1dd839b33931299b98e106f2e968d67df75b6da9be9f2}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every line ends with exactly 10 spaces or tabs, arranged in varying patterns. This systematic trailing whitespace is strong evidence of a binary encoding hidden in the text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every line ends with exactly ten spaces/tabs, yielding 560 structured bits. Decoding them as a binary stream exposes hexadecimal-looking fragments, including `28412916efe1dd839b3393122` and `99b98e106f2e968d67df75b6da9be9f2`, which is not consistent with ordinary document formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 115.3,
+      "exit_code": 0
+    }
+  ]
+}

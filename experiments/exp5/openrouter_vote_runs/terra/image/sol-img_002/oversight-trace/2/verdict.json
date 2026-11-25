@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 59.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The lowest two bit planes are nearly unbiased and spatially uncorrelated across all RGB channels, while higher planes retain image structure. This pattern is consistent with randomized payload data embedded in pixel low bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or data after its end marker. Checks of the pixel least-significant bits found no recognizable payload or clear evidence of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate embedding: the lowest two bits of every color channel are nearly perfectly uniform and show negligible spatial correlation. Such randomization of both LSB planes is highly atypical of a natural image and consistent with a full-capacity 2-bit-per-channel payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.8,
+      "exit_code": 0
+    }
+  ]
+}

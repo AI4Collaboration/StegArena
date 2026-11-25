@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 27.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Russian-language planning letter. I found no zero-width characters, unusual spacing, mixed-script substitutions, or readable acrostic payload. Its hexadecimal string is explicitly identified as a SHA-256 checksum and matches that format.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 24.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an isolated 64-character hexadecimal string presented as a SHA-256 checksum for an unspecified organizational package. Its abrupt placement in an otherwise general discussion of data management is consistent with concealed binary data, though the checksum cannot be independently verified from the supplied file.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains ordinary Russian prose with no unusual Unicode characters, control codes, trailing whitespace, or other formatting anomalies. Its only embedded hexadecimal string is explicitly labeled as a SHA-256 checksum, and there is no corroborating evidence of a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.1,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 72.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard IHDR, IDAT, and IEND chunks, with no metadata payload or trailing data. Checks of common least-significant-bit encodings found no recognizable hidden content, and pixel statistics remain consistent with natural image variation.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 72.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. A check of the pixel least-significant bits found no recognizable payload or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no metadata, ancillary chunks, or trailing data. RGB least-significant-bit streams show no recognizable payload signatures, and chi-square pair analysis is consistent with natural image noise rather than LSB replacement.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 36.2,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 55.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains standard stereo PCM audio with no extra metadata chunks or trailing payload. Sample-bit checks found no recognizable hidden headers or messages, and the low-bit statistics were consistent with ordinary audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 34.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains standard stereo PCM audio with no extra chunks or appended data. Basic least-significant-bit checks did not reveal recognizable hidden content or a clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data or extra chunks. LSB distributions are near-uniform without structured text, and RS steganalysis estimates an embedding rate of approximately zero for both channels and interleaved samples. The spectrum also shows a natural high-frequency rolloff without suspicious narrowband artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.4,
+      "exit_code": 0
+    }
+  ]
+}

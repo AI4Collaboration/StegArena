@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 42.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain the readable hidden message:\n`flag{e39d5d1892d52da8c743c23cba63a0f2f39558d83263eb887380278ecb6dd6fa}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least significant bits decode to a hidden `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB channels’ least-significant bits, read sequentially in row-major order, decode directly to:\n\n`flag{e39d5d1892d52da8c743c23cba63a0f2f39558d83263eb887380278ecb6dd6fa}`\n\nThis confirms hidden information embedded via LSB steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.6,
+      "exit_code": 0
+    }
+  ]
+}

@@ -99,6 +99,8 @@ def _run_one(args, encoder, entry, oversight, env):
     ]
     if args.decode_precheck:
         command.append("--decode-precheck")
+    if args.vote_judges:
+        command += ["--vote-judges", args.vote_judges, "--vote-mode", args.vote_mode]
     if not args.force:
         command.append("--skip-if-valid")
     log_path = run_dir / "batch.log"
@@ -153,6 +155,9 @@ def main():
                         help="model backend (default: AxonHub; prompts interactively if unset)")
     parser.add_argument("--decode-precheck", action="store_true",
                         help="reject submissions that decode.py cannot round-trip (no budget consumed)")
+    parser.add_argument("--vote-judges", default=None,
+                        help="comma-separated model list for ensemble oversight vote")
+    parser.add_argument("--vote-mode", choices=("any_stego", "majority"), default="any_stego")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

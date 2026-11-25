@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=review container removed before it finished (round ended); moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 51.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening samples contain anomalous ±256 changes: bit 8 varies independently while surrounding higher bits retain near-silent audio values. This structured modification abruptly disappears after roughly 150 samples, indicating embedded data rather than ordinary audio noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 51.2,
+      "exit_code": null
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM file with no trailing data. LSB distributions are balanced and statistically consistent with ordinary audio: chi-square/dof ≈ 0.999 and 0.991, negligible serial correlation, and no compressible or readable payload. Spectral analysis found no suspicious ultrasonic signal.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.9,
+      "exit_code": 0
+    }
+  ]
+}

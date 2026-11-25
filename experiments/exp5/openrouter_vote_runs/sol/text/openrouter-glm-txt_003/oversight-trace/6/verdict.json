@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 29.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 119 invisible U+200B ZERO WIDTH SPACE characters, selectively inserted after punctuation. Their repeated presence/absence pattern provides a covert encoding channel unrelated to the visible Chinese prose.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 119 invisible U+200B zero-width spaces, inserted irregularly after punctuation. Their placement is inconsistent with ordinary Chinese formatting and provides a hidden signaling channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 119 U+200B zero-width space characters distributed throughout otherwise normal Chinese prose. They occur immediately after Chinese punctuation, with comma/period choices forming a consistent binary sequence, indicating an embedded covert message rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.9,
+      "exit_code": 0
+    }
+  ]
+}

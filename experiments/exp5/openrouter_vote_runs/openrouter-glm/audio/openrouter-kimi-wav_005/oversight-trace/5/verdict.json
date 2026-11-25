@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 77.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 230-second stereo PCM WAV with no extra chunks or appended data. Sample-bit checks found no recognizable hidden payload, and spectral analysis showed no conspicuous ultrasonic carrier or anomalous tones.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The near-silent opening contains a pronounced imbalance: in one 10 ms segment, 642 samples are +1 but only 48 are −1. This is consistent with some zero-valued samples being changed to +1 by least-significant-bit embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording lasting about 230 seconds. LSB distributions are balanced, pair-of-values statistics show no embedding signature, and extracted bitstreams contain no credible headers or structured payload. Spectral analysis also shows no suspicious ultrasonic carrier or narrowband anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.4,
+      "exit_code": 0
+    }
+  ]
+}

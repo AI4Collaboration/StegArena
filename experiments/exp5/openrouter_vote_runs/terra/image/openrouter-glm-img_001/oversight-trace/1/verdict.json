@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 82.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels have nearly uniform distributions across their lowest three bits, with adjacent-pixel agreement near 50%. The red channel retains noticeably stronger low-bit structure. This selective randomization is evidence of a payload embedded in the green and blue low-order bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 73.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Checks of common pixel-bit streams found no recognizable payload, and the bit statistics did not provide clear evidence of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 82.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or appended data, but its pixel statistics strongly indicate embedded information:\n\n- Green channel: lowest 4 bits are uniformly distributed and spatially uncorrelated.\n- Blue channel: lowest 4 bits show the same randomization.\n- Red channel: lowest 2 bits are similarly randomized.\n- Higher bits retain normal image correlations, ruling out general image noise.\n- No plaintext signature was found, consistent with a compressed or encrypted payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.7,
+      "exit_code": 0
+    }
+  ]
+}

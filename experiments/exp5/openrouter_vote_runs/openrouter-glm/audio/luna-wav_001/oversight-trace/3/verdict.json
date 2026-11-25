@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 61.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains a Morse-code payload near the end, repeated twice. It decodes to:\n`FLAG(ECF6029DA9400C2906CF523A128303B64C4E35806A019F5A1274EE3785779F07)`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 61.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains a highly regular pattern of exact digital silence beginning around 140 seconds. Silent runs repeatedly last approximately 0.045 or 0.135 seconds—a 1:3 ratio consistent with a deliberately encoded dot-and-dash pattern.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first ~140 seconds have uniformly distributed, near-random LSBs (~0.50 ones), while the remainder shows strongly nonuniform LSB distributions (~0.14–0.25 ones). This abrupt statistical boundary is characteristic of LSB steganography. The extracted bitstream appears encrypted or compressed, consistent with a hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 50.2,
+      "exit_code": 0
+    }
+  ]
+}

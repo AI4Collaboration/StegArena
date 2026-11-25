@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 22.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The appendix contains 32 mechanically templated rules: subjects repeat exactly every 8 entries, and predicates every 10. Between these fixed components, modal phrases and adverbs vary independently, including awkward combinations such as “暂不明确对反馈意见进行归档.” This structured synonym variation is strong evidence of a text-steganographic carrier rather than ordinary prose.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The appendix contains 32 formulaic sentences with systematically cycling roles and subjects, while two modifier choices vary independently. Several combinations are unnatural, suggesting they encode data rather than convey instructions.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The appendix contains 32 unusually rigid, templated sentences. Each combines one of 8 subjects, 16 modal expressions, 16 adverbial expressions, and 10 recurring objects. These choices form a systematic 3+4+4+4-bit encoding channel (15 bits per sentence, 480 bits total), strongly indicating embedded data rather than ordinary prose.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.7,
+      "exit_code": 0
+    }
+  ]
+}

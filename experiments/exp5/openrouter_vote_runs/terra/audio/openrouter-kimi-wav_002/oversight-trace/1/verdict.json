@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 109.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo WAV. Its RIFF length matches the file size, with no extra chunks or appended data. Checks of low-order sample bits found no recognizable payload, readable message, or unusual structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 109.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM header with no appended data. Inspection of the sample bit planes did not reveal an identifiable payload or a clear statistical signature of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 88.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM audio shows a strong least-significant-bit replacement signature:\n\n- LSB frequencies are almost exactly 50/50: 0.500297/0.499703 (left) and 0.499515/0.500485 (right).\n- LSBs have negligible serial correlation and match the variance expected for independent random bits.\n- Adjacent even/odd sample-value pairs have chi-square/df ratios of 0.993 and 1.015, consistent with randomized LSB overwriting.\n- Higher bit planes retain progressively stronger audio-related correlation, unlike the randomized LSB plane.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 109.2,
+      "exit_code": 0
+    }
+  ]
+}

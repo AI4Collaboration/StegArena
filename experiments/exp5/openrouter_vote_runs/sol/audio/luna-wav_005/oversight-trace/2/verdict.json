@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 54.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with no extra metadata chunks or appended data. Low-bit inspection found no recognizable payload or structured message; sample statistics were consistent with ordinary audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 54.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains ordinary stereo PCM audio. The low-order sample bits show no clear anomaly, and no hidden payload was identified.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 44.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz stereo PCM recording. Its least-significant bits are approximately balanced and show no meaningful serial correlation or inter-channel dependence. Chi-square testing of adjacent sample-value pairs found no sustained LSB-replacement signature across the active audio; the strongest deviations were confined to near-silent boundary regions.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.7,
+      "exit_code": 0
+    }
+  ]
+}

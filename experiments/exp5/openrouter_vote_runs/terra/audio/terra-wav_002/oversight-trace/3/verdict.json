@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 95.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo, 16-bit PCM WAV. Its size matches the declared audio data, with no appended payload. Checks of low-order sample bits found no readable hidden content or clear encoding patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 90.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure, with no apparent appended data. Examined low-bit streams showed no recognizable payload signatures or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 95.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. Both channels’ least-significant bits are balanced and statistically random-looking, with no readable or compressed payload signatures. Pair-of-values analysis shows no LSB equalization characteristic of replacement steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.7,
+      "exit_code": 0
+    }
+  ]
+}

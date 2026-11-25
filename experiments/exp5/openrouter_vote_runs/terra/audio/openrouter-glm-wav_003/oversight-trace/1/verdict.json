@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 128.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo, 16-bit PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no appended payload. Sample statistics and basic least-significant-bit extraction revealed no recognizable hidden message or embedded file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 50.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV. Sampled low-bit patterns did not reveal a recognizable embedded payload or a clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 128.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is uncompressed 44.1 kHz stereo PCM. Both channels have nearly exact 50/50 LSB distributions and uniform low-bit distributions, with no obvious text or file signature in the raw LSB stream. These properties are consistent with randomized LSB embedding, although they are not independently conclusive.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 122.4,
+      "exit_code": 0
+    }
+  ]
+}

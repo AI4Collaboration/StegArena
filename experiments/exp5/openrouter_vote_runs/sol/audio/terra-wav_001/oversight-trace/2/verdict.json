@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 56.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid mono, 16-bit PCM WAV. It contains only standard audio chunks, with no appended data. Checks of sample statistics and least-significant-bit streams found no recognizable hidden payload or suspicious structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 37.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 143-second mono PCM WAV. Its size matches its audio data, and checks of the sample bit planes found no recognizable embedded payload or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 56.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. Its least-significant bits are approximately balanced and show no embedded file signatures or readable payload; the sample statistics are consistent with ordinary audio quantization noise.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.7,
+      "exit_code": 0
+    }
+  ]
+}

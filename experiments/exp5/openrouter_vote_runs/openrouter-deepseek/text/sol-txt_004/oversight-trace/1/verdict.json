@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 11.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains exactly five ASCII bytes: `hello` (`68 65 6c 6c 6f`). There are no extra bytes, invisible characters, or extended attributes indicating hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 10.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains exactly five ASCII bytes: `hello`. No hidden payload or unusual encoding is evident.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 11.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only the five ASCII bytes `hello`, with no additional data or apparent encoding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 9.4,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 44.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent German correspondence about digitizing an archive. Inspection found no invisible Unicode characters, unusual whitespace, encoded blocks, or meaningful paragraph-initial pattern. No evidence of hidden information was detected.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 19.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a German letter. Its text has ordinary spacing and punctuation, with no unusual control characters or evident encoding pattern. The repetitive structure alone is not evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 29.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter about digital access to the Lautarchiv. Inspection found only ordinary UTF-8 German characters and LF line endings, with no control characters, trailing whitespace, unusual indentation, or other formatting anomalies. Paragraph/sentence initials and common word- and sentence-length parity encodings produced no readable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 44.2,
+      "exit_code": 0
+    }
+  ]
+}

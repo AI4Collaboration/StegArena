@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 51.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has anomalous, variable line breaks inconsistent with ordinary fixed-width wrapping: some lines stop early while others extend substantially farther. This systematic manipulation of formatting indicates a likely line-break steganographic channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The German text has unusually irregular line wrapping: many lines break well before 80 characters even though the next word would fit, while others exceed 80. This pattern is consistent with information encoded in line-break choices, though I could not recover a payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 German prose about managing the Humboldt University sound archive. Checks found:\n- No trailing whitespace, tabs, carriage returns, or unusual Unicode characters.\n- No meaningful acrostic in paragraph, sentence, or line initials.\n- No readable message from line-length, word-count, or related parity encodings.\n- The embedded SHA-256 value is explicitly presented as a documentation example and fits the surrounding text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 26.8,
+      "exit_code": 0
+    }
+  ]
+}

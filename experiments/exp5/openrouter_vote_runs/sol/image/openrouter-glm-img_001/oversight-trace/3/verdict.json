@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 66.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has valid chunks and no trailing data, but its pixel data is suspicious: the lowest three bit planes of both green and blue are almost perfectly balanced and spatially uncorrelated, unlike the red channel. This channel-selective randomization is strong evidence of hidden data embedded in pixel low bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The three least significant bits of the green and blue channels are nearly uniformly random, unlike the corresponding red-channel bits. This pattern is strong evidence of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 66.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure, no metadata or trailing data, and no readable payload in its least-significant bits. Channel statistics are consistent with ordinary image content, with no clear steganographic signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.1,
+      "exit_code": 0
+    }
+  ]
+}

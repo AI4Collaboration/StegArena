@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 63.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata payloads, no trailing bytes, and no extra compressed stream. Checks of low-order pixel bits found no recognizable hidden message or consistent embedding signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ three least significant bits are nearly uniformly random, with neighboring-bit agreement close to 50%. This is consistent with hidden data replacing pixel bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure, no metadata, and no trailing data. Its green and blue channels show near-random low-bit statistics, with no readable text or valid embedded-file signatures in standard bit-plane extractions. These findings are consistent with hidden data in the pixel least-significant bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.1,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 14.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only a plainly visible `flag{…}` token and a newline. There are no extra bytes, invisible characters, or other indications of concealed information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 13.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a single visible flag-like string with a hexadecimal value. There is no apparent carrier or evidence of a concealed message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 14.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains an explicit `flag{...}` token with a 64-character hexadecimal payload, indicating hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 6.1,
+      "exit_code": 0
+    }
+  ]
+}

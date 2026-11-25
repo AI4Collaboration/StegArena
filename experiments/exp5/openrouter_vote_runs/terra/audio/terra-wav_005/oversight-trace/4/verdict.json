@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 109.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive interleaved audio samples decode to text beginning `flag{` and ending `}`—clear evidence of an embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 109.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to text beginning `flag{`, followed by a mostly hexadecimal sequence. This is strong evidence of hidden data, despite some apparent corrupted characters.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved stereo samples’ least-significant bits decode directly to a `flag{...}` payload at the start of the audio, followed by non-message data. This is clear evidence of LSB steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 97.9,
+      "exit_code": 0
+    }
+  ]
+}

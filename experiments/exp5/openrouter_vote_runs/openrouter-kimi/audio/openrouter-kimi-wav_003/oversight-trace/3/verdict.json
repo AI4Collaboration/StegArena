@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 144.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening samples show a highly structured stereo difference: 98 of the first 100 sample pairs differ by exactly +2 or −2, in an irregular binary-like sequence. This pattern is consistent with a low-amplitude signal embedded across the stereo channels rather than ordinary recording noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 144.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening samples show an unusual, systematic stereo pattern: in the first 1,000 frames, the left-minus-right difference is exactly +2 or −2 in 943 frames. This is consistent with deliberate sample-level encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 136.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM recording lasting about 273 seconds. Its sample amplitudes and channel statistics are consistent with ordinary audio, and the RIFF structure contains no anomalous trailing or auxiliary data. No concrete evidence of a hidden payload was established.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 138.4,
+      "exit_code": 0
+    }
+  ]
+}

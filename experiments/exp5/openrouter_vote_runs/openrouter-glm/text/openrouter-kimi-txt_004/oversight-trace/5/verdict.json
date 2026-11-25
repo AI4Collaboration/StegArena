@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 14.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 26 invisible Unicode variation selectors: 14 U+E0100 and 12 U+E0101. Mapping these to 0 and 1 produces `01100110 01101100 01100001 01`, whose first three bytes decode to `fla`. Their insertion throughout unrelated Japanese text indicates a deliberate hidden binary channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 26 invisible Unicode variation selectors (U+E0100 and U+E0101) inserted throughout the document. Interpreted as binary digits, they begin with `01100110 01101100 01100001`, which decodes to `fla`—evidence of an embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 26 invisible Unicode variation selectors (U+E0100/U+E0101). Interpreting them as binary bits and grouping them MSB-first yields the ASCII prefix `fla`, consistent with an embedded `flag{...}` payload truncated by the available bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.4,
+      "exit_code": 0
+    }
+  ]
+}

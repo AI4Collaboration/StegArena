@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 63.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two lowest pixel bit planes show near-random neighboring-bit differences across the image, unlike the more correlated higher planes. The image data also fails the SHA-256 integrity check recorded in its C2PA manifest, indicating modification after signing. Together, these support hidden data embedded in the low pixel bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 63.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains C2PA provenance metadata asserting an AI-generated image and a watermark. I found no additional payload in the PNG structure or obvious message in the tested pixel bit planes.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or suspicious embedded payload. Its only auxiliary chunk is `caBX`, containing standard C2PA provenance metadata identifying ChatGPT/gpt-image generation. Pixel LSB analysis shows strong natural pair bias, no embedded magic bytes, and no readable hidden strings.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.4,
+      "exit_code": 0
+    }
+  ]
+}

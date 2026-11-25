@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 22.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains patterned trailing spaces and tabs on all 64 lines. Mapping spaces to 0 and tabs to 1, then reading consecutive 8-bit bytes, produces a hidden payload beginning with `flag{` and ending with `}` before zero padding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The trailing spaces and tabs encode a bitstream that begins with `flag{` and contains a closing `}`, followed by zero padding. This is clear evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first 28 lines each end with exactly eight spaces/tabs, while the remaining lines use uniform padding. Decoding these whitespace bits yields a 28-byte binary payload, including `00 FF` at bytes 8–9, rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.8,
+      "exit_code": 0
+    }
+  ]
+}

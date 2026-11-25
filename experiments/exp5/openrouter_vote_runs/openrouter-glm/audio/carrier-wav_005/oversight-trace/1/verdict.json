@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 165.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo, 16-bit PCM WAV recording. Its declared audio data accounts for the entire file, with no appended payload or extra metadata chunks. Checks of low-order sample bits found no recognizable payload signatures or suspicious text, and sample statistics showed no clear embedding anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 57.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 16-bit stereo WAV with standard format and audio-data chunks. Sample and bit-plane checks did not reveal a clear embedding pattern or hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 108.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording shows a clear, sustained LSB-replacement signature in both channels:\n\n- After the opening portion, adjacent even/odd PCM sample values are statistically equalized, with chi-square/dof near 1.0 throughout the recording.\n- The untouched opening and final portions have strongly unequal pairs (chi-square/dof approximately 6–21), ruling out ordinary audio noise as the explanation.\n- RS analysis changes from a natural-audio profile at the opening to the symmetric profile expected under full LSB randomization.\n- The extracted LSB stream has no obvious plaintext header, consistent with encrypted or compressed hidden content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 165.9,
+      "exit_code": 0
+    }
+  ]
+}

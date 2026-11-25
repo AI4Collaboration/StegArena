@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 102.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or appended bytes. Pixel bit-plane checks found no readable hidden message, recognizable payload signature, or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 102.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Its pixel histograms do not show the value-pair equalization expected from straightforward LSB replacement; the noisy low bits alone are not conclusive evidence of a payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG structure is valid, with no metadata, extra chunks, or trailing data. However, the pixel LSBs show strong statistical evidence of embedding:\n\n- LSB one-ratios are almost exactly 50% in all channels: R 0.50049, G 0.50025, B 0.49982.\n- Chi-square tests on even/odd value pairs give extremely high values: R 4716.6, G 2526.8, B 2261.9, indicating LSB randomization rather than natural image noise.\n- Sequential LSB extraction produces no readable payload, consistent with encrypted or compressed hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 52.6,
+      "exit_code": 0
+    }
+  ]
+}

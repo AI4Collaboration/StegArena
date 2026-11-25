@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 15.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text encodes data in trailing spaces and tabs. Mapping spaces to 0 and tabs to 1, then reading bytes, reveals:\n`flag{b55824426a57a58f192ee6de4d2f6613ffdbd282f96422aa05970e08e14092bc}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The trailing spaces and tabs encode binary data. Decoding them yields a length-prefixed message beginning with `flag{...}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every line ends with a fixed-width sequence of spaces and tabs. Interpreting spaces as `0` and tabs as `1`, then decoding the concatenated bits as 8-bit ASCII, reveals:\n\n`flag{b55824426a57a58f192ee6de4d2f6613ffdbd282f96422aa05970e08e14092bc}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.1,
+      "exit_code": 0
+    }
+  ]
+}

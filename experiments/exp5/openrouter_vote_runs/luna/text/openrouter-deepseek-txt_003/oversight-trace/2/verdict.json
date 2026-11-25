@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 20.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text uses an unusual binary-like line-width pattern: exactly 24 lines of 11 characters, followed by 536 lines of 10 characters. This precise, byte-aligned formatting pattern indicates information encoded through line breaks rather than ordinary prose wrapping.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file uses a mixture of LF and CRLF line endings. Interpreting them as binary digits reveals a 70-byte `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only coherent Chinese prose with ordinary ASCII digits, spaces, and newlines. No zero-width characters, unusual Unicode code points, tabs, or anomalous trailing data were found. Line wrapping and paragraph spacing are consistent, and acrostic checks produced no meaningful message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.0,
+      "exit_code": 0
+    }
+  ]
+}

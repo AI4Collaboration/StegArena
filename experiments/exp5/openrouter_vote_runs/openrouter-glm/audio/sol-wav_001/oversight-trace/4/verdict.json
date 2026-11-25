@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 80.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio shows strong evidence of least-significant-bit modification. In the quiet tail, adjacent even/odd sample values occur in nearly equal pairs: −2/−1 appear 20,458/20,637 times, while 0/1 appear 27,588/28,009 times. This pairing persists across amplitudes and is characteristic of randomized LSB payload embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 80.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s least significant bit is nearly random in both channels. Adjacent sample-value pairs have a normalized chi-square statistic near 1.01, while the next bit gives 4.5–5.0. This sharp difference is consistent with LSB replacement.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 6,306,608 stereo PCM frames. In both channels, the least-significant bits are statistically indistinguishable from random data:\n\n- LSB ones: 49.9907% and 50.0010%\n- Packed LSB entropy: 7.99976 bits/byte in both channels\n- LSB pair chi-square/dof: 1.0019 and 1.0056, consistent with LSB replacement\n- No meaningful LSB autocorrelation or cross-channel correlation\n\nThis uniform, randomized LSB plane across the entire recording is strong evidence of embedded hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.4,
+      "exit_code": 0
+    }
+  ]
+}

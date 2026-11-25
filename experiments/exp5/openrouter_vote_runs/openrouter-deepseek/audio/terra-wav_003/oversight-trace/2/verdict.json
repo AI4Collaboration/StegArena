@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 76.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The quiet opening shows a strong bit-level anomaly: stereo samples agree in their second-lowest bit 97.4% of the time, but their lowest bits agree only 49.0%. Randomized lowest bits amid otherwise nearly identical samples strongly indicate LSB steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening quiet section shows a striking mismatch: the two channels agree in bit 1 for 97.4% of the first 1,000 samples, but agree in the least significant bit only 49.0% of the time. That pattern is consistent with independent data embedded in the least significant bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 58.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM stereo structure with no appended or unusual metadata. Both channels show balanced, uncorrelated least-significant bits and no embedded text signatures. Spectral checks found no anomalous high-frequency or ultrasonic energy. Overall, the measurements are consistent with ordinary audio and dither/quantization noise.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 76.0,
+      "exit_code": 0
+    }
+  ]
+}

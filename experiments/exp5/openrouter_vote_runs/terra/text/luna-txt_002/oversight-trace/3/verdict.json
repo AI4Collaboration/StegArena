@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 39.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent German prose. Inspection found no unusual Unicode characters, invisible markers, anomalous spacing, or meaningful patterns in sentence initials or endings. No evidence of hidden information was detected.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 21.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The letter includes a 64-character hexadecimal value presented as the SHA-256 hash of an unspecified example file. Its precise value has no apparent purpose in the planning discussion and could carry 32 bytes of concealed data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter with normal UTF-8 text and paragraph formatting. No hidden Unicode controls, unusual whitespace, anomalous line structure, or readable payload from common acrostic and bitstream checks was found. The embedded SHA-256 value is explicitly presented as an example file-integrity checksum and fits the surrounding discussion.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.2,
+      "exit_code": 0
+    }
+  ]
+}

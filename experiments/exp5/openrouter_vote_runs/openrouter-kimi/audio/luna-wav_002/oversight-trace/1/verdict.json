@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 108.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 111.65-second stereo PCM WAV. Its RIFF size matches the file size, with no extra chunks or appended data. Low-bit checks revealed no recognizable payload, and sample statistics showed no clear signs of steganographic modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV. Checks of its low-order sample bits found no recognizable embedded file signatures or clear signs of manipulation.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 108.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data or unusual metadata. Both channels show natural, highly correlated audio spectra without suspicious ultrasonic tones. Low-bit distributions are balanced and consistent with ordinary quantization noise; direct bit-plane extraction produced no readable payload or recognizable file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 100.8,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 53.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Checks of low-order pixel bits found no readable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 53.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. The tested least-significant-bit streams contained no recognizable payload, and their statistics did not provide clear evidence of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 52.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with only IHDR, IDAT, and IEND chunks, no metadata or trailing data. Pixel LSB distributions are statistically uniform across all channels, and extracted LSB streams show no readable text, signatures, or structured payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 31.8,
+      "exit_code": 0
+    }
+  ]
+}

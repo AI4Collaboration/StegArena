@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 84.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV with no extra chunks or trailing data. Sample and low-bit checks revealed no recognizable hidden payload or anomalous encoding patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 84.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains standard PCM audio with no extra chunks or appended data. Sampling its low bits revealed no recognizable payload or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording with no appended data or unusual metadata. LSB distributions are balanced and show no meaningful autocorrelation or cross-channel correlation. RS-style analysis is symmetric between positive and negative LSB flips, consistent with natural audio rather than LSB embedding. Spectral inspection also found no suspicious narrowband ultrasonic carrier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 71.4,
+      "exit_code": 0
+    }
+  ]
+}

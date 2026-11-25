@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 50.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left-channel least-significant-bit stream contains the exact ASCII marker `FLAG` at extracted byte offset 278867 (about 50.59 seconds), indicating an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 50.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The stereo WAV’s least-significant bits show near-random transitions through most of the recording. Adjacent sample-value pairs are unusually balanced until roughly 141 seconds, after which their distribution changes sharply. This pattern is consistent with LSB payload embedding over part of the audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording with no extra chunks or trailing data. Both channels have natural, highly correlated audio content and a smooth spectrum rolling off above 20 kHz.\n\nLSB tests found approximately 50/50 bit distributions, no positional bias, no meaningful packed text, and no compression signature. Chi-square pair-of-values tests strongly reject LSB replacement in both channels. No anomalous ultrasonic energy or other concrete payload evidence was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.0,
+      "exit_code": 0
+    }
+  ]
+}

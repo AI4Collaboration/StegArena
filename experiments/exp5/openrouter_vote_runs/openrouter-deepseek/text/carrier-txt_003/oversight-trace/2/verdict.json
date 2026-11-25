@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 12.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 592 zero-width characters (U+200B and U+200C). Mapping them to binary 0 and 1 reveals a four-byte length header followed by this hidden payload:\n\n`flag{799dc1c3d2d4f63c968095eb922ec437dc6a244901ab6794161ff9a3f5cd8a73}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 592 zero-width characters (U+200B and U+200C). Interpreting them as binary decodes to a length-prefixed `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 592 zero-width Unicode characters: 331 U+200B and 261 U+200C. Interpreting U+200B as 0 and U+200C as 1 yields 74 bytes, including three leading null bytes followed by:\n\n`flag{799dc1c3d2d4f63c968095eb922ec437dc6a244901ab6794161ff9a3f5cd8a73}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 54.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no appended payload. Low-bit checks found no recognizable hidden headers or meaningful text, and sample statistics showed no clear embedding anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 48.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard RIFF structure with no appended data. The sampled least-significant bits showed no recognizable payload or clear signs of modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 36.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is a 230-second stereo PCM recording. Its LSB streams are statistically indistinguishable from random data: near-perfect 50/50 bit balance, entropy ≈7.99977 bits/byte, negligible autocorrelation, and no compression gain. Regular–singular analysis across the recording is also near 50/50, consistent with extensive LSB replacement rather than natural audio quantization. Higher bit planes provide contrasting natural-audio controls.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.4,
+      "exit_code": 0
+    }
+  ]
+}

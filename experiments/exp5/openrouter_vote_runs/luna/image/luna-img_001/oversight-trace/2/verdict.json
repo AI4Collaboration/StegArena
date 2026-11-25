@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 56.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The red-channel least significant bits decode to this hidden text:\n`flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The red-channel least significant bits, read in pixel order, decode to a clear `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The red channel’s least-significant bits decode directly to a hidden ASCII payload:\n\n`flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.0,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 47.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no metadata payloads or trailing data. Checks of pixel least-significant bits found no readable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Tests of common least-significant-bit arrangements found no recognizable payload; the pixel statistics alone are inconclusive.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but all three color channels show statistically randomized least-significant bits: approximately 50% ones, 50% spatial transitions, and extreme chi-square deviations from natural pixel-pair distributions. This is consistent with full-capacity LSB steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.6,
+      "exit_code": 0
+    }
+  ]
+}

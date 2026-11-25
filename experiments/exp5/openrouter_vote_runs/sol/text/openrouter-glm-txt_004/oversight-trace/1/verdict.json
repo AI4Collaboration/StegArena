@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 31.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains exactly 64 artificial line breaks whose preceding lines are 50–65 characters long—a 16-value range capable of encoding 64 hexadecimal digits (32 bytes). These breaks split Japanese words arbitrarily and then abruptly stop, leaving the remaining paragraphs unwrapped. This strongly indicates a line-length steganographic payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains unusually variable line breaks, often in the middle of Japanese words, followed by several long, unwrapped paragraphs. The earlier line lengths cluster in a narrow range consistent with data encoded through line wrapping.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Japanese administrative letter about international exchange events. Inspection found no invisible Unicode characters, trailing whitespace, unusual control characters, or anomalous attachments. Line lengths and paragraph structure show no consistent binary or textual encoding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 25.4,
+      "exit_code": 0
+    }
+  ]
+}

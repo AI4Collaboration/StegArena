@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 24.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains coordinated anomalies consistent with steganographic editing: 35 doubled spaces, repeated lowercase sentence openings, and unnatural substitutions such as “each and every single measure,” “together together with,” and “its own own evidence.” These occur throughout otherwise formal, consistently structured prose.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains 35 irregular double spaces within lines, alongside unusual errors such as “together together,” “own own,” and lowercase sentence starts. Their distribution is consistent with deliberate text manipulation rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows multiple steganographic indicators: 35 anomalous double spaces between words and widespread unnatural phrasing such as “at points when,” “each and every single,” “together together with,” and “its own own.” These irregularities are distributed throughout an otherwise formal letter, consistent with whitespace and lexical-substitution encoding rather than ordinary writing.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.5,
+      "exit_code": 0
+    }
+  ]
+}

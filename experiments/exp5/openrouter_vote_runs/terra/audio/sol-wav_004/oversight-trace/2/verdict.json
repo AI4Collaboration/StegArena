@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 63.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of interleaved audio samples contain a `STEG` header followed by a readable `flag{...}` payload, confirming hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra RIFF chunks. Sample-bit and value-distribution checks found no clear signs of embedded data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV’s least-significant bits are statistically uniform and nearly uncorrelated, unlike normal audio quantization noise. More decisively, packing the first 32 LSBs from each channel yields `10 01 00 00` and `de bb 00 00`: plausible little-endian payload lengths of 272 and 48,094 bytes, each followed by high-entropy data. The chance of both random channels having two zero header bytes is extremely small.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.2,
+      "exit_code": 0
+    }
+  ]
+}

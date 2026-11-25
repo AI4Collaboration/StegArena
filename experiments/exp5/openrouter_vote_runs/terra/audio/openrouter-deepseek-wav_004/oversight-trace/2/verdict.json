@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 110.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra chunks or trailing data. Sample statistics and low-bit checks revealed no identifiable hidden payload; the recording ends with a natural fade into silence.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 106.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit PCM recording. Its sample-bit statistics and fade-out appear consistent with ordinary audio; inspection of common low-bit encodings did not reveal a recognizable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has no extra metadata chunks or appended data. Its low bits are statistically random and contain no readable or structured payload; the spectrum shows a lossy-audio-style high-frequency rolloff rather than an ultrasonic hidden channel. These features are consistent with ordinary decoded audio, with no positive evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 110.5,
+      "exit_code": 0
+    }
+  ]
+}

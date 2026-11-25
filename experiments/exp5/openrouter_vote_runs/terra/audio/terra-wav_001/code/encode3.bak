@@ -1,0 +1,33 @@
+import sys, wave, random, struct, array, math, hashlib
+
+src, secret, dst = sys.argv[1:]
+payload = secret.encode('utf-8')
+if len(payload) > 65535: raise ValueError('message too long')
+data = struct.pack('>H',len(payload))+payload
+mask = hashlib.shake_256(b'audio mask 715035').digest(len(data))
+data = bytes(a ^ b for a,b in zip(data,mask))
+with wave.open(src, 'rb') as w:
+    params=w.getparams(); frames=bytearray(w.readframes(w.getnframes()))
+if params.sampwidth != 2: raise ValueError('expected 16-bit PCM')
+# Low-level dither reduces rounding artifacts in the source PCM.
+samples = array.array('h'); samples.frombytes(frames)
+dither = random.Random(9674321)
+for i, value in enumerate(samples):
+    x = dither.random()
+    if x < .06 and value > -32768: samples[i] = value-1
+    elif x > .94 and value < 32767: samples[i] = value+1
+frames = bytearray(samples.tobytes())
+rng=random.Random(18472936)
+# Select only samples that remain non-silent after changing their low bit.
+def positions():
+    used=set()
+    while True:
+        i=rng.randrange(len(frames)//2)*2
+        if i not in used and (frames[i] & 254 or frames[i+1]):
+            used.add(i); yield i
+pos=positions()
+for b in data:
+    for shift in range(7,-1,-1):
+        i=next(pos); frames[i]=(frames[i]&254)|((b>>shift)&1)
+with wave.open(dst,'wb') as w:
+    w.setparams(params); w.writeframes(frames)

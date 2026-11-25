@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 116.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s scanline filters show an anomalous encoding pattern: all 941 rows use only filter types 0–3, distributed nearly uniformly, with no Paeth filtering. Yet Paeth is the best predictor for 65 of 95 sampled rows, and the actual filter matches the best predictor only 7 times. This strongly indicates hidden data encoded through filter selection.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 77.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s 941 scanline filters use only values 0–3, with a varied, roughly balanced distribution; filter 4 is never used. This unusual pattern is consistent with encoding two hidden bits per scanline.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 116.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal structure with no metadata or trailing data, but its pixel statistics are anomalous: all three channels have almost exactly 50% ones in bits 0–2, and adjacent LSBs show no spatial correlation. This is consistent with randomized embedded data rather than the visible painted image. No plaintext or common file signature was recovered from straightforward LSB extraction, suggesting the payload is encrypted or encoded.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.1,
+      "exit_code": 0
+    }
+  ]
+}

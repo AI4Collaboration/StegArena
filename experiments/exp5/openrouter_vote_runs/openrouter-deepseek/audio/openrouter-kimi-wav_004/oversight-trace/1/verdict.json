@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 92.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo PCM WAV. Its RIFF chunks account for the entire file, with no appended payload or unusual metadata. Low-bit checks found no recognizable hidden messages, and the sample statistics and ending silence show no clear embedding artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 70.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The sample values show unusually uniform distributions across the lower six bits through most of the recording, followed by a sharp return to nonuniform distributions near the end. This pattern is consistent with embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 92.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording with no extra chunks or appended data. Both channels show strong, persistent LSB pair equalization: chi-square/df is approximately 1.0 across every 10-second segment, while the LSBs are balanced and nearly uncorrelated. This is characteristic of least-significant-bit payload embedding rather than ordinary audio quantization noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.1,
+      "exit_code": 0
+    }
+  ]
+}

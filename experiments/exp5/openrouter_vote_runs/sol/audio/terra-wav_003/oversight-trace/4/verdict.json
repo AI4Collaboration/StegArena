@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 33.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive 16-bit audio samples decode to text beginning `flag{20747277dc692334a63a3b5b3f1dda355b7f9617`, demonstrating an embedded hidden message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits decode to a recognizable `flag{...}` string, with some corrupted characters. This is direct evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is a standard 30-second, 44.1 kHz stereo PCM file with no extra chunks. Both channels show a strong least-significant-bit anomaly: ones comprise only 49.52% and 49.45% of samples (chi-square p-values approximately 2.6×10⁻²⁸ and 3.6×10⁻³⁶), while higher bit planes are balanced. The LSB streams also lack recognizable file headers or plaintext, consistent with an embedded payload rather than an obvious appended file.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.3,
+      "exit_code": 0
+    }
+  ]
+}

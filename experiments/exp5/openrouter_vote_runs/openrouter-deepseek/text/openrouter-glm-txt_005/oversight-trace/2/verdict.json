@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 20.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The nonblank lines encode data through 0–7 trailing spaces. Reading each count as three bits yields the header `STG1`, a length field, and the hidden payload:\n`flag{cc6a5064565e96abcc57de9a19e53518db8d16de1fd2e1012fa75c469e54a204}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Nonblank lines encode data in their trailing-space counts. Reading each count as three bits yields an `STG1` header followed by a hidden flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 182 lines with 1–7 trailing spaces, an unusually systematic pattern. Interpreting each count as a 3-bit value and grouping the bits into bytes yields the clear header `STy`, confirming an embedded payload rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.7,
+      "exit_code": 0
+    }
+  ]
+}

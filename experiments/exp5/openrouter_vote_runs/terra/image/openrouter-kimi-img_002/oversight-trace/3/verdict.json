@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 122.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits, read in pixel order, contain the plaintext hidden message:\n`flag{56390c1056adee1cf698c809f2e1079d734dc54a71192cde183407536a50c1fe}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits, read in pixel order, begin with the hidden text `flag{56390c1056adee1cf698c809f2e...`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 122.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no metadata or trailing data. After reversing its Sub filters, the pixel LSBs show no readable header or text; the blue channel has a notably elevated even/odd value-pair chi-square statistic, but this alone is not conclusive for a detailed natural image.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 43.1,
+      "exit_code": 0
+    }
+  ]
+}

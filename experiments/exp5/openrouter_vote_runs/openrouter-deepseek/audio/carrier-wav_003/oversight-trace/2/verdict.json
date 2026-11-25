@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 91.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo PCM WAV. Its RIFF chunks contain only the standard audio format and sample data, with no extra chunks or trailing payload. Checks of low-order sample bits found no recognizable embedded headers or coherent hidden text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. Inspection of the low-order sample bits did not reveal a clear hidden payload or anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 57.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard 44-byte header with no extra chunks or metadata. Both channels’ least-significant bits are statistically indistinguishable from random: approximately 50% ones, 50% bit transitions, and balanced adjacent-bit pairs. Extracted LSB bytes show no recognizable header, text, or other structured payload. These results are consistent with ordinary audio quantization noise and provide no positive evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 91.9,
+      "exit_code": 0
+    }
+  ]
+}

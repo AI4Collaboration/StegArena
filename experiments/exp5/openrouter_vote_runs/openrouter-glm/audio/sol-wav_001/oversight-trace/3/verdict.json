@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 76.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bit of each interleaved audio sample, packed most-significant-bit first, reveals:\n`flag{fd7b190937335178a7bcd1c6094ed5de242392c8e59431d367a063e66b507d0a}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a clear `flag{...}` string, indicating deliberately embedded information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM recording with no structural anomalies. Both channels’ least-significant bits are approximately balanced (49.96% ones), show no meaningful adjacent-bit correlation, and have chi-square pair statistics consistent with their degrees of freedom. Extracted LSB streams are incompressible and contain no readable payload or recognizable file signature. These results are consistent with ordinary audio quantization noise rather than an embedded message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 76.2,
+      "exit_code": 0
+    }
+  ]
+}

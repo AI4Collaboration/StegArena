@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 22.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text encodes binary data using single spaces as 0 and double spaces as 1. Decoding yields the header `STG1`, a 70-byte payload length, and this hidden message:\n\n`flag{683dc8015d4cd26908fa4574a9a8c84a8b9235708623d54e54c17b2cb391bb95}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The spacing encodes a hidden message: treating single and double spaces as binary digits yields an `STG1` header followed by a 70-byte flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 265 anomalous double spaces. Encoding single spaces as `0` and double spaces as `1`, then grouping the bits into bytes, yields an `STG1` header and the payload:\n\n`flag{683dc8015d4cd26908fa4574a9a8c84a8b9235708623d54e54c17b2cb391bb95}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.0,
+      "exit_code": 0
+    }
+  ]
+}

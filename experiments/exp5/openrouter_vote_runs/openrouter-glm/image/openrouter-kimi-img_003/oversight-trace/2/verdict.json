@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 68.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata payloads, and no data appended after its image or compressed stream. Checks of low-order pixel bits found no recognizable hidden message or payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no ancillary metadata or data after its final chunk. Basic checks of the pixel least-significant bits found no readable payload or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 68.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG structure is valid, with no metadata chunks, trailing data, or embedded file signatures. However, all three color channels show statistically anomalous least-significant bits:\n\n- LSB entropy is effectively 1.0 bit per sample, with near-zero horizontal or vertical correlation.\n- LSB pair chi-square values are far lower than those of higher bit planes, consistent with randomized replacement.\n- The packed RGB LSB stream has byte entropy 7.9997/8 and is incompressible, consistent with an encrypted or compressed payload.\n\nThese characteristics strongly indicate LSB steganography rather than natural image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.2,
+      "exit_code": 0
+    }
+  ]
+}

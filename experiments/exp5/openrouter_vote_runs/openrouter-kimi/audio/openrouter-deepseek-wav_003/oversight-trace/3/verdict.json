@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 136.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening audio samples show an anomalous least-significant-bit pattern: apparently random bits match across stereo channels in roughly 97% of the first 500 samples, while the next bit matches only about half the time. This selective bit-plane correlation strongly indicates an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 97.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 16-bit stereo WAV with no extra metadata chunks. Sampled low-order bits show no clear payload signature or consistent statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 65.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no trailing data or unusual metadata. Statistical checks across both channels found balanced bit planes, no meaningful LSB autocorrelation or cross-channel correlation, and no strong chi-square evidence of LSB replacement. The spectrum also shows no suspicious narrowband or high-frequency anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 136.2,
+      "exit_code": 0
+    }
+  ]
+}

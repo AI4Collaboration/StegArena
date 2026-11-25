@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 12.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 264 invisible characters: 124 zero-width spaces (U+200B) and 140 zero-width non-joiners (U+200C). Their repeated interleaving within ordinary Japanese prose forms a binary steganographic channel, unrelated to normal text formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 264 invisible characters: 124 U+200B and 140 U+200C. Their distribution throughout the Japanese prose forms a binary-like sequence, indicating hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 264 invisible Unicode characters: 124 zero-width spaces (U+200B) and 140 zero-width non-joiners (U+200C). Their systematic distribution throughout the Japanese text forms a 264-bit binary payload, which is not normal document content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.2,
+      "exit_code": 0
+    }
+  ]
+}

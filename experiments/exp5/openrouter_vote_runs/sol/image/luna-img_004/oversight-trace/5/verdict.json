@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 77.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has standard image chunks, no metadata payload, and no trailing data. Checks of the low-order pixel bits found no coherent hidden message or valid embedded archive.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no ancillary chunks or trailing data. Inspection of the pixel low bits found no recognizable embedded payload or clear evidence of modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no trailing data or ancillary metadata, but its pixel LSBs are statistically anomalous: all three channels are almost exactly 50% ones with ~0.499 adjacent-bit transition rates. Chi-square values of 1731, 1123, and 1210 strongly indicate randomized least-significant-bit content rather than natural image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.0,
+      "exit_code": 0
+    }
+  ]
+}

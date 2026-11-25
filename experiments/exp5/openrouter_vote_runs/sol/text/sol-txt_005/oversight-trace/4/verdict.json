@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 44.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows anomalous line-break encoding: early paragraphs mix lines up to 190 characters with progressively shortened lines around 40–50 characters. Later paragraphs consistently wrap near 80 characters. These selective, word-preserving reflows indicate a hidden formatting channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text has an unusual line-wrapping pattern. In the first 175 nonblank body lines, 23 exceed 100 characters, while 24 are only 30–55 characters long. The later body text is much more consistently wrapped, with no lines over 100 characters. This abrupt change is evidence of manipulated line breaks carrying hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Russian expedition-planning letter. Inspection found only ordinary UTF-8 Cyrillic text and line feeds: no zero-width characters, homoglyph substitutions, trailing whitespace, or other anomalous Unicode. Acrostic checks and common word-, sentence-, and line-length encodings produced no readable hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 44.5,
+      "exit_code": 0
+    }
+  ]
+}

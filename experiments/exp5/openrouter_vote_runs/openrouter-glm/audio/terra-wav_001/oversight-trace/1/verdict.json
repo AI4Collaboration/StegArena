@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 62.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bit of each interleaved 16-bit audio sample, packed most-significant-bit first, reveals this message at the start:\n\n`flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a readable `flag{...}` string at the start of the recording, indicating deliberately embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM audio shows strong statistical evidence of least-significant-bit embedding:\n\n- LSBs are almost exactly balanced in both channels (49.964% and 49.967% ones) and have negligible serial correlation.\n- Chi-square analysis of adjacent sample-value pairs gives 24,906 and 24,862 against approximately 28,208 and 28,554 degrees of freedom. This substantial equalization of even/odd value frequencies is characteristic of LSB replacement rather than ordinary audio quantization.\n- The effect is consistent across the recording, suggesting a high-capacity embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.5,
+      "exit_code": 0
+    }
+  ]
+}

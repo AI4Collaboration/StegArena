@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 63.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid image structure, no metadata payloads, no trailing bytes, and no extra data after its compressed image stream. Common low-bit extractions revealed no recognizable hidden message or file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or unusual metadata. Checks of the pixel least-significant bits found no recognizable payload or strong statistical signs of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 57.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics strongly indicate LSB embedding:\n\n- All three channels have almost exactly 50% ones in bit 0.\n- LSBs show no horizontal or vertical correlation and no cross-channel correlation.\n- LSB data is incompressible, unlike higher image bit planes.\n- Chi-square pair analysis is highly anomalous, especially in the red channel (χ² ≈ 4479 for 128 degrees of freedom).\n- Direct extraction yields high-entropy data rather than recognizable plaintext, consistent with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.4,
+      "exit_code": 0
+    }
+  ]
+}

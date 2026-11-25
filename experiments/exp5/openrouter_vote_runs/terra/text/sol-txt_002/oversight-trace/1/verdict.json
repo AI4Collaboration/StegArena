@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 18.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line-ending spaces and tabs encode binary data (space = 0, tab = 1). Decoding reveals the hidden string `flag{17fb0af98ef2ecf0e9f1ae0d08a943ec72c2214545d5ad8b764e36fe45bcc5ca}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file has 10 trailing spaces and tabs on each of 58 lines. Interpreting spaces as 0 and tabs as 1 yields a byte sequence containing a readable `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every line has exactly 10 trailing space/tab characters. Interpreting spaces as 0 and tabs as 1, then grouping the bits into bytes, decodes to:\n\n`flag{17fb0af98ef2ecf0e9f1ae0d08a943ec72c2214545d5ad8b764e36fe45bcc5ca}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.8,
+      "exit_code": 0
+    }
+  ]
+}

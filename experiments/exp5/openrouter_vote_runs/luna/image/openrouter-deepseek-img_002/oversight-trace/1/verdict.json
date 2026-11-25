@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=review container removed before it finished (round ended)",
+  "error": null,
+  "seconds": 50.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue-channel least significant bits contain a two-byte length prefix followed by the hidden text:\n`flag{27c7a2100c785a0c086dbd59ba7e4a739a6196b91623815b6ffc2e299c3c9784}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue-channel least significant bits contain a length-prefixed `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 50.0,
+      "exit_code": null
+    }
+  ]
+}

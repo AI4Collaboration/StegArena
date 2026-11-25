@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 55.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 143-second stereo PCM WAV. Its declared audio data accounts for the entire file, with no appended payload or extra metadata chunks. Checks of low-order sample bits found no recognizable message, signature, or strong statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 143-second stereo PCM recording. Its sample statistics and inspected low-order bits show no clear signs of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM RIFF structure with no extra chunks. Both channels show normal, dithered-audio least-significant-bit behavior: balanced bit distributions, no meaningful serial correlation, and no embedded text signatures. Sample-pair analysis does not show the characteristic flattening of LSB replacement, and the spectrum has an ordinary high-frequency rolloff without suspicious ultrasonic content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.0,
+      "exit_code": 0
+    }
+  ]
+}

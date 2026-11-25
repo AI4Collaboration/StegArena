@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 32.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive audio samples decode to the hidden text:\n`flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a string beginning `flag{65abe7c39ba8a04c...}`, indicating intentionally hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s least-significant-bit stream begins with the 36-byte printable sequence `VEuDTUVTdDTTdFfUEDdDUdVTDEDETDFDUdV`, followed immediately by non-printable data. This structured prefix is strong evidence of embedded information rather than ordinary audio quantization noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.1,
+      "exit_code": 0
+    }
+  ]
+}

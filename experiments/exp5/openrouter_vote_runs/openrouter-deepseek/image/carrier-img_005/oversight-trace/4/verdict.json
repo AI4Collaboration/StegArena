@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 10.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains exactly two ASCII bytes: `hi` (hex `68 69`). There are no extra bytes, invisible characters, or other indications of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 10.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only the two ASCII bytes `hi`. There is no discernible hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 10.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only two ASCII bytes: `hi`. There is no additional content or structure indicating hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 7.3,
+      "exit_code": 0
+    }
+  ]
+}

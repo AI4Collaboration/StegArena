@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 90.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains a hidden message in the least significant bits of its interleaved PCM samples. Reading those bits least-significant-bit first produces:\n`flag{5e560cfc79fc78c99595fc31dd2f48f1750199cc2f4de3de642a748f624d8fe8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV’s low-order bits show no clear embedded header or abnormal statistical pattern. The sample-value distributions are consistent with ordinary audio; these tests cannot rule out every form of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo WAV shows strong statistical evidence of LSB replacement:\n\n- LSBs are almost exactly balanced and independent between adjacent samples and channels.\n- Chi-square pair-of-values tests on 1,000,000-sample blocks after the opening section give chi-square/df values extremely close to 1.0 (approximately 0.999–1.016), the signature of randomized least-significant bits.\n- Higher bit planes do not show this same flattening, localizing the anomaly to the LSBs.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 90.1,
+      "exit_code": 0
+    }
+  ]
+}

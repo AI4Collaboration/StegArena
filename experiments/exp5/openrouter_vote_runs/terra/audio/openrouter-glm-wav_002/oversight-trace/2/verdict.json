@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 92.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 111.65-second stereo PCM WAV. Its structure contains only standard audio chunks, with no appended payload or unusual metadata. Checks of low-order sample bits found no recognizable hidden message or structured payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 76.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 16-bit stereo PCM WAV. Its sample statistics and least-significant bits show no clear sign of an embedded payload; no identifiable hidden data was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM audio shows a strong full-stream LSB-replacement signature:\n\n- LSBs are almost exactly balanced (49.993% ones) and serially independent (~0.500 adjacent-bit agreement).\n- Even/odd sample-value pairs have chi-square/df ratios of 1.0086 (left) and 1.0065 (right), indicating statistically equalized LSB pairs.\n- This equalization persists across separate 10-second windows, while higher bits retain normal audio correlation.\n- Direct LSB byte extraction produced no plaintext header, consistent with an encrypted or compressed embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 92.1,
+      "exit_code": 0
+    }
+  ]
+}

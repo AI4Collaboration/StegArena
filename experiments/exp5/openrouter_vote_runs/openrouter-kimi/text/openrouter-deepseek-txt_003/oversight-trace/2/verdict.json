@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 87.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows systematic, context-inappropriate synonym substitutions consistent with linguistic steganography. Examples include “方法任务坊,” “反馈反馈说明,” and “关系人员,” alongside repeated alternation between 学生/学员, 学习/研习, and 方法/方式. The substitutions sometimes damage otherwise fluent prose, suggesting encoded word choices rather than ordinary stylistic variation.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains systematic, unnatural word substitutions, including “方法任务坊” for “方法工作坊” and “反馈反馈说明” where “反馈回应说明” would be expected. Similar interchangeable terms recur throughout, consistent with information being encoded through word choice, though I could not recover a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 86.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "该文本存在系统性的同义词替换痕迹，例如“学生/学员”“研究/探究”“方法/方式”“记录/记载”“不同/相异”等成对表达反复交替，且多处替换造成不自然措辞。这种覆盖全文的受控词汇选择符合利用同义词编码隐藏信息的特征，而非普通中文写作中的偶然变化。\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 87.3,
+      "exit_code": 0
+    }
+  ]
+}

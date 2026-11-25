@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 84.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata payloads, and no data after its end marker. Pixel bit-plane checks revealed no readable hidden content or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 84.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Tests of the least-significant bits found no recognizable payload or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata, extra chunks, or trailing data. However, all three color channels have nearly perfectly balanced, spatially uncorrelated least-significant bits (approximately 50.1% ones; adjacent-bit correlations near zero). Higher bit planes show the strong spatial correlation expected of natural imagery, making the random LSB planes anomalous. Common channel-order extractions appear pseudorandom, consistent with an encrypted or compressed embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.5,
+      "exit_code": 0
+    }
+  ]
+}

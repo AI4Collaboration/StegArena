@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 46.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain a four-byte length header followed by this readable hidden payload:\n`flag{499d25f65d3c43a331e283241122d8cd6b5458fd1e051d570730993e3b915cfe}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain a length-prefixed, readable `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least-significant bits in interleaved RGB order reveals a 70-byte payload containing:\n\n`flag{499d25f65d3c43a331e283241122d8cd6b5458fd1e051d570730993e3b915cfe}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.8,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 53.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload, appended data, or extra compressed stream. Checks of the low-order pixel bits found no recognizable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no unusual metadata chunks or appended data. Its pixel statistics show substantial cross-channel correlations rather than clear evidence of randomized hidden data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 53.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but all three color channels have near-perfectly balanced, spatially uncorrelated least-significant bits (approximately 50% ones; horizontal/vertical correlations near zero). Direct byte extraction is non-printable, consistent with an encrypted or compressed LSB payload rather than ordinary image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.1,
+      "exit_code": 0
+    }
+  ]
+}

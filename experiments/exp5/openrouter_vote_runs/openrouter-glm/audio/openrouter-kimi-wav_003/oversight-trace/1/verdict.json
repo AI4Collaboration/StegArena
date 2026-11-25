@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 105.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV with no extra chunks or appended data. Sample and low-bit checks revealed no recognizable embedded payload or clear steganographic pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 66.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit WAV with standard audio chunks. Its low-order sample bits are approximately balanced, but that alone is not evidence of hidden data; the checks did not reveal a clear payload or steganographic pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 105.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 12,030,788 stereo PCM frames. In both channels, the least-significant bits are almost exactly balanced (50.0046% and 50.0037% ones), show negligible serial correlation, and have geometrically distributed run lengths consistent with random bits. Chi-square tests on adjacent sample-value pairs also show no significant deviation from randomized LSBs (p = 0.389 and p = 0.817). Together, these are strong indicators of full-capacity LSB replacement with encrypted or compressed payload data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.5,
+      "exit_code": 0
+    }
+  ]
+}

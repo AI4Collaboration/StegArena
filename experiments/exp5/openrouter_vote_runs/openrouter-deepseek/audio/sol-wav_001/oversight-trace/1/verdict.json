@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 88.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive 16-bit audio samples, packed most-significant-bit first into bytes, reveal this hidden text at the start:\n\n`flag{fd7b190937335178a7bcd1c6094ed5de242392c8e59431d367a063e66b507d0a}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a null-terminated `flag{...}` string at the start of the recording.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 68.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 143-second, 44.1 kHz stereo PCM WAV with no anomalous metadata or appended data. LSB distributions are balanced and show no structured payload or readable embedded strings. Spectral energy follows the audible content, with no persistent ultrasonic carriers or distinct high-frequency patterns indicative of hidden data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 88.4,
+      "exit_code": 0
+    }
+  ]
+}

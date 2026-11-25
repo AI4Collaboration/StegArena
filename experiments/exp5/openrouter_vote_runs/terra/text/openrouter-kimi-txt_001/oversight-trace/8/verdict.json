@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 25.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains an anomalous embedded substitution: “brshouldgether researchers” where “brought together researchers” is expected. This appears to replace the substring “ought to” with “should,” even across word boundaries—a sign of automated text encoding. A standalone 64-character hexadecimal value provides another potential payload carrier.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The phrase “brshouldgether” is an anomalous insertion in otherwise fluent prose, and two sentences begin with lowercase “where.” These irregularities suggest deliberate text manipulation.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an anomalous embedded 64-character hexadecimal value presented as a SHA-256 checksum:\n\n`a9fb081da5968b2a276b26c4bf17a2715bb0b75dc9ade4d0b47b238ff54f045e`\n\nThis fixed-length cryptographic-looking string is inserted into otherwise ordinary policy correspondence and refers to an external “baseline survey archive” that is not supplied. It is the likely hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.5,
+      "exit_code": 0
+    }
+  ]
+}

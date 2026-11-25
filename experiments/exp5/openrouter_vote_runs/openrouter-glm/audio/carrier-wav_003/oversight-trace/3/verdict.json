@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 109.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening samples show anomalous bit-plane changes: bit 8 differs from the sample’s sign in 136 of the first 288 channel samples, but only 4 times in the next 712 and never in the following 7,000. These isolated ±256 changes in an otherwise near-silent opening strongly indicate embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks. The sampled low-bit statistics show no clear evidence of hidden data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 99.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 272.8-second stereo PCM WAV with no appended data or extra RIFF chunks. LSB distributions, transitions, and pair-of-values tests are consistent with ordinary quantization noise; no readable payload or valid embedded-file signature was recovered. Spectral and time-localized checks showed normal musical content without suspicious ultrasonic tones or abrupt statistical regions.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 109.9,
+      "exit_code": 0
+    }
+  ]
+}

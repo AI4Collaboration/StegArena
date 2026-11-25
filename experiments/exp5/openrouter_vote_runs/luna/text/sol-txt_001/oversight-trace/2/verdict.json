@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 30.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Interword spacing encodes binary: single spaces represent 0 and double spaces represent 1. Reading these bits as 8-bit ASCII reveals:\n\n`flag{33be5db661127540f7d5db2c786eb2e043943e33d860de1a3be317ca20eb8911}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The spacing encodes a hidden message: reading single spaces as 0 and double spaces as 1 produces an ASCII string beginning with `flag{` and ending with `}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 251 double-space runs confined to its opening section. Interpreting single spaces as `0` and double spaces as `1`, then grouping the bits into bytes, decodes directly to:\n\n`flag{33be5db661127540f7d5db2c786eb2e043943e33d860de1a3be317c...`\n\nThis confirms whitespace-based steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.3,
+      "exit_code": 0
+    }
+  ]
+}

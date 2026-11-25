@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 65.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain an embedded plaintext flag: `flag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f11972f2c13b}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits encode a length-prefixed `flag{...}` message at the start of the image data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 65.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant-bit stream begins with a two-byte header followed by plaintext:\n\n`flag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f11972f2c13b}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.3,
+      "exit_code": 0
+    }
+  ]
+}

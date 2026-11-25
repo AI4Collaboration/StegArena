@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 57.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "RGB least-significant-bit extraction reveals the header `STG1` and a readable hidden payload: `flag{af32f7e5019272db6dc31af7f2420cd64c221ed204a48a88884ce63928d83452}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least significant bits decode to an `STG1` header followed by a length and a readable flag payload. This is direct evidence of embedded information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant-bit stream begins with the header `STG1` and a 70-byte payload length. The payload decodes to:\n\n`flag{af32f7e5019272db6dc31af7f2420cd64c221ed204a48a88884ce63928d83452}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.0,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 86.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard IHDR, IDAT, and IEND chunks, with no metadata payload or trailing data. Common low-bit extractions revealed no readable message or recognizable payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 86.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Pixel-level checks found no recognizable payload or clear signs of LSB replacement; the noisy low bits alone are not conclusive.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure with no trailing data or ancillary metadata. However, its pixel LSBs are statistically anomalous: approximately 50% ones in every channel with near-zero spatial correlation, while higher bit planes retain strong image correlation. This is consistent with full-image LSB steganographic randomization rather than ordinary image content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 50.2,
+      "exit_code": 0
+    }
+  ]
+}

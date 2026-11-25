@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 67.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid image chunks, no metadata payload, and no trailing data. Pixel-bit checks revealed no recognizable hidden message or payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 67.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two lowest bit planes are nearly random across all three color channels, with neighboring bits agreeing about 50% of the time. This is consistent with hidden data replacing pixel bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid chunk structure and CRCs, with no metadata, appended data, or trailing payload. Pixel analysis shows no LSB embedding signature: pair-of-values chi-square statistics are far above embedding expectations, RS analysis matches natural image behavior, and extracted bitstreams contain no recognizable headers or meaningful text. The random-looking low bits are consistent with image-generation or compression noise.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.4,
+      "exit_code": 0
+    }
+  ]
+}

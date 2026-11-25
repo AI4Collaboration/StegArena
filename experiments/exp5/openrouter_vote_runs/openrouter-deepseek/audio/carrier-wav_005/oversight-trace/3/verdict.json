@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 49.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV. Its declared audio data accounts for the entire file, with no extra chunks or appended payload. Sample-bit checks revealed no recognizable hidden message or clear embedding anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has standard PCM audio data with no extra chunks. Its low-order bits show no clear embedded header or unusual randomization, including in quiet sections.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 44.1 kHz, 16-bit stereo PCM WAV with no appended payload. LSB distributions and pair-of-values statistics are consistent with ordinary audio quantization, and common bit-plane/channel arrangements revealed no readable text or embedded file signatures. Spectral content also shows no suspicious hidden carrier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 41.9,
+      "exit_code": 0
+    }
+  ]
+}

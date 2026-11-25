@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 27.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent Japanese correspondence. I found no zero-width characters, unusual whitespace, Unicode normalization anomalies, or apparent encoded payload. The labeled SHA-256 value alone is not evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 19.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains a 64-character value labeled as its SHA-256 hash. It does not match the file, the file with the hash line removed, or the tested body sections. The unexplained hash-like value may therefore carry concealed data rather than verify the document.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is coherent Japanese administrative prose with consistent formatting. Inspection found no zero-width characters, trailing whitespace, unusual control characters, or other covert Unicode channels. The stated SHA-256 value does not match common interpretations of the document contents, but this alone is not evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 27.3,
+      "exit_code": 0
+    }
+  ]
+}

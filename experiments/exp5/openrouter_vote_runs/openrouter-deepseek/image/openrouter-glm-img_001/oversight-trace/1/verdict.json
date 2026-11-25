@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 72.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has only standard image chunks, with no metadata payload, appended bytes, or extra compressed-stream data. Common low-bit extractions revealed no readable message or recognizable payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 58.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green channel’s three lowest bit planes are almost perfectly random, with roughly 50% horizontal bit disagreement across the image. The blue channel shows a similar pattern, while higher bit planes retain spatial correlation. This is strong evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid structure with no ancillary metadata, trailing data, or CRC anomalies. Decoded RGB LSBs show no readable payload or recognizable signatures, and their distributions/correlations are consistent with natural image noise rather than obvious LSB replacement.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 72.0,
+      "exit_code": 0
+    }
+  ]
+}

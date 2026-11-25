@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 21.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The memo contains two conspicuous UUID-shaped identifiers under 管理番号 and 案件番号. Both violate standard UUID version and variant conventions: their version nibbles are `b` and `f`, and variant nibbles are `7` and `6`. Together they hold 32 bytes of apparently arbitrary binary data, suggesting a concealed payload disguised as administrative metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains two UUID-shaped identifiers whose version and variant bits do not conform to standard UUID formats. Their combined 256 bits of seemingly random data, embedded as administrative reference numbers, are consistent with a concealed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent 58-line Japanese administrative memo. Inspection found no zero-width or control characters, unusual whitespace, byte-order marks, trailing encoded data, or meaningful acrostic patterns. The two UUID-like identifiers are ordinary header fields and contain no readable embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 14.1,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 52.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening audio samples contain an artificial binary-like pattern: the left channel differs from the near-silent right channel by approximately +512 or −512. Of the first 1,000 sample pairs, 818 have exactly one of those two differences. This structured modulation is strong evidence of embedded information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to text beginning `flag{20747277...`, providing direct evidence of a hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved stereo samples’ least-significant bits, grouped MSB-first into bytes, decode directly to:\n\n`flag{20747277dc692334a63a3b5b3f1dda355b7f96160fb6162ddab209f96113ee88}`\n\nThis is explicit hidden information embedded in the audio samples.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 52.2,
+      "exit_code": 0
+    }
+  ]
+}

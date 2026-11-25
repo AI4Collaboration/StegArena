@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 54.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV. Its RIFF length matches the file size, with only standard format and audio-data chunks and no appended payload. Low-bit checks found no recognizable hidden text, file signatures, or unusual statistical patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 54.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard RIFF structure with no extra chunks. Sample-bit analysis and checks for common embedded file signatures found no clear evidence of hidden data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 54.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard 44-byte RIFF/WAVE header with no extra chunks or trailing data. Its 16-bit stereo samples show normal audio characteristics: high left/right correlation, broad sample-value usage, and approximately balanced least-significant bits. The LSB pair-of-values test strongly rejects the uniform-pair pattern expected from ordinary LSB replacement, and no readable header or payload appears in the raw LSB stream. No structural or statistical evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 31.7,
+      "exit_code": 0
+    }
+  ]
+}

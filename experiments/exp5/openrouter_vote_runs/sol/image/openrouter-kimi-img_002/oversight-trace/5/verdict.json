@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 61.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure, with no metadata payloads, trailing bytes, or extra compressed data. Pixel bit-plane checks revealed no recognizable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 45.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Its pixel-bit statistics are consistent with an unmodified image; I found no clear evidence of hidden data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics are anomalous: all three color channels have almost exactly balanced LSBs (49.92–50.06% ones), only ~50% horizontal LSB agreement, and elevated LSB pair chi-square values (220, 220, and 906 versus 127 degrees of freedom). The packed LSB stream appears high-entropy with no meaningful plaintext, consistent with an encrypted or compressed payload embedded across the image.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.5,
+      "exit_code": 0
+    }
+  ]
+}

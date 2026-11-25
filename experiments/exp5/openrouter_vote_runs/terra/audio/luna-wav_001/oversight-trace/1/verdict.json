@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 145.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording abruptly changes around 143 seconds from varied audio to a synthetic, repeating tone interspersed with silence. This structured tone-and-gap sequence continues for roughly 96 seconds, indicating an embedded signaling payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 80.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording shifts from ordinary stereo audio to repeated, precisely timed tone bursts separated by structured gaps. The tone and gap durations are consistent with Morse-style encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 49.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording contains a distinct appended signaling section: after roughly 140 seconds, the audio becomes a fixed-amplitude 1400 Hz carrier with repeated abrupt dropouts. This structured on/off pattern is inconsistent with the preceding ordinary audio and indicates an embedded data signal.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 145.8,
+      "exit_code": 0
+    }
+  ]
+}

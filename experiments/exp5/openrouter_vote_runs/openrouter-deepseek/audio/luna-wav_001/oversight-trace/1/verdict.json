@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 66.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains a repeated Morse-code message beginning around 143.5 seconds. Decoding the tone durations yields `FLAG` followed by the same long hexadecimal string twice, confirming an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 66.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio switches around 141 seconds from ordinary sound to a 1,400 Hz tone pulsed in short and long bursts. The repeated burst and gap durations are consistent with encoded information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a persistent, narrowband tone at approximately 16 kHz in both stereo channels. Its amplitude varies over time independently of the surrounding spectrum, producing a pronounced isolated spectral peak inconsistent with ordinary audio content. This is strong evidence of an embedded ultrasonic signal.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.6,
+      "exit_code": 0
+    }
+  ]
+}

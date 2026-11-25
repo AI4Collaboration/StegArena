@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 90.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels show an abrupt bit-plane boundary: their lowest three bits are nearly perfectly balanced and spatially uncorrelated, while higher bits retain image structure. The red channel does not show the same pattern. This selective low-bit randomization is consistent with an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green channel’s three lowest bit planes are nearly spatially random: neighboring-pixel differences modulo 8 are close to uniform. This is consistent with low-bit payload embedding and contrasts with the more structured red channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has valid chunk CRCs, no metadata, and no trailing data, but its pixel statistics show strong embedded-data signatures:\n\n- Green and blue bits 0–5 are nearly perfectly balanced (~0.5 ones) with ~0.5 spatial transition rates.\n- Structure returns abruptly at bit 6, indicating the lower six bits were replaced by high-entropy payload data.\n- The red LSB is also randomized, while higher red bits retain image structure.\n- Direct RGB/BGR LSB extraction yields high-entropy bytes rather than a recognizable uncompressed header, consistent with encoded or encrypted payload content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 90.4,
+      "exit_code": 0
+    }
+  ]
+}

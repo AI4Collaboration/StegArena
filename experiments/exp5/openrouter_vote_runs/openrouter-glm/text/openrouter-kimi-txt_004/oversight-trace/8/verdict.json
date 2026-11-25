@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 21.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 26 invisible Unicode variation selectors (U+E0100 and U+E0101). Mapping them to 0 and 1 produces bytes beginning with `fla`, indicating deliberately embedded binary information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 26 invisible Unicode variation selectors, U+E0100 and U+E0101. Interpreted as binary digits, they begin `01100110 01101100 01100001`, which decodes to “fla”.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 26 Unicode variation selectors (U+E0100 and U+E0101) embedded in otherwise normal Japanese prose. Interpreting them as binary bits yields the ASCII prefix `fla`, confirming a deliberate hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.5,
+      "exit_code": 0
+    }
+  ]
+}

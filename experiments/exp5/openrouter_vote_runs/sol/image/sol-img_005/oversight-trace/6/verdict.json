@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 42.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks with valid checksums and no trailing data or metadata payload. Examining RGB low-bit planes revealed no recognizable hidden message or valid compressed payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 38.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or text metadata, and basic least-significant-bit checks found no recognizable payload. These checks do not rule out all steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure with no metadata or trailing data. However, the least-significant bits across all RGB channels are nearly perfectly balanced (~49.89% ones) and show essentially no horizontal or vertical correlation (~0.50), unlike the higher bit planes. This is consistent with a full-capacity pseudorandom or encrypted LSB payload; no plaintext header is expected for such content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.1,
+      "exit_code": 0
+    }
+  ]
+}

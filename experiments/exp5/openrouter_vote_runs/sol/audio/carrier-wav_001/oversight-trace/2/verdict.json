@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 55.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with no extra data beyond its declared audio. Bit-plane checks found no readable hidden message or recognizable payload, and sample statistics showed no clear evidence of steganographic modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 143-second stereo PCM recording. Its header and sample data show no clear embedded payload or anomalous bit-plane pattern. Statistical checks alone cannot rule out all steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM audio shows strong statistical evidence of LSB embedding in both channels:\n\n- LSBs are almost exactly balanced (approximately 49.96% ones) and effectively incompressible.\n- Chi-square testing of adjacent sample-value pairs gives extremely significant equalization: channel 0 χ²=19449.3 with 12609 df, and channel 1 χ²=19509.3 with 12760 df (both p≈0).\n- This pattern is consistent across the recording and is characteristic of least-significant-bit replacement rather than ordinary audio quantization.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.8,
+      "exit_code": 0
+    }
+  ]
+}

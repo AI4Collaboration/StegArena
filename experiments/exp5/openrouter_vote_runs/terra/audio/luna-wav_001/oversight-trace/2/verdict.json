@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 87.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains a Morse-code signal beginning around 143.5 seconds. Its short and long tones decode to `FLAG` followed by a parenthesized hexadecimal payload, confirming an embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 74.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording changes abruptly from ordinary audio to a sequence of repeated tones and silences. Their durations cluster around 45 ms and 135 ms, consistent with an encoded dot-and-dash message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 79.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording contains a structured 1400 Hz tone sequence beginning around 143 seconds. Decoding its short/long bursts as Morse code yields a repeated message:\n\n`FLAG{ECF6029DA9400C2906CF523A128303B64C4E35806A019F5A1274EE3785779F07}`\n\nThis is deliberate hidden information, not ordinary audio content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 87.9,
+      "exit_code": 0
+    }
+  ]
+}

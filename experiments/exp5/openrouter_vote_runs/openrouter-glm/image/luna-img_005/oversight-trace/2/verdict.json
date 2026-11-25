@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 46.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains two embedded flag strings outside its image data: one in a `tEXt` comment and another in a private `prVt` chunk. These are explicit hidden payloads.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains flag-like strings in a text metadata chunk and a private `prVt` chunk.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains explicit hidden payloads in two non-image chunks:\n\n- `tEXt` (`Comment`): `flag{e5e0345b98227417a123f09fc7e2714aa38afa3806f7a3bd93f154156c808423}`\n- `prVt`: `flag{195b00082671f56e6d3593b806359998bb94e926a23b897ee9a4df5e260ee779}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.8,
+      "exit_code": 0
+    }
+  ]
+}

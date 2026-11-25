@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 148.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least-significant bits of consecutive audio samples decode to a `STEG` header followed by a readable `flag{...}` payload, indicating deliberately embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio-sample least significant bits decode to a `STEG` header followed by a `flag{...}` payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM file with no extra chunks or appended data. Its least-significant sample bit is uniformly zero, and the remaining low-bit distributions show no obvious embedded payload or text stream.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 148.6,
+      "exit_code": 0
+    }
+  ]
+}

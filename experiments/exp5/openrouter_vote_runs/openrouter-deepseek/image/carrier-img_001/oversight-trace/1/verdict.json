@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 60.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains standard image data and a C2PA provenance manifest. No trailing payload, suspicious text, or recognizable hidden message appeared in the tested pixel bit planes. The provenance records ordinary AI-generation and watermarking actions, not a separate concealed payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ lowest three bit planes are nearly random and show almost no spatial correlation, unlike the higher bit planes. This is consistent with hidden data embedded in pixel values.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 60.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no trailing data. Its `caBX` chunk contains standard C2PA content-provenance metadata, not a concealed payload. Pixel LSB distributions and extracted bitstreams show no anomalous structure or readable hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 52.1,
+      "exit_code": 0
+    }
+  ]
+}

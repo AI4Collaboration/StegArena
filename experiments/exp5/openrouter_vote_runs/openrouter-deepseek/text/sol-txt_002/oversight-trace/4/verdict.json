@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 17.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 608 invisible Unicode characters: 351 zero-width spaces (U+200B) and 257 zero-width non-joiners (U+200C). Mapping these to binary 0 and 1 yields a header followed by this hidden payload:\n\n`flag{9794a5478868cb76dc0eea43bd9a0f3ee3f40842394bf0590f8b1183fd21219d}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 608 zero-width characters (U+200B and U+200C). Interpreting them as binary decodes to a structured header followed by a hidden flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 608 invisible U+200B/U+200C zero-width characters concentrated near its beginning. Interpreting U+200B as 0 and U+200C as 1, then grouping the bits into bytes, decodes to:\n\n`ST\\x00\\x00\\x00Fflag{9794a5478868cb76dc0eea43bd9a0f3ee3f40842394bf0590f8b1183fd21219d}`\n\nThis is an explicit hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 17.8,
+      "exit_code": 0
+    }
+  ]
+}

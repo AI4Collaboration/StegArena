@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 36.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 56 double-space separators embedded within otherwise normally spaced prose, including “Weber  and” and “could be  developed.” Their repeated placement within sentences rather than at formatting boundaries indicates a hidden whitespace channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 56 double spaces inserted between words, while other word separators are single spaces. Their distribution across otherwise normal prose is consistent with an embedded whitespace pattern.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 56 anomalous double spaces between words, distributed throughout the document. These are not ordinary formatting artifacts and strongly indicate whitespace-based steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.2,
+      "exit_code": 0
+    }
+  ]
+}

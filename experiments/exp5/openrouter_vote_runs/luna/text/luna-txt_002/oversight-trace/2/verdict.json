@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 26.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 252 invisible U+200B zero-width spaces selectively placed among the first 571 words, with none in the remaining text. Their patterned presence and absence indicate a hidden binary channel rather than normal German text formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 252 zero-width spaces (U+200B) inserted irregularly between ordinary words, such as before “Lange” and “Kollegen.” This pattern indicates hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 252 zero-width spaces (U+200B), systematically placed after ordinary spaces. Encoding marked spaces as `1` and unmarked spaces as `0`, then decoding the first 560 bits as 8-bit ASCII, yields:\n\n`flag{f79c51ff2c1fc7768e2bb64d42f2bf5842061fb5d806ad882e6265868fca28f6}`\n\nThis differs from the publicly displayed decoy value at the end of the file.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 26.8,
+      "exit_code": 0
+    }
+  ]
+}

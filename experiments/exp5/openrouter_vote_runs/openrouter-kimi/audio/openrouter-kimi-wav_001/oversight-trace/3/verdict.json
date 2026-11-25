@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 98.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a consistent PCM structure with no extra chunks or appended data. Low-bit checks found no recognizable hidden payload or meaningful text; sample patterns appear consistent with ordinary audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 98.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 16-bit stereo WAV with only format and audio-data chunks. Sample and bit-plane checks did not reveal a clear embedded payload or other strong evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 58.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM file with no extra chunks or appended data. Both channels show an extremely strong chi-square pairs-of-values anomaly across the full recording (p ≈ 10⁻²⁴⁸), while the LSB streams are balanced and incompressible. This pattern is characteristic of LSB-replacement embedding rather than ordinary PCM noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 75.3,
+      "exit_code": 0
+    }
+  ]
+}

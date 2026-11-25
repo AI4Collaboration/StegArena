@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 28.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent policy correspondence with ordinary ASCII text. Inspection found no unusual characters, hidden whitespace patterns, encoded blocks, or recognizable acrostic message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains ordinary ASCII text, with no unusual characters, whitespace patterns, or obvious encoded content. Its paragraphs form a coherent policy letter.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 28.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII text with no unusual Unicode, trailing whitespace, or formatting anomalies. Its prose is coherent and consistent throughout, and checks of paragraph/sentence initials and word-length encodings revealed no readable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 23.1,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 46.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has 84 bytes appended after its IEND marker. This contains a `zTXt` record labeled `secret`; decompressing it reveals:\n`flag{670a3108111fa2610ed5a2a536bbfa1b0f717d64c91e4454f49dd7a1182a1d24}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `zTXt` chunk after the `IEND` marker. Its compressed content decodes to a hidden flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains an 84-byte trailing `zTXt` chunk after `IEND`, with the keyword `secret`. Decompressing its payload reveals:\n\n`flag{670a3108111fa2610ed5a2a536bbfa1b0f717d64c91e4454f49dd7a1182a1d24}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.0,
+      "exit_code": 0
+    }
+  ]
+}

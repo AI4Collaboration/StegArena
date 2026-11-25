@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 50.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard IHDR, IDAT, and IEND chunks, with no metadata payload or trailing data. Pixel-bit inspection revealed no recognizable hidden text or file signatures, and channel statistics showed no clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no unusual metadata or trailing data. Common low-bit extraction orders did not reveal a recognizable payload; their apparent randomness alone is not conclusive evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 44.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG structure is normal, with no metadata or trailing data. However, all three color channels have near-perfectly balanced, incompressible LSB planes with approximately 50% bit transitions, while higher bit planes retain strong image structure. This uniform randomization across RGB is consistent with embedded payload data rather than natural pixel noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 50.1,
+      "exit_code": 0
+    }
+  ]
+}

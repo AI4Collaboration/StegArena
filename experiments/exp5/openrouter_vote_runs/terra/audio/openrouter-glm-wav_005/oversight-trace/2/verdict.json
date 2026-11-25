@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 180.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left-channel sample least-significant bits, packed most-significant-bit first with a one-bit offset, contain this hidden text:\n`flag{895564d18088eeea091607bed55a66808be3ce009df694b475694835b9523a59}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 109.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no appended data. Its audio fades naturally to silence, and inspection of the low-order sample bits found no clear embedded payload or anomalous pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM file with no extra chunks or appended data. Both channels have nearly uniform low-bit distributions and no obvious embedded file signatures or readable payloads in their LSB streams. These results are consistent with ordinary audio/noise rather than a detectable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 180.9,
+      "exit_code": 0
+    }
+  ]
+}

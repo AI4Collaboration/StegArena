@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 21.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Chinese academic memorandum. Inspection found no zero-width characters, unusual whitespace, mixed-script substitutions, or appended encoded data. Its characters and formatting are consistent with ordinary prose, with no identifiable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 11.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The text is a coherent Chinese-language letter. I found no unusual control characters, zero-width characters, or obvious encoded content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 20.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent 24-paragraph Chinese email about interdisciplinary teaching, mentoring, and course evaluation. Inspection found only ordinary Chinese characters, digits, punctuation, and newlines—no invisible Unicode, trailing whitespace, anomalous control characters, or appended data. Basic sentence-length and punctuation-parity checks also produced no readable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 21.8,
+      "exit_code": 0
+    }
+  ]
+}

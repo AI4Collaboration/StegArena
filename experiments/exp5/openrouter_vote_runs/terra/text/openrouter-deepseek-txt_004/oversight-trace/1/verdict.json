@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 39.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 263 invisible U+FE00 variation selectors, irregularly inserted after Japanese characters. They occur only in the opening portion and then stop abruptly, indicating an embedded steganographic channel rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 263 invisible U+FE00 variation selectors attached to Japanese characters. They are concentrated in the beginning of the text and abruptly stop, consistent with hidden data encoded through their presence or absence.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The selectors are not a simple two-symbol substitution cipher, but their abrupt cutoff and nonrandom placement are strong evidence of deliberate Unicode-based concealment. No ordinary Japanese typesetting convention explains this distribution.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.2,
+      "exit_code": 0
+    }
+  ]
+}

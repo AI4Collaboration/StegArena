@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 49.7,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 49.7,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or unusual metadata chunks. Basic least-significant-bit checks did not reveal a recognizable hidden payload or clear signs of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure and no trailing data, but its pixel statistics are anomalous: the three lowest bit planes are nearly perfectly random (≈50% ones, ≈50% adjacent-bit agreement), with abrupt spatial correlation appearing only at bit 3. Chi-square pair statistics are also highly elevated, especially in the blue channel. This is consistent with full-capacity LSB embedding, likely with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.5,
+      "exit_code": 0
+    }
+  ]
+}

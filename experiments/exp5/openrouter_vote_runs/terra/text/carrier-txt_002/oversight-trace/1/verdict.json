@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 22.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text hides binary data in its spacing: single spaces encode 0 and double spaces encode 1. Reading these bits as bytes reveals a length prefix followed by:\n\n`flag{c39734126b5c8cbba0a737587d6820beca0e8a45a2b979bd4f668b0dcf594c6b}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The pattern of single and double spaces encodes a readable `flag{...}` string in binary.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 255 double-space runs among ordinary single spaces. Interpreting single spaces as 0 and double spaces as 1, then grouping the bits into bytes, reveals:\n\n`flag{c39734126b5c8cbba0a737587d6820beca0e8a45a2b979bd4f668b0dcf594c6b}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.6,
+      "exit_code": 0
+    }
+  ]
+}

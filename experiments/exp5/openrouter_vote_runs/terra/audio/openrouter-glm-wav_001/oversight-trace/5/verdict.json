@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 71.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 30-second stereo PCM WAV with no extra chunks or appended data. Sample-bit checks and extracted bitstreams revealed no recognizable payload, and the frequency analysis showed no clear hidden-data pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 71.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains only standard format and audio-data chunks, with no trailing data. Sample-bit checks did not reveal a recognizable payload or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 57.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 30-second, 44.1 kHz stereo PCM WAV with no trailing data or unusual metadata. LSB distributions are balanced, pair-of-values chi-square statistics are consistent with natural audio, and extracted LSB streams show no readable structure or anomalous correlations.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 52.3,
+      "exit_code": 0
+    }
+  ]
+}

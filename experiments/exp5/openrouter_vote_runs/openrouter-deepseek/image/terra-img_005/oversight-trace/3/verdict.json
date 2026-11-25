@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 51.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits decode to a hidden flag: `flag{5988ae29915b0c93301d540affbc3440927e2f44c5a3ea63d55a01047a30845a}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least significant bits contain a readable hidden payload beginning `flag{5988ae29915b...}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or appended data, but its pixel LSBs are statistically anomalous:\n\n- All three channels have nearly exact 50/50 LSB distributions.\n- LSB spatial correlations are approximately zero, unlike higher bit planes.\n- Packed RGB LSB data has entropy **7.99965 bits/byte**, consistent with encrypted or compressed payload data.\n- Chi-square pair analysis is highly significant, especially red (**χ² = 2605.5, df = 127**).\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.8,
+      "exit_code": 0
+    }
+  ]
+}

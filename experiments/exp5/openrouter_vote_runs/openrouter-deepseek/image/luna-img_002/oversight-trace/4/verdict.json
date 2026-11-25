@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 96.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The image is almost perfectly grayscale, but 306 scattered pixels have RGB channels differing by exactly one intensity level. These sparse single-channel ±1 changes are characteristic of steganographic embedding rather than natural grayscale image data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The image is almost entirely grayscale, but 306 pixels have small differences between their RGB channels. These differences are scattered throughout the image, consistent with sparse steganographic modification.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no ancillary metadata or trailing data. Its channels are effectively grayscale, and the LSB statistics show natural spatial variation rather than a uniform embedded payload; the smoother sky region accounts for the strongest statistical deviations. No hidden-message signature was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 96.3,
+      "exit_code": 0
+    }
+  ]
+}

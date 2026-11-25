@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 29.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an anomalous block of 32 “test temperatures,” each with exactly one decimal place. Multiplying them by ten produces a 32-byte binary payload:\n\n`d8af3e5858ec752270a01704218c00aa1d5408ff242b045cdaee450d31cba7d2`\n\nThe exact byte-sized range—including 0 and 255—and fixed-length block disguised as sample measurements indicate hidden binary information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains 32 purported test temperatures whose values, multiplied by 10, form a 32-byte high-entropy sequence. Their arrangement and range are consistent with encoded data rather than ordinary test measurements.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains an anomalous block of 32 temperature values explicitly described as test data. Concatenating each value’s integer and fractional digits yields exactly 32 bytes:\n\n`d8 af 3e 58 58 ec 75 22 70 a0 17 04 21 8c 00 aa 1d 54 08 ff 24 2b 04 5c da ee 45 0d 31 cb a7 d2`\n\nThis structured, non-textual payload is strong evidence of hidden information embedded in the temperature series.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.4,
+      "exit_code": 0
+    }
+  ]
+}

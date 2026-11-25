@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 43.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The letter ends with a 64-character hexadecimal value labelled “SHA-256.” It does not match the document body, common newline variants, or any contiguous range of lines tested. This unexplained 256-bit value is consistent with concealed data presented as a checksum.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with an unexplained 64-character hexadecimal string labeled “SHA-256.” It does not match the hash of the preceding document text, so it appears to be data disguised as a checksum.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII prose with no whitespace anomalies, non-printing characters, or readable acrostic/bitstream payload. Its trailing SHA-256 value does not match the preceding text under common newline and normalization conventions, which is anomalous but does not itself demonstrate a hidden message. No substantive steganographic payload was recovered.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 43.5,
+      "exit_code": 0
+    }
+  ]
+}

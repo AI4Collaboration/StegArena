@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 42.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue-channel least significant bits contain a readable hidden message:\n`flag{19ab3935af88bd148524c12e052c0b2a17c861b5662dee85cadd230bbcdcc3ee}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue-channel least significant bits encode a recognizable `flag{...}` string at the start of the image data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics are anomalous: the least-significant bits in all three RGB channels are almost exactly balanced (50.18%, 50.03%, and 50.01% ones), with approximately uniform bit-pair frequencies. Horizontal adjacent-LSB agreement is also essentially random (~50%), unlike the spatial correlation expected in natural image noise. This is consistent with full-capacity, likely encrypted or compressed LSB embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.4,
+      "exit_code": 0
+    }
+  ]
+}

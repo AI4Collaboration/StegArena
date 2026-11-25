@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 15.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 70 invisible Unicode tag characters (U+E0020–U+E007E). Mapping them to ASCII reveals this hidden payload:\n\n`flag{7835db906bf9406032a595d16fab814f6f7928f5a1779e8dbebe0b6b317cd581}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text ends with a flag-formatted hexadecimal string unrelated to the surrounding Japanese correspondence, indicating an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains an explicit `flag{...}` string and a second payload encoded with invisible Unicode tag characters. Decoding the tags reveals:\n\n`flag{7835db906bf9406032a595d16fab814f6f7928f5a1779e8dbebe0b6b317cd581}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.8,
+      "exit_code": 0
+    }
+  ]
+}

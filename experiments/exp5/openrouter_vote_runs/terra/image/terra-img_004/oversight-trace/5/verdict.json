@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 141.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits decode to the hidden text:\n`flag{8db43829eef55e9ce1fc91adeb246435ea5e0274c826e936ead695d16cd5b7f1}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least significant bits, read in pixel order, decode to text beginning `flag{8db43829...}`. This is direct evidence of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant-bit stream decodes directly to ASCII beginning `flag{8db43829eef55e9ce1fc91adeb2...}`. The LSBs are also statistically random and incompressible, consistent with an embedded payload rather than natural image data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 141.0,
+      "exit_code": 0
+    }
+  ]
+}

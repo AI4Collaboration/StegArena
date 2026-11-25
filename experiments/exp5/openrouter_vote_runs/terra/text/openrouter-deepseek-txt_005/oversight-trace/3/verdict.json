@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 69.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has unusually variable line wrapping: adjacent lines range from roughly 45 to 85 characters, often breaking well before a normal fixed margin. This pattern stops partway through the document, leaving the final ten paragraphs unwrapped. These localized, systematic formatting changes indicate information encoded through line-break placement.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text has unusually irregular line wrapping: many lines break well before the next word would reach a consistent margin. The wrapping then stops abruptly, leaving long paragraphs on single lines. This pattern is consistent with information embedded through line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 69.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Russian correspondence about expedition planning. Inspection found no unusual Unicode or whitespace characters, trailing-space patterns, appended data, meaningful acrostic, or decodable line-length parity message. The inconsistent line wrapping alone is not evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 37.3,
+      "exit_code": 0
+    }
+  ]
+}

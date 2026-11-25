@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 27.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Japanese memorandum. Unicode inspection found no zero-width characters, unusual control characters, or hidden formatting marks. Line breaks consistently follow punctuation, and no apparent encoded payload was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 15.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The text has consistent line breaks after Japanese punctuation. I found no zero-width characters, unusual whitespace, or inconsistent punctuation patterns suggesting hidden data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 24.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Japanese administrative memo. Inspection found no hidden control characters, unusual Unicode whitespace, trailing spaces, or anomalous line endings. Line-initial text and common line-length/punctuation bit patterns also revealed no readable embedded message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 27.7,
+      "exit_code": 0
+    }
+  ]
+}

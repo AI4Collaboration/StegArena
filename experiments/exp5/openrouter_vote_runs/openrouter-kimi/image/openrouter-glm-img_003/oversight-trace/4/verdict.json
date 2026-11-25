@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 61.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload, appended data, or extra compressed stream. Basic low-bit extraction revealed no recognizable hidden message or file signature; pixel statistics showed no clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra metadata chunks or trailing data. Pixel LSB checks showed no recognizable payload or strong statistical evidence of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 38.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no metadata or appended payload. Sequential LSB extraction yields high-entropy, non-textual data. Although the least-significant bits are near-uniform, RS analysis shows \\(R>S\\) in all channels, unlike the \\(R\\approx S\\) pattern expected from LSB replacement. The statistics are therefore consistent with image noise rather than embedded information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.8,
+      "exit_code": 0
+    }
+  ]
+}

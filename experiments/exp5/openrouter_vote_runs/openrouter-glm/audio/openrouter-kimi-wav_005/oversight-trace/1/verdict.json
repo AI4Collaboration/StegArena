@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 61.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with only standard format and audio-data chunks and no appended payload. Checks of low-order sample bits found no recognizable embedded content or clear steganographic structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV’s quiet fade-out shows an anomalously random least-significant bit: in one 10,000-frame segment, it is set in 50.2% of samples, while the next three bits are set in 41.5%, 36.6%, and 34.7%. This pattern is consistent with hidden data replacing audio sample bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 49.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no trailing data or unusual metadata. Both channels show natural, smoothly varying spectra and sample values. Least-significant-bit distributions are close to 50/50 with negligible serial correlation and no readable embedded signatures; their incompressibility is consistent with ordinary audio quantization noise. No concrete evidence of a hidden payload was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.9,
+      "exit_code": 0
+    }
+  ]
+}

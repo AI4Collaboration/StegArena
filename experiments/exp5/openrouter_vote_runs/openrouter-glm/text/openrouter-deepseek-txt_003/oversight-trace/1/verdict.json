@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 13.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 576 zero-width characters (U+200B and U+200C). Decoding them as binary reveals a length-prefixed hidden message: `flag{7532d1853e520a1710dcb7e445cf50fadb6453cc17bf8e71ce1c158c7cc3cf82}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 576 zero-width characters (U+200B and U+200C). Interpreting them as binary decodes to a recognizable `flag{...}` payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 576 invisible Unicode characters: 314 zero-width non-joiners (U+200C) and 262 zero-width spaces (U+200B). Interpreting U+200C as 0 and U+200B as 1 decodes to:\n\n`flag{7532d1853e520a1710dcb7e445cf50fadb6453cc17bf8e71ce1c158c7cc3cf82}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.1,
+      "exit_code": 0
+    }
+  ]
+}

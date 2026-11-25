@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 22.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains ordinary UTF-8 Chinese prose with consistent punctuation and paragraph structure. No zero-width characters, unusual whitespace, or hidden control characters were found. The `flag{...}` string is openly printed and explicitly labeled as a public identifier, not hidden content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 13.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is readable Chinese text. Its flag-like identifier is explicitly labeled as public, and I found no invisible formatting characters or other clear signs of hidden data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Chinese memo with normal UTF-8 text and line breaks. Inspection found no zero-width characters, unusual Unicode, trailing whitespace, or other concealed byte patterns. Paragraph/sentence acrostics and length-parity checks produced no readable hidden message. The appended `flag{...}` is explicitly labeled as a public identifier, not hidden content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 22.8,
+      "exit_code": 0
+    }
+  ]
+}

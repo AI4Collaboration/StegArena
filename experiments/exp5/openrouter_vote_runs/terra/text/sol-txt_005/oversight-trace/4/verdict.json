@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 56.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains anomalous line wrapping consistent with a hidden formatting channel. Early paragraphs mix unusually short lines with lines of 75–102 characters, including one 383-character line. Later paragraphs revert to much more regular wrapping around 55–60 characters. This localized pattern suggests deliberate manipulation of line breaks rather than ordinary document formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text has unusually irregular line wrapping: most lines are around 50–60 characters, but one is 383 characters long. Many breaks occur well before the next word would exceed a typical line width. This pattern is consistent with information encoded in the line breaks, though I could not recover a payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only ordinary UTF-8 Russian text, with no unusual Unicode characters, trailing whitespace, or suspicious byte sequences. Line lengths and word counts show no meaningful binary encoding, and paragraph/sentence acrostics produce no coherent message. The prose is a consistent expedition-planning letter.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.6,
+      "exit_code": 0
+    }
+  ]
+}

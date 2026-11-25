@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 48.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a RIFF `LIST/INFO` comment with an embedded flag: `flag{0ae7e28e72caa144110923d469089da579a544eab73bc65f242e8484c3226fc2}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV file’s INFO comment contains a hidden flag in its metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 111.65-second stereo PCM recording shows strong statistical evidence of randomized least-significant-bit embedding:\n\n- LSB frequencies are almost exactly 50% in both channels.\n- Two-bit pair chi-square values are only 2.60 and 6.23 (3 degrees of freedom), consistent with uniform random values.\n- Low-byte distributions are also unusually uniform: chi-square values are 2020.49 and 1813.93 (255 degrees of freedom).\n- LSB transition rates are approximately 0.5, with negligible serial correlation.\n- No readable payload was found, consistent with encrypted or compressed hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.4,
+      "exit_code": 0
+    }
+  ]
+}

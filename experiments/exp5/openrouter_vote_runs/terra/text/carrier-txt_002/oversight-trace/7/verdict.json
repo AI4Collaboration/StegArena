@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 51.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has conspicuously irregular line breaks: most lines are about 60–100 characters, but several entire paragraphs or paragraph tails remain on lines of 467–878 characters. This repeated mixture of wrapped and selectively joined lines suggests information encoded in newline placement. No unusual Unicode or trailing whitespace was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is highly irregular: many lines break mid-sentence at varying widths, while several comparable paragraphs contain single lines hundreds of characters long. This pattern is consistent with information being encoded in line-break placement, though I could not recover a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German memorandum with ordinary UTF-8 text and no unusual Unicode characters, trailing whitespace, or doubled spaces. Its line wrapping is irregular, but tests of line-length and word-count parity produced no readable payload. I found no positive evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 26.3,
+      "exit_code": 0
+    }
+  ]
+}

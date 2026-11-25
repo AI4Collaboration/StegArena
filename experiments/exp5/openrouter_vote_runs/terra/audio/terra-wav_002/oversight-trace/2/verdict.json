@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 83.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio-sample least-significant bits contain a 70-byte, almost entirely printable prefix beginning `f|am{95f0` and ending `0}`, followed by a null byte and random-looking data. This structured, flag-like prefix is strong evidence of a hidden payload, possibly corrupted.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 65.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a long, predominantly hexadecimal ASCII sequence at the start of the file. This is strong evidence of deliberately embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Both channels show statistically randomized least-significant bits: approximately 50% ones, 50% bit transitions, and uniform low-bit distributions. The LSB pair chi-square statistic is almost exactly its expected random value (24539.6 with 24563 degrees of freedom), consistently across loud and quiet sections. This is characteristic of full-rate LSB embedding rather than ordinary correlated audio quantization noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 83.1,
+      "exit_code": 0
+    }
+  ]
+}

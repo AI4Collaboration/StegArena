@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 15.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows repeated, unnatural comma insertions splitting Japanese words: 「で、きる」, 「で、す」, 「広報で、は」, and 「企画で、も」. Commas are also missing between list items, as in 「避難経路救護火気天候」. This systematic punctuation manipulation indicates a hidden information channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese text contains repeated, unnatural punctuation changes, including commas inserted inside words such as 「で、きる」 and 「で、す」, alongside missing commas in lists. Their frequency and pattern indicate deliberate manipulation rather than ordinary typos.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese text contains systematic, unnatural comma insertions that split words and grammatical units, including `で、す`, `で、きる`, `必要が、あります`, `広報で、は`, and `子ども、本人`. These anomalies recur throughout the document and are consistent with punctuation-based steganographic encoding rather than ordinary writing.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.1,
+      "exit_code": 0
+    }
+  ]
+}

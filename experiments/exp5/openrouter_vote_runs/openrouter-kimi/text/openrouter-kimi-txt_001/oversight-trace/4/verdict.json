@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 26.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 261 Cyrillic homoglyphs mixed into English words, including “collеagues” and “Subjeст.” These substitutions are concentrated near the beginning, while the remaining text uses ordinary Latin characters—a strong indication of hidden data encoded through visually similar letters.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The English text contains 261 Cyrillic characters substituted for visually similar Latin letters—for example, “collеagues” uses a Cyrillic “е”. These systematic substitutions are strong evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening contains 233 Cyrillic look-alike letters substituted for Latin characters (for example, `е`, `о`, `т`, and `а`). These substitutions are concentrated in the first portion of the document and disappear afterward, which is inconsistent with ordinary multilingual text and strongly indicates a homoglyph-based hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 26.4,
+      "exit_code": 0
+    }
+  ]
+}

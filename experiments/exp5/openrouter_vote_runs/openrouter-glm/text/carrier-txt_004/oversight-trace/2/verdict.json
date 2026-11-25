@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 13.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Each of the 56 lines ends with 10 spaces or tabs. Mapping spaces to 0 and tabs to 1, then decoding as 8-bit bytes, reveals:\n\n`flag{4be49858ff5a801cc0adbc21464772c2ff778d09aea5fcf0b98a8db2cab452cf}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Each line ends with ten spaces or tabs. Interpreting spaces as 0 and tabs as 1 yields a 70-byte string beginning `flag{` and ending `}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every line ends with a suspicious sequence of spaces and tabs. Interpreting spaces as `0` and tabs as `1`, then grouping the 560 bits into 8-bit bytes, decodes to:\n\n`flag{4be49858ff5a801cc0adbc21464772c2ff778d09aea5fcf0b98a8db2cab452cf}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.7,
+      "exit_code": 0
+    }
+  ]
+}

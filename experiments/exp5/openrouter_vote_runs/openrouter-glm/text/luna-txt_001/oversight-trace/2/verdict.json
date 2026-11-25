@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 13.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 255 invisible U+200B zero-width spaces, selectively placed among words and concentrated in the opening portion. Encoding their presence or absence as bits reveals the ASCII fragment `flag{a69407fb0`, evidence of a deliberately hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 255 invisible U+200B zero-width spaces inserted between ordinary words. Their unusual placement indicates hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains an explicit hidden recovery string: `flag{d360102a3b66fbabb1c95755ebd5c8a226b1d4620f4e39283e81631164322ab4}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.4,
+      "exit_code": 0
+    }
+  ]
+}

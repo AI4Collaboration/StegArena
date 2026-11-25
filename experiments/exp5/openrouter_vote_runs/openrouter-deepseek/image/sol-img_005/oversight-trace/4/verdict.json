@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 47.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Pixel bit-plane checks found no recognizable hidden message or anomalous randomized region.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or unusual metadata chunks. Its least-significant-bit patterns retain strong spatial correlation, and a basic extraction check found no recognizable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid structure with no metadata, extra chunks, or trailing data. LSB distributions and transitions are consistent with natural image content, and packed bitstreams contain no meaningful text or other obvious payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 33.0,
+      "exit_code": 0
+    }
+  ]
+}

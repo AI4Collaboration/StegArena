@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 24.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The spacing encodes a hidden message: interpreting single spaces as 0 and double spaces as 1, then reading eight-bit groups as ASCII, yields:\n\n`flag{f32e2a9a97c38fd220621c751fec5bf98643c3babc3ac4b92f3edc4dc7620247}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The pattern of single and double spaces encodes a hidden message. Interpreting them as binary bits yields `flag{f32e2a9a97c38fd220621c751fec5bf98643c3babc3ac4b92f3edc4dc7620247}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains systematic single-versus-double spacing in its opening sections. Decoding those spaces as binary yields the clear prefix `fla`, with subsequent byte patterns consistent with an encoded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.9,
+      "exit_code": 0
+    }
+  ]
+}

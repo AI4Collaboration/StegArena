@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 20.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains a trailing invisible sequence of 301 zero-width spaces (U+200B) and 260 zero-width non-joiners (U+200C), followed by a zero-width joiner (U+200D). This structured binary-style sequence is evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The final line contains 561 zero-width characters encoding a hidden flag when read as binary with a one-bit offset. A zero-width joiner follows the encoded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with 562 invisible Unicode characters: 301 zero-width spaces (U+200B), 260 zero-width non-joiners (U+200C), and one zero-width joiner (U+200D). This structured binary-like sequence is appended after the visible text and SHA-256 line, providing clear evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.9,
+      "exit_code": 0
+    }
+  ]
+}

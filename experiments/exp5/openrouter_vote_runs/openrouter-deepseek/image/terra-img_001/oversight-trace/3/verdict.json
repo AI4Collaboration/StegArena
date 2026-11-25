@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 136.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels show nearly unbiased, spatially uncorrelated data across their lowest three bit planes, unlike the red channel’s retained structure. This channel-selective randomization is consistent with hidden data embedded in pixel bits. No readable payload was recovered.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 136.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ three lowest bit planes are almost perfectly random across the image, unlike the more correlated higher bit planes. This is strong evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no metadata or trailing data. Channel LSB streams show no readable payload or anomalous compression signature, and chi-square statistics strongly reject simple LSB replacement. The observed low-bit randomness is consistent with the image’s generated texture.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 85.8,
+      "exit_code": 0
+    }
+  ]
+}

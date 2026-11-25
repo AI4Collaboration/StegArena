@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 61.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains standard image data and C2PA provenance metadata, with no appended payload or suspicious extra chunks. Checks of the lowest pixel bit planes found no readable hidden message or recognizable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 36.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The embedded C2PA provenance manifest explicitly records a `c2pa.watermarked.unbound` action. Its recorded image hash also does not match the current file contents outside the manifest.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 61.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains a standard C2PA provenance manifest identifying ChatGPT/gpt-image as the generator; this is content-authenticity metadata, not a concealed payload. No trailing data or suspicious ancillary chunks were found. Pixel LSBs are statistically random with no meaningful embedded file signatures or text, and pair-of-values analysis does not indicate LSB replacement.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.9,
+      "exit_code": 0
+    }
+  ]
+}

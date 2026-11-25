@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 62.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no metadata payload, extra chunks, or trailing data. Examined pixel bit planes revealed no recognizable hidden message or payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 62.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Checks of the lowest pixel bits found no recognizable payload, and their statistical distribution showed no clear sign of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics are anomalous: the least-significant bits of all three channels are almost exactly 50% ones with approximately 50% adjacent-bit agreement, consistent with random/encrypted payload data. Higher bit planes retain substantial spatial structure, and straightforward LSB extraction yields high-entropy bytes rather than ordinary image patterns.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.3,
+      "exit_code": 0
+    }
+  ]
+}

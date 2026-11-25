@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 102.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive 16-bit audio samples, packed most-significant-bit first into bytes, reveal:\n`flag{559668c2d93e2a8641c01dcd23b0cf9f5d4129036e316bbd47dc1347e34739e8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit WAV recording. Its sample-bit statistics do not show clear evidence of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 102.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM RIFF structure with no trailing payload. Both channels’ least-significant bits are approximately balanced and serially uncorrelated. Chi-square tests for LSB pair replacement are consistent with natural audio across the entire recording, with no localized anomalies or embedded signatures detected.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 89.4,
+      "exit_code": 0
+    }
+  ]
+}

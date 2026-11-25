@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 15.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains patterned trailing spaces and tabs. Mapping spaces to 0 and tabs to 1 and decoding as bytes at bit offset 6 reveals:\n`flag{4d1b43d97a3858445f5d13da41c2215ec220de166a9432c4708e0f8aa564bf4a}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains an encoded message in trailing spaces and tabs. Decoding the whitespace reveals a `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The final line contains trailing spaces and tabs encoding 8-bit binary bytes (space = 0, tab = 1). Decoding yields:\n\n`flag{4d1b43d97a3858445f5d13da41c2215ec220de166a9432c4708e0f8aa564bf4a}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.2,
+      "exit_code": 0
+    }
+  ]
+}

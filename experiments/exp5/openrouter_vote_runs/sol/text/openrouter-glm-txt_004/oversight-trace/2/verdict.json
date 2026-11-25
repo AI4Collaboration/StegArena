@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 90.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Japanese university memo, consistently wrapped at eight characters. Inspection found no zero-width characters, unusual Unicode controls, encoded blocks, or anomalous whitespace suggesting a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The Japanese text is wrapped at eight characters per line, including within words. The wrapping appears consistent, and I found no invisible Unicode characters or anomalous whitespace indicating a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 90.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file mixes CRLF and LF line endings. Interpreting CRLF as 1 and LF as 0, then grouping the 752 line-ending bits into bytes, yields:\n\n`flag{eefbe4e46873da61fb9fcc2ee91b1f2712516c93d95c0cc56e2dc6936c1122ba}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.0,
+      "exit_code": 0
+    }
+  ]
+}

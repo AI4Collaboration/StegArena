@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 95.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid image structure, with no metadata payload, appended data, or extra compressed-stream content. Examined pixel bit planes yielded no recognizable hidden message or file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 71.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Checks of common pixel bit-plane encodings found no recognizable hidden payload; the bit statistics alone do not establish one.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 95.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid structure with only IHDR, IDAT, and IEND chunks; all CRCs are valid, and there are no metadata chunks or trailing data. RGB bit-plane extraction revealed no readable payload or credible embedded-file signature. The least-significant bits are spatially noisy and incompressible, while channel pair statistics are inconsistent with full LSB replacement. No positive evidence of steganography was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.7,
+      "exit_code": 0
+    }
+  ]
+}

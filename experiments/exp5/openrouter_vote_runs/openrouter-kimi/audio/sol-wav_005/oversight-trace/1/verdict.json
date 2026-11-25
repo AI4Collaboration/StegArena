@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 32.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive 16-bit audio samples, packed least-significant-bit first, reveal this hidden text:\n\n`flag{5e560cfc79fc78c99595fc31dd2f48f1750199cc2f4de3de642a748f624d8fe8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a `flag{...}` string when packed in little-endian bit order. This is direct evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved stereo least-significant bits, decoded least-significant bit first, begin with a plaintext flag: `flag{5e560cfc79fc78c99595fc31dd2...`. This is direct evidence of an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.3,
+      "exit_code": 0
+    }
+  ]
+}

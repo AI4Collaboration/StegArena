@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 88.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Chinese text contains 119 ASCII spaces inserted selectively after punctuation, including at paragraph endings. Comparable punctuation elsewhere has no space. This repeated presence/absence pattern is consistent with a binary whitespace steganographic channel rather than normal Chinese typography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Chinese text contains irregular ASCII spaces after punctuation, including spaces at the ends of some paragraphs. Their distribution appears arbitrary rather than consistent with ordinary formatting, suggesting a hidden whitespace encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 119 unusually inserted ASCII spaces in otherwise Chinese prose. Of these, 118 follow only “。” or “，”, with one following “：”; this systematic punctuation-dependent placement is anomalous and consistent with a binary whitespace channel. No comparable hidden Unicode characters or null bytes were found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 88.0,
+      "exit_code": 0
+    }
+  ]
+}

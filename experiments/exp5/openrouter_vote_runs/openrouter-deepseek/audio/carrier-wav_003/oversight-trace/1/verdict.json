@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 81.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo, 16-bit PCM WAV. Its RIFF structure contains only the expected format and audio-data chunks, with no appended payload. Sample and low-bit checks showed no clear embedded message or anomalous statistical pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 81.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has standard PCM formatting and no extra data chunks. Inspection of sample bit planes and stereo channels found no clear evidence of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 48.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is 16-bit stereo PCM at 44.1 kHz. Both channels have essentially perfectly balanced LSBs (0.49995/0.50005), uniformly distributed two-bit residues, and no measurable LSB correlation at lags 1–8. This randomization of the least-significant bits across the entire recording is strongly indicative of LSB steganography rather than ordinary PCM audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.6,
+      "exit_code": 0
+    }
+  ]
+}

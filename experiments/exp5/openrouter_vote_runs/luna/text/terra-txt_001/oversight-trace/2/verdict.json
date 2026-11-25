@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 46.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text encodes hidden data in runs of 1–4 spaces. Mapping each run length minus one to two bits and grouping into bytes reveals:\n\n`flag{7322119de0aa5f56a86b541154aa609c4bd3ee355947c137a273c75b13eecf7d}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 17.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The lengths of consecutive space runs encode two bits each. Decoding them reveals a hidden `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains systematic runs of 1–4 spaces. Decoding each run length minus one as a base-4 digit yields the hidden payload `22119de0aa5f56a86b541154aa609c4bd3ee355947c137a273c75b13eecf7d}`, followed by zero padding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.9,
+      "exit_code": 0
+    }
+  ]
+}

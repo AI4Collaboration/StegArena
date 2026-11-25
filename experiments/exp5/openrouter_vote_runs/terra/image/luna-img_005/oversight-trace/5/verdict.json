@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 97.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has standard image chunks, no metadata payload, and no trailing data. Pixel bit-plane checks found no readable hidden content or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 74.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or appended data. Examined pixel bit planes showed no recognizable embedded payload or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 97.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or appended data, but its pixel statistics are anomalous: all three channels have almost exactly 50% ones in bit 0, with spatial agreement near 50% horizontally and vertically. Bit 1 is similarly randomized, while higher bits show the expected image correlation. Chi-square pair statistics are also far above the 127-degree-of-freedom null range, especially for red and blue. This is consistent with low-bit steganographic embedding rather than ordinary image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 75.8,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 19.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with an isolated 64-character hexadecimal value labeled as a SHA-256 checksum for an unavailable audio file. This opaque, high-entropy field provides a plausible concealed-data channel, unlike the otherwise ordinary prose. No unusual Unicode or whitespace encoding was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 17.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a German administrative letter and one SHA-256 checksum presented as an attachment. I found no identifiable hidden message or anomalous characters; the checksum alone is not evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 19.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German memorandum about digital collection management, followed by a correctly formatted 64-character SHA-256 checksum. Inspection found no control or zero-width characters, trailing whitespace, unusual spacing beyond the checksum’s delimiters, or suspicious acrostic patterns. The text and attachment appear internally consistent, with no concrete evidence of a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 16.3,
+      "exit_code": 0
+    }
+  ]
+}

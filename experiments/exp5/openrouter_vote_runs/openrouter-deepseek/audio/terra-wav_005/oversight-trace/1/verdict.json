@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 42.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive 16-bit audio samples, packed most-significant-bit first, reveal this hidden text:\n`flag{559668c2d93e2a8641c01dcd23b0cf9f5d4129036e316bbd47dc1347e34739e8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive audio samples decode to a readable `flag{...}` string, indicating deliberately hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 230-second, 44.1 kHz stereo PCM recording with no extra chunks. Its least-significant bits are balanced and essentially uncorrelated. Chi-square pair-of-values tests are consistent with natural audio through nearly the entire recording; deviations are confined to the quiet opening and ending, where low sample diversity makes the test unreliable. Simple LSB extraction produced no embedded file signatures or meaningful payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.8,
+      "exit_code": 0
+    }
+  ]
+}

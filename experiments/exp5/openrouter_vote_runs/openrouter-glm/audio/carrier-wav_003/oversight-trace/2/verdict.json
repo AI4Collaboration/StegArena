@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 89.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The opening audio samples show targeted bit-plane changes: bit 8 is flipped in 140 of the first 300 interleaved samples, producing ±256 jumps in otherwise near-silent audio. These changes stop abruptly around frame 148, after which the channels return to nearly identical, low-amplitude samples. This localized pattern strongly indicates embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains standard 16-bit stereo PCM audio. Its lower-bit statistics are broadly consistent across the recording, and checks of the low bits found no recognizable embedded text or signature. These checks do not rule out every steganographic method.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 89.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard 44-byte header with no trailing or ancillary chunks. Its low sample bits are broadly noise-like across both channels, consistent with lossy-compressed audio decoded to PCM rather than a distinct LSB payload. Targeted bitstream checks found no credible embedded file signatures or structured text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.5,
+      "exit_code": 0
+    }
+  ]
+}

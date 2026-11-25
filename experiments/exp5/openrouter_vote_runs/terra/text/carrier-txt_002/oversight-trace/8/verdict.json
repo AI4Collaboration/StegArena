@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 52.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has an anomalous hard-line-break pattern: lines repeatedly end well before the apparent wrapping margin, with no grammatical or formatting reason. This irregular wrapping is consistent with information encoded through line-break placement.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text’s line wrapping is unusually irregular: 130 of 306 non-final paragraph lines could fit the next word within 70 characters, while other lines extend beyond that length. This pattern is consistent with deliberately chosen line breaks carrying hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 52.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter with normal UTF-8 text and consistent formatting. I found no suspicious control characters, trailing whitespace, tabs, meaningful acrostics, or readable payloads in common line/word-length and character-parity encodings.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 24.9,
+      "exit_code": 0
+    }
+  ]
+}

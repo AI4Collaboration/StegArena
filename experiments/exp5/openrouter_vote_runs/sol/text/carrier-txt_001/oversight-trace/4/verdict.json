@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 41.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent plain-text correspondence. It uses only ASCII characters, has no unusual whitespace or trailing spaces, and every paragraph follows standard 60-column wrapping. No hidden payload or anomalous encoding was evident.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 41.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file uses mixed line endings in a conspicuous pattern: 115 CRLF endings are interspersed among the first 253 lines, while every subsequent line ending is LF. This is consistent with information encoded in the choice of line ending.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII prose with no unusual whitespace, trailing spaces, or nonprinting characters. All paragraphs reproduce exactly under ordinary greedy word wrapping at 60 columns, and the content is coherent throughout. No evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 17.0,
+      "exit_code": 0
+    }
+  ]
+}

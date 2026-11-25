@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 63.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Spectral analysis revealed repeated narrowband tones aligned to an exact 200 Hz frequency grid, including sustained 10,200 Hz and 8,800 Hz signals. Some exceed their local spectral background by over 100× in power, indicating an embedded tonal signal.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 63.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 60-second stereo PCM WAV with no extra data after the audio. Its low-order bits look noise-like during the recording and retain the expected structure during the quiet opening. No clear embedding signature was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 60-second stereo WAV has near-random least-significant bits, but chi-square analysis of adjacent sample-value pairs shows a significant LSB imbalance (χ²/df ≈ 1.73 overall). After the first six seconds, the ratio is consistently near 1.0, consistent with LSB replacement embedding rather than ordinary quantization noise. No readable payload was recovered.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 52.7,
+      "exit_code": 0
+    }
+  ]
+}

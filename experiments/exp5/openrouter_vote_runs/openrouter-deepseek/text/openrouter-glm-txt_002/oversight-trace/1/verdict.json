@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 21.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent German correspondence. Inspection found no zero-width characters, unusual Unicode, trailing whitespace, repeated-space encoding, or recognizable messages in paragraph and sentence initials. No concrete evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 17.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent German letter. I found no unusual whitespace, hidden Unicode characters, or apparent encoded text; its structure is consistent throughout.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 21.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter with normal UTF-8 text and conventional formatting. Checks found no unusual control characters, hidden whitespace, anomalous Unicode, or readable payload in common word-length, capitalization, and sentence-length bit channels.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 19.7,
+      "exit_code": 0
+    }
+  ]
+}

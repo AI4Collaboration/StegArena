@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 62.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ lowest three bit planes are almost perfectly balanced and spatially uncorrelated, unlike the red channel and higher bit planes. This selective randomization is strong evidence of embedded data. PNG structure and checksums are valid; no appended payload was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 52.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Common least-significant-bit extraction checks revealed no recognizable payload, though they cannot rule out every embedding method.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no metadata or trailing data. Pixel LSB distributions are consistent with natural image noise, and extracted LSB streams contain no recognizable headers or meaningful text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 62.1,
+      "exit_code": 0
+    }
+  ]
+}

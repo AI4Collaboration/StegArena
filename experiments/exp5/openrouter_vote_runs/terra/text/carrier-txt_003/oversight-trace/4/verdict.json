@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 23.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with a purported Tencent Docs link whose identifier is an unusual 44-character Base64URL token. It decodes to 33 binary bytes rather than a recognizable document identifier, indicating a concealed payload in the link. No invisible Unicode characters were found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an unusually long, high-entropy URL token presented as a shared teaching resource. It decodes as 33 opaque bytes beginning with `01`, consistent with an encoded hidden payload rather than ordinary document text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent 60-line Chinese email about interdisciplinary teaching and course evaluation. Inspection found no trailing whitespace, tabs, carriage returns, NUL bytes, zero-width characters, homoglyph substitutions, or other unusual Unicode. Paragraph acrostics and sentence counts reveal no readable message. The lone Tencent Docs URL has a normal opaque identifier and decodes only to random-looking binary, with no textual payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.6,
+      "exit_code": 0
+    }
+  ]
+}

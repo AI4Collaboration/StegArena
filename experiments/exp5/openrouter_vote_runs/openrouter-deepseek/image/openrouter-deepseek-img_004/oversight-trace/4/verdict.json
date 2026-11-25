@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 53.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has only standard image chunks, with no metadata payload, appended data, or extra compressed stream. Checks of low-order pixel bits found no readable hidden message or recognizable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 45.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two lowest bit planes are unusually random across all three color channels: neighboring bits agree only about 50% of the time, while higher planes show increasing spatial correlation. This is consistent with hidden data embedded in the low bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics are strongly anomalous:\n\n- All three color channels have almost exactly 50% one-bits in their least-significant planes.\n- LSB horizontal and vertical neighbor agreement is approximately 50%, indicating noise-like planes despite the smooth artwork.\n- Chi-square tests on adjacent even/odd pixel-value pairs are extremely significant (χ² ≈ 2359, 1263, and 1132 for R/G/B), consistent with widespread LSB replacement.\n- Direct byte extraction produced high-entropy data rather than a readable header, consistent with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.1,
+      "exit_code": 0
+    }
+  ]
+}

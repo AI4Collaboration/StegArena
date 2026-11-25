@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 93.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with only standard format and audio-data chunks and no appended payload. Checks of low-order sample bits found no recognizable embedded text, file signatures, or other clear steganographic indicators.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 90.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains standard PCM audio data with no extra chunks. Sample-bit and histogram checks did not reveal a clear hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 66.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo PCM recording with no extra chunks or trailing data. Its low bits appear noise-like, but LSB pair statistics are inconsistent with random LSB replacement (mean pair chi-square ≈1.45 rather than ≈1.0), and no embedded signatures, bit correlations, or compressible payload patterns were found. The observations are consistent with ordinary dithered/noisy audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 93.0,
+      "exit_code": 0
+    }
+  ]
+}

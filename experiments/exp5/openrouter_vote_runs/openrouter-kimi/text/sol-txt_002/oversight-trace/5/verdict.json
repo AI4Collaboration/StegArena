@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 18.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every one of the file’s 59 lines ends with exactly eight spaces or tabs, including otherwise blank lines. Mapping spaces and tabs to binary yields a 59-byte sequence. This uniform, byte-aligned pattern is strong evidence of deliberately concealed data rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every one of the 59 lines ends with exactly eight spaces and tabs. Interpreting each pair of whitespace characters as binary values yields 59 bytes of apparently encoded data—an unlikely pattern for ordinary text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains systematic trailing space/tab patterns: every line ends with exactly eight whitespace characters, including otherwise blank lines. Interpreting spaces and tabs as binary bits yields 59 bytes of non-text data, strongly indicating an encoded or encrypted hidden payload rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.0,
+      "exit_code": 0
+    }
+  ]
+}

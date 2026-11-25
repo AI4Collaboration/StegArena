@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 59.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains exactly a 3-second, 440 Hz sine wave: every sample matches `int(8000 × sin(2π × 440 × i / 44100))`. Both stereo channels are identical, and the file has no extra metadata or trailing data. No evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 20.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The audio samples exactly match a 440 Hz sine wave in both channels. No hidden information was detected.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 28.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 3-second, 44.1 kHz, 16-bit stereo file with no trailing data. Both channels are identical and contain a pure 440 Hz sine wave. Samples differ from `round(8000*sin(2π·440·t/44100))` by at most one quantization unit, with no anomalous payload structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.7,
+      "exit_code": 0
+    }
+  ]
+}

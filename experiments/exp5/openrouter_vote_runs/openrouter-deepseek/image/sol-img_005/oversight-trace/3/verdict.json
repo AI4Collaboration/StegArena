@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 69.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain an `STG1` header, a 70-byte payload length, and the hidden text:\n`flag{de2832ecb54e1a045266a231a1925cb3b83020ea51bc11d9d71bcc8faf19bce7}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least significant bits contain an `STG1` header followed by a 70-byte flag payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid structure with only IHDR, IDAT, and IEND chunks, no trailing data, and no unused compressed-stream data. Pixel LSB distributions vary strongly with image content and show no embedded text or file signatures, consistent with ordinary photographic data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 69.2,
+      "exit_code": 0
+    }
+  ]
+}

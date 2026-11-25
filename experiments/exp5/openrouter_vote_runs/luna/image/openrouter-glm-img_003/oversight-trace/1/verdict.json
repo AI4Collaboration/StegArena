@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 42.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains an ancillary `vpAg` chunk with an embedded 70-byte flag string, separate from the image data. This is direct evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 23.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a custom `vpAg` chunk with a hidden flag-like string. The chunk’s CRC is valid.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `vpAg` chunk with the hidden payload:\n\n`flag{7523806e504663c21521e2d957a9c8c341c850a8dc16725bcc9a893684977dd8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.2,
+      "exit_code": 0
+    }
+  ]
+}

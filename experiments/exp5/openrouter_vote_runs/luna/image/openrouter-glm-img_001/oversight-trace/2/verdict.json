@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 64.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels have nearly uniform, spatially uncorrelated lowest three bit planes, unlike the structured red-channel bits. This channel-selective randomization strongly indicates an embedded payload. The PNG has no trailing data or unusual metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ lowest three bit planes are nearly random, with adjacent-bit agreement close to 50%. This is inconsistent with the stronger spatial correlation in higher bit planes and indicates embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but its pixel statistics show a strong steganographic signature:\n\n- Green and blue channels have nearly perfectly uniform distributions across all 16 low-nibble values.\n- Their lowest four bits each have approximately 50% ones and near-zero correlation with the corresponding high nibbles.\n- This randomization is inconsistent with natural image noise and indicates embedded data in the lower bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 64.2,
+      "exit_code": 0
+    }
+  ]
+}

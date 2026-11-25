@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 60.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s least-significant bits, packed into bytes MSB-first, begin with the 37-byte ASCII prefix `VEuEEdDTeFUTDUVTTdTTEFDTUUDDEEEFDUVR:` followed by binary data. This structured prefix is strong evidence of deliberately embedded information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a clear hidden flag beginning `flag{6d6d290d...}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 26.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV has a normal PCM container, but its spectrum reveals persistent narrowband tones at exact frequencies such as 16.0, 16.4, 16.6, and 16.8 kHz. Their strength varies over time and across active segments, consistent with structured ultrasonic modulation rather than ordinary musical content. No comparable evidence of simple LSB replacement or appended data was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 60.7,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 85.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 230-second stereo PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no appended data. Low-bit checks found no recognizable payload or anomalous pattern; the recording’s fade and silent ending appear consistent with ordinary audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 54.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV. Analysis of its sample bit planes and distributions found no clear payload or other distinctive sign of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard 44-byte header with no extra chunks or appended data. Its low-bit distributions are consistent with ordinary 16-bit audio quantization: LSBs are balanced, serially uncorrelated, and incompressible. Common LSB extraction orders yielded no readable payload, and spectral inspection showed no anomalous narrowband or high-frequency structure. The only notable deviations occur in low-amplitude lead-in/fade-out regions, where quantization naturally biases low-bit counts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 85.1,
+      "exit_code": 0
+    }
+  ]
+}

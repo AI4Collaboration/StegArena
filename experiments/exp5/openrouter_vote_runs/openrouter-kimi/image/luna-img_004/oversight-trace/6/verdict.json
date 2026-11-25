@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 58.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid image structure, no metadata payloads, and no data appended after its end marker. Checks of pixel bit planes revealed no recognizable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two lowest bit planes in all three color channels show near-random neighbor agreement across the image, while higher bit planes retain spatial correlation. This pattern is consistent with hidden data embedded in the low bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 58.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics are anomalous: the two lowest bit planes are nearly perfectly balanced and incompressible across all RGB channels, including smooth sky and water regions. Higher bit planes retain normal spatial structure. This uniform randomization of low-order bits is consistent with embedded payload data rather than ordinary image content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.6,
+      "exit_code": 0
+    }
+  ]
+}

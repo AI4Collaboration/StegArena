@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 62.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The image is almost perfectly grayscale, but 274 scattered pixels have RGB channels differing by exactly one in the least significant bit. All higher bit planes match across channels. These sparse, isolated bit changes strongly indicate hidden data embedded in pixel values.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The image is almost entirely grayscale, but 274 scattered pixels have RGB channels that differ only in their least significant bits. This pattern is strong evidence of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 58.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no appended data or ancillary metadata, but its pixel statistics strongly indicate LSB steganography:\n\n- The three lowest bit planes are nearly random, with ~50% horizontal and vertical neighboring-bit agreement.\n- Higher bit planes show the strong spatial correlation expected in a natural image.\n- LSB pair-of-values chi-square is 509.6, far above the roughly 128 expected for ordinary image noise, consistent with embedded data.\n- No readable header was found in a simple sequential LSB extraction, suggesting an encoded or non-sequential payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.1,
+      "exit_code": 0
+    }
+  ]
+}

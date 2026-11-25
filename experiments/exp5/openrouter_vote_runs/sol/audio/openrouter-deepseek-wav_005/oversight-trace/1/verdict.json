@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 79.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo 16-bit PCM WAV with no extra chunks or appended data. Sample-bit checks found no recognizable payload, structured encoding, or anomalous statistical pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains stereo audio, with no recognizable payload in the sampled least-significant-bit streams. The bit patterns examined are also consistent with ordinary audio noise or dithering; no clear evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 79.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a canonical 230-second, 44.1 kHz stereo PCM WAV with no extra chunks or appended data. Bit-plane extraction revealed no readable text, file signatures, or structured payload. Sample-pair statistics in normal-amplitude regions are consistent with natural audio, and spectral analysis found ordinary musical harmonics without persistent ultrasonic tones or other suspicious narrowband signals.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 64.1,
+      "exit_code": 0
+    }
+  ]
+}

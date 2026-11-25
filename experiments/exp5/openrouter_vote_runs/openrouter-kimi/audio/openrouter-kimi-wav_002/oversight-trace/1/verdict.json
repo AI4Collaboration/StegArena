@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 109.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo 16-bit PCM WAV. Its RIFF chunks account for the entire file, with no extra metadata or appended payload. Low-bit analysis and extraction found no recognizable hidden headers or text; sampled spectra showed no conspicuous ultrasonic carrier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 82.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has ordinary PCM audio structure. Its least-significant bits are broadly balanced, but I found no recognizable payload or clear statistical discontinuity indicating embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally normal 111.65-second, 44.1 kHz stereo PCM WAV with no appended data or extra chunks.\n\nStatistical checks found no evidence of sample-value LSB replacement: pair-of-values chi-square/DF ratios were approximately 0.99 and 1.01, and blockwise results remained near 1.0. Low-bit uniformity is consistent with the observed lossy-codec-style spectral cutoff near 20 kHz. Extracted low-bit streams showed no credible embedded file structure, and cross-channel bit correlations were effectively zero.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 109.0,
+      "exit_code": 0
+    }
+  ]
+}

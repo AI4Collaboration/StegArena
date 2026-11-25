@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 88.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text hides a binary message in its spacing: single spaces encode 0, double spaces encode 1. Reading these bits as bytes reveals:\n\n`flag{9876ac0136c90ce8ea9e626c47f812aafafa7fc56db0c351dbafda3cfe071ab6}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 88.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The spacing encodes a hidden message: reading single spaces as 0 and double spaces as 1 produces an ASCII string beginning with `flag{` and ending with `}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 255 double-space runs, all confined to the opening section; the remainder uses single spaces throughout. Interpreting single/double spaces as binary digits and decoding in 5-bit groups yields a long padding prefix followed by structured Base32-like data, confirming deliberate whitespace encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.8,
+      "exit_code": 0
+    }
+  ]
+}

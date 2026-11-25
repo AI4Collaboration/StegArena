@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 225.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 134.9-second stereo PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no appended payload. Sampled low-bit extractions revealed no readable hidden content or recognizable headers, and the ending fades to digital silence.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 100.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV’s sample-bit statistics show no clear sign of an embedded payload. A possible gzip signature in the extracted least-significant bits proved invalid.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 111.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM RIFF structure with no extra chunks or appended data. Inspection of the low-bit streams in both channels found no recognizable file signatures, text, or structured payload. LSB distributions are close to uniform and stable over time, which alone is not sufficient evidence of steganography in 16-bit audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 225.6,
+      "exit_code": 0
+    }
+  ]
+}

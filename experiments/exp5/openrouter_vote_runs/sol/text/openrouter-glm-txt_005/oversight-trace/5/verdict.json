@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 60.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian letter has highly irregular, nonstandard line wrapping: adjacent lines vary substantially in length, many breaks occur where the next word would easily fit, and one line contains 383 characters. This systematic manipulation of line breaks is consistent with a steganographic formatting channel. No unusual Unicode characters or trailing whitespace were found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text has irregular line wrapping: many lines break even though the next word would fit, and the wrapping pattern changes noticeably later in the file. This is consistent with information encoded in line breaks, though no payload was recovered.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 60.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Russian prose. Inspection found no unusual Unicode characters, trailing whitespace, nonstandard whitespace, or meaningful acrostic patterns. Line wrapping is irregular, including one long line, but there is no corroborating evidence of an encoded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 33.8,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 15.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The German text contains 255 Cyrillic lookalike letters mixed into Latin-script words, such as “Вrіtta” and “Kоllеginnеn.” This patterned substitution is evidence of homoglyph steganography. A zero-width space also appears at the end.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 255 Cyrillic characters that resemble Latin letters, such as Cyrillic “е”, “і”, and “а” within German words. These substitutions are concentrated in the opening lines, strongly indicating a hidden homoglyph encoding rather than ordinary text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The German text contains numerous Cyrillic homoglyphs substituted for visually similar Latin letters. Treating Latin confusables as 0 and Cyrillic ones as 1 yields 7,604 bits; decoding them MSB-first produces a binary payload beginning with the magic bytes `66 6c 61 63` (`flac`), followed by binary data and zero padding. This is a deliberate hidden-data channel, not ordinary multilingual text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.4,
+      "exit_code": 0
+    }
+  ]
+}

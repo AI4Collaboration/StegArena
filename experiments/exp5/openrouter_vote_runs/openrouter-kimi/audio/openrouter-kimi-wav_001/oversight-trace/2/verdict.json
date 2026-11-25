@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 126.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo, 16-bit PCM WAV with no extra data outside its declared audio payload. Sample statistics appear consistent with ordinary audio. Checks of low-bit streams found no coherent hidden message or convincing embedded-file structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 122.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The sample-value statistics change abruptly around 60 seconds. Before that point, adjacent-value counts show natural imbalances; afterward, the lowest several bit planes become nearly uniform in both channels. This is consistent with hidden data replacing low-order audio bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 70.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. Both channels show ordinary music-like spectra, natural sample statistics, and no significant ultrasonic energy. LSB streams appear random, with no readable payload or suspicious embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 126.6,
+      "exit_code": 0
+    }
+  ]
+}

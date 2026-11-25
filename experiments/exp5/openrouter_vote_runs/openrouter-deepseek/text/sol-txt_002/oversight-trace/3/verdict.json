@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 42.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent German prose with ordinary UTF-8 characters and consistent formatting. I found no unusual whitespace, invisible characters, appended payload, or recognizable message in paragraph or sentence initials.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 17.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent German planning letter. Its character and whitespace patterns show no apparent hidden payload or unusual encoding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter with normal UTF-8 text and no unusual control characters or invisible Unicode. Checks of paragraph/sentence acrostics, word-length and capitalization bitstreams, and sentence-length encodings produced no readable hidden message or statistically compelling anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.8,
+      "exit_code": 0
+    }
+  ]
+}

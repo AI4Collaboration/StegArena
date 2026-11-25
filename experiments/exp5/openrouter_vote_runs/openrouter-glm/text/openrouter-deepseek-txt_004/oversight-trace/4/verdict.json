@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 15.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Japanese administrative letter. Inspection found no zero-width characters, unusual Unicode controls, encoded blocks, or systematic whitespace patterns indicating a hidden payload. The single trailing space is not sufficient evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Japanese text document. I found no zero-width characters or other unusual control characters; a single trailing space is not sufficient evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 14.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is coherent Japanese administrative correspondence. Unicode inspection found no zero-width, control, private-use, or other suspicious hidden characters; only ordinary newlines and expected spaces are present. The single trailing space in the recipient line is benign, and no anomalous encoding or structural pattern was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 15.7,
+      "exit_code": 0
+    }
+  ]
+}

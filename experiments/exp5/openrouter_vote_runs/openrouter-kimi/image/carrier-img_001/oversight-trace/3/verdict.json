@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 57.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard image structure with no trailing payload. Its metadata contains C2PA provenance records, not a concealed message. Checks of the lowest pixel bit planes found no readable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 36.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The image’s signed C2PA asset hash does not match its current contents. The lowest three bit planes of the green and blue channels also show unusually random patterns, consistent with embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid chunk structure with no trailing data. Its only auxiliary chunk is a standard C2PA provenance manifest identifying ChatGPT/gpt-image generation, not a concealed payload. Pixel LSBs show natural variation and fail to exhibit the pair-frequency equalization expected from LSB replacement.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 32.0,
+      "exit_code": 0
+    }
+  ]
+}

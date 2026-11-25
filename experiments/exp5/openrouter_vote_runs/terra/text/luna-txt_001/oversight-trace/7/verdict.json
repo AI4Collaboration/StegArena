@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 53.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has anomalous line wrapping: 267 non-final paragraph lines fall strictly between 48 and 73 characters, while paragraph-ending lines frequently extend much farther. Many breaks occur where the next word would easily fit, indicating deliberately manipulated line lengths consistent with steganographic encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is unusually irregular: many lines break even though the next word would fit within 65 characters, while several paragraph-final lines are much longer. This pattern is consistent with information encoded through line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII prose with no hidden Unicode, whitespace anomalies, or appended data. Its line lengths and word counts show no coherent binary or byte-level encoding, and the text reads naturally throughout.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 27.2,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 46.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains an INFO comment with a concealed flag:\n`flag{0ae7e28e72caa144110923d469089da579a544eab73bc65f242e8484c3226fc2}`\n\nIt also contains a nonstandard `cOVR` chunk with 70 bytes of opaque data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a flag-shaped string in its `LIST/INFO` comment metadata, along with an additional nonstandard `cOVR` chunk containing opaque data. This is evidence of embedded information beyond the audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo WAV shows strong evidence of LSB steganography:\n- LSBs are almost exactly balanced (50.03% and 49.95% ones) with ~50% transition rates.\n- All four lowest bit planes appear uniformly random.\n- Extracted LSB streams are incompressible and have no recognizable header.\n- RS analysis gives R/S ratios near 0.5, consistent with extensive LSB replacement.\n- The spectrum becomes flat and noise-like at high frequencies.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.2,
+      "exit_code": 0
+    }
+  ]
+}

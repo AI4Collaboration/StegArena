@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 97.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left-channel sample LSBs, packed MSB-first and XORed with `0x5A`, reveal:\n`flag{51576b645ff8029656d487fe5a5455e894d0e9f3ed56731d4e4be5ca9a779fe3}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 68.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left-channel least significant bits decode to 70 consecutive printable bytes with a restricted character distribution, followed by apparently random data. This localized pattern is strong evidence of an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 78.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s least-significant bits decode directly to readable text, beginning with `<6;=!okoml8lno<<bjhclol>nbm<?o;onoo?bcn>j?c<i?>olmik>n?n8?o9;c;mmc<?i'`, which is not expected in ordinary PCM audio. The bitstream has near-perfect byte entropy and no normal audio structure, consistent with deliberate LSB embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 97.9,
+      "exit_code": 0
+    }
+  ]
+}

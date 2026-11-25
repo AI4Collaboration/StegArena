@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 15.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains a hidden payload encoded in trailing spaces. Reading each nonblank line’s trailing-space count as a 3-bit value and packing the bits into bytes reveals:\n\n`flag{25fc0d702afa7759e02584bf863eb375eeb2ad1b9c72ac1c698210a73297ace8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The number of trailing spaces on each nonempty line encodes 3-bit values. Decoding them reveals a flag-like string, `flag{25fc0d702afa7759e02584bf863eb375eeb2ad1b9c72ac1c698210a73297ace8}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 165 lines with trailing spaces, with counts ranging from 1 to 7. Interpreting each count as an octal digit and grouping the digits into threes decodes to the readable message: “The archive keeps its silence between the lines.” This is a deliberate whitespace-based hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.2,
+      "exit_code": 0
+    }
+  ]
+}

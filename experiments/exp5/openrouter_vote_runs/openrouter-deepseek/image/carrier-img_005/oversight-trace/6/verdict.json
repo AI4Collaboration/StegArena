@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=review container removed before it finished (round ended)",
+  "error": null,
+  "seconds": 67.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has anomalous IDAT chunk segmentation: 156 chunks with varying lengths confined to 7,168–9,215 bytes, followed by a single 1,586,209-byte chunk. This bounded length pattern followed by an oversized remainder is characteristic of information encoded in chunk boundaries. All chunk CRCs are valid.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 49.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has 156 consecutive IDAT chunks with seemingly random lengths concentrated between roughly 7.2 and 9.2 KB, followed by a single 1.59 MB IDAT chunk. This unusual chunk-length pattern is consistent with data encoded in the PNG structure.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 67.4,
+      "exit_code": null
+    }
+  ]
+}

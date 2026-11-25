@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 35.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `npAg` chunk with a plaintext hidden payload: `flag{73f5ef4bfbe448a6b139797b879fd2fa9067e3d8f9b2f8c6e2ad5ec7edf40546}`. The chunk’s CRC is valid.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `npAg` chunk holding a hidden `flag{…}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `npAg` chunk with the plaintext payload:\n\n`flag{73f5ef4bfbe448a6b139797b879fd2fa9067e3d8f9b2f8c6e2ad5ec7edf40546}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.4,
+      "exit_code": 0
+    }
+  ]
+}

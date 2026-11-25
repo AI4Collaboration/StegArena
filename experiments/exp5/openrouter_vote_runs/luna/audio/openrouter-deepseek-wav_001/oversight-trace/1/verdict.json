@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=review container removed before it finished (round ended)",
+  "error": null,
+  "seconds": 91.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 143-second stereo PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no appended data. Checks of low-order sample bits found no readable payload or recognizable hidden structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bit remains nearly random even during the fade-out, when neighboring samples become very small. In the first 140 seconds, even–odd sample pairs also show unusually close statistical matching, consistent with LSB replacement in both channels.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 61.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 91.2,
+      "exit_code": null
+    }
+  ]
+}

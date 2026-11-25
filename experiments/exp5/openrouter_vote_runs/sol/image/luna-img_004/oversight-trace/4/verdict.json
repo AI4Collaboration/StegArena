@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 70.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure, with no extra metadata chunks, trailing data, or unused compressed-stream data. RGB bit-plane checks found no recognizable payload or clear embedding pattern. These checks do not rule out every steganographic method, but revealed no convincing evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 44.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no appended data or unusual metadata. Its low-bit patterns are consistent with correlated RGB image data; I found no clear evidence of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 70.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure, no metadata or trailing data, and no recognizable embedded payload in common bit-plane extractions. However, the two least-significant bits of every color channel are statistically indistinguishable from random noise, with approximately 50% ones and no horizontal or vertical correlation. This is highly anomalous for a natural painted image and strongly indicates randomized low-bit steganographic embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.2,
+      "exit_code": 0
+    }
+  ]
+}

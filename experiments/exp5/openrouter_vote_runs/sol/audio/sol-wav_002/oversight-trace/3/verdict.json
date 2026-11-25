@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 79.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio shows strong evidence of least-significant-bit replacement. In a quiet segment, adjacent sample-value pairs have almost identical counts: −4/−3 occur 40/39 times, −2/−1 occur 583/550 times, and 0/1 occur 1262/1193 times. This pair equalization persists throughout the recording, consistent with a randomized hidden payload in the lowest bit.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bit appears randomized: in the first two seconds, adjacent even/odd sample counts closely match in both channels, while higher-bit pairings show much stronger differences. This is evidence of LSB embedding, though no readable payload was recovered.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 79.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no trailing data or unusual chunks. Both channels’ least-significant bits are statistically balanced and show no meaningful autocorrelation or readable embedded content. Chi-square tests found no significant LSB pairing anomaly, and the spectrum is consistent with ordinary band-limited audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 38.4,
+      "exit_code": 0
+    }
+  ]
+}

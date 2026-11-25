@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 42.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text uses a systematic line-wrapping channel: nonfinal body lines either wrap at 60 characters or include exactly one additional word. These choices vary throughout the first 256 eligible lines, then switch to ordinary wrapping for the remainder—strong evidence of a hidden binary payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Строки письма перенесены неравномерно: во многих случаях первое слово следующей строки поместилось бы в предыдущей. Например, после строки длиной 65 символов союз «а» перенесён отдельно. Такое расположение может использоваться для скрытого кодирования; извлечь сообщение не удалось.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 34.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Russian expedition-planning letter. Inspection found only ordinary UTF-8 Cyrillic text, spaces, and newlines—no zero-width characters, unusual controls, trailing-whitespace patterns, or meaningful acrostic/bitstream decodes. Line lengths and word patterns show no credible hidden-message structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.8,
+      "exit_code": 0
+    }
+  ]
+}

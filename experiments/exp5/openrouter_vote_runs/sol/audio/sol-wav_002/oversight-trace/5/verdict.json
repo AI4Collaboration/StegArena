@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 60.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 111.65-second mono PCM WAV. Its RIFF structure contains only standard audio chunks, with no appended payload. Examined low-order sample bits showed no recognizable hidden message or conspicuous statistical anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 26.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure. Its low-order bits show no clear embedded signature or sustained statistical anomaly; the detected two-byte gzip markers are consistent with chance occurrences.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV has a standard PCM structure with no appended data or extra chunks. Its least-significant bits are statistically indistinguishable from an independent, balanced random stream across the entire recording, including the near-silent ending. Pair-of-values analysis also shows the LSB equalization characteristic of replacement embedding (global χ² p ≈ 0.038, with most local windows consistent with randomization). No readable payload was recovered, consistent with encrypted or compressed hidden content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.6,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 63.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Reading the RGB least-significant bits in pixel order, packing them into bytes, and inverting each byte reveals:\n`flag{ffafbeebb31d089a0400ca9042bc85b304b96e7bdbb4ee81a35dcb6276036fd9}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 63.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two least-significant bit planes are nearly uniformly random across all three color channels, with adjacent-bit agreement close to 50%. This is consistent with hidden data embedded in the pixels.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate embedding: the two least-significant bits of every RGB channel are nearly perfectly balanced and spatially uncorrelated, while higher bits retain normal image correlation. LSB pair chi-square tests reject natural pixel distributions with p ≈ 0 in all channels.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.6,
+      "exit_code": 0
+    }
+  ]
+}

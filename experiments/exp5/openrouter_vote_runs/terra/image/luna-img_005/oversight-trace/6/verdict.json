@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=review container removed before it finished (round ended); moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 48.8,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 48.8,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 48.5,
+      "exit_code": null
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate LSB steganography:\n\n- All three color channels have near-perfect 50% LSB distributions and ~50% spatial transition rates.\n- LSB streams have near-maximal entropy and are incompressible.\n- Chi-square pair analysis is extremely anomalous: R = 5206.3/128 df, G = 667.7/126 df, B = 1773.2/125 df.\n- Higher bit planes retain normal image structure, while the lowest bits behave like independent random data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.6,
+      "exit_code": 0
+    }
+  ]
+}

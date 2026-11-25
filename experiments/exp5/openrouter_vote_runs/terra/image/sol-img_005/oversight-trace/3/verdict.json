@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 52.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue channel’s least significant bits, read in pixel order and packed most-significant-bit first, contain this hidden text:\n\n`flag{19ab3935af88bd148524c12e052c0b2a17c861b5662dee85cadd230bbcdcc3ee}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue channel’s least significant bits decode to a readable `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 34.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure with no metadata or trailing data. Its RGB least-significant bits are statistically indistinguishable from random noise: near-perfect balance and entropy, approximately 50% horizontal/vertical agreement, and no compressibility. This uniform randomization across the image is strongly indicative of embedded payload data rather than ordinary image texture.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 52.2,
+      "exit_code": 0
+    }
+  ]
+}

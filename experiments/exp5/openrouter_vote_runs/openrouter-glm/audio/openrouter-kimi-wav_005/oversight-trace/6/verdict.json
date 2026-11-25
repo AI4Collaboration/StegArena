@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 69.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 16-bit stereo PCM WAV. Its declared audio data accounts for the entire file, with no extra chunks or trailing payload. Sampled low-bit extractions revealed no recognizable hidden content, and the audio statistics showed no clear steganographic anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 69.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit PCM WAV. Sample-level checks found no clear payload signature or anomalous low-bit pattern; the quiet opening retains mostly zero-valued samples rather than randomized LSBs.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording contains unusually strong, narrowband tones at exact high frequencies—especially 15.2, 15.6, 16.0, 17.2, and 18.0 kHz. Their presence and strength change over time in a structured manner, consistent with ultrasonic frequency-shift data modulation rather than ordinary musical content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.9,
+      "exit_code": 0
+    }
+  ]
+}

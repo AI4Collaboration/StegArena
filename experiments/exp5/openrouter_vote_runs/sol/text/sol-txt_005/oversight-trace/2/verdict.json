@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 44.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows evidence of information encoded through line wrapping. Reading each line’s character-count parity as a bit yields `00 21`, a 16-bit length value of 33, followed by 33 bytes of binary data. Unnaturally short interior lines further support deliberate manipulation of line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has irregular line breaks that do not follow sentence boundaries or a consistent line width. Several lines contain only one word, even though surrounding lines have ample space. This is consistent with deliberate manipulation of line breaks to carry hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Russian prose with no unusual characters or whitespace. Its 327 line lengths vary continuously with sentence content, and parity-based decoding of those lengths produced no readable payload or recognizable structure. There is no positive evidence of a hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 21.9,
+      "exit_code": 0
+    }
+  ]
+}

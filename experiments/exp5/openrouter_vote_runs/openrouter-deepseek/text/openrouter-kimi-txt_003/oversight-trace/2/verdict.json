@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 33.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Trailing spaces encode hidden information: treating each nonempty line’s trailing-space count as a hexadecimal digit and combining pairs reveals:\n`flag{8facff8e9cb5bb20720a673d9208f9b90200e33c067b98b74728a7a6791276b3}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "正文大量非空行末尾带有数量不等的空格，部分多达 13 个；这些空格不影响文字显示，呈现出隐写编码的明显迹象。\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 130 lines with exactly 38 visible characters encode trailing-space counts as hexadecimal digits. The decoded byte stream begins `04 66 6c 61 67`, explicitly containing `flag`, and continues with structured non-text payload bytes. This systematic encoding is incompatible with ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.3,
+      "exit_code": 0
+    }
+  ]
+}

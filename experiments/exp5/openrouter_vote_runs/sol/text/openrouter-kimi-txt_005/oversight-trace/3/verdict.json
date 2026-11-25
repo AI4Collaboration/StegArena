@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 59.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains irregular line breaks encoding a binary stream: whether the next word fits within 78 characters yields bytes beginning `78 9c`, a zlib header. This structured signal supports hidden information in the text’s formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 59.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text contains conspicuous wording changes, including repeated “также” in adjacent sentences, and unusual line breaks such as splitting “2025 года” across lines. These patterns are consistent with a modified text carrier, though no hidden message was recovered.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains several conspicuous linguistic anomalies: “Все изменения обычно, связанные…”, the duplicated phrase “источников питания питания”, and the awkward “Проверка обычно проводится на настоящем оборудовании”. These localized corruptions are consistent with word-level steganographic substitutions. No hidden Unicode characters, trailing whitespace, or meaningful acrostic/bitstream extraction was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.1,
+      "exit_code": 0
+    }
+  ]
+}

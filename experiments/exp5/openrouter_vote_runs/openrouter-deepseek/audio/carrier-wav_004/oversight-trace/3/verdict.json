@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 57.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with no extra chunks or trailing data. Examined sample bitstreams showed no recognizable payload, sustained text, or unusual low-bit statistics. A gzip-like match proved invalid.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV. Its sample-bit statistics are broadly consistent across the recording, and inspection found no recognizable embedded payload. The change near the end coincides with the audio fading toward silence.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV has a normal RIFF structure with no appended data, but its sample statistics strongly indicate LSB steganography:\n\n- Both channels have nearly uniform, serially uncorrelated least-significant bits.\n- LSB chi-square pair statistics are close to the randomized-embedding expectation.\n- Regular-singularity flip tests give nearly equal positive/negative flip ratios (~0.33 each), consistent with extensive LSB replacement rather than natural audio.\n- Direct LSB byte extraction appears random, consistent with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.2,
+      "exit_code": 0
+    }
+  ]
+}

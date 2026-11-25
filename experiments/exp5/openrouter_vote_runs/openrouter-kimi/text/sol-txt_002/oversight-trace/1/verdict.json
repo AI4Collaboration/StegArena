@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 25.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "All 59 lines end with exactly nine spaces/tabs, including otherwise blank lines. Encoding these invisible suffixes as binary yields a variable prefix followed by a long, precisely repeating pattern—strong evidence of a deliberately embedded hidden data channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every line ends with exactly nine spaces or tabs. The trailing whitespace forms a nonrandom binary pattern, consistent with an embedded payload and padding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 17.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains systematic trailing space/tab patterns on every line, including whitespace-only lines. These are not ordinary formatting artifacts and are consistent with binary steganographic encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.9,
+      "exit_code": 0
+    }
+  ]
+}

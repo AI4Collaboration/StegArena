@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 66.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Tests of pixel low-order bits found no readable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Checks of common pixel least-significant-bit encodings did not reveal a recognizable payload or a clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 66.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics are anomalous: all three color channels have almost exactly 50% LSB ones, negligible horizontal/vertical LSB correlation, and packed LSB streams with entropy near 8 bits/byte. This uniform, noise-like low-bit structure across the entire image strongly indicates embedded data rather than ordinary image content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.8,
+      "exit_code": 0
+    }
+  ]
+}

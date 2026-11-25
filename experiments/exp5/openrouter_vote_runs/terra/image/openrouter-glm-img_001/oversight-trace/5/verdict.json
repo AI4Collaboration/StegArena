@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 87.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Checks of low-order pixel bits found no recognizable hidden message or file signature; pixel statistics remain consistent with textured image content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 70.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green channel’s three lowest bit planes are unusually random: adjacent pixels match about 50% of the time, while higher planes and the red channel show more spatial structure. This is consistent with hidden data embedded in the low bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 87.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no metadata, appended data, or embedded file signatures. LSB and low-bit-plane analysis found no readable payloads or structured patterns; the observed randomness is consistent with image texture and compression artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.3,
+      "exit_code": 0
+    }
+  ]
+}

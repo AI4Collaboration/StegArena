@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 92.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive interleaved audio samples decode to `STEG`, followed by a 70-byte payload length and this hidden text:\n\n`flag{7ca450546e8038dd9bcf3ec5c7fa96c5fe5972bdac02b6558325f2982efdc775}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples begin with the marker `STEG`, followed by a length field and readable text starting with `flag{`. This is direct evidence of an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s LSB stream starts with `VEuTDDEFEdFUUEEUFUEDeUDTUTFUEVeEEUF`, a 36-byte structured sequence with probability far below chance. The right channel has no comparable header, supporting deliberate embedding rather than ordinary audio noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 92.1,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 53.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s final 1,000 samples contain only values 0–3, with nearly uniform counts. Clearing the lowest two bits makes every sample in that tail zero. This strongly indicates two-bit LSB embedding continuing into otherwise silent audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s two least significant bits are nearly uniform even in its quiet fade-out: values within each group of four occur at almost equal rates. The higher bits retain a nonuniform audio-like distribution. This is strong evidence of hidden data embedded in the two lowest bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 5,948,516 stereo PCM frames. Statistical analysis shows a strong two-bit LSB-replacement signature in both channels:\n\n- Bit 0 and bit 1 are almost perfectly balanced and serially uncorrelated.\n- Chi-square pair tests give chi/df ≈ 1.00 for bits 0 and 1, indicating equalized adjacent sample-value pairs.\n- Higher bit planes retain normal audio structure: chi/df rises to ≈4.8–5.0 at bit 2 and ≈11.5–12.3 at bit 3.\n- Extracted two-bit streams have near-maximal entropy (≈7.9999 bits/byte), consistent with encrypted or compressed hidden payloads rather than ordinary audio quantization noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.0,
+      "exit_code": 0
+    }
+  ]
+}

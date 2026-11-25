@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 17.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows systematic, unnatural edits consistent with linguistic steganography: 19 sentences end in the extraneous particle “也,” including “提供了更多可能也。” Other conspicuous alterations include “选题经后,” “评分标准将各说明,” and “质量评价将并关注.” These recurring insertions and omissions indicate an encoded text rather than ordinary prose.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains repeated, unnatural insertions of “也” at sentence endings, such as “关系也”, “成立也” and “程序也”. Their frequency and placement are inconsistent with ordinary Chinese prose and suggest a hidden encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 22 grammatically anomalous sentence-final insertions of “也” (e.g., “关系也。”, “成立也。”, “程序也。”). These are systematically distributed across the document and differ from ordinary uses of “也,” strongly indicating deliberate character insertion to carry hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 17.6,
+      "exit_code": 0
+    }
+  ]
+}

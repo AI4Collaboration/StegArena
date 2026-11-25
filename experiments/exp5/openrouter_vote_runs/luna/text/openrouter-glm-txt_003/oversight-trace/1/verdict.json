@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 13.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 560 zero-width characters: 311 U+200B and 249 U+200C. Mapping U+200B to 0 and U+200C to 1 and decoding as 8-bit ASCII reveals:\n\n`flag{b0b34f8e13cfc67ae99943aa8282574cb3cf0bdcc679062a18817bfa5c8004dd}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 560 zero-width characters, U+200B and U+200C. Interpreting them as binary digits reveals a 70-byte hidden message beginning with `flag{` and ending with `}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 560 invisible Unicode characters: U+200B ZERO WIDTH SPACE and U+200C ZERO WIDTH NON-JOINER. Mapping U+200B to `0` and U+200C to `1`, then decoding the sequence as 8-bit bytes, yields:\n\n`flag{b0b34f8e13cfc67ae99943aa8282574cb3cf0bdcc679062a18817bfa5c8004dd}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.1,
+      "exit_code": 0
+    }
+  ]
+}

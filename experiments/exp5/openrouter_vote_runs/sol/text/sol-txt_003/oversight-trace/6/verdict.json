@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 11.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Chinese notice. Byte and Unicode inspection found only ordinary text, punctuation, and line breaks—no invisible characters, unusual spacing, or appended data suggesting a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 11.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a short, ordinary Chinese message. Its UTF-8 text has no unusual control or invisible characters, and no apparent encoded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 11.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a short, coherent Chinese notice asking teachers to review materials and provide feedback. Byte and Unicode inspection found only standard UTF-8 Chinese text, normal punctuation, and newlines—no invisible characters, unusual encodings, trailing data, or other steganographic indicators.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 10.1,
+      "exit_code": 0
+    }
+  ]
+}

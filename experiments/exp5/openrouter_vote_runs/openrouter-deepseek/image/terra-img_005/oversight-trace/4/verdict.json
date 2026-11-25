@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 28.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains an exact, unmodified RGB gradient: every pixel matches `[2x, 2y, x+y]`. It has only standard image chunks, with no metadata, trailing bytes, or extra compressed data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 28.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The image is an exact RGB gradient: every pixel follows the same simple formula. The PNG has no extra chunks or trailing data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 19.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard IHDR, IDAT, and IEND chunks, with no trailing data. Its 128×128 RGB pixels follow exact smooth mathematical gradients: red and green are always even, and blue alternates parity predictably. No anomalous metadata or hidden payload was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 17.1,
+      "exit_code": 0
+    }
+  ]
+}

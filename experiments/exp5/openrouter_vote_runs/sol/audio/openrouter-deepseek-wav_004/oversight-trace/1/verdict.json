@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 72.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo PCM WAV. Its RIFF size matches the file, with only standard format and audio-data chunks and no appended payload. Sample-bit checks and common least-significant-bit text extractions revealed no coherent hidden content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 50.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains only standard audio chunks. Sample-bit analysis found no recognizable embedded payload or clear statistical evidence of modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 72.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains ordinary 44.1 kHz stereo PCM audio with no trailing data or extra chunks. Its spectrum shows a lossy-codec-style cutoff near 20 kHz, and the least-significant bits are statistically consistent with quantization noise: approximately 50% ones, no meaningful autocorrelation, no cross-channel correlation, and no LSB-replacement chi-square anomaly. No embedded text or structured payload was found in the initial bitstream.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 33.3,
+      "exit_code": 0
+    }
+  ]
+}

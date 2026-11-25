@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 77.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo 16-bit PCM WAV with no extra chunks or trailing payload. Checks of low-order sample bits found no recognizable headers, readable hidden text, or clear statistical anomalies indicating embedded data.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM header and no visible appended data. Its low-bit statistics and sample distributions are consistent with ordinary audio; no clear hidden payload was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard 44-byte header, no trailing data, and no embedded file signatures. Both channels’ low-bit distributions are consistent with ordinary audio noise: near-uniform bit frequencies, no serial correlation, and no anomalous LSB pair statistics. Extracted LSB streams appear random and contain no recognizable payload structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.7,
+      "exit_code": 0
+    }
+  ]
+}

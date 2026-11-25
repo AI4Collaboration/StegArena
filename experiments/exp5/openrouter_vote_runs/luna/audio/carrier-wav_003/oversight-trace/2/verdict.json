@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=review container removed before it finished (round ended); moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 52.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a hidden flag in its RIFF `LIST/INFO/ICMT` comment metadata:\n`flag{ac4b26ca0fc39b0850693f57d460416d5b3d9c2b51ba32803bbd8f4f86203a50}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 52.9,
+      "exit_code": null
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data. Its least-significant bits are statistically balanced and show no meaningful periodicity; extracted bitstreams contain no credible embedded file or text signatures. These results are consistent with ordinary audio quantization noise.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 41.9,
+      "exit_code": 0
+    }
+  ]
+}

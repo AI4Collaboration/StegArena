@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 13.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII text containing an explicitly labeled reference token. Inspection found no invisible characters, unusual whitespace, or appended data suggesting a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 13.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a plainly labeled reference token. Its text is ASCII, with no apparent hidden content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 13.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains an explicit hidden payload: `flag{3d0ab225817b40bdd2f6ca92aa4e36dd915eaadcf99e8aff7395598a8f8ef39c}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 8.6,
+      "exit_code": 0
+    }
+  ]
+}

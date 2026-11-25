@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 80.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains strongly asymmetric low-level modifications during its near-silent opening. In the inspected quiet interval, the right channel has 815 samples of +1 but only 40 of −1; the left has 197 versus 53. These positive-only perturbations are consistent with sparse least-significant-bit embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 80.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit PCM WAV. Inspection of its sample values and low-order bits did not reveal a recognizable hidden payload or a clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 33.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording lasting about 230 seconds. Its least-significant bits appear noise-like, but chi-square pair-of-values tests show substantial deviations from the near-uniform parity distribution expected from LSB replacement. No readable headers, periodic bit patterns, or other embedded structure were found. The observations are consistent with ordinary processed audio rather than a demonstrated hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 38.0,
+      "exit_code": 0
+    }
+  ]
+}

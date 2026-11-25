@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 68.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bit of each consecutive 16-bit audio sample, packed most-significant-bit first, reveals:\n`flag{20747277dc692334a63a3b5b3f1dda355b7f96160fb6162ddab209f96113ee88}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a readable `flag{...}` string at the start of the recording. This is direct evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has no extra chunks or metadata. LSB distributions, pair-of-values chi-square tests, and serial correlations are consistent with ordinary codec noise in both channels. The spectrum shows a smooth lossy-codec cutoff near 20 kHz, with no narrow ultrasonic carrier or other payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 68.5,
+      "exit_code": 0
+    }
+  ]
+}

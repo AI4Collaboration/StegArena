@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 72.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its two lowest pixel bit planes are nearly unbiased and spatially uncorrelated across all RGB channels. Higher bit planes retain progressively stronger image structure. This sharp transition is consistent with a randomized payload embedded in the two least-significant bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 72.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or unusual metadata chunks. Its pixel-bit statistics show no clear evidence of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 62.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no metadata chunks or trailing data. Channel LSB distributions and pair-of-values statistics are consistent with natural image noise, with no evidence of full LSB payload replacement. Basic channel-order and bit-order extraction revealed no readable header or compressed payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 39.1,
+      "exit_code": 0
+    }
+  ]
+}

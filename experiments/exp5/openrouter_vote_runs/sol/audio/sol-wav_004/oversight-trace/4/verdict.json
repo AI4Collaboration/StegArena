@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 55.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 10-second stereo PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no trailing payload. Sample-bit checks revealed no readable hidden message or conspicuous statistical anomaly, and spectral analysis found no obvious encoded carrier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard RIFF structure with no extra chunks or trailing data. Inspection of the low-order audio bits revealed no recognizable embedded content or clear statistical anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 10-second, 44.1 kHz stereo PCM recording with no extra chunks or trailing data. LSB extraction in common channel/bit orders produced no readable header or payload. Pair-of-values chi-square statistics are extremely high (left: 226601 with 10435 df; right: 227069 with 10699 df), inconsistent with ordinary LSB replacement and consistent with natural audio quantization noise.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 19.4,
+      "exit_code": 0
+    }
+  ]
+}

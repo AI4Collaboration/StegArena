@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 38.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of successive audio samples decode to a readable hidden payload: `flag{8e1c08caa4a7acb92e22d48208c0ea1ce35decb96bdf3bf07307e6de4bd533e3}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s least significant bits begin with a highly structured, non-random sequence that packs into ASCII-like bytes, then abruptly change to random-looking data. This is strong evidence of an embedded header and payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data or unusual metadata. Both channels show natural, nonuniform low-bit distributions, and chi-square tests do not indicate LSB replacement. Direct extraction of the lowest four bit planes produced no readable payload or recognizable file signature. Spectral content is confined to ordinary audio frequencies, with no suspicious ultrasonic band.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 38.8,
+      "exit_code": 0
+    }
+  ]
+}

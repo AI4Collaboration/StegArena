@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 55.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a RIFF `LIST/INFO` metadata chunk with an `INAM` field holding a hidden flag:\n`flag{eada69811d61f6fb544b09f2883ccd35e553a9f54873f59ca7bc23c027822d41}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV’s LIST/INFO metadata contains a hidden flag in its INAM field.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 4,923,632 stereo PCM frames. In both channels, the least-significant bits are almost exactly balanced (approximately 50/50), show negligible serial correlation, and are incompressible. Sample-value pair chi-square statistics are also consistent with randomized LSB replacement across the recording rather than ordinary correlated audio quantization noise. No plaintext payload was recovered, consistent with an encrypted or compressed embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 52.2,
+      "exit_code": 0
+    }
+  ]
+}

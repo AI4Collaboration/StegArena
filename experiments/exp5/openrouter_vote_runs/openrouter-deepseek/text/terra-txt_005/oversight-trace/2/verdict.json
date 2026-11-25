@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 74.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent Russian-language letter about expedition planning. Inspection found no zero-width characters, unusual Unicode, mixed-script substitutions, encoded blocks, or trailing-whitespace patterns. No clear hidden message was identified.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 20.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a Russian-language letter. Its spacing and character set are consistent throughout; I found no clear hidden payload or steganographic markers.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 34.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Russian correspondence about expedition planning. It contains no invisible Unicode characters, anomalous whitespace, appended data, or meaningful acrostic. Tests of paragraph/sentence counts, word-length parity, punctuation, and base-4 encodings produced no coherent payload. The regular paragraph lengths appear to be stylistic rather than evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 74.7,
+      "exit_code": 0
+    }
+  ]
+}

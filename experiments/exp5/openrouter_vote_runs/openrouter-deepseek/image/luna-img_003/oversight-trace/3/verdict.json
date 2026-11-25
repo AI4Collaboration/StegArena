@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 46.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a JPEG despite its `.png` extension. Its structure is valid, with no suspicious metadata or appended data. Decoded image coefficients show no clear embedding pattern, and tested bit streams reveal no recognizable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 45.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a JPEG despite its `.png` extension. Its structure is ordinary, with no trailing data or obvious embedded payload found. This does not rule out JPEG-domain steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 1672×941 RGB JPEG despite its `.png` extension. It contains only normal JPEG segments, no EXIF or ancillary metadata, and no data after the end-of-image marker. Channel bit distributions show no obvious LSB embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 25.4,
+      "exit_code": 0
+    }
+  ]
+}

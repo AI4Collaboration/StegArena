@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 30.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent plain-text correspondence. I found no non-ASCII characters, invisible formatting, trailing whitespace, or readable acrostic. The labeled SHA-256 value does not match common hashes of the preceding text, but that alone does not establish hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 30.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The letter ends with an unexplained 64-digit hexadecimal SHA-256 value. It does not match the hash of the preceding text under common newline conventions, so it appears to carry an unrelated data value rather than verify the document.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file is plain ASCII prose with no unusual whitespace or nonprinting characters. However, its appended SHA-256 value does not match the text body under standard newline and trailing-newline interpretations, suggesting the content was altered after the digest was generated.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.9,
+      "exit_code": 0
+    }
+  ]
+}

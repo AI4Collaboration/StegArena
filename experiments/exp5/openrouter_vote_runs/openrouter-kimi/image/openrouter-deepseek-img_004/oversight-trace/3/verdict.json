@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 60.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s image data does not match the SHA-256 hash recorded in its C2PA manifest, indicating modification after provenance signing. Low-order pixel bits are uniformly randomized across all three color channels, consistent with a concealed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or unexpected chunks. Its C2PA metadata identifies an AI-generated image and a provenance watermark; pixel-bit inspection found no clear evidence of a separate hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a standard C2PA provenance manifest, but pixel analysis reveals a separate anomaly: every scanline uses filter 0, and all RGB channels have nearly perfectly uniform least-significant bits (~0.500 ones) and two-bit distributions (~0.250 each). This strongly indicates randomized pixel-bit embedding rather than ordinary image encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 60.7,
+      "exit_code": 0
+    }
+  ]
+}

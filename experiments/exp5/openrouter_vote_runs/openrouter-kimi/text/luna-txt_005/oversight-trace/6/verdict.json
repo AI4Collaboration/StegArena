@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 11.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 256 invisible Unicode characters appended to the visible note: 134 U+2060 WORD JOINER characters and 122 U+2062 INVISIBLE TIMES characters. These form a binary channel encoding 32 bytes, indicating deliberately hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 256 invisible Unicode characters (U+2060 and U+2062) appended to the visible note. Their two-character pattern encodes 32 bytes of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 256 invisible Unicode characters after the visible text: 134 WORD JOINER (U+2060) and 122 INVISIBLE TIMES (U+2062). These form a deliberate binary-looking sequence exactly 256 bits long, which is strong evidence of hidden steganographic data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.9,
+      "exit_code": 0
+    }
+  ]
+}

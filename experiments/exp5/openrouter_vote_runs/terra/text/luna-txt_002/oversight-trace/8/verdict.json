@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 36.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a coherent German administrative letter. I found no zero-width characters, unusual whitespace, mixed-script substitutions, or conspicuous encoded blocks. The final hexadecimal value is explicitly labeled as a public checksum, rather than concealed.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 18.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a German letter. I found no clear hidden message or anomalous whitespace. The hexadecimal value at the end is explicitly labeled as a checksum, not concealed; it does not match the SHA-256 of the preceding text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 29.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with an explicit “Öffentlich angegebener Prüfwert” containing a 256-bit hexadecimal checksum. The 24 main paragraphs also show unusually regular lengths and tightly clustered sentence counts, consistent with deliberately structured text rather than ordinary prose.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.2,
+      "exit_code": 0
+    }
+  ]
+}

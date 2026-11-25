@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 45.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a nonstandard `secr` chunk at byte offset 23,794,108, holding a 70-byte hidden message:\n`flag{1c61a3201fd20472f6c1b9e0fefba0c549242fc5ec16734edf96fc09d2c64a82}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits decode to a hidden `flag{...}` message at the start of the file.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording with no extra chunks or appended data. Both channels show natural audio characteristics: strong adjacent-sample correlation, smoothly varying low-bit distributions, and a spectrum that rolls off normally at high frequencies. LSB pair-of-values tests are consistent with unmodified audio, and direct LSB extraction produced no headers, structured payload, or meaningful text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 45.3,
+      "exit_code": 0
+    }
+  ]
+}

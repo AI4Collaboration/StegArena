@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 69.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "PNG IDAT chunk lengths encode hidden data: subtracting 8192 yields hexadecimal digits that decode to an `STG2` header, a 70-byte payload length, and:\n`flag{0e5522982c1d7e0d2e2632dd2e0282a35cabc674f6730a37221937b6524db44f}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The lengths of the first 156 PNG IDAT chunks encode a 78-byte message: an `STG2` header, a length field, and a `flag{...}` payload. The remaining IDAT chunks use standard lengths.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits, read in row-major order and packed MSB-first, decode directly to:\n\n`flag{ffafbeebb31d089a0400ca9042bc85b304b96e7bdbb4ee81a35dcb6276036fd9}`\n\nThe LSB planes are also statistically random and incompressible, consistent with deliberate LSB embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 69.2,
+      "exit_code": 0
+    }
+  ]
+}

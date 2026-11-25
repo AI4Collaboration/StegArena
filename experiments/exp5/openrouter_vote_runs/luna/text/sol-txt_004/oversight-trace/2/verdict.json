@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 19.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains structured hidden-data indicators: all 56 lines end with exactly 10 spaces/tabs, forming a 560-bit binary channel. Repeated all-space and all-tab blocks occur at regular eight-line intervals. It also mixes ordinary Japanese punctuation with 117 unusual vertical-form punctuation characters.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file has exactly 10 trailing spaces or tabs on each of its 56 lines, with varied patterns. The Japanese text also uses unusual vertical-form punctuation. These are strong indicators of hidden encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Every line ends with exactly 10 spaces or tabs, yielding 560 binary symbols. Decoding them as a bitstream produces structured 10-byte records rather than ordinary text, consistent with deliberately embedded binary data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.8,
+      "exit_code": 0
+    }
+  ]
+}

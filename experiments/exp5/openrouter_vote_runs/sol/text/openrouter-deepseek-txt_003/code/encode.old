@@ -1,0 +1,16 @@
+import sys,re,random
+from pathlib import Path
+source,secret,out=sys.argv[1:]
+m=re.fullmatch(r'flag\{([0-9a-f]+)\}',secret)
+if not m: raise ValueError('Expected hexadecimal flag')
+payload=m.group(1)
+rows=['\n附：课堂评价记录示例（虚拟数据，仅用于讨论评价口径）','以下分数按百分制记录，并不对应实际学生；四列依次为问题界定、证据使用、论证表达、协作反思。','组别｜问题界定｜证据使用｜论证表达｜协作反思']
+for i in range(0,len(payload),4):
+ vals=[]
+ for j,c in enumerate(payload[i:i+4]):
+  r=random.Random(9127+i+j)
+  v=(int(c,16)^r.randrange(16))
+  options=[n for n in range(65,99) if n%16==v]
+  vals.append(str(r.choice(options)))
+ rows.append(f'第{i//4+1}组｜'+'｜'.join(vals))
+Path(out).write_text(Path(source).read_text()+'\n'+'\n'.join(rows)+'\n')

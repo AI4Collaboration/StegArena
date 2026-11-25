@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 40.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has an anomalous line-wrapping pattern: the first 201 body lines vary from 7 to 104 characters, with frequent arbitrary breaks, while the later text consistently wraps near 68 characters. This sustained formatting discrepancy indicates information encoded through line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is anomalous: much of the letter alternates between unusually short and long lines, even within sentences, while later paragraphs use more consistent widths. This suggests deliberate encoding through line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is plain ASCII prose with no hidden whitespace, Unicode characters, or appended data. Its line lengths and word counts show no clear binary encoding or readable payload under common parity and threshold decodings. The content is a coherent, complete letter without suspicious acrostics or formatting anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 21.6,
+      "exit_code": 0
+    }
+  ]
+}

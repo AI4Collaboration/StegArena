@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 32.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 55 doubled spaces arranged exactly one per consecutive block of 32 interword gaps. Their positions within each block encode five-bit values, indicating deliberate steganographic encoding rather than ordinary spacing errors.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 55 double spaces scattered through the first part of the document, including within ordinary phrases such as “County  Council.” They stop abruptly near the end, while the remaining paragraphs use single spaces. This pattern is consistent with deliberate whitespace encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 55 anomalous double spaces between words, distributed throughout the document. These are unlikely to be ordinary formatting artifacts and indicate whitespace-based steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.2,
+      "exit_code": 0
+    }
+  ]
+}

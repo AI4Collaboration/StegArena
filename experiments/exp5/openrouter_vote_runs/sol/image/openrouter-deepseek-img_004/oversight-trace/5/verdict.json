@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 62.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Checks of the low-order pixel bits found no recognizable hidden content or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits are effectively random across all three color channels, including in smooth regions, while higher bits retain spatial structure. This pattern is consistent with hidden data embedded in the pixel values.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended payload, but its pixel statistics strongly indicate LSB steganography:\n\n- All three color channels have almost perfectly balanced LSBs (~50% zeros/ones).\n- LSB spatial correlations are effectively zero (approximately −0.0015 to +0.0004).\n- Higher bit planes retain substantial natural-image correlation.\n- Direct LSB extraction appears random rather than plaintext, consistent with an encrypted or compressed embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.8,
+      "exit_code": 0
+    }
+  ]
+}

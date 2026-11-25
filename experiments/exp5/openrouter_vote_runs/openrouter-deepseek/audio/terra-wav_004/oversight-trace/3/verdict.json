@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 55.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo PCM WAV. Its RIFF structure contains only standard audio chunks, with no appended payload. Checks of low-order sample bits found no recognizable hidden message or convincing embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra chunks. Its least-significant-bit patterns show no clear embedded payload or anomalous distribution.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording lasting about 135 seconds. Its least-significant bits are approximately balanced and show no meaningful serial correlation. Extracted low-bit streams contain no recognizable headers or text, and the spectrum has no suspicious narrowband ultrasonic carrier. The mild LSB pair-count deviation is consistent with ordinary audio quantization/noise rather than a clear embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 50.5,
+      "exit_code": 0
+    }
+  ]
+}

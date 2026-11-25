@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 64.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting bit 8 from consecutive interleaved audio samples reveals the ASCII string `b0cd35807497296797830969ebcfb06c}`. This structured, hexadecimal-like text embedded in a sample bit plane is evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra data appended. The sample-bit statistics show no clear embedding boundary or recognizable hidden payload; the changes near the end coincide with the audio fading to silence.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 44.1 kHz stereo PCM WAV with no extra RIFF chunks or appended data. Direct LSB extraction in both bit orders yielded no readable payload. Low-bit distributions, serial correlations, and windowed pair-of-values tests are consistent with ordinary audio quantization noise, with no localized embedding anomaly. Spectral and cepstral checks also found no clear hidden carrier or echo signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 64.4,
+      "exit_code": 0
+    }
+  ]
+}

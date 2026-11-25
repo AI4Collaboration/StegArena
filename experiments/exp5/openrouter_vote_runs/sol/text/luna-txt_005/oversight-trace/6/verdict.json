@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 22.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a “SHA-256 checksum” heading and a correctly formatted 64-character hexadecimal checksum for `archive.tar.gz`. There are no unusual characters, extra data, or other observable signs of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 14.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a normally formatted SHA-256 checksum and filename. No hidden text or unusual whitespace is apparent.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 22.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 99-byte plain-text SHA-256 checksum for `archive.tar.gz`. Its bytes and formatting are conventional, with no extra data, unusual whitespace, or other evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 8.5,
+      "exit_code": 0
+    }
+  ]
+}

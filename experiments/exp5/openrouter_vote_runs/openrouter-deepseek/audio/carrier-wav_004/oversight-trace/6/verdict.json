@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 52.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with no extra data beyond its declared audio. Low-bit checks found no coherent hidden text or payload, and spectral analysis showed no suspicious high-frequency carrier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains ordinary PCM audio with no extra RIFF chunks. Checks of the least significant bits found no recognizable embedded payload or clear anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 52.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV is a 134.8-second, 44.1 kHz stereo PCM recording. Its least-significant bits are statistically indistinguishable from random: approximately 50/50 bit balance, negligible serial correlation, and no cross-channel correlation. RS analysis shows LSB flipping increases local sample variation more often than it decreases it, consistent with randomized LSB replacement rather than ordinary smooth audio. No readable payload was recovered, consistent with an encrypted or compressed hidden message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.7,
+      "exit_code": 0
+    }
+  ]
+}

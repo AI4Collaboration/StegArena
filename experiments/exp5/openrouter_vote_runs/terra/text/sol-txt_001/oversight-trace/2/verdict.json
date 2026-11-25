@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 30.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent plain-ASCII correspondence. I found no invisible characters, unusual whitespace, control-byte payloads, or apparent acrostic message. The final 64-character hexadecimal document reference is consistent with an ordinary identifier; it does not by itself establish hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 22.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with an unexplained 64-character hexadecimal reference. It decodes to 32 bytes of seemingly random data and does not match the SHA-256 hash of the preceding text. Its placement and content suggest an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is coherent, consistently formatted English prose. Inspection found only printable ASCII characters, normal single spaces and newlines, no trailing or repeated whitespace, and no meaningful acrostic or simple binary encoding in word/letter features. The trailing hexadecimal document reference appears to be an ordinary identifier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 30.5,
+      "exit_code": 0
+    }
+  ]
+}

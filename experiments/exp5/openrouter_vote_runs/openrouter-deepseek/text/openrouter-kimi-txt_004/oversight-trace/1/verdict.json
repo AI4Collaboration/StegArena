@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 25.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese text contains 128 optional spaces after punctuation within the first 256 punctuation positions, followed by none across the remaining 146. This abrupt cutoff and binary spacing pattern indicate a hidden data channel rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Japanese text contains irregular ASCII spaces after punctuation, with their placement varying throughout the first part of the document. They then stop abruptly: the final nine substantive paragraphs contain no spaces at all. This pattern is consistent with data encoded in whitespace.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains no unusual Unicode or control characters, but it has a strong formatting anomaly: 137 ASCII spaces occur almost exclusively after Japanese punctuation, including five trailing spaces. These spaces abruptly disappear in the final nine body paragraphs. The punctuation-following-space pattern forms a substantial binary-capable channel rather than normal Japanese typography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.6,
+      "exit_code": 0
+    }
+  ]
+}

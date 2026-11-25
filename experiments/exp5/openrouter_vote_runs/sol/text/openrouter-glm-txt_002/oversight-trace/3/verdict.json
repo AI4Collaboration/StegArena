@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 72.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has unusually variable line wrapping: many lines end early even though the next word would fit within the document’s normal width. This repeated pattern of discretionary line breaks indicates a likely formatting-based hidden channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is unusually irregular: no line exceeds 78 characters, yet in 145 of 287 non-final lines, the next word would still fit within that width. This pattern is consistent with deliberate encoding through line breaks rather than ordinary text wrapping.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 72.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German administrative letter with ordinary UTF-8 text. Checks found no invisible characters, trailing-whitespace patterns, suspicious formatting, or readable payload in common acrostic and parity-based encodings.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 28.0,
+      "exit_code": 0
+    }
+  ]
+}

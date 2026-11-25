@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 64.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo, 16-bit PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no appended payload. Low-bit checks found no readable hidden message or conspicuous statistical anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 16-bit stereo WAV with no extra RIFF chunks or appended data. Inspection of its low-order sample bits and sample-value distributions found no clear signs of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 230-second, 44.1 kHz stereo PCM recording with no extra chunks or appended data. LSB streams contain no recognizable signatures or embedded text. Although the loud portions have nearly random LSBs, the opening quiet portion retains strong sample-to-sample structure and nonuniform LSB statistics, inconsistent with whole-file LSB replacement. RS and bit-plane results are consistent with ordinary decoded/dithered audio rather than a demonstrated payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 64.8,
+      "exit_code": 0
+    }
+  ]
+}

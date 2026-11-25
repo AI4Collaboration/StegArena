@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 43.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows a localized, systematic line-wrapping anomaly: early sections alternate irregular short lines with single lines exceeding 700 characters, while the final sections return to consistent wrapping around 70–80 characters. This patterned use of newline placement, unrelated to paragraph structure, indicates a hidden formatting-based channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an unexplained 64-character hexadecimal value presented as a SHA-256 checksum. Several paragraphs also have anomalously long lines amid otherwise consistently wrapped text, suggesting deliberate alteration of the formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 Russian text with no unusual Unicode characters, trailing whitespace, or other obvious covert formatting. Line-length and word-count patterns are consistent with normal prose wrapping, and simple binary/acrostic checks produced no meaningful message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 27.0,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 100.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains a repeated Morse-code message near the end, decoding to:\n`FLAG(ECF6029DA9400C2906CF523A128303B64C4E35806A019F5A1274EE3785779F07)`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 100.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording changes abruptly around 142–144 seconds from varied audio to a highly regular tone-and-silence pattern. At 145 seconds, the samples use only 63 distinct values, consistent with a generated signal rather than ordinary recorded audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV has a standard PCM header and no appended data. Its first ~140 seconds have balanced, high-entropy least-significant bits, while the later section has a markedly different, highly correlated channel structure. This abrupt statistical change is consistent with embedded data in the earlier audio rather than ordinary uniform PCM noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.2,
+      "exit_code": 0
+    }
+  ]
+}

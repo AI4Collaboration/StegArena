@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 73.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Bit-plane checks revealed no readable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 73.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or unusual metadata. Checks of common least-significant-bit streams found no recognizable payload, and pixel statistics showed no clear evidence of widespread LSB embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or appended data, but its pixel statistics strongly indicate LSB embedding:\n\n- Across all RGB channels, LSB spatial correlations are effectively zero (−0.0014 to 0.0011), despite raw-pixel correlations of 0.89–0.97.\n- Chi-square values for LSB pairs are 954–1043 with 127 degrees of freedom, consistent with randomized least-significant bits.\n- Extracted low-bit streams show no plaintext or recognizable file signature, consistent with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.8,
+      "exit_code": 0
+    }
+  ]
+}

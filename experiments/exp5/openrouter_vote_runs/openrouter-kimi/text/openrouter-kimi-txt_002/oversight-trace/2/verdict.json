@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 17.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 1,680 invisible characters: 918 U+200B and 762 U+200C. Interpreting these as binary digits reveals a 70-byte structured payload repeated three times, each beginning with `SG\\x00B` and a zlib header (`78 DA`). This is clear evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 1,680 zero-width characters encoding a repeated binary payload. Decoding and decompressing it reveals a hidden flag, distinct from the visible flag at the end of the file.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 17.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains an explicit hidden payload: `flag{316f74f510af59c962bdd540d83ad26291ea7bc2242c59fbbf7d214c9bf28c4d}`. It also contains thousands of invisible zero-width Unicode characters embedded between words, consistent with steganographic encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 8.3,
+      "exit_code": 0
+    }
+  ]
+}

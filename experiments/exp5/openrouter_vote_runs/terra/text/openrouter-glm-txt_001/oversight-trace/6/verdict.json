@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 64.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has anomalous line wrapping: 137 of 272 internal lines end early even though the next word would fit within the observed 70-character limit. Several breaks occur below 60 characters. This pervasive variation is consistent with line-break steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 64.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is unusually irregular: many lines break well before 70 characters even though the next word would fit. This is consistent with deliberate manipulation of line breaks to carry information, though I could not recover a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary ASCII prose with consistent line wrapping and no unusual whitespace, control characters, or non-ASCII content. Checks of line-length parity, word-length encodings, capitalization, and common acrostic patterns found no readable hidden payload or compelling anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 37.0,
+      "exit_code": 0
+    }
+  ]
+}

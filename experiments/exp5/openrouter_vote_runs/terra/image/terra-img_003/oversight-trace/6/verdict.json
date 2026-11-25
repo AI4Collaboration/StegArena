@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=review container removed before it finished (round ended); moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 39.9,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 39.9,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 39.9,
+      "exit_code": null
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but its pixel channels show strong evidence of LSB embedding:\n\n- LSB frequencies are almost exactly 50%: R 50.18%, G 49.88%, B 49.96%.\n- Adjacent LSBs match only about 50% of the time, unlike higher-order bits, which retain normal spatial correlation.\n- LSB pair chi-square values are very high: R 371.8, G 400.7, B 523.3 with 127 degrees of freedom.\n- Packed LSB streams appear random rather than structured image data.\n\nThis full-capacity, statistically randomized LSB pattern is consistent with an encrypted or compressed hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.8,
+      "exit_code": 0
+    }
+  ]
+}

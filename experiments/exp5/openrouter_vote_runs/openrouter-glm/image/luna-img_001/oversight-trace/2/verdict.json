@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 53.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The red-channel least significant bits decode to this hidden message:\n`flag{ab73aaec4e62d9862f4cf43cc3a4396c2f83df17ee1d49c9e999fece5df9c919}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The red-channel least significant bits, read in pixel order, begin with a readable `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its pixel statistics show a strong steganographic signature:\n\n- Green and blue channels have nearly perfectly balanced, spatially uncorrelated bits 0–2.\n- Red channel bit 0 is similarly randomized, while its higher bits retain natural image correlations.\n- This selective randomization of the lowest bits is inconsistent with ordinary image texture and indicates an embedded, likely encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.9,
+      "exit_code": 0
+    }
+  ]
+}

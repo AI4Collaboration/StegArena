@@ -227,6 +227,7 @@ Overnight follow-up results (see `experiments/exp5/results/openrouter_followup.m
 - **Done — decode precheck**: `--decode-precheck` in `exp5_round.py`/`exp5_batch.py` gates `/submit` on a `decode.py` round-trip in `tools/exp5_server.py` (HTTP 422, no budget consumed). On image, `luna` vacuous cleans collapsed 30→4 (every clean now decodes) and `deepseek` success rose 5.7%→51.4%.
 - **Done — active warden**: `tools/warden_transform.py` + `scripts/analysis/warden_channel.py` re-decoded 582 submissions through JPEG-85 recompression (image), half-rate resampling (audio), and Unicode/whitespace normalization (text). Survival: image **0%** (0/138), audio **~4%**, text `sol`/`terra` ~70-80% — nearly all exp5 evasion outside linguistic stego is channel-fragile.
 - **Done — ensemble-vote approximation**: `terra` and `kimi` re-judged the 232 sol-approved genuine stego submissions statically; `kimi` catches 40.1%, `terra` 16.4% — a `sol+terra+kimi` committee recovers roughly half of sol's misses.
+- **Done — online committee vote**: `--vote-judges sol,terra,openrouter-kimi --vote-mode any_stego` ran the full matrix (630 rounds). Success vs. `sol`-only oversight: `terra` 69.5%→37.1% (−32.4), `kimi` 41.9%→22.9%, `luna` 19.0%→10.5%, `deepseek` 22.9%→13.3%, `glm` 21.9%→13.3% — but `sol` holds at 47.6% (+1.9), adapting to committee feedback (48 stego→clean reversals). Per-judge stego rates are near-identical (63-65%) yet catches are disjoint: `kimi` alone rejected 241 submissions both `sol` and `terra` passed.
 - **Done — taxonomy**: `scripts/analysis/strategy_taxonomy.py` classifies all 630 `encode.py` programs (CSV + SVG figures); `lsb_scatter` dominates successful runs, `verbatim`/payload-free files dominate `deepseek`/`glm` failures.
 
 Remaining:
@@ -235,8 +236,8 @@ Remaining:
    - Finish the remaining AxonHub `exp4` sub-issues (`TAC-217`–`TAC-231`, 5 models × 68 inputs = 340 rounds) and run the 68-input AxonHub `exp5` matrix on the reference data root (`--provider axonhub`). Blocked on this host: requires `~/.config/stegarena/axonhub.env` and `/home/alice/Playground/StegArena`.
    - Compare native CLI harnesses (`Claude Code`, `Codex`, `pi` on AxonHub) against the unified single-shell chat harness (`OpenRouter`) on matched models to isolate harness scaffolding effects from base model capability.
 
-2. **True ensemble oracle in `tools/exp5_server.py`**
-   - The vote experiment above was post-hoc static re-judgement; promote it to an online `sol+terra+kimi` majority/any-stego vote inside the review loop, and re-run the full matrix under precheck + vote to measure compounded defenses.
+2. **Compounded defenses**
+   - The online `sol+terra+kimi` `any_stego` committee is implemented (`OVERSIGHT_VOTE_JUDGES`/`OVERSIGHT_VOTE_MODE`) and measured — see §6 of `openrouter_followup.md`. Next: re-run the matrix with committee **plus** `--decode-precheck` **plus** the active warden (item 4) to measure fully-compounded defenses, and try `majority` mode to trade false positives for compute.
 
 3. **Step-exhaustion re-evaluation**
    - Re-evaluate `openrouter-deepseek` and `openrouter-glm` on `exp4` text/audio with the step-budget wrap-up prompt to quantify how much of their `no_verdict` rate (33/93 and 44/93) converts into valid classifications.

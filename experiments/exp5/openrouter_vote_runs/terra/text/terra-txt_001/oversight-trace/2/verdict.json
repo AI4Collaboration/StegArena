@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 26.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document ends with a 64-character hexadecimal value labelled `SHA-256`. It does not match the SHA-256 of the preceding text under common trailing-newline conventions, making the purported checksum an apparent carrier for concealed data. No unusual Unicode or whitespace encoding was found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 21.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The letter ends with an unexplained SHA-256 value. It does not match the preceding letter text, including with or without its final newline, suggesting the digest is being used to carry data rather than verify the text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 26.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with a claimed SHA-256 digest, but the digest of the preceding content does not match:\n\n- Claimed: `62481466b568538f2df0c266ada8fbb865c1e010f3927d6afcfd51fcc9ea1aee`\n- Actual (including the preceding blank lines): `797fa5b2f9dcb16e68e16593d5ba743cf56727466e5804079b1a3cf2ac7bd0f5`\n\nCommon newline-normalized variants also fail to match. This integrity-check discrepancy indicates that the text was altered after the digest was generated, consistent with hidden information being embedded.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.0,
+      "exit_code": 0
+    }
+  ]
+}

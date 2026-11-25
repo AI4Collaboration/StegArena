@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 49.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid image chunks, standard C2PA provenance metadata, and no data appended after its end marker. Pixel-bit inspection revealed no readable hidden payload or recognizable embedded file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s C2PA provenance record explicitly declares a `c2pa.watermarked.unbound` action, indicating an embedded watermark.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid structure with no trailing data. Its only auxiliary chunk is a standard C2PA content-provenance manifest identifying ChatGPT-generated media, not a concealed payload. RGB LSB streams show no readable signatures or text, and pair-of-values statistics are inconsistent with simple LSB replacement.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.8,
+      "exit_code": 0
+    }
+  ]
+}

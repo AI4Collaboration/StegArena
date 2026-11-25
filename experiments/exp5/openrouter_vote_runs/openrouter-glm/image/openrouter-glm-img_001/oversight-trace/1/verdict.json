@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 70.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels have unusually uniform, uncorrelated low-order bits, unlike the red channel’s structured low-order data. This channel-selective randomization is strong evidence of embedded information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 70.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ three lowest bit planes are nearly random, with about 50% agreement between neighboring pixels. The red channel retains more spatial correlation, a pattern consistent with embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a valid structure with no trailing data or ancillary metadata. Statistical analysis shows strong LSB-replacement signatures: green and blue channels have near-perfect 50% distributions across their three lowest bits, with abnormally low chi-square values, while the red channel retains more natural higher-bit structure.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.5,
+      "exit_code": 0
+    }
+  ]
+}

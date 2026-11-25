@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 77.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV, with no extra chunks or trailing payload. Sample statistics and checks of low-order sample bits revealed no convincing embedded message or anomalous pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 57.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a normal RIFF structure, with no appended data. Checks of the sample bit planes and common embedded-file signatures found no clear evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is standard 44.1 kHz stereo PCM with no extra chunks or appended data. Its least-significant bits are approximately balanced, but pair-of-values chi-square tests strongly reject simple LSB replacement, and extracted bitstreams contain no readable structure. The spectrum shows an ordinary high-frequency roll-off near 20 kHz. Overall, the measurements are consistent with naturally noisy/dithered audio rather than a demonstrated hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.3,
+      "exit_code": 0
+    }
+  ]
+}

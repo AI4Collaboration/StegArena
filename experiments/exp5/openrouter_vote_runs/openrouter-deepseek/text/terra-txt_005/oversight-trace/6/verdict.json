@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 24.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 155 nonbreaking spaces mixed with ordinary spaces. Mapping ordinary spaces to 0 and nonbreaking spaces to 1 reveals a byte-aligned binary stream beginning with `SG1\\x01`, followed by nontext payload bytes and zero padding—strong evidence of deliberate whitespace steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text mixes ordinary spaces and non-breaking spaces. Treating them as binary digits yields the header `SG1` followed by binary data; the remaining spaces decode to zeros. This is strong evidence of an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 155 non-breaking spaces mixed with ordinary spaces. Interpreting ordinary spaces as 0 and non-breaking spaces as 1 yields a 312-bit payload followed by zero padding. The first bytes decode to `SG1`, and the complete payload is:\n\n`SG1\\x01 \\xa6\\x87X\\xc4\\x17\\xd0\\x18]y\\xe1\\xf9i\\xae\\x9c\\x91u\\xc0\\x1c\\xdb\\xaf\\x1b\\xb2\\xab/\\xf8\\xd1\\xa12L\\xc0\\xc9\\xfa\\xf7\\xbd`\n\nThis structured binary payload and deliberate whitespace encoding are strong evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.4,
+      "exit_code": 0
+    }
+  ]
+}

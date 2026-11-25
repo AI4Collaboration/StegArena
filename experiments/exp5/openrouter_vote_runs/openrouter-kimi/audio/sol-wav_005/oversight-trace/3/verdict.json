@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 67.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting consecutive audio samples’ least significant bits, packed least-significant-bit first, reveals:\n`flag{5e560cfc79fc78c99595fc31dd2f48f1750199cc2f4de3de642a748f624d8fe8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits decode to a null-terminated `flag{...}` string, clear evidence of an embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 44.1 kHz stereo PCM WAV with no appended data or metadata anomalies. LSB distributions are approximately uniform, but chi-square pair analysis and RS-style structural tests show no evidence of LSB replacement. No embedded payload or other positive steganographic signature was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 67.7,
+      "exit_code": 0
+    }
+  ]
+}

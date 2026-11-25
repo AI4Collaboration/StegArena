@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 16.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with a word joiner and 560 zero-width characters. Decoding U+200B as 0 and U+200C as 1 yields a 70-byte hidden message beginning `flag{0e38598e` and ending `58c6d1}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The final line contains 560 invisible zero-width characters encoding a 70-byte flag when interpreted as binary.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with a 561-character invisible sequence: one U+2060 WORD JOINER followed by 560 U+200B ZERO WIDTH SPACE and U+200C ZERO WIDTH NON-JOINER characters. This is a deliberate binary-looking payload appended after the Japanese letter, not normal text formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.2,
+      "exit_code": 0
+    }
+  ]
+}

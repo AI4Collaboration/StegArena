@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 57.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid checksums, standard image chunks, and no trailing data or metadata payload. Common RGB low-bit extractions revealed no recognizable hidden message or file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 56.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or data after its end marker. The pixel-bit analysis found no clear embedded payload; random-looking low bits alone are not conclusive.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 57.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG structure is valid, with no metadata or trailing data. However, all three color channels have statistically randomized least-significant bits: approximately 50% ones and 50% neighbor equality. LSB pair chi-square statistics are extremely high (R: 1044.5, G: 952.9, B: 1014.1 for about 127 degrees of freedom), strongly indicating embedded data rather than natural image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.4,
+      "exit_code": 0
+    }
+  ]
+}

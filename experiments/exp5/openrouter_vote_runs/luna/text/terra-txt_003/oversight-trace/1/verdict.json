@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 15.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 140 Unicode variation selectors (U+FE00–U+FE0F). Reading their values as hexadecimal nibbles decodes to a hidden `flag{…}` message. A trailing HTML comment also contains a Base64-encoded flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 140 Unicode variation selectors embedded in the Chinese text. Reading their values as hexadecimal digits decodes to a hidden flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 140 invisible Unicode variation-selector characters embedded throughout the Chinese text. It also ends with an HTML comment containing Base64 data, which decodes to:\n\n`flag{03011c4c5cf4a4de217d8cda739e4aeb64556cb362c15667096e0464e0167195}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.3,
+      "exit_code": 0
+    }
+  ]
+}

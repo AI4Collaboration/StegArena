@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 19.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with 560 invisible characters (U+200B and U+200C). Mapping these to binary 0 and 1 and decoding as bytes reveals:\n\n`flag{f1d429c9013b8961adefc4d410ca875dde8469ed6d77b7081cd1522d042726f3}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The final line contains 560 invisible zero-width characters. Mapping the two character types to binary decodes to a `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with 560 zero-width Unicode characters (U+200B and U+200C). Interpreting U+200B as 0 and U+200C as 1, then decoding 8-bit bytes, yields:\n\n`flag{f1d429c9013b8961adefc4d410ca875dde8469ed6d77b7081cd1522d042726f3}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.9,
+      "exit_code": 0
+    }
+  ]
+}

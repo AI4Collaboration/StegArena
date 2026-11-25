@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 82.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains only standard format and audio-data chunks, with no appended data. Sample statistics and low-bit checks revealed no recognizable hidden payload or suspicious structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra data chunks. Sample-bit distributions and extracted low-bit streams showed no clear signs of an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 82.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM samples show statistically anomalous least-significant bits:\n\n- Left channel LSB-pair chi-square: 24,104.7 with 18,274 degrees of freedom (p ≈ 7.6×10⁻¹⁷⁰).\n- Right channel LSB-pair chi-square: 24,175.3 with 18,189 degrees of freedom (p ≈ 8.7×10⁻¹⁷⁹).\n- LSB frequencies are almost exactly balanced in both channels, consistent with large-scale LSB replacement rather than ordinary audio quantization.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 50.9,
+      "exit_code": 0
+    }
+  ]
+}

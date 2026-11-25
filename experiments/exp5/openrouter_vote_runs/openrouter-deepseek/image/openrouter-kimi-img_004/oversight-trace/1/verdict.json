@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 44.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB pixel least-significant bits contain the readable hidden payload `flag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f11972f2c13b}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least significant bits contain a readable embedded flag, beginning with a length prefix and `flag{...}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but its RGB least-significant bits contain a readable embedded payload:\n\n`flag{68907e4fdd8435430d9ab2fc1f44203149c813884905b89c55f8f11972f2c13b}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 44.7,
+      "exit_code": 0
+    }
+  ]
+}

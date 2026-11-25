@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 115.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has an anomalous newline pattern: the first ten body paragraphs contain irregular internal line breaks, with line lengths varying from 46 to 186 characters. The subsequent sixteen paragraphs are entirely unwrapped, despite comparable lengths. This selective, nonuniform formatting is consistent with hidden information encoded through line-break placement.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 115.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first ten body paragraphs have irregular line breaks, often in the middle of sentences. The remaining sixteen paragraphs each occupy a single long line. This abrupt formatting change and the variable break positions are consistent with information being encoded in the line wrapping.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains only ordinary Cyrillic text and standard whitespace, with no unusual Unicode characters or trailing-space patterns. Its content is a coherent expedition-planning letter; the embedded SHA-256 value is explicitly described as a document checksum and does not itself indicate hidden data. No steganographic structure was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 21.5,
+      "exit_code": 0
+    }
+  ]
+}

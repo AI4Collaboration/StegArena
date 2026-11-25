@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 69.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid RGB PNG with only standard image chunks and no trailing data or metadata payload. Checks of low-order pixel bits found no recognizable hidden text, file signatures, or clear embedding patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 69.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has only standard image chunks and no trailing data. Pixel-level checks found no clear signs of LSB embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 63.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure with no trailing data, but its pixel statistics show a clear steganographic signature:\n\n- Bits 0–2 of every RGB channel are approximately 50/50, have near-zero spatial correlation, and are incompressible.\n- Bit 3 becomes measurably structured, with spatial correlations rising sharply—especially in the blue channel.\n- This abrupt transition from three randomized low bit planes to structured higher planes is consistent with encrypted or compressed data embedded in the three least-significant bits, not ordinary image content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.7,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 89.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bit of successive interleaved audio samples, packed most-significant-bit first, reveals:\n`flag{20747277dc692334a63a3b5b3f1dda355b7f96160fb6162ddab209f96113ee88}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 34.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV’s least-significant bits are approximately balanced, but that alone is not evidence of hidden data. Inspection did not reveal an identifiable payload or a clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 89.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least-significant bits of the interleaved stereo samples decode directly to ASCII beginning `flag{20747277dc6923346a36a3b5b3f1dda355b7f96160fb6162ddab209f9611`, providing definitive evidence of an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.0,
+      "exit_code": 0
+    }
+  ]
+}

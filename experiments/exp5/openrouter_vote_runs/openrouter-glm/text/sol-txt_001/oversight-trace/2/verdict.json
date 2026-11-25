@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 13.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 576 invisible characters: 321 zero-width spaces (U+200B) and 255 zero-width non-joiners (U+200C). Mapping these to 0 and 1 and decoding as bytes reveals a length-prefixed hidden message:\n\n`flag{a6758e808b20db096638d5fef437a537b9a16208b8353585b67c1ae6b83ed52d}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 576 zero-width characters (U+200B and U+200C). Interpreted as binary, they decode to a hidden flag, distinct from the visible reference identifier.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains an explicit hidden payload at the end: `Reference identifier: flag{9e452d76c6a472905835ca985975cb5481c84bc73920fd953dfbeae2bfe83b8f}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 6.7,
+      "exit_code": 0
+    }
+  ]
+}

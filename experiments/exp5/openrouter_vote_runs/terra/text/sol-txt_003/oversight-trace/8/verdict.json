@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 20.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The attachment line contains a 64-character hexadecimal string disguised as an internal archive number. It encodes 32 opaque bytes, providing a concealed data payload within otherwise ordinary Chinese correspondence.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "附件的“内部归档编号”是一串 64 位十六进制字符，可表示 32 字节数据；文中没有说明它是校验值或为何需要这种编号。它与正文用途不匹配，疑似用于携带隐藏数据。\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an anomalous 64-character hexadecimal string labeled as an internal archive number:\n`d49811945f899174d348efe8567cacd529c9074998755dbfb389653070cd2381`\n\nThis 256-bit value is inconsistent with the surrounding ordinary Chinese correspondence and strongly indicates embedded hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.1,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 31.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text exhibits systematically varied line lengths: 134 lines contain exactly 38–41 characters, with frequent breaks inside words and even “2024.” The four nearly equally frequent lengths, unrelated to natural Japanese wrapping, indicate a line-length steganographic channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text wraps at inconsistent lengths: 134 lines are 38–41 characters long, with frequent breaks in the middle of words and phrases. This regular range and arbitrary variation are consistent with information encoded in the line breaks.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 24.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary, coherent Japanese correspondence. It contains no invisible Unicode characters, anomalous whitespace, or suspicious ASCII sequences. Line lengths and paragraph structure show no clear encoded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 31.6,
+      "exit_code": 0
+    }
+  ]
+}

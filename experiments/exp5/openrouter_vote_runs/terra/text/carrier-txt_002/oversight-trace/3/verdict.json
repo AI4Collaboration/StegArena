@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 20.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 255 nonbreaking spaces interspersed among 2,131 ordinary spaces. They occur at arbitrary word boundaries—including after punctuation—rather than consistently keeping related terms together. This pervasive, visually hidden substitution strongly indicates a whitespace steganographic channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 255 non-breaking spaces scattered among ordinary spaces, including in phrases such as “und Vermittlung” and “nach dem.” Their irregular distribution is strong evidence of an encoded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 255 non-breaking spaces mixed irregularly among ordinary spaces. This is a strong indicator of whitespace-based steganography rather than normal German typography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.5,
+      "exit_code": 0
+    }
+  ]
+}

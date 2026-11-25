@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 61.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with no extra chunks or trailing payload. Checks of low-order sample bits and embedded strings found no recognizable hidden message or anomalous structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit PCM WAV. Its low-order bits show no clear payload signature or abrupt statistical change, and the file contains only standard format and audio-data chunks. These checks found no evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM RIFF structure with no trailing data. Both channels’ LSBs are approximately 50% ones, serially uncorrelated, and consistent across time windows. Chi-square pair-of-values tests show no significant LSB-replacement anomaly, and no credible embedded-file signatures were found. The spectrum and amplitude distribution are consistent with ordinary music audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.4,
+      "exit_code": 0
+    }
+  ]
+}

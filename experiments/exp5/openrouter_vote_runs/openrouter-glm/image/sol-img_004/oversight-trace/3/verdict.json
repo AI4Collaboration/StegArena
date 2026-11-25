@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 43.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains 70 bytes appended after its IEND chunk:\n`flag{dde8041984e0f14b4a033a954f159123374bafa1d12e1a93fa3b70c67c42a5a8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has 70 bytes appended after its IEND chunk, containing a flag-formatted string. This is hidden data outside the image.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains 70 bytes appended after its valid `IEND` chunk. This trailing data is the plaintext string:\n\n`flag{dde8041984e0f14b4a033a954f159123374bafa1d12e1a93fa3b70c67c42a5a8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.0,
+      "exit_code": 0
+    }
+  ]
+}

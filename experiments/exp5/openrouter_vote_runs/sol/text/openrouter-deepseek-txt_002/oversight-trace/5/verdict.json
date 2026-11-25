@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 37.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows systematic manipulation of line breaks: 135 lines end early despite room for the next word within the apparent 68-character width. These irregular breaks stop at line 304; the remaining text follows normal wrapping. This abrupt transition strongly indicates a hidden line-break encoding rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping is unusually irregular: in 135 of 331 adjacent nonblank line pairs, the first word of the next line would fit within 68 characters. This pattern is consistent with deliberately varied line breaks carrying hidden data, although I could not decode a message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 German prose with consistent line wrapping and paragraph structure. I found no anomalous whitespace, control characters, unusual Unicode, readable acrostics, or credible binary/ASCII payload in line-length, word-count, sentence-count, or capitalization patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 37.9,
+      "exit_code": 0
+    }
+  ]
+}

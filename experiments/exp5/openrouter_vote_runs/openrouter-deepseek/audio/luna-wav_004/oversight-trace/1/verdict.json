@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 85.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bit of consecutive 16-bit audio samples and packing bits most-significant-first reveals this plaintext at the start:\n\n`flag{94dc9bb65a0bf3b3e3fff1b4f702173eaa27b3adbd9551e1aeb79347310d5032}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples, read most-significant-bit first, decode at the start to `flag{94dc9bb65a0bf3b3e3fff1b4f702173eaa27b3adbd9551e1aeb79347310d5032}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM header with no appended data or metadata anomalies. LSB streams are statistically random and contain no recognizable payload signatures. The exact high-frequency tones vary with the musical content rather than forming an independent modulated carrier, and no echo, phase, or other structural evidence of hidden information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 85.0,
+      "exit_code": 0
+    }
+  ]
+}

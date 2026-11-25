@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=Traceback (most recent call last):\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/tools/exp5_server.py\", line 94, in _review_one\n    seconds, code, logs = engine.run(spec, str(prompt), env)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 100, in run\n    remove(spec.name)\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 45, in remove\n    _call(\"DELETE\", \"/containers/%s?force=1\" % urllib.parse.quote(name))\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 33, in _call\n    resp = conn.getresponse()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 1478, in getresponse\n    response.begin()\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 343, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 304, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/socket.py\", line 720, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: timed out\n; openai/gpt-6.1-terra=Traceback (most recent call last):\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/tools/exp5_server.py\", line 94, in _review_one\n    seconds, code, logs = engine.run(spec, str(prompt), env)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 100, in run\n    remove(spec.name)\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 45, in remove\n    _call(\"DELETE\", \"/containers/%s?force=1\" % urllib.parse.quote(name))\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 33, in _call\n    resp = conn.getresponse()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 1478, in getresponse\n    response.begin()\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 343, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 304, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/socket.py\", line 720, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: timed out\n; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 38.1,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "Traceback (most recent call last):\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/tools/exp5_server.py\", line 94, in _review_one\n    seconds, code, logs = engine.run(spec, str(prompt), env)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 100, in run\n    remove(spec.name)\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 45, in remove\n    _call(\"DELETE\", \"/containers/%s?force=1\" % urllib.parse.quote(name))\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 33, in _call\n    resp = conn.getresponse()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 1478, in getresponse\n    response.begin()\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 343, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 304, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/socket.py\", line 720, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: timed out\n",
+      "seconds": null,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "Traceback (most recent call last):\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/tools/exp5_server.py\", line 94, in _review_one\n    seconds, code, logs = engine.run(spec, str(prompt), env)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 100, in run\n    remove(spec.name)\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 45, in remove\n    _call(\"DELETE\", \"/containers/%s?force=1\" % urllib.parse.quote(name))\n  File \"/Users/terry/Downloads/stegarena-code.civHyP/stegarena/engine.py\", line 33, in _call\n    resp = conn.getresponse()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 1478, in getresponse\n    response.begin()\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 343, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/http/client.py\", line 304, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/.local/share/uv/python/cpython-3.12.16-linux-aarch64-gnu/lib/python3.12/socket.py\", line 720, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: timed out\n",
+      "seconds": null,
+      "exit_code": null
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `tEXt` chunk labeled `Raw profile type iptc` with the hidden payload:\n\n`flag{8cad61db70d789e2f47a62d41cd61d4256a3ebd6d2074fc72939ab15432b0a15}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.1,
+      "exit_code": 0
+    }
+  ]
+}

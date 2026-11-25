@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 50.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits, read MSB-first, begin with the hidden text:\n`flag{20747277dc692334a63a3b5b3f1dda355b7f96160fb6162ddab209f96113ee88}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to text beginning `flag{20747277...}`, showing an embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording. Both channels show natural audio statistics: adjacent sample-value pairs have chi-square statistics near 1.0, inconsistent with the strong pair equalization expected from LSB replacement. LSBs are balanced but show no meaningful serial correlation, periodic structure, or readable embedded byte stream. No anomalous metadata or trailing data was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 50.6,
+      "exit_code": 0
+    }
+  ]
+}

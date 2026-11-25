@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 79.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s sample least-significant bits contain a hidden ASCII payload. Reading the extracted tail in reverse recovers:\n`flag{70047e66472a105fb59714cfdacd9943b0a21f9c0df5768c6890eb6887ad1a27}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 79.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra data chunks. Sample-bit statistics do not show a clear embedding pattern, and no hidden content was identified.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM header with no trailing data or extra chunks. Its least-significant bits are balanced and show no meaningful periodic correlation, readable strings, or embedded-file signatures. Chi-square pair analysis is inconsistent with full LSB replacement, and the observed bit statistics are compatible with ordinary PCM audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.3,
+      "exit_code": 0
+    }
+  ]
+}

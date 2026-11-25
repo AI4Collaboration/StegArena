@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 22.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains systematic substitutions among visually similar punctuation: ordinary, small, halfwidth, and vertical forms. Examples include `，`, `,`, `﹐`, `､` and `。`, `.`, `．`, `︒`. Their repeated interleaving throughout otherwise consistent Chinese prose indicates a punctuation-based hidden-data channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Chinese text contains many unusual punctuation variants interspersed with ordinary punctuation—for example, 31 vertical ideographic full stops (︒), 28 small commas (﹐), and 25 halfwidth ideographic commas (､). Their repeated, mixed use is strong evidence of information encoded through punctuation choices.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Chinese text uses an anomalous mixture of visually equivalent punctuation: four comma forms (`,，﹐､`) and four period forms (`.。︒．`), distributed throughout otherwise ordinary prose. These variants are unnecessary for normal typography and strongly indicate a punctuation-based covert channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 22.9,
+      "exit_code": 0
+    }
+  ]
+}

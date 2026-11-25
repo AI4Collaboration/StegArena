@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 55.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording’s ending contains 5,989 consecutive samples restricted to 0 and 1, with a roughly balanced, irregular least-significant-bit pattern. Nearby quiet samples also show paired amplitude levels consistent with LSB replacement. This indicates hidden data embedded in the audio’s lowest bit.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The final 1,000 stereo frames contain only sample values 0 and 1, with nearly equal frequencies. The least significant bit remains random-looking even as the audio fades to silence, consistent with embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 16-bit stereo PCM audio. LSB chi-square tests across multiple 100,000-sample windows in both channels show extreme pair-of-values equalization (chi-square/df ≈ 0.49–0.52, p ≈ 1.0), a strong signature of LSB replacement rather than natural audio. LSB distributions are also nearly exactly uniform.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.4,
+      "exit_code": 0
+    }
+  ]
+}

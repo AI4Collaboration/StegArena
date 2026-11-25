@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 25.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains a hexadecimal string explicitly labeled as a SHA-512 checksum, but it has 140 hexadecimal characters (70 bytes). A SHA-512 checksum must have exactly 128 hexadecimal characters (64 bytes). This malformed, high-entropy value embedded in otherwise ordinary prose is evidence of a hidden-data carrier.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document’s purported SHA-512 example is 140 hexadecimal characters long; a SHA-512 digest must be exactly 128. The extra six bytes are inconsistent with the stated format and suggest data hidden in the checksum.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent German project proposal with normal UTF-8 text and standard paragraph spacing. No control characters, unusual whitespace, or anomalous encodings were found. The two hexadecimal strings are explicitly introduced as SHA-256 and SHA-512 checksum-format examples and have the expected lengths.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 15.6,
+      "exit_code": 0
+    }
+  ]
+}

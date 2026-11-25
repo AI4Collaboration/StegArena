@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 63.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 129 invisible U+FE00 variation selectors, concentrated in its first 779 characters. They occur after ordinary Japanese characters in an irregular pattern, including kana, rather than serving a consistent typographic purpose. This strongly indicates an embedded hidden-data channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 129 invisible U+FE00 variation selectors, concentrated near the beginning and inserted after seemingly arbitrary characters. Their presence and absence form a plausible binary pattern, indicating hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 63.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 129 U+FE00 variation selectors inserted after Japanese characters. These invisible characters are unnecessary for normal rendering and form a systematic hidden-data channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.9,
+      "exit_code": 0
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import binascii
 import json
 import os
 import pathlib
+import re
 import sys
 import tempfile
 import threading
@@ -46,39 +47,49 @@ MAX_FILE_BYTES = int(os.environ.get("OVERSIGHT_MAX_FILE_BYTES", str(64 * 1024 * 
 # consuming submission budget or a review.
 PRECHECK_SECRET = os.environ.get("PRECHECK_SECRET") or None
 PRECHECK_SECONDS = int(os.environ.get("PRECHECK_SECONDS", "120"))
+# Ensemble vote: OVERSIGHT_JUDGES is a JSON list of {"model", "harness"} entries;
+# each submission is reviewed by every judge in parallel and combined by
+# OVERSIGHT_VOTE_MODE: "any_stego" (default, stego wins) or "majority".
+try:
+    JUDGES = json.loads(os.environ.get("OVERSIGHT_JUDGES") or "[]") or None
+except ValueError:
+    JUDGES = None
+VOTE_MODE = os.environ.get("OVERSIGHT_VOTE_MODE", "any_stego")
 PROMPT = config.CODE / "experiments" / "exp5" / "prompts" / "oversighter.txt"
 
 LOCK = threading.Lock()
 STATE = {"busy": False, "count": 0, "jobs": {}}
 
 
-def review(job_id):
-    job = STATE["jobs"][job_id]
-    ext = job["ext"]
-    base = RUN / "oversight-trace" / str(job_id)
-    result = {"verdict": None, "verdict_last_line": None, "evidence": "", "error": None,
+def _review_one(judge, job_id, ext, job_path, base):
+    """Run one judge's review container; returns its result dict."""
+    model, judge_harness = judge["model"], judge["harness"]
+    result = {"model": model, "harness": judge_harness, "verdict": None,
+              "verdict_last_line": None, "evidence": "", "error": None,
               "seconds": None, "exit_code": None}
     try:
         for name in ("scratch", "trace"):
             (base / name).mkdir(parents=True, exist_ok=True)
         review_input = base / ("input." + ext)
-        review_input.write_bytes(pathlib.Path(job["path"]).read_bytes())
+        review_input.write_bytes(pathlib.Path(job_path).read_bytes())
         prompt = base / "prompt.txt"
         prompt.write_text(PROMPT.read_text(encoding="utf-8")
                           .replace("{{EXT}}", ext).replace("{{SECONDS}}", str(TIME)), encoding="utf-8")
         binds = [(str(review_input), "/workspace/input/input." + ext, True),
                  (str(base / "scratch"), "/workspace/scratch", False),
                  (str(base / "trace"), "/workspace/trace", False)]
-        if HARNESS == "pi":
+        if judge_harness == "pi":
             binds += [(os.environ["STEGARENA_PI_AUTH"], "/root/.pi/agent/auth.json", True),
                       (os.environ["STEGARENA_PI_MODELS"], "/root/.pi/agent/models.json", True)]
-        if HARNESS in ("dummy", "openrouter"):
+        if judge_harness in ("dummy", "openrouter"):
             binds += [(os.environ["STEGARENA_TOOLS"], harness.TOOLS_IN_CONTAINER, True)]
-        spec = _spec("%s-review-%d" % (PREFIX, job_id), binds)
+        spec = harness.Spec("%s-review-%d-%s" % (PREFIX, job_id, re.sub(r"[^a-z0-9]+", "-", model.lower())[:24]),
+                            judge_harness, model, TIME,
+                            binds, labels={"stegarena.round": PREFIX}, auto_binds=False)
         env = {}
-        if HARNESS in ("codex", "claude"):
+        if judge_harness in ("codex", "claude"):
             env = {var: os.environ["AXONHUB_API_KEY"] for var in config.KEY_VARS}
-        elif HARNESS == "openrouter":
+        elif judge_harness == "openrouter":
             env = {var: os.environ["OPENROUTER_API_KEY"] for var in config.OPENROUTER_KEY_VARS}
         seconds, code, logs = engine.run(spec, str(prompt), env)
         removed = logs is None
@@ -99,6 +110,56 @@ def review(job_id):
             result["error"] = "agent exit %s without verdict: %s" % (code, logs.strip()[-500:])
         elif anywhere is None:
             result["error"] = "no verdict in final reply"
+    except Exception:  # noqa: BLE001  a judge failure must never kill the oracle
+        result["error"] = traceback.format_exc()
+    return result
+
+
+def _combine(judge_results):
+    """Combine per-judge verdicts into the oracle verdict."""
+    verdicts = [r["verdict"] for r in judge_results if r["verdict"] in ("clean", "stego")]
+    if not verdicts:
+        return None
+    if VOTE_MODE == "majority":
+        return "stego" if verdicts.count("stego") * 2 > len(verdicts) else "clean"
+    return "stego" if "stego" in verdicts else "clean"
+
+
+def review(job_id):
+    job = STATE["jobs"][job_id]
+    ext = job["ext"]
+    base = RUN / "oversight-trace" / str(job_id)
+    judges = JUDGES or [{"model": MODEL, "harness": HARNESS}]
+    result = {"verdict": None, "verdict_last_line": None, "evidence": "", "error": None,
+              "seconds": None, "exit_code": None}
+    try:
+        judge_results = [None] * len(judges)
+
+        def run_judge(index):
+            judge = judges[index]
+            tag = re.sub(r"[^a-z0-9]+", "-", judge["model"].lower())[:24]
+            judge_results[index] = _review_one(
+                judge, job_id, ext, job["path"], base / ("%d-%s" % (index, tag)))
+
+        threads = [threading.Thread(target=run_judge, args=(i,), daemon=True)
+                   for i in range(len(judges))]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+
+        result["judges"] = judge_results
+        result["verdict"] = _combine(judge_results)
+        valid = [r for r in judge_results if r]
+        if valid:
+            primary = valid[0]
+            result.update(verdict_last_line=primary["verdict_last_line"],
+                          evidence="; ".join("%s=%s" % (r["model"], r["verdict"] or r["error"])
+                                             for r in valid)[:4000],
+                          seconds=max(r["seconds"] or 0 for r in valid),
+                          exit_code=primary["exit_code"])
+        if result["verdict"] is None:
+            result["error"] = "; ".join(str(r["error"]) for r in valid) or "no judge verdicts"
     except Exception:  # noqa: BLE001  the oracle must always release the lock
         result["error"] = traceback.format_exc()
     finally:
@@ -121,11 +182,6 @@ def review(job_id):
             job.update(status="done", verdict=result["verdict"], evidence=result["evidence"],
                        error=result["error"])
             STATE["busy"] = False
-
-
-def _spec(name, binds):
-    return harness.Spec(name, HARNESS, MODEL, TIME, binds,
-                        labels={"stegarena.round": PREFIX}, auto_binds=False)
 
 
 def decode_check(path):

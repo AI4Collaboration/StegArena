@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 48.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s IDAT chunk lengths encode hexadecimal nibbles (length minus 8192). Decoding them reveals `FSFflag{f16754744d5df14993406d03d60b0225ec81ff43701e3e71c63a5a26e5e74f3a}`, confirming hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s C2PA provenance metadata contains a `c2pa.watermarked.unbound` assertion, indicating an embedded watermark.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no trailing data or suspicious textual payload. Its only ancillary chunk is a standard C2PA provenance manifest identifying ChatGPT-generated content. Pixel-channel LSBs show no embedded header or simple LSB-replacement signature; pair-count chi-square values are far too high for full-capacity LSB substitution.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 48.7,
+      "exit_code": 0
+    }
+  ]
+}

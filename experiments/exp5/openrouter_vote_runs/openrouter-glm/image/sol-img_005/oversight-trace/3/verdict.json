@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 47.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `tEXt` chunk named `pngparam` holding Base64-encoded data. Decoding it and XORing each byte with `0x5A` reveals a hidden `flag{…}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `pngparam` text chunk. Its Base64-decoded contents, XORed with `0x5a`, reveal a flag-formatted string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `tEXt` chunk named `pngparam` with a Base64-encoded payload:\n\n`PDY7PSFpOW8+bGk7OD84Ym9rb2psa20/aG5uPjhib2lrbGk+aGloP284aGNpPGw4aztjaTw4aTxiam9qa25uajw4aj9oJw==`\n\nThis decodes to 78 bytes of obfuscated text, indicating deliberately embedded hidden information rather than ordinary image metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.2,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 69.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload, trailing bytes, or extra compressed data. Checks of low-order pixel bits found no recognizable hidden message or structured payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 62.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green channel’s lowest three bit planes are nearly uniformly random, and neighboring pixels show almost no correlation in those planes. This is consistent with substantial hidden-data embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 69.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate LSB steganography:\n\n- All three RGB LSB planes are almost perfectly balanced (ones: R 0.5034, G 0.5000, B 0.5007).\n- LSB values show essentially no horizontal spatial correlation (~0.50 agreement), unlike higher-order bits.\n- Green and blue channels have near-uniform distributions across their lowest two bits.\n- No readable payload header was found in simple RGB/BGR bitstreams, consistent with encrypted or compressed hidden content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.8,
+      "exit_code": 0
+    }
+  ]
+}

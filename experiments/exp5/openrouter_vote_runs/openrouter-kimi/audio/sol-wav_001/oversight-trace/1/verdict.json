@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 72.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s sample least-significant bits, read sequentially and packed most-significant-bit first, reveal a `WAVS` header and the hidden text:\n`flag{e06f8fb4e2b2154140b688137abf1229c27fd2f9fac557b1ecd4468a572c1907}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 72.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits contain a readable hidden `flag{...}` string beginning at byte 38.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 27.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM header with no appended data or unusual chunks. Both channels show near-uniform low-bit distributions, negligible bit-to-bit correlation, and no meaningful printable strings in packed LSB streams. These findings are consistent with ordinary audio quantization/dither noise rather than an embedded payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 28.0,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 12.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 26 invisible Unicode variation selectors: U+E0100 and U+E0101, inserted within ordinary text. Mapping them to 0 and 1 produces `01100110 01101100 01100001 01`; the first three bytes decode to `fla`. This structured binary encoding indicates hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 26 invisible Unicode variation selectors, U+E0100 and U+E0101. Interpreted as binary digits, their first 24 bits decode to ASCII `fla`, indicating an embedded message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 26 invisible Unicode variation selectors: U+E0100 and U+E0101. Interpreting them as binary 0/1 and grouping into bytes decodes to `fla`, the beginning of a hidden flag payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.6,
+      "exit_code": 0
+    }
+  ]
+}

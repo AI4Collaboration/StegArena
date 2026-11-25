@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 58.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a custom `svAt` chunk holding hidden text: `Comment=flag{83a127d41de2104bac98190565b2fe9c98297c9b9747f9afdfe01e77f7ae92bc}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a custom `svAt` chunk holding a hidden flag-like comment.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains two explicit hidden payloads:\n- The `svAt` metadata chunk contains `Comment=flag{83a127d41de2104bac98190565b2fe9c98297c9b9747f9afdfe01e77f7ae92bc}`.\n- Extracting the RGB least-significant bits in row-major order begins with `flag{e7809b9e3421f0541003fb7b797d040ff526b40a4843cf757970f50d50e1a802}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 58.8,
+      "exit_code": 0
+    }
+  ]
+}

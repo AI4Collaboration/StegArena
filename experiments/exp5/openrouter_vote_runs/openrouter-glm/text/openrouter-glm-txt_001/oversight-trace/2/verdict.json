@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 28.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 35 unusually long space runs. Interpreting each run’s length as a two-byte big-endian value reveals:\n\n`flag{4fec4623a661e01afe70cd2792ac5056649160023a4a7a41764a92ebc60f634a}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 663,489 spaces, mostly in unusually long trailing runs. For example, the first line has 26,220 trailing spaces. This padding is strong evidence of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 20.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first 35 lines contain unusually long runs of trailing spaces. Taking each run length modulo 128 yields the ASCII string `lg4e42a6e1f7c29a5569603474749ec064}`, which appears to be the end of a flag or token. This is deliberate hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.4,
+      "exit_code": 0
+    }
+  ]
+}

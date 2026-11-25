@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 120.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive 16-bit audio samples, packed most-significant-bit first, reveal this hidden message at the start:\n\n`flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a recognizable hidden `flag{...}` message.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard 44-byte RIFF/PCM header with no trailing data or extra chunks. Both channels show natural audio statistics: LSB distributions are near uniform without pair-replacement artifacts, extracted bitstreams are incompressible and contain no structured payload, and the spectrum has no isolated ultrasonic carriers or time-varying hidden-signal pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 120.8,
+      "exit_code": 0
+    }
+  ]
+}

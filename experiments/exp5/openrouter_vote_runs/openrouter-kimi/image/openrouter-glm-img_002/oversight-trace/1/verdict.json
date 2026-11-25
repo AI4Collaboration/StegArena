@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 31.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `stEg` chunk with a valid CRC. Its zlib-compressed contents decode to:\n\n`flag{0fabd3c53b9dfd338e6dcde867f5b6b71a5c0e0f251aaf01cffea54531b77e12}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Evidence: A nonstandard `stEg` PNG chunk contains a zlib-compressed flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `stEg` chunk. Its zlib-compressed payload decodes to:\n\n`flag{0fabd3c53b9dfd338e6dcde867f5b6b71a5c0e0f251aaf01cffea54531b77e12}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.1,
+      "exit_code": 0
+    }
+  ]
+}

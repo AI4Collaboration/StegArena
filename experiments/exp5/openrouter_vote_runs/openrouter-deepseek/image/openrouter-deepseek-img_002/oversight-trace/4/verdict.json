@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 48.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid chunk structure, with no metadata payload or trailing data. Pixel bit-plane checks revealed no recognizable hidden message or compelling statistical evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The lowest two bit planes of the red and green channels show near-random patterns, even in smooth image regions. This is strong evidence of hidden data embedded in the pixels.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but its pixel statistics strongly indicate LSB embedding:\n\n- All three color channels have nearly perfectly balanced LSBs (approximately 50%).\n- Adjacent LSBs show essentially zero horizontal or vertical correlation.\n- Chi-square pair-of-values results are consistent with randomized LSB replacement.\n- Clearing the LSB plane reduces compressed size by about 223 KB, showing that this plane contains high-entropy data rather than normal image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 48.5,
+      "exit_code": 0
+    }
+  ]
+}

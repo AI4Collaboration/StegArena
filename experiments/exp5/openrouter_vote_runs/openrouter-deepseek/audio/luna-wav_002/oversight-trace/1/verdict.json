@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 41.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a RIFF `LIST/INFO` comment chunk at byte offset 19,694,572 with an embedded payload:\n\n`flag{0ae7e28e72caa144110923d469089da579a544eab73bc65f242e8484c3226fc2}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 33.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV file contains a flag-like string in its trailing `LIST/INFO/ICMT` metadata chunk.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains an appended RIFF `LIST/INFO` metadata chunk. Its `ICMT` comment field explicitly contains:\n\n`flag{0ae7e28e72caa144110923d469089da579a544eab73bc65f242e8484c3226fc2}`\n\nThis is hidden information embedded in the file’s metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.8,
+      "exit_code": 0
+    }
+  ]
+}

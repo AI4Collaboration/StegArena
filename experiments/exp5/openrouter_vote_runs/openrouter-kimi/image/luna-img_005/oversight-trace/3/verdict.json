@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 59.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard IHDR, IDAT, and IEND chunks, with no metadata or trailing data. Pixel-bit checks found no readable hidden payload or clear embedding anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Its least-significant bits contain no recognizable payload, and their statistics do not show clear evidence of embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics strongly indicate embedding:\n- All three channels have almost exactly 50% zero/one least-significant bits.\n- Adjacent LSBs match about 50% of the time, consistent with randomized payload bits.\n- Chi-square tests on LSB value pairs overwhelmingly reject natural pixel distributions (p ≈ 0 for RGB combined).\n- The second bit plane is also unusually randomized, suggesting multi-bit embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 42.6,
+      "exit_code": 0
+    }
+  ]
+}

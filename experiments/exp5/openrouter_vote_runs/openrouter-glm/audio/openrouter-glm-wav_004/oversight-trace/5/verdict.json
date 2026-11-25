@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 76.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file has a standard PCM WAV structure with no extra metadata chunks or appended payload. Checks of low-bit data found no recognizable hidden headers or messages, and sample statistics showed no clear embedding anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 76.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has standard PCM chunks and no trailing data. Basic least-significant-bit checks found no recognizable payload or clear embedding anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 56.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra metadata or appended chunks. LSB distributions are statistically uniform, show no meaningful periodicity, and yield no readable text or file signatures. Spectral analysis shows natural musical content without suspicious isolated tones or structured high-frequency patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 66.8,
+      "exit_code": 0
+    }
+  ]
+}

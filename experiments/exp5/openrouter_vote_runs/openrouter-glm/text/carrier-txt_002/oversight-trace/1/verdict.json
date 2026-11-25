@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 16.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 94 anomalous Unicode characters, including Hangul fillers, Mongolian symbols, and invisible formatting controls. They occur at exact 226-character intervals, starting at position 1—strong evidence of deliberate steganographic encoding rather than ordinary German text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The German text contains numerous unrelated Unicode characters inserted inside words, including Mongolian characters in “Lauta᠄rchivs” and invisible formatting characters in “I⁤nstitutionalisierung.” Their distribution is strong evidence of a hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 92 anomalous invisible or unrelated Unicode characters, including Hangul fillers, Mongolian digits/punctuation, bidi controls, and zero-width characters. They are systematically inserted inside German words and sentences, strongly indicating a Unicode-based hidden payload rather than ordinary typography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.6,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 25.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 326 tab characters, distributed in varying-length runs across numerous blank lines and at paragraph endings. This extensive, patterned invisible formatting—including ten-tab runs after both signature lines—is strong evidence of a hidden whitespace channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 259 whitespace-only lines, many consisting of varying numbers of tabs. Their irregular placement throughout the document is strong evidence of a hidden whitespace encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 17.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 326 tab characters and 254 carriage returns, with no ordinary spaces. These are arranged in highly regular, varying tab runs and mixed CR/LF endings throughout otherwise normal Chinese prose. This systematic whitespace structure is strong evidence of an encoded payload rather than incidental formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.6,
+      "exit_code": 0
+    }
+  ]
+}

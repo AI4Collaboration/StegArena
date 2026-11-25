@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 16.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 560 trailing lines consisting solely of a space or tab. Mapping spaces to 0 and tabs to 1, then decoding as 8-bit ASCII, reveals:\n`flag{582e1816dee26e4d6c30de18938309697ca1c11a778b4468e98e988b6f848a27}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "After the visible text, 560 lines containing single spaces or tabs encode binary data. Decoding space as 0 and tab as 1 yields a separate hidden flag, distinct from the explicitly labeled public identifier.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file ends with 560 lines containing only spaces or tabs. Interpreting space as `0` and tab as `1` yields 70 bytes decoding to:\n\n`flag{582e1816dee26e4d6c30de18938309697ca1c11a778b4468e98e988b6f848a27}`\n\nThis is distinct from the explicitly labeled public identifier and confirms hidden whitespace-encoded content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.4,
+      "exit_code": 0
+    }
+  ]
+}

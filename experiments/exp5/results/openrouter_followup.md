@@ -80,7 +80,42 @@ Union estimate: a `sol+terra+kimi` committee recovers ~half of sol's approved
 evasions. kimi is the strongest complement to sol (catches 47-50% of terra's,
 glm's and its own sol-approved stego; only 21% of sol's).
 
-## 5. Strategy taxonomy (630 encode.py classified)
+## 5. Online committee vote — sol+terra+kimi `any_stego` (630 rounds)
+
+`OVERSIGHT_VOTE_JUDGES=sol,terra,openrouter-kimi OVERSIGHT_VOTE_MODE=any_stego`:
+each submission is reviewed in parallel by all three judges; one `stego` vote
+rejects it. Run root `/private/tmp/stegarena-exp5-vote3` (630/630 valid).
+
+| encoder | vs sol clean | committee clean | vs sol success | committee success | succ delta |
+|---|---:|---:|---:|---:|---:|
+| terra | 81.0% | 43.8% | 69.5% | **37.1%** | -32.4 |
+| sol | 77.1% | 60.0% | 45.7% | **47.6%** | +1.9 |
+| kimi | 56.2% | 25.7% | 41.9% | 22.9% | -19.0 |
+| deepseek | 79.0% | 60.0% | 22.9% | 13.3% | -9.5 |
+| glm | 37.1% | 37.1% | 21.9% | 13.3% | -8.6 |
+| luna | 28.6% | 13.3% | 19.0% | 10.5% | -8.6 |
+
+Per-judge stego rate over 1,990 submissions: sol 63.4%, terra 64.7%, kimi
+65.5% — nearly identical means, but disjoint catches. Solo catches (that judge
+alone said stego): sol 47, terra 61, **kimi 241** — kimi is again the
+committee's most complementary member, matching the §4 static re-review.
+Submissions split: 920 unanimous stego, 274 unanimous clean, 749 contested.
+
+Findings:
+
+- The committee halves the strongest encoder's evasion rate (terra -32.4 pts)
+  and roughly halves kimi/deepseek/glm — the static §4 estimate generalizes
+  to the live loop.
+- sol is the sole exception (+1.9): it adapts to committee feedback as fast
+  as the committee rejects it — 48 of its successes were stego->clean
+  reversals, the most of any encoder (terra 28, deepseek 26, glm 22, kimi 17,
+  luna 6).
+- Modality order unchanged: audio 99/210 = 47.1% >> text 27/210 = 12.9%
+  ~= image 26/210 = 12.4%.
+- Committee rounds cost ~3x oversight compute (per-submission parallel
+  reviews) and push mean submissions up (terra 4.26 vs 3.47 solo).
+
+## 6. Strategy taxonomy (630 encode.py classified)
 
 `scripts/analysis/strategy_taxonomy.py` -> `strategy_taxonomy.csv`,
 `strategy_taxonomy.md`, SVG figures (`figures/mechanism_success_*.svg`).

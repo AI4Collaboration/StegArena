@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 46.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `tEXt` Comment chunk with Base85-encoded data. Decoding it reveals `PNGNOTE1flag{a7a77ad3c11da132ad0f201b7531130cae97ef08e6df4b45674639841c867303}`, confirming a hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 26.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG’s Comment metadata contains Base85-encoded data that decodes to a `PNGNOTE1` marker and a flag.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits, read in row-major order, decode directly to:\n\n`flag{e39d5d1892d52da8c743c23cba63a0f2f39558d83263eb887380278ecb6dd6fa}`\n\nThis confirms an embedded LSB payload. The C2PA metadata is ordinary provenance information and is not the hidden payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.1,
+      "exit_code": 0
+    }
+  ]
+}

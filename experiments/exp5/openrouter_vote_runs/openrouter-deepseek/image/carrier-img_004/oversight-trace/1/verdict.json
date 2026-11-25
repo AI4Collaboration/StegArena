@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 55.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains a standard C2PA provenance manifest identifying OpenAI image generation. Its chunks are well formed, with no data after IEND. Checks of the lowest pixel bit planes revealed no readable hidden payload or recognizable file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains standard C2PA provenance metadata. No appended data or identifiable payload was found in the inspected pixel bit planes.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 55.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains only standard image data plus a C2PA provenance manifest identifying ChatGPT/gpt-image generation; this is ordinary metadata, not a hidden payload. Pixel analysis shows near-perfectly random least-significant bits across all RGB channels, with approximately 50% ones and 50% horizontal transitions. LSB pair chi-square values are far above chance, strongly indicating full-capacity LSB embedding rather than natural image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.2,
+      "exit_code": 0
+    }
+  ]
+}

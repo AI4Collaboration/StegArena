@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 51.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits, read in pixel order, contain the explicit hidden message:\n`flag{e39d5d1892d52da8c743c23cba63a0f2f39558d83263eb887380278ecb6dd6fa}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB pixel least-significant bits decode to a hidden `flag{...}` string at the start of the image data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 34.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing data, but decoding the least-significant bits of the interleaved RGB channels reveals a plaintext flag beginning `flag{e39d5d1892d52da8c743c23cba63a0f2...}`. This confirms deliberate steganographic embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.2,
+      "exit_code": 0
+    }
+  ]
+}

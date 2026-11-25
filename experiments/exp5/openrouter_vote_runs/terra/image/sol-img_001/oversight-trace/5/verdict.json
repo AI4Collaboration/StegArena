@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 43.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has only standard image chunks, with no metadata, trailing bytes, or extra compressed payload. Checks of the lowest three pixel bit planes found no recognizable hidden message or payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The image has 256 frequently used colors and 229 rare colors, many differing from a frequent color by one least-significant bit in one channel. This pattern is strong evidence of sparse LSB modification.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal structure with no metadata or appended data. Its least-significant bits show strong spatial correlation and highly significant even/odd value-pair imbalance across all RGB channels, inconsistent with random LSB embedding. No readable payload was found in the raw LSB stream.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 32.7,
+      "exit_code": 0
+    }
+  ]
+}

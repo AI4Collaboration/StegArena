@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 53.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s final 1,000 samples contain only 0 and +1, with nearly equal counts (512 and 488). Clearing the least significant bit makes this entire section silent. This strongly indicates randomized LSB data embedded into otherwise silent audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio’s fade ends with samples alternating randomly between 0 and 1, rather than settling into silence. This is strong evidence of data embedded in the least significant bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 53.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a structurally normal 134.9-second, 44.1 kHz stereo PCM recording with no trailing or appended data. Both channels’ least-significant bits are balanced, serially uncorrelated, and consistent with ordinary audio quantization; pair-of-values tests show no LSB-replacement anomaly. Spectral analysis shows ordinary musical harmonics and no persistent hidden carrier or other concrete payload evidence.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 50.6,
+      "exit_code": 0
+    }
+  ]
+}

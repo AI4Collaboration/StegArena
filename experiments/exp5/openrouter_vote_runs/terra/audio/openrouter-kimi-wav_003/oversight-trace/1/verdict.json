@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 186.4,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo, 16-bit PCM WAV. Its chunk sizes account for the entire file, with no extra metadata or appended payload. Sample statistics and low-bit checks revealed no recognizable hidden message or embedded file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 88.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra data chunks. Analysis of its low-order sample bits found no recognizable payload or clear statistical anomaly.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 77.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 16-bit stereo PCM WAV with no appended data or metadata chunks. LSB distributions are balanced, pair-of-values statistics show no replacement bias, and extracted bit planes contain no meaningful signatures or printable messages. Spectral analysis shows ordinary musical harmonics, with no suspicious ultrasonic tones or strong echo-hiding peaks.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 186.4,
+      "exit_code": 0
+    }
+  ]
+}

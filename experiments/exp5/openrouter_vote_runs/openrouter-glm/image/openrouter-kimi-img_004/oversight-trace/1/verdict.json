@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 60.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue-channel least significant bits contain a four-byte length prefix followed by the readable payload `flag{04b81d559d0acab8b257170af9eb941c86be32c1fc484d686168ed02422768ba}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 60.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue-channel least significant bits contain a length-prefixed hidden message beginning with `flag{`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 51.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The blue channel’s least-significant bits, read sequentially in row-major order, decode to three null bytes followed by:\n\n`flag{04b81d559d0acab8b257170af9eb941c86be32c1fc484d686168ed02422768ba}`\n\nThis is explicit embedded text, confirming steganographic content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.0,
+      "exit_code": 0
+    }
+  ]
+}

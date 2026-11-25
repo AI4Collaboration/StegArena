@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 14.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Seventy lines contain exactly eight trailing spaces/tabs each. Mapping spaces to 0 and tabs to 1 decodes to:\n`flag{7ad101cbda2c3e719f2f7c736133987698eea460c179f2a6f007e1be9bf94579}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The trailing spaces and tabs on 70 lines encode a readable `flag{...}` string, with one byte per line.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first 45 lines contain trailing space/tab sequences. Interpreting spaces as 0 and tabs as 1 yields 8-bit ASCII decoding to `flag{7ad101cbda2c3e719f2f7c736133987698eea460`, confirming deliberate hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.9,
+      "exit_code": 0
+    }
+  ]
+}

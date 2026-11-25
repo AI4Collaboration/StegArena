@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 139.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo PCM WAV with only standard format and audio-data chunks, and no appended payload. Sample statistics and least-significant-bit checks revealed no recognizable hidden message or unusual encoding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 139.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV recording. Its sample-bit statistics show no clear anomaly, and the inspected bitstreams contained no recognizable hidden message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 64.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least-significant bits are statistically indistinguishable from an independent, balanced random stream: 50.00% ones, near-zero serial correlation, 50.00% left/right agreement, and pair-of-values chi-square/df near 1.0. The same holds for bits 1–6, while higher bits show the expected audio correlation. This uniform randomization across the entire recording is characteristic of LSB embedding rather than ordinary PCM structure. No readable header is expected if the payload is encrypted or compressed.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 95.8,
+      "exit_code": 0
+    }
+  ]
+}

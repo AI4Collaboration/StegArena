@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 37.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows anomalous line-break placement: many early lines end well before the apparent wrapping width, while adjacent lines extend much farther. Later sections switch to consistently narrower wrapping. This structured variation suggests information encoded through line-break positions rather than ordinary document formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 29.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text has unusually variable line breaks: many lines end well before a consistent margin, while several paragraphs contain single lines hundreds of characters long. The irregular wrapping within otherwise ordinary prose is evidence of a hidden formatting channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 34.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains no invisible Unicode characters, trailing spaces, tabs, or other control-character payload. However, its line wrapping is highly anomalous: most lines are constrained to roughly 50–90 characters, while seven lines abruptly contain 298–878 characters. This systematic formatting discontinuity is strong evidence of a line-length-based steganographic channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.3,
+      "exit_code": 0
+    }
+  ]
+}

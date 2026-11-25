@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 82.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or trailing data. Pixel-bit inspection revealed no recognizable hidden message or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 82.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits are nearly random across the entire image. Their spatial agreement is about 50% in every channel, and an RS analysis is consistent with extensive LSB replacement. No payload was decoded.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 80.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a standard chunk structure with no metadata or trailing data. However, all three color channels have nearly perfectly balanced, spatially uncorrelated least-significant bits (about 50% ones and 50% agreement between adjacent pixels). This is strongly inconsistent with the smooth natural image content and indicates randomized LSB embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.2,
+      "exit_code": 0
+    }
+  ]
+}

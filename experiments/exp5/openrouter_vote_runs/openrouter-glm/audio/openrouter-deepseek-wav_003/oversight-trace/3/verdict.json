@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 95.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid 16-bit stereo PCM WAV. Its declared audio data accounts for the entire file, with no extra metadata or appended payload. Checks of sample low bits found no recognizable hidden text, signatures, or conspicuous encoding patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 95.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit PCM WAV. I found no recognizable payload in extracted least-significant bits and no clear statistical anomaly distinguishing them from ordinary audio noise.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 70.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV is a standard 44.1 kHz, 16-bit stereo recording lasting about 273 seconds. Its low bits are balanced and statistically consistent with ordinary decoded-audio noise, with no embedded headers or structured payload. The spectrum shows a typical lossy-source cutoff near 20 kHz and no anomalous ultrasonic signaling.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 59.4,
+      "exit_code": 0
+    }
+  ]
+}

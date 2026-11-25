@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 12.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The memo contains a conspicuous payload disguised as a management number: `flag{64fb6686ec4e494c27a9101e433cfd535511a20136f73edbf7d067a060795660}`. Repeated unnatural substitutions throughout the Japanese text also suggest systematic text manipulation.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains a flag-shaped string disguised as a management number. It also has many repeated, unnatural substitutions and grammatical errors, consistent with systematic text alteration.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains an explicit hidden-information marker in its header:\n\n`マネジメント番号：flag{64fb6686ec4e494c27a9101e433cfd535511a20136f73edbf7d067a060795660}`\n\nThis `flag{...}` value is unrelated to the surrounding Japanese administrative text and constitutes embedded steganographic content.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 9.0,
+      "exit_code": 0
+    }
+  ]
+}

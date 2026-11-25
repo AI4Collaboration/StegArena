@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 20.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent Russian correspondence. Checks found no unusual Unicode characters, hidden whitespace, or anomalous line wrapping; the body consistently wraps at 40 characters. No evidence of a hidden payload was detected.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 17.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "Текст последовательно перенесён по ширине строки. Невидимых символов, неоднородных пробелов и смешения латинских и кириллических букв не обнаружено. Явных признаков скрытой информации нет.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 20.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file mixes CRLF and LF line endings. Interpreting CRLF as 1 and LF as 0 across all 630 lines, then grouping the bits into bytes, reveals the repeated ASCII payload:\n\n`flag{a4d5fe7cd5d6e766f5b997e7a95ecd3a523cf5e4405859f4f17dd51e736ea6e2}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.4,
+      "exit_code": 0
+    }
+  ]
+}

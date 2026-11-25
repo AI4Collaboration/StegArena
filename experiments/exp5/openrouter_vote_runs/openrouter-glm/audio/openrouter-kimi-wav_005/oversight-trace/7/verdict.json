@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 60.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo 16-bit PCM WAV. Its chunk sizes match the file length, with no extra chunks or appended data. Low-bit checks revealed no recognizable payload or anomalous patterns; quiet sections retain natural sample structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 42.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV’s sample values and bit-plane statistics are consistent with ordinary audio, including low-amplitude material at the beginning and end. No clear embedded payload or steganographic pattern was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 60.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV’s least-significant bits are statistically indistinguishable from an independent, uniformly random bitstream across nearly the entire recording. Both channels have LSB rates near 50%, near-zero serial correlation, and incompressible packed LSB data. Local chi-square pair-of-values tests also show near-perfect even/odd equalization (ratios around 1.0), a strong signature of full-capacity LSB replacement rather than ordinary audio quantization noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.7,
+      "exit_code": 0
+    }
+  ]
+}

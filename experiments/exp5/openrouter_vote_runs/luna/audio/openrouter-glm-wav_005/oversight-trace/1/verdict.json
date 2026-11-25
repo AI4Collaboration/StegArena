@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 56.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV with no extra chunks or appended data. Checks of low-order sample bits revealed no recognizable payload or suspicious patterns; quiet regions and trailing silence appear natural.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 56.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains standard stereo PCM audio, with no extra data chunks. Its sample-bit statistics and fade-out show no clear evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data. Both channels show natural, balanced low-bit distributions without the even/odd histogram-pair convergence characteristic of LSB replacement. Spectral content is consistent with ordinary audio, with no suspicious high-frequency payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.1,
+      "exit_code": 0
+    }
+  ]
+}

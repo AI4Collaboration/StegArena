@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 96.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV with no extra chunks or appended data. Sample statistics and inspected low-bit extractions revealed no identifiable hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 48.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 16-bit stereo PCM WAV. Its RIFF structure has no extra chunks, and sampled low-bit patterns showed no recognizable payload signatures or clear statistical anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo PCM samples show statistically anomalous least-significant bits: near-perfect 50/50 balance, approximately 50% transition rates, and negligible correlation with adjacent samples, audio amplitude, higher bits, or the other channel. Pair-of-values chi-square/df ratios are 1.255 and 1.265, substantially above the natural-audio expectation near 1. Direct byte extraction produced no plaintext, consistent with encrypted or compressed embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 96.2,
+      "exit_code": 0
+    }
+  ]
+}

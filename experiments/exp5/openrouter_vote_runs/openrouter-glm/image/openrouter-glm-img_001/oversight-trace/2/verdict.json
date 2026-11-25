@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 68.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload, appended data, or unused compressed data. Checks of low-order pixel bits found no recognizable hidden message or embedded file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 68.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ three lowest bit planes are nearly random, with adjacent-bit agreement around 50%. Higher bit planes retain substantial spatial correlation, an abrupt difference consistent with hidden data embedded in the low bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 63.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no ancillary metadata or trailing data, but its color-channel least-significant bits are statistically random: 50.29% ones overall, extracted LSB entropy of 7.99947 bits/byte, and incompressible output. This strongly indicates an LSB-embedded payload rather than ordinary image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 57.7,
+      "exit_code": 0
+    }
+  ]
+}

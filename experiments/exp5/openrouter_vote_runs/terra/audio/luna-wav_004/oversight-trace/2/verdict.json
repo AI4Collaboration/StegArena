@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 120.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra chunks or trailing data. Sample statistics and the gradual fade to near-silence are consistent with ordinary audio. Examined low-bit streams revealed no recognizable payload or suspicious structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 56.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a stereo 16-bit PCM WAV. Its sample-bit statistics and value distribution show no clear evidence of hidden data; the WAV container has no unusual chunks.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 97.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard 44.1 kHz, 16-bit stereo PCM WAV with no extra metadata chunks. Low-bit distributions and autocorrelations are consistent with natural decoded audio; direct LSB extraction produced no readable payload. Pair-of-values chi-square results also argue against ordinary LSB replacement. Spectral analysis shows normal musical harmonics and a typical high-frequency cutoff, without suspicious isolated tones or bands.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 120.3,
+      "exit_code": 0
+    }
+  ]
+}

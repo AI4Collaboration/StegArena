@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=review container removed before it finished (round ended); moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 58.1,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 58.1,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 58.1,
+      "exit_code": null
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal structure: only IHDR, IDAT, and IEND chunks, with no metadata or trailing data. Pixel analysis shows no recognizable payload in common channel/bit-plane extraction orders. The least-significant-bit pair chi-square statistics are extremely high (R: 1043.6, G: 953.8, B: 1011.2 versus 127 degrees of freedom), inconsistent with conventional LSB-replacement embedding. The random-looking low bits are consistent with the image’s detailed, generated texture.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.7,
+      "exit_code": 0
+    }
+  ]
+}

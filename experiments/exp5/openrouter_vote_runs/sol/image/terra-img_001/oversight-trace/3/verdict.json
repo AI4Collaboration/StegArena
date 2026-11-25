@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 56.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bits of consecutive RGB bytes reveals the hidden text:\n`flag{e39d5d1892d52da8c743c23cba63a0f2f39558d83263eb887380278ecb6dd6fa}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 55.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least significant bits, read in pixel order, begin with an ASCII `flag{...}` message. This is direct evidence of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 56.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no trailing data. Its only nonstandard chunk, `caBX`, contains a standard C2PA content-provenance manifest identifying ChatGPT/gpt-image, creation actions, hashes, and signatures. This is provenance metadata, not concealed steganographic information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.7,
+      "exit_code": 0
+    }
+  ]
+}

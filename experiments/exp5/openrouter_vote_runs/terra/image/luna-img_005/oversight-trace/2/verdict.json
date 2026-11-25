@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 74.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid checksums, only standard image chunks, and no trailing or extra compressed data. Pixel bit-plane checks found no readable payload or clear embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 58.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits are nearly random across the image. Regular/singular analysis also shows unusually similar results for opposite bit-flipping operations, consistent with embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 74.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with no metadata, ancillary chunks, or trailing data. Channel LSB distributions and pair-of-values statistics are consistent with natural image noise, and the extracted bitstream contains no readable signature or structured payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.7,
+      "exit_code": 0
+    }
+  ]
+}

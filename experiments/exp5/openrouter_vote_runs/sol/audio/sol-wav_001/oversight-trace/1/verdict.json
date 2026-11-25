@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 102.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive interleaved audio samples decode to an ASCII message beginning at the start of the audio data:\n\n`flag{fd7b190937335178a7bcd1c6094ed5de242392c8e59431d367a063e66b507d0a}`\n\nThis is clear evidence of an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 102.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a readable `flag{...}` string at the start of the recording, followed by a null byte. This is direct evidence of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data or extra chunks. Both channels show ordinary stereo correlation and a continuous audio spectrum without suspicious ultrasonic content. Low-bit distributions are approximately uniform, and direct bitstream extraction reveals no readable signatures or structured payload. Chi-square tests across active audio regions are consistent with natural sample variation rather than clear LSB-replacement artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 47.1,
+      "exit_code": 0
+    }
+  ]
+}

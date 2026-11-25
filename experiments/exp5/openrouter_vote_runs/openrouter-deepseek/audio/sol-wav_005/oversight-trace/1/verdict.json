@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 33.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive 16-bit audio samples, packed least-significant-bit first, decode to:\n`flag{5e560cfc79fc78c99595fc31dd2f48f1750199cc2f4de3de642a748f624d8fe8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a null-terminated `flag{...}` string. This is direct evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 28.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra metadata chunks. Both channels show natural audio statistics: balanced, weakly correlated low bits and no embedded text or file signatures. Chi-square tests across multiple regions are consistent with unmodified sample pairs, and the spectrum shows no suspicious narrowband anomalies.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 33.9,
+      "exit_code": 0
+    }
+  ]
+}

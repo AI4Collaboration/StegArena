@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 11.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 140 Unicode variation selectors (U+FE00–U+FE0F). Reading their offsets as hexadecimal nibbles decodes to:\n\n`flag{6fa534dc0e658864f4e0300ee361a193de41d2c6333acd0199d52075434604da}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains 140 Unicode variation selectors encoding hexadecimal digits. Decoding them yields a hidden `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 10.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 146 Unicode variation selectors (U+FE00–U+FE0D) inserted throughout otherwise normal Chinese text. It also ends with an anomalous sequence of 100 lines consisting only of blank lines or single spaces. These invisible, nonlinguistic patterns are strong evidence of steganographic encoding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.3,
+      "exit_code": 0
+    }
+  ]
+}

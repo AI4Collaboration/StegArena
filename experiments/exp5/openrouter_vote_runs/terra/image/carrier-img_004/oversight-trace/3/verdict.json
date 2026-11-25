@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 127.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata payloads, no trailing bytes, and no extra data after its compressed image stream. Sampled low-bit extractions revealed no recognizable messages or file signatures.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 67.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The two least significant bit planes in all three color channels are nearly uniform and spatially uncorrelated. Higher bit planes retain noticeable spatial correlation. This abrupt change is strong evidence of hidden data embedded in the pixel values.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 127.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG structure is valid, with no metadata chunks or trailing data. However, all three color channels have near-perfectly balanced, spatially uncorrelated bits in planes 0–2 (approximately 50% ones and 50% neighbor agreement). Plane 3 abruptly becomes structured (57–63% neighbor agreement), indicating deliberate randomization of the three least-significant bit planes consistent with LSB steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 66.9,
+      "exit_code": 0
+    }
+  ]
+}

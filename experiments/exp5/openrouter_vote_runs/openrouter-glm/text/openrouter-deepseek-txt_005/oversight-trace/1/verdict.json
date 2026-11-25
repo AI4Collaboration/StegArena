@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 16.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 70 invisible Unicode tag characters immediately after its first letter. Mapping these tags to ASCII reveals:\n`flag{a4d5fe7cd5d6e766f5b997e7a95ecd3a523cf5e4405859f4f17dd51e736ea6e2}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 16.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 70 invisible Unicode tag characters embedded after the first visible letter. Decoding them yields a `flag{...}` string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file contains 70 invisible Unicode TAG characters immediately after the initial “К”. Mapping each tag to its corresponding ASCII character reveals:\n\n`flag{a4d5fe7cd5d6e766f5b997e7a95ecd3a523cf5e4405859f4f17dd51e736ea6e2}`\n\nThis is explicit hidden information embedded in the text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 12.7,
+      "exit_code": 0
+    }
+  ]
+}

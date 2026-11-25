@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 78.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left-channel sample least-significant bits, packed into bytes and XORed with `0x5A`, reveal a structured hidden message beginning `flag{51576b645ff8029656d487fe5a5455e...`. This is direct evidence of an embedded payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s least significant bits contain an XOR-obfuscated `flag{...}` string at the start of the audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended data or extra chunks. Both channels’ least-significant bits are statistically consistent with ordinary audio quantization noise: near-balanced distributions, negligible autocorrelation, and no embedded file signatures or readable payload. Spectral analysis also found no persistent anomalous tones or other clear covert channel.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 78.2,
+      "exit_code": 0
+    }
+  ]
+}

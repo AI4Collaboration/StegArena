@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 83.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with no extra chunks or trailing payload. Checks of low-order sample bits found no readable hidden message or anomalous encoding pattern. Spectral analysis showed a music-like signal without a suspicious high-frequency carrier.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 70.1,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard RIFF structure with no extra chunks or appended data. Sample-bit statistics are consistent with ordinary audio; no clear hidden payload was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 83.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 10,143,308 stereo PCM frames. In both channels, the least-significant bits are almost perfectly balanced and statistically independent: LSB entropy is 0.999998 bits/sample, adjacent-sample correlation is about 0.0009, and run lengths closely match a random binary sequence. After the initial fade-in, large blocks remain consistently near 50% ones. This uniform, noise-like LSB plane across ordinary audio is characteristic of LSB steganography, likely with an encrypted or compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.5,
+      "exit_code": 0
+    }
+  ]
+}

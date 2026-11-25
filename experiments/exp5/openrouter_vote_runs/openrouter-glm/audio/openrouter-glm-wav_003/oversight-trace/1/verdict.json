@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 74.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo PCM WAV with consistent RIFF sizes and no extra chunks or appended data. Checks of low-order sample bits found no recognizable payload headers or sustained hidden text. Sample statistics were consistent with ordinary audio.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 74.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra chunks or appended data. Sample-bit checks and initial bitstream extraction revealed no clear hidden payload or unusual embedding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 74.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains 12,030,788 stereo PCM frames. In both channels, the least-significant bits are almost exactly balanced (50.005% and 50.004% ones), show negligible serial correlation, and extracted LSB bytes have no plaintext structure. Pair-of-values chi-square statistics are approximately 1.0 across both channels, consistent with randomized LSB replacement rather than ordinary sample-value clustering. No anomalous headers or appended data were found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 63.8,
+      "exit_code": 0
+    }
+  ]
+}

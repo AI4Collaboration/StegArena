@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 90.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains patterned trailing spaces and tabs on all 59 lines. Each suffix is exactly 9 or 10 characters long, including on otherwise blank lines. These structured, mixed-whitespace sequences indicate a hidden encoding channel rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The file has an unusual, consistent pattern of trailing spaces and tabs on every line. Interpreting those characters as binary produces exactly 560 bits, indicating an embedded payload rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 81.4,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "All 59 lines end with exactly 9 or 10 spaces and tabs, including otherwise blank separator lines. These trailing characters form a systematic 560-bit invisible channel, strongly indicating deliberate whitespace steganography rather than ordinary formatting.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 90.8,
+      "exit_code": 0
+    }
+  ]
+}

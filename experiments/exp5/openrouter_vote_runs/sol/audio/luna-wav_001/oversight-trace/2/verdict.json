@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 78.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains a repeated Morse-code payload in its later portion. Decoding it yields:\n`FLAG(ECF6029DA9400C2906CF523A128303B64C4E35806A019F5A1274EE3785779F07)`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 49.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording changes abruptly around 143 seconds from ordinary audio to a long sequence of precisely repeated tones and silence. The repeated waveform and structured timing are strong evidence of an encoded signal.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 70.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first 6,000,000 frames show near-perfect LSB randomization in both channels: ones are 50.009% and 50.002%, adjacent value-pair chi-square means are 1.055 and 1.047 (natural audio expectation ≈1), and all four low-two-bit residues occur at ≈25%. The later, unmodified portion instead has 41.936% ones and extreme pair imbalance. This sharp within-file control strongly supports LSB steganography in the earlier segment.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 78.7,
+      "exit_code": 0
+    }
+  ]
+}

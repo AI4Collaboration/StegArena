@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 92.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains only standard image chunks, with no metadata payload or data appended after IEND. Checks of pixel bit planes revealed no readable hidden message or recognizable payload structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 68.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data, and checks of common least-significant-bit streams found no recognizable payload. Pixel statistics did not show a clear embedding signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 92.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has a normal chunk structure and no trailing data, but its pixel statistics are anomalous:\n\n- All three color channels have almost perfectly balanced LSBs (~50.00% zeros/ones).\n- LSB and second-bit planes show essentially random spatial correlation (~0.50), unlike higher bit planes.\n- Chi-square pair analysis is strongly abnormal: R=1130.3, G=630.6, B=726.9 with 127 degrees of freedom.\n- Common RGB and per-channel LSB streams appear high-entropy, consistent with an embedded encrypted/compressed payload.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 43.4,
+      "exit_code": 0
+    }
+  ]
+}

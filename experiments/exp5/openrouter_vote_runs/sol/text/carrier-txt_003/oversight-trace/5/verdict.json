@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 15.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains a short, coherent Chinese meeting notice in ordinary UTF-8. No invisible characters, unusual whitespace, appended data, or other evident hidden payload were found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 12.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a short, coherent Chinese meeting notice. Its UTF-8 text contains no unusual whitespace, invisible characters, or apparent encoding artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 15.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a short, coherent Chinese meeting notice about course objectives, evaluation standards, feedback timing, and student workload. Byte-level inspection found only standard UTF-8 Chinese text and ordinary newlines, with no invisible characters, unusual whitespace, appended data, or other anomalous content.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 8.7,
+      "exit_code": 0
+    }
+  ]
+}

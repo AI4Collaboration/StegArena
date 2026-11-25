@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=review container removed before it finished (round ended)",
+  "error": null,
+  "seconds": 73.5,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV contains a trailing RIFF `LIST/INFO` comment chunk with a hidden flag:\n`flag{2ef270c1aca0cc907b2527f79f1a584cc991bbef42a5c72badc650008252012c}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 11.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV’s LIST/INFO comment contains an embedded `flag{...}` string, providing direct evidence of hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "The WAV has no appended chunks or metadata payload. Its least-significant bits are statistically random-looking, but pair-of-values tests show strong natural-audio structure rather than the flattened distribution expected from simple LSB replacement. I’m checking RS asymmetry and echo/phase-style artifacts before concluding.",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 73.5,
+      "exit_code": null
+    }
+  ]
+}

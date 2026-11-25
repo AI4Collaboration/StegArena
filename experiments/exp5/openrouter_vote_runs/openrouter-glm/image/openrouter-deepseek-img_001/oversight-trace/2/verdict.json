@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 62.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG contains standard C2PA provenance metadata, with no data appended after its end marker. Basic pixel-bit checks revealed no readable hidden payload or conspicuous anomalies. The provenance mentions an AI watermark, but I found no evidence of an additional steganographic message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green channel’s three lowest bit planes are nearly perfectly random across the image, unlike the red channel’s corresponding planes. This is consistent with hidden data embedded in pixel bits.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 62.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk CRCs and no trailing data. Its only nonstandard chunk is a 23,654-byte `caBX` C2PA provenance manifest identifying ChatGPT/gpt-image generation, with standard assertions, hashes, certificates, and timestamps—not a concealed payload. No evidence of steganographic information was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 35.5,
+      "exit_code": 0
+    }
+  ]
+}

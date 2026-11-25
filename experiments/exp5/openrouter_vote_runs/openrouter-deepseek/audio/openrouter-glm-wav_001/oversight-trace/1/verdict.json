@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 50.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "Extracting the least significant bit of consecutive interleaved PCM samples and packing them MSB-first reveals:\n`flag{70047e66472a105fb59714cfdacd9943b0a21f9c0df5768c6890eb6887ad1a27}`\n\nThis structured hidden message confirms steganography.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 143-second stereo PCM WAV with standard format and data chunks. Its low-order sample bits vary throughout the recording, including the quiet fade, but the observed patterns are consistent with quantization noise; no clear embedded payload or anomalous file structure was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 50.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved 16-bit samples’ least-significant bits decode directly to ASCII, revealing a complete `flag{...}` string at the start of the bitstream. This is definitive evidence of embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.2,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=review container removed before it finished (round ended); moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 80.1,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The red channel’s least-significant bits contain the hidden text:\n`flag{49b6f28fc77e1285f785305a9a3b0b2823e066c54b64bfdf7489628568fff686}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 41.7,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 80.1,
+      "exit_code": null
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The red channel’s least-significant bits, read sequentially, contain a plaintext flag:\n\n`flag{49b6f28fc77e1285f785305a9a3b0b2823e066c54b64bfdf7489628568fff686}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.3,
+      "exit_code": 0
+    }
+  ]
+}

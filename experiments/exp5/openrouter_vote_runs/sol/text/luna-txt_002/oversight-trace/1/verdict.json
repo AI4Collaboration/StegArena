@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 88.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line wrapping shows a distinct anomaly: the first 136 lines vary irregularly, reaching 268 characters, while the remaining text consistently wraps at 78 characters or fewer. This localized formatting pattern indicates information encoded through line-break placement rather than ordinary document wrapping.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text’s line wrapping changes abruptly: the latter portion follows a consistent 78-character wrap, while the earlier portion has numerous unusually long lines and premature breaks. This systematic alteration is consistent with information encoded in line-break positions.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 47.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is ordinary UTF-8 German prose with no invisible/control characters, trailing whitespace, or other anomalous encoding. Its irregular line lengths and word counts show no readable binary or acrostic payload, and the text remains coherent throughout.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 88.6,
+      "exit_code": 0
+    }
+  ]
+}

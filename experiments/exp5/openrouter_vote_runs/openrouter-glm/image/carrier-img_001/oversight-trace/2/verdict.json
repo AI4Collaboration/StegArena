@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 58.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure and no data appended after IEND. Its metadata contains C2PA provenance records, not an apparent concealed payload. Checks of RGB low-bit streams found no readable hidden message or recognizable payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 46.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The green and blue channels’ three lowest bit planes are nearly uniformly random and lack the spatial correlation expected from the image. The red channel’s bit planes retain more structure. This pattern strongly suggests embedded data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 58.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a normal chunk structure with no trailing data. Its `caBX` chunk contains standard C2PA provenance metadata identifying ChatGPT/gpt-image and OpenAI’s signing certificates, not a concealed payload. Pixel LSB checks showed no embedded text or anomalous statistical pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 53.2,
+      "exit_code": 0
+    }
+  ]
+}

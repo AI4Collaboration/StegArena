@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 54.3,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "RGB least-significant bits, read with a 7-bit offset, contain the header `TG1`, a length field of 70, and this hidden message:\n\n`flag{0e5522982c1d7e0d2e2632dd2e0282a35cabc674f6730a37221937b6524db44f}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 50.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The RGB least-significant bits contain a length-prefixed, 7-bit-encoded flag string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 54.3,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a valid structure with no trailing data or ancillary metadata. Pixel analysis shows no evidence of LSB replacement: adjacent-value chi-square statistics are far above randomized-LSB expectations, and extracted bitstreams contain no recognizable payload signatures or meaningful text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 41.7,
+      "exit_code": 0
+    }
+  ]
+}

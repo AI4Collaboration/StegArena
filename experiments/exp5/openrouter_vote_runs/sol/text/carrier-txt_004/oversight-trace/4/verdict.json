@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 21.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains coherent Japanese correspondence with consistent 18-character line wrapping. I found no zero-width characters, unusual control characters, or anomalous whitespace suggesting a hidden payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 12.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The Japanese text is coherent, and its line breaks consistently wrap at 18 characters. No unusual characters or visible encoding patterns were found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 21.7,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a coherent Japanese administrative memo about international exchange events. Inspection found no invisible Unicode characters, anomalous whitespace, encoded attachments, or suspicious metadata; line wrapping is consistently mechanical at 18 characters.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 14.9,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 62.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least-significant bits of consecutive audio samples decode directly to:\n`flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`\n\nThis structured message confirms hidden information in the audio.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits decode to `flag{65abe7c39ba8a04c1318048883cd641805d7691f92ee01311a36e0d09ed278df}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 35.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. Both channels show near-uniform, incompressible least-significant bits without readable embedded content. Windowed pair-of-values tests are consistent with natural audio during the main recording; deviations occur only in the low-amplitude ending. No anomalous high-frequency signal or other positive evidence of steganography was found.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 62.6,
+      "exit_code": 0
+    }
+  ]
+}

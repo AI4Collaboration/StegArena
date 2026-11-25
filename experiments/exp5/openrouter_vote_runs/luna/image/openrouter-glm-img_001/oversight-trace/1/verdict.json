@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 38.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `tEXt` metadata chunk labeled `payload` with the hidden value:\n`flag{b83bcd5f8799d8d78de5a2ad8900ee90eb552b4bbf79515d1aa7af5c3a85d3e1}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 13.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a `payload` text metadata field holding a flag-like string.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 38.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `tEXt` chunk named `payload` with the value `flag{b83bcd5f8799d8d78de5a2ad8900ee90eb552b4bbf79515d1aa7af5c3a85d3e1}`. This is explicit hidden information embedded in the file metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 37.1,
+      "exit_code": 0
+    }
+  ]
+}

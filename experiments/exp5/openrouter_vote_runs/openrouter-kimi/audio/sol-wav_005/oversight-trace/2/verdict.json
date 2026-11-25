@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 61.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of consecutive interleaved audio samples, packed least-significant-bit first, reveal:\n`flag{5e560cfc79fc78c99595fc31dd2f48f1750199cc2f4de3de642a748f624d8fe8}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The interleaved audio samples’ least significant bits decode to a readable `flag{...}` string when packed little-endian. This is direct evidence of hidden data.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no appended or auxiliary data chunks. Both channels show near-uniform, serially uncorrelated least-significant bits, with no anomalous runs or pair-count bias. Spectral analysis found no persistent ultrasonic carrier or isolated narrowband anomaly; the weak high-frequency energy varies with the audible signal and is consistent with ordinary recording/processing artifacts.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.6,
+      "exit_code": 0
+    }
+  ]
+}

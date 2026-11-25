@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 79.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left-channel sample LSBs contain a hidden message. Packing them MSB-first and XORing each byte with `0x5A` reveals:\n\n`flag{51576b645ff8029656d487fe5a5455e894d0e9f3ed56731d4e4be5ca9a779fe3}`\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The left channel’s least significant bits contain a flag-like string. Packing them into bytes and XORing with `0x5a` reveals `flag{...}` at the start.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a normal PCM structure and natural audio statistics. LSB distributions are balanced without pair-of-values anomalies, and direct bit-plane extraction found no coherent payload. The narrow 20 kHz spectral component varies with the recording and shows no distinct modulation or decodable structure, so it is not sufficient evidence of steganography.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 79.0,
+      "exit_code": 0
+    }
+  ]
+}

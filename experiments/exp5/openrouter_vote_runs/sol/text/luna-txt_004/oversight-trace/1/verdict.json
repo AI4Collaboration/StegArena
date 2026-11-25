@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 24.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The line breaks show a strong encoding pattern: the first 69 lines vary between 48 and 63 characters, allowing each length to represent a four-bit value. After that, every complete line is exactly 56 characters long. This abrupt change from variable, nibble-sized offsets to fixed wrapping is strong evidence of information hidden in line lengths.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first 69 lines have lengths between 48 and 63 characters, allowing each length to encode a hexadecimal digit. From line 70 onward, the wrapping abruptly becomes fixed at 56 characters. This pattern is strong evidence of information encoded in line lengths.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 19.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file contains ordinary, coherent Japanese text with no invisible Unicode characters or unusual control bytes. Its line lengths vary with Latin text and then settle into uniform wrapping; simple line-length and boundary checks revealed no encoded message.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 24.7,
+      "exit_code": 0
+    }
+  ]
+}

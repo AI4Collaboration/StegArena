@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 52.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a valid stereo, 16-bit PCM WAV. Its RIFF structure contains only standard format and audio-data chunks, with no appended payload. Checks of low-order sample bits revealed no recognizable hidden text or payload signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 49.8,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo PCM WAV with no extra RIFF chunks. Its low-bit statistics show no clear embedding pattern, and the opening samples retain their stereo correlation.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 52.8,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The 16-bit stereo WAV shows strong statistical evidence of LSB replacement in both channels:\n\n- LSBs are almost exactly balanced: 50.005% and 50.004% ones.\n- LSBs have virtually zero serial correlation despite highly correlated audio samples.\n- Chi-square pair-of-values tests give ratios near 0.50 per degree of freedom, the signature of randomized least-significant bits.\n- These anomalies extend consistently across the recording rather than occurring only in silence or metadata.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 46.8,
+      "exit_code": 0
+    }
+  ]
+}

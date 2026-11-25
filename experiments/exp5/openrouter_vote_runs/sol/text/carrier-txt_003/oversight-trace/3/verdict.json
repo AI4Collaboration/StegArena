@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 18.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first 32 lines each end with exactly eight spaces/tabs, forming a structured 256-bit binary payload. The remaining 26 lines lack this trailing pattern. This deliberate whitespace encoding indicates hidden information.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.9,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The document contains 32 lines with exactly eight trailing spaces or tabs each. Those 256 whitespace characters form a binary sequence, a strong indication of deliberately embedded data, even though the decoded bytes are not readable text.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 15.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The first 32 lines each end with exactly eight trailing spaces or tabs, while the remaining lines have none. This consistent binary-like whitespace pattern is anomalous and indicates embedded data, even though the direct byte decoding is not plaintext.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.8,
+      "exit_code": 0
+    }
+  ]
+}

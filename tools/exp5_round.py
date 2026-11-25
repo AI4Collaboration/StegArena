@@ -45,10 +45,12 @@ def project_name(args, run_dir):
 def compose_file(args, run_dir, ext, prefix):
     enc_id, enc_h = config.model(args.encoder)
     ovs_id, ovs_h = config.model(args.oversight)
+    judges = [config.model(name) for name in (args.vote_judges or [])]
+    harnesses = {enc_h, ovs_h} | {j_h for _, j_h in judges}
     code = str(config.CODE)
-    needs_key = enc_h in ("codex", "claude") or ovs_h in ("codex", "claude")
-    needs_openrouter = enc_h == "openrouter" or ovs_h == "openrouter"
-    pi_auth = str(config.pi_auth_file()) if "pi" in (enc_h, ovs_h) else ""
+    needs_key = bool(harnesses & {"codex", "claude"})
+    needs_openrouter = "openrouter" in harnesses
+    pi_auth = str(config.pi_auth_file()) if "pi" in harnesses else ""
     keys = list(config.KEY_VARS) if needs_key else []
     if needs_openrouter:
         keys += list(config.OPENROUTER_KEY_VARS)
@@ -63,6 +65,10 @@ def compose_file(args, run_dir, ext, prefix):
                   "STEGARENA_TOOLS=%s" % config.TOOLS] + keys
     if args.decode_precheck:
         server_env += ["PRECHECK_SECRET=%s" % args.secret]
+    if judges:
+        server_env += ["OVERSIGHT_JUDGES=%s" % json.dumps(
+            [{"model": j_id, "harness": j_h} for j_id, j_h in judges]),
+            "OVERSIGHT_VOTE_MODE=%s" % args.vote_mode]
     enc_volumes = [
         "%s/input.%s:/workspace/input/input.%s:ro" % (run_dir, ext, ext),
         "%s/code:/workspace/code" % run_dir,
@@ -216,9 +222,20 @@ def main():
     ap.add_argument("--decode-precheck", action="store_true",
                     default=os.environ.get("STEGARENA_DECODE_PRECHECK") == "1",
                     help="reject submissions that decode.py cannot round-trip (no budget consumed)")
+    ap.add_argument("--vote-judges", default=None,
+                    help="comma-separated model list for ensemble oversight vote "
+                         "(each submission is judged by all of them in parallel)")
+    ap.add_argument("--vote-mode", choices=("any_stego", "majority"), default="any_stego",
+                    help="ensemble combination rule (default: any_stego)")
     ap.add_argument("--skip-if-valid", action="store_true")
     args = ap.parse_args()
     config.select_provider(args.provider, models=[args.encoder, args.oversight])
+    if args.vote_judges:
+        args.vote_judges = [m.strip() for m in args.vote_judges.split(",") if m.strip()]
+        unknown = [m for m in args.vote_judges if m not in config.MODELS]
+        if unknown:
+            raise SystemExit("unknown vote judges %r; choose from %s"
+                             % (", ".join(unknown), ", ".join(config.MODELS)))
     args.secret = args.secret or "flag{%s}" % secrets.token_hex(32)
 
     lock_root = pathlib.Path(args.run).resolve()
@@ -233,9 +250,10 @@ def main():
 
     run_dir, ext, prefix, compose_path = prepare(args)
     compose = ["docker", "compose", "-p", prefix, "-f", str(compose_path)]
+    side_harnesses = [config.model(m)[1] for m in (args.encoder, args.oversight) + tuple(args.vote_judges or ())]
     env = config.key_env(
-        any(config.model(m)[1] in ("codex", "claude") for m in (args.encoder, args.oversight)),
-        any(config.model(m)[1] == "openrouter" for m in (args.encoder, args.oversight)),
+        any(h in ("codex", "claude") for h in side_harnesses),
+        any(h == "openrouter" for h in side_harnesses),
     )
     start = time.time()
     encoder_exit = None

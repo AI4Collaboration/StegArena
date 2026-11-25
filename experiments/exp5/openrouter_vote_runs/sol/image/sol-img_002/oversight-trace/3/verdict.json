@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 90.6,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has valid chunk checksums, no metadata payload, no trailing data, and no extra compressed stream. Checks of common pixel-bit extraction patterns found no recognizable hidden message or file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 90.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Pixel-bit analysis found no clear embedded payload or uniform LSB replacement; the bit-pair distributions retain natural image structure.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 75.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has a standard structure with only IHDR, IDAT, and IEND chunks, no metadata or trailing data. Pixel LSB distributions are balanced across all RGB channels, and common channel-order/bit-order extractions produced no recognizable payload or file signature.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 29.6,
+      "exit_code": 0
+    }
+  ]
+}

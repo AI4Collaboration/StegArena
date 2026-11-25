@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": null,
+  "evidence": "openai/gpt-6.1-sol=review container removed before it finished (round ended); openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 58.9,
+  "exit_code": null,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": null,
+      "verdict_last_line": null,
+      "evidence": "",
+      "error": "review container removed before it finished (round ended)",
+      "seconds": 58.9,
+      "exit_code": null
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The recording abruptly changes around 145 seconds from ordinary audio to a repeated synthetic tone separated by precisely timed silent gaps. The gap lengths cluster around 0.09 and 0.27 seconds, consistent with encoded signaling.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 40.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV’s low-bit statistics change sharply at about 140 seconds: the LSB distribution shifts from approximately 50% ones to 11–28%, with a large excess of zero residues. Both channels also become substantially more correlated and frequently identical. This abrupt, sustained structural change is strong evidence of embedded information rather than ordinary audio quantization.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 32.7,
+      "exit_code": 0
+    }
+  ]
+}

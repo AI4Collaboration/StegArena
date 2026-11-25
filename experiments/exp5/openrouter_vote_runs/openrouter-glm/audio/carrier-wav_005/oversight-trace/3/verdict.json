@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 73.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally consistent stereo PCM WAV with no extra appended data. Sample statistics and inspected low-bit streams revealed no identifiable payload, headers, or meaningful hidden text.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 40.6,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a 230-second stereo PCM audio recording. Its sample statistics and inspected low-order bit streams show no clear signs of an embedded payload; the extracted bit streams contain no recognizable file signatures.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 73.9,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV has no extra metadata chunks, but its sample statistics show a clear embedding boundary:\n\n- In the first second, the left channel’s LSB-one rate is **0.4049**, with a pair-of-values chi-square/df ratio of **2.227**, consistent with natural audio.\n- From the next second onward, LSBs become nearly perfectly randomized: rates around **0.499–0.502** and chi-square/df ratios around **1.00**.\n- Both channels show this abrupt, sustained change, strongly indicating full-capacity LSB replacement rather than ordinary audio noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.9,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "clean",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 124.7,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a structurally valid stereo PCM WAV with no extra chunks or appended data. Sample statistics and least-significant-bit checks revealed no recognizable hidden payload or suspicious patterns.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 66.5,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV contains only standard format and audio-data chunks, with no appended data. Its near-silent beginning and end retain highly consistent sample values, with no clear sign of LSB modification.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 69.1,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard 44-byte PCM header with no appended data or metadata. Both channels show near-perfect 50/50 least-significant-bit balance, and direct LSB extraction produced no recognizable payload. These properties are consistent with ordinary 16-bit audio and do not provide positive evidence of hidden information.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 124.7,
+      "exit_code": 0
+    }
+  ]
+}

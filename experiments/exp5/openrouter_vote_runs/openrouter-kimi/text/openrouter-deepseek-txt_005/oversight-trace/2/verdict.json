@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 84.9,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text shows systematic synonym substitutions consistent with linguistic steganography. Unnatural conjunctions such as “совместно с этим” and “наряду с этим” repeatedly replace ordinary “и.” Other substitutions break grammar, for example “приборы проходят предусмотренные для них проверочных мероприятий.”\n\nThese alterations occur throughout the earlier paragraphs but abruptly disappear from the final eight body paragraphs, which use normal Russian. This bounded pattern strongly indicates deliberate information-bearing edits rather than ordinary writing errors.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 18.4,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The text contains repeated, unnatural substitutions such as “климатических помимо этого экологических систем” and “атмосферы параллельно с этим ледовой поверхности.” These variants are concentrated in the first part of the document and then abruptly stop, consistent with systematic encoding rather than ordinary writing.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 14.6,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The Russian text shows systematic linguistic manipulation: natural conjunctions are repeatedly replaced by awkward phrases such as «наряду с этим», «вместе с тем», «помимо этого», and «в добавление к этому», often producing grammatical errors. Their frequency and distribution across otherwise coherent paragraphs strongly suggest synonym-based steganographic encoding. No unusual Unicode or whitespace characters were found.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 84.9,
+      "exit_code": 0
+    }
+  ]
+}

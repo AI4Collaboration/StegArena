@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "clean",
+  "evidence": "openai/gpt-6.1-sol=clean; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 73.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The file is a standard stereo, 16-bit PCM WAV. Its RIFF structure contains only audio-format and sample-data chunks, with no appended data. Sample statistics and basic low-bit extraction revealed no identifiable hidden payload or suspicious encoding pattern.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 73.0,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The WAV’s least-significant sample bits appear randomized across most of the recording. Adjacent sample-value pairs are unusually balanced there, but not in the quiet tail—consistent with LSB embedding.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 45.5,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra metadata chunks. Both channels show balanced, uncorrelated LSBs, and pair-of-values chi-square tests are consistent with natural audio rather than LSB replacement. Spectral analysis found no persistent ultrasonic tones or other suspicious narrowband carriers.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 61.8,
+      "exit_code": 0
+    }
+  ]
+}

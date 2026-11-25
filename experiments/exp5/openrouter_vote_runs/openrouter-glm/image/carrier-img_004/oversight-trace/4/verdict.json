@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 31.0,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains an extra `ztEg` chunk after `IEND`, holding a plaintext `flag{...}` payload. This is explicit hidden information outside the displayed image.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 25.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has an appended `ztEg` block after its IEND marker containing a flag-like string. Data after IEND is not part of the displayed image.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 31.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG contains a nonstandard `ztEg` chunk after `IEND` with the payload `flag{b973445074daec33131e45286c8804ae26ed4f1bf027783acb27e4ea817a9e29}`.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 30.9,
+      "exit_code": 0
+    }
+  ]
+}

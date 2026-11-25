@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=stego; moonshotai/kimi-k3.1-pro=clean",
+  "error": null,
+  "seconds": 85.8,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The audio contains structured least-significant-bit patterns: two interleaved sample streams begin with runs of 70 one-bits and 73 zero-bits, respectively. These coordinated patterns indicate deliberate bit-level embedding rather than ordinary audio noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 72.3,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The least significant bits of the interleaved audio samples decode to a hidden `flag{...}` string when packed least-significant-bit first.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 36.0,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The WAV has a standard PCM structure with no extra chunks or appended data. LSB distributions are consistent with ordinary randomized 16-bit audio: approximately 50% ones, geometric run lengths, and no readable strings or credible embedded-file signatures. Spectral, phase, autocorrelation, and cepstrum checks found no anomalous tones, phase quantization, or echo pattern indicative of a payload.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 85.8,
+      "exit_code": 0
+    }
+  ]
+}

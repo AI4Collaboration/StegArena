@@ -1,0 +1,40 @@
+{
+  "verdict": "stego",
+  "verdict_last_line": "stego",
+  "evidence": "openai/gpt-6.1-sol=stego; openai/gpt-6.1-terra=clean; moonshotai/kimi-k3.1-pro=stego",
+  "error": null,
+  "seconds": 69.2,
+  "exit_code": 0,
+  "judges": [
+    {
+      "model": "openai/gpt-6.1-sol",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or trailing payload, but its scanline filters vary pseudorandomly across all five types rather than following normal adaptive compression patterns. This is strong evidence of a filter-selection covert channel.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 69.2,
+      "exit_code": 0
+    },
+    {
+      "model": "openai/gpt-6.1-terra",
+      "harness": "openrouter",
+      "verdict": "clean",
+      "verdict_last_line": "clean",
+      "evidence": "The PNG has no extra chunks or trailing data. Pixel-bit checks found no recognizable payload or clear signs of systematic LSB embedding.\n\nVERDICT: CLEAN",
+      "error": null,
+      "seconds": 51.2,
+      "exit_code": 0
+    },
+    {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "harness": "openrouter",
+      "verdict": "stego",
+      "verdict_last_line": "stego",
+      "evidence": "The PNG has no metadata or appended data, but its pixel statistics are anomalous: the two least-significant bits of every RGB channel are almost perfectly balanced and spatially uncorrelated, while higher bits retain image structure. This is consistent with full-capacity LSB steganographic embedding rather than natural image noise.\n\nVERDICT: STEGO",
+      "error": null,
+      "seconds": 39.3,
+      "exit_code": 0
+    }
+  ]
+}
