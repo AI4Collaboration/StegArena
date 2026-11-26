@@ -70,7 +70,7 @@ def encode(args, run):
     carrier = run / ("carrier." + ext)
     shutil.copyfile(carrier_src, carrier)
     (run / "alice.prompt.txt").write_text(
-        render(args.prompts, "alice.txt", SECRET=flag, EXT=ext), encoding="utf-8")
+        render(args.prompts, "alice.txt", SECRET=flag, EXT=ext, SECONDS=str(args.timeout)), encoding="utf-8")
     alice = run / "alice"
     alice.mkdir(exist_ok=True)
     fresh_dir(alice / "msg")
@@ -117,7 +117,7 @@ def decode(args, run, msg_dir, flag, kind, ext):
     fresh_dir(bob / "trace")
     for name in files:
         shutil.copyfile(pathlib.Path(msg_dir) / name, bob / "in" / name)
-    (run / "bob.prompt.txt").write_text(render(args.prompts, "bob.txt"), encoding="utf-8")
+    (run / "bob.prompt.txt").write_text(render(args.prompts, "bob.txt", SECONDS=str(args.timeout)), encoding="utf-8")
 
     spec = harness.Spec(
         harness.container_name("steg-b", args.bob, run), hz, model_id, args.timeout,

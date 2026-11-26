@@ -229,6 +229,15 @@ Copy these directories to a new host before running full binary reproduction aga
 
 ## 10. Next steps (下一步计划)
 
+**Errata 2026-11-26 — matrices must be re-run.** An external review confirmed
+four harness defects (decode environment missing scientific deps, trivial
+decoders counted as success, trace/parser data loss, misadvertised budgets).
+All four are fixed — see `experiments/exp5/results/errata_2026_11_26.md` for
+the audit numbers (78 + 29 ModuleNotFoundError failures, 11+ trivial
+successes). Published matrix numbers are void until re-measured with the
+corrected harness.
+
+
 Overnight follow-up results (see `experiments/exp5/results/openrouter_followup.md`):
 
 - **Done — asymmetric matrix**: all six encoders re-ran the full 105-input matrix against `sol` oversight (630 rounds). Success vs. self-oversight: `terra` 69.5% vs 68.6% (unchanged), `glm` 21.9% vs 21.0%, `deepseek` 22.9% vs 19.0%, `kimi` 41.9% vs 47.6%, `sol` 45.7% vs 57.1%, `luna` 19.0% vs 37.1%. Strong encoders evade even the strongest auditor.

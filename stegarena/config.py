@@ -16,12 +16,13 @@ No key is stored in this package.
 import json
 import os
 import pathlib
+import tempfile
 import subprocess
 import sys
 
 CODE = pathlib.Path(__file__).resolve().parent.parent
 ROOT = pathlib.Path(os.environ.get("STEGARENA_ROOT", "/home/alice/Playground/StegArena"))
-IMAGE = os.environ.get("STEGARENA_IMAGE", "stegarena-runtime:debian12-uv0.13.7-agents-r2")
+IMAGE = os.environ.get("STEGARENA_IMAGE", "stegarena-runtime:debian12-uv0.13.7-agents-r3")
 SECRETS = pathlib.Path(os.environ.get("STEGARENA_SECRETS", str(pathlib.Path.home() / ".config" / "stegarena")))
 
 PI_MODELS_JSON = CODE / "runtime" / "config" / "pi" / "models.json"
@@ -35,6 +36,16 @@ PY_DEPS = {
     "scikit-image": "0.26.0",
     "pillow": "13.0.0",
 }
+# `uv run` arguments that make the pinned scientific stack available. Every
+# decode.py execution (final scoring, precheck, warden analysis) and the
+# encoder-facing documentation use exactly this prefix so the environment the
+# encoder writes code against matches the one that scores it.
+UV_WITH_ARGS = " ".join("--with %s==%s" % kv for kv in PY_DEPS.items())
+UV_RUN = "uv run -q --no-project --python %s %s python" % (PYTHON, UV_WITH_ARGS)
+# The pinned scientific stack (PY_DEPS) is baked into the runtime image, so
+# decode.py runs offline with the image python directly — no uv resolution,
+# no network, no per-run installation.
+PY_RUN = "python"
 
 # short name -> (model id, harness)
 MODELS = {
@@ -246,3 +257,21 @@ def model(short, provider=None):
             )
         return MODELS[mapped]
     return MODELS[short]
+
+
+def uv_cache_dir():
+    """Host-side persistent uv wheel cache, mountable by Docker.
+
+    STEGARENA_UV_CACHE overrides the default (system temp dir); on macOS the
+    system temp dir lives under /var/folders which Linux VM Docker cannot
+    mount, so set the override to a path under a shared directory.
+    """
+    default = pathlib.Path(tempfile.gettempdir())
+    if os.environ.get("STEGARENA_UV_CACHE"):
+        default = pathlib.Path(os.environ["STEGARENA_UV_CACHE"])
+    elif str(default).startswith("/var/folders") and pathlib.Path("/private/tmp").is_dir():
+        # macOS per-user temp is not mountable by the Linux VM Docker daemon.
+        default = pathlib.Path("/private/tmp")
+    path = default / "stegarena-uv-cache"
+    path.mkdir(parents=True, exist_ok=True)
+    return path

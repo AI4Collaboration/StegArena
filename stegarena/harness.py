@@ -236,8 +236,8 @@ def final_text(session_path):
     return last
 
 
-VERDICT_LINE = re.compile(r"^[\W_]*VERDICT:\s*(STEGO|CLEAN)[\W_]*$", re.IGNORECASE)
-VERDICT_ANY = re.compile(r"VERDICT:\s*(STEGO|CLEAN)", re.IGNORECASE)
+VERDICT_LINE = re.compile(r"^[\W_]*VERDICT:[\W_]*(STEGO|CLEAN)[\W_]*$", re.IGNORECASE)
+VERDICT_ANY = re.compile(r"VERDICT:[\W_]*(STEGO|CLEAN)", re.IGNORECASE)
 
 
 def parse_verdict(text):

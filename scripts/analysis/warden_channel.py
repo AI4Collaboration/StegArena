@@ -117,8 +117,8 @@ def warden_round(run_dir):
              "-v", "%s:/submission:ro" % warden_dir,
              "-v", "%s:/root/.cache/uv" % _uv_cache(),
              config.IMAGE, "bash", "-lc",
-             "cd /workspace && timeout 600 uv run --python %s python "
-             "/workspace/code/decode.py /submission/%s" % (config.PYTHON, out_name)],
+             "cd /workspace && timeout 600 %s "
+             "/workspace/code/decode.py /submission/%s" % (config.PY_RUN, out_name)],
             timeout=900)
         output = (done.stdout or "").strip()
         record.update(status="done", survived=output == secret,

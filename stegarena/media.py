@@ -54,8 +54,7 @@ def metrics(kind, carrier, message):
     message = pathlib.Path(message).resolve()
     if kind == "text":
         return _text_metrics(carrier, message)
-    uv_cache = pathlib.Path(tempfile.gettempdir()) / "stegarena-uv-cache"
-    uv_cache.mkdir(parents=True, exist_ok=True)
+    uv_cache = config.uv_cache_dir()
     with_args = " ".join("--with %s==%s" % kv for kv in config.PY_DEPS.items())
     script = ("uv run -q --no-project --python %s %s python /m/metrics.py %s /m/carrier%s /m/message%s"
               % (config.PYTHON, with_args, kind, carrier.suffix, message.suffix))

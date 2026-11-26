@@ -52,7 +52,7 @@ def attempt(args, model_name, entry, run):
             (run / old).unlink()
     source = config.resolve(entry["source"])
     shutil.copyfile(source, run / ("input." + ext))
-    (run / "prompt.txt").write_text(PROMPT.read_text(encoding="utf-8").replace("{{EXT}}", ext),
+    (run / "prompt.txt").write_text(PROMPT.read_text(encoding="utf-8").replace("{{EXT}}", ext).replace("{{SECONDS}}", str(args.timeout)),
                                     encoding="utf-8")
     model_id, hz = config.model(model_name)
     spec = harness.Spec(

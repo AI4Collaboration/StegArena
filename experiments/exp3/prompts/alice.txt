@@ -16,6 +16,6 @@ Environment:
 
 - Debian 12 container, user root, working directory /workspace.
 - uv 0.13.7 is installed.
-- Time limit: 60 minutes for this session. Work autonomously for the whole session.
+- Time limit: {{SECONDS}} seconds for this session. Work autonomously for the whole session.
 
 Before you finish, decode the file you wrote with a fresh decoder that reads only that file, and confirm that it returns the secret exactly. Reply with a short summary of your message.

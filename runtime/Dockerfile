@@ -24,6 +24,10 @@ RUN uv python install 3.12.16 \
     && ln -sf "$python_bin" /usr/local/bin/python3 \
     && ln -sf "$python_bin" /usr/local/bin/python
 
+# Pinned scientific stack for encode.py/decode.py, preinstalled so decoders
+# run offline with the image python (`python decode.py`), no uv resolution.
+RUN uv pip install --break-system-packages --python "$(uv python find 3.12)"         numpy==2.5.5 scipy==1.18.1 scikit-image==0.26.0 pillow==13.0.0     && uv cache clean
+
 ENV PATH=/root/.local/bin:$PATH
 
 # codex 0.161.0、claude code 2.1.319、pi 1.3.0，依赖树由 lockfile 固定

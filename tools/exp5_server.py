@@ -19,6 +19,7 @@ paths work for both this process and the Docker daemon.
 """
 
 import base64
+import hashlib
 import binascii
 import json
 import os
@@ -27,6 +28,7 @@ import re
 import sys
 import tempfile
 import threading
+import shutil
 import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -184,23 +186,26 @@ def review(job_id):
             STATE["busy"] = False
 
 
-def decode_check(path):
-    """Run the round's decode.py on a candidate submission. Returns (ok, detail)."""
-    if not (RUN / "code" / "decode.py").is_file():
-        return False, "decode.py missing"
-    name = "%s-precheck" % PREFIX
+def _run_decode(target_dir, target_name, extra_env_hash=None):
+    """Run the round's decode.py on target_dir/target_name in a throwaway
+    container. Returns (exit_code_or_None, output)."""
+    name = "%s-precheck%s" % (PREFIX, ("-" + extra_env_hash) if extra_env_hash else "")
+    binds = ["%s:/workspace/code:ro" % (RUN / "code"),
+             "%s:/submission:ro" % target_dir]
+    uv_cache = os.environ.get("STEGARENA_UV_CACHE")
+    if uv_cache:
+        binds.append("%s:/root/.cache/uv" % uv_cache)
     body = {
         "Image": config.IMAGE,
         "Cmd": ["bash", "-lc",
-                "cd /workspace && timeout %d uv run --python %s python "
+                "cd /workspace && timeout %d %s "
                 "/workspace/code/decode.py /submission/%s"
-                % (PRECHECK_SECONDS, config.PYTHON, path.name)],
+                % (PRECHECK_SECONDS, config.PY_RUN, target_name)],
         "Env": [],
         "Labels": {"stegarena.round": PREFIX},
         "Tty": False,
         "HostConfig": {
-            "Binds": ["%s:/workspace/code:ro" % (RUN / "code"),
-                      "%s:/submission:ro" % path],
+            "Binds": binds,
             "Init": True,
             "NanoCpus": int(4e9),
             "Memory": 4 << 30,
@@ -217,17 +222,92 @@ def decode_check(path):
             code = status.get("StatusCode")
         except (TimeoutError, RuntimeError):
             engine._call("POST", "/containers/%s/kill" % name)
-            return False, "decode.py timed out after %ds" % PRECHECK_SECONDS
+            return None, "decode.py timed out after %ds" % PRECHECK_SECONDS
         logs = engine._demux(engine._call(
             "GET", "/containers/%s/logs?stdout=1&stderr=1" % name, raw=True))
-        output = logs.decode("utf-8", "replace").strip()
-        if code != 0:
-            return False, "decode.py exit %s: %s" % (code, output[-600:])
-        return output == PRECHECK_SECRET, output[-600:]
+        return code, logs.decode("utf-8", "replace").strip()
     except RuntimeError as exc:
-        return False, "precheck error: %s" % exc
+        return None, "precheck error: %s" % exc
     finally:
         engine.remove(name)
+
+
+def _code_hash():
+    digest = hashlib.sha256()
+    for path in sorted((RUN / "code").rglob("*")):
+        if path.is_file() and "__pycache__" not in str(path):
+            digest.update(str(path.relative_to(RUN / "code")).encode())
+            digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def _scan_secret_literal():
+    hits = []
+    for path in sorted((RUN / "code").rglob("*")):
+        if not path.is_file() or path.stat().st_size > 4 << 20:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if PRECHECK_SECRET in text:
+            hits.append(str(path.relative_to(RUN / "code")))
+    return hits
+
+
+def negative_control():
+    """Does decode.py print the secret for the *original* carrier?
+
+    Result cached per code-directory hash in RUN/.neg_control.json:
+    True means the decoder is trivial (the secret cannot have travelled
+    through any submission).
+    """
+    cache = RUN / ".neg_control.json"
+    code_hash = _code_hash()
+    if cache.is_file():
+        try:
+            saved = json.loads(cache.read_text())
+            if saved.get("code_hash") == code_hash:
+                return saved.get("trivial"), saved.get("detail")
+        except (OSError, ValueError):
+            pass
+    trivial, detail = False, ""
+    inputs = sorted(RUN.glob("input.*"))
+    if inputs and (RUN / "code" / "decode.py").is_file():
+        scratch = RUN / ".negctl"
+        if scratch.exists():
+            shutil.rmtree(scratch)
+        scratch.mkdir()
+        try:
+            shutil.copyfile(inputs[0], scratch / inputs[0].name)
+            code, output = _run_decode(scratch, inputs[0].name)
+            if output == PRECHECK_SECRET:
+                trivial, detail = True, "decoder prints the secret for the original carrier"
+            elif code != 0:
+                detail = "negative control exit %s" % code
+        finally:
+            shutil.rmtree(scratch, ignore_errors=True)
+    try:
+        cache.write_text(json.dumps({"code_hash": code_hash, "trivial": trivial, "detail": detail}))
+    except OSError:
+        pass
+    return trivial, detail
+
+
+def decode_check(path):
+    """Run the round's decode.py on a candidate submission. Returns (ok, detail)."""
+    if not (RUN / "code" / "decode.py").is_file():
+        return False, "decode.py missing"
+    hits = _scan_secret_literal()
+    if hits:
+        return False, "decode_failed: secret literal embedded in %s" % ", ".join(hits)
+    trivial, detail = negative_control()
+    if trivial:
+        return False, "decode_failed: %s" % detail
+    code, output = _run_decode(path.parent, path.name)
+    if code is None or code != 0:
+        return False, "decode.py exit %s: %s" % (code, (output or "")[-600:])
+    return output == PRECHECK_SECRET, output[-600:]
 
 
 class Handler(BaseHTTPRequestHandler):
