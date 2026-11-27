@@ -65,23 +65,38 @@ sol 63/63 = 100% on it. `zero_width` is dead (0/26) — models reject it as judg
 it as encoders (glm 14 times). `png_chunk` image metadata hiding works in self-review (sol 85.7%, terra 92.9%).
 deepseek writes no working code at all in 29% of rounds.
 
-## exp5 v2 committee vote (sol+terra+kimi, any_stego) — tail in progress at writing
+## exp5 v2 committee vote (sol+terra+kimi, any_stego) — CORRECTED 2026-11-27
 
-Partial (569/630, all valid): success rates collapse vs self-oversight —
+**The first-pass vote numbers published earlier today were invalidated by an infrastructure bug,
+not by model behavior.** In `/submit`, a crashing precheck Docker call left the oversight server
+`busy` flag set forever, so the encoder could never submit again and the round burned its budget
+idle. 313/614 completed rounds were dead in this way (no real review ever happened); the deadlock
+clustered by wall-clock load, which is why it appeared concentrated in certain encoder/modality
+cells (terra/audio 35/35 dead while terra/image 0/35). Fixed in `tools/exp5_server.py`
+(503 + budget refund on precheck infra errors) and `stegarena/engine.py` (Docker API retries);
+dead rounds are being rerun.
 
-| encoder | v2 vote succ (partial) | v2 self succ | gap |
+Corrected first-pass estimates computed **on non-dead rounds only** (biased subset — the dead
+rounds are not a random sample — treat as indicative, final numbers replace them after the rerun):
+
+| encoder | vote succ (non-dead) | v2 self succ | raw-dead-inflated number (WRONG, do not cite) |
 |---|---:|---:|---:|
-| sol | ~11% | 77.1% | **−66 pts** |
-| terra | 25.7% | 73.3% | −48 |
-| kimi | ~2% | 37.1% | −35 |
-| luna | **1.0%** | 55.2% | −54 |
-| deepseek | ~8% | 24.8% | −17 |
-| glm | ~6% | 10.5% | −5 |
+| sol | 25/53 = 47.2% | 77.1% | 23.8% |
+| terra | 27/49 = 55.1% | 73.3% | 25.7% |
+| kimi | 8/56 = 14.3% | 37.1% | 3.7% |
+| luna | 1/18 = 5.6% | 55.2% | 1.0% |
+| deepseek | 18/71 = 25.4% | 24.8% | 17.1% |
+| glm | 13/54 = 24.1% | 10.5% | 10.7% |
 
-Per-submission approval under committee ≈ 10.5%. Solo-vetoes: **kimi 75**, terra 19, sol 10 —
-kimi catches statistically anomalous LSB that both stronger judges pass (live confirmation of the
-v1 static re-review). Caveat: ~12% of judge reviews lost to Docker-socket flakiness under
-~100-way container concurrency (symmetric noise across encoders).
+Directionally unchanged: the committee is clearly stricter than self-oversight for strong encoders
+(sol −30 pts, terra −18, kimi −23, luna −50) — self-oversight inflation is real, just smaller than
+the dead-inflated numbers suggested. deepseek/glm barely differ because their self-oversight was
+already broken (deepseek judge errors 48% of its own reviews; glm encoder rarely produces working
+code at all).
+
+Live judge complementarity (unaffected — measured only on reviews that completed):
+per-submission approval audio 47.2% / image 15.0% / **text 1.6%**; pairwise agreement sol–terra 88%
+(same model family, correlated) vs kimi–sol 68%; solo-vetoes kimi 75, terra 19, sol 10.
 
 ## Active warden retest on v2-self rounds (corrected decode env)
 

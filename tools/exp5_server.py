@@ -368,7 +368,21 @@ class Handler(BaseHTTPRequestHandler):
                                      "status": "pending", "submitted": time.time()}
             STATE["busy"] = True
         if PRECHECK_SECRET:
-            ok, detail = decode_check(path)
+            try:
+                ok, detail = decode_check(path)
+            except Exception:  # noqa: BLE001  infrastructure failure must never deadlock the round
+                detail = traceback.format_exc()
+                try:
+                    path.unlink()
+                except OSError:
+                    pass
+                with LOCK:
+                    STATE["count"] -= 1
+                    STATE["jobs"][job_id].update(status="done", verdict=None,
+                                                 error="precheck_infra_error",
+                                                 evidence=detail[-2000:])
+                    STATE["busy"] = False
+                return self._reply(503, {"error": "precheck_infra_error", "detail": detail[-800:]})
             if not ok:
                 try:
                     path.unlink()

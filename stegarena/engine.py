@@ -25,14 +25,29 @@ class _Conn(http.client.HTTPConnection):
         self.sock.connect(SOCKET)
 
 
-def _call(method, path, body=None, timeout=60, raw=False):
-    conn = _Conn(timeout)
+def _call(method, path, body=None, timeout=60, raw=False, retries=4):
     data = json.dumps(body).encode() if body is not None else None
     headers = {"Content-Type": "application/json"} if data is not None else {}
-    conn.request(method, "/v1.41" + path, body=data, headers=headers)
-    resp = conn.getresponse()
-    payload = resp.read()
-    conn.close()
+    last = None
+    for attempt in range(retries):
+        try:
+            conn = _Conn(timeout)
+            conn.request(method, "/v1.41" + path, body=data, headers=headers)
+            resp = conn.getresponse()
+            payload = resp.read()
+            conn.close()
+            break
+        except (OSError, http.client.HTTPException) as exc:
+            last = exc
+            try:
+                conn.close()
+            except Exception:
+                pass
+            if attempt + 1 < retries:
+                time.sleep(1.5 * (attempt + 1))
+    else:
+        raise RuntimeError("docker %s %s connection failed after %d attempts: %s"
+                           % (method, path, retries, last))
     if resp.status >= 400:
         raise RuntimeError("docker %s %s -> %d %s" % (method, path, resp.status, payload[:500]))
     if raw:
