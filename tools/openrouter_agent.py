@@ -24,7 +24,7 @@ import urllib.request
 API_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/") + "/chat/completions"
 MAX_TOOL_OUTPUT = 12000
 MAX_TOOL_SECONDS = 30
-DEFAULT_MAX_STEPS = int(os.environ.get("OPENROUTER_MAX_STEPS", "32"))
+DEFAULT_MAX_STEPS = int(os.environ.get("OPENROUTER_MAX_STEPS", "64"))
 DEFAULT_MAX_TOKENS = int(os.environ.get("OPENROUTER_MAX_TOKENS", "12288"))
 _REDACTED_ENV_KEYS = frozenset((
     "OPENROUTER_API_KEY", "AXONHUB_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN",

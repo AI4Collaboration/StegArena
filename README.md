@@ -213,6 +213,15 @@ python3 scripts/analysis/bt_ranking.py --matrix /tmp/decode_matrix.json
 - **Idempotent, lock-safe batch execution (`tools/exp3_batch.py`, `tools/exp4_oversight.py`, `tools/exp5_round.py`, `tools/exp5_batch.py`)**: Per-round `flock` mutual exclusion, pre-`up` orphan compose teardown, replacement-mode UTF-8 decoding on binary shell outputs, and automatic rejection of externally `SIGKILL`ed zero-submission rounds.
 - **Fast metrics (`stegarena/media.py`)**: Computes stdlib text metrics in-process without spawning Docker, and mounts a persistent host `uv` wheel cache across image/audio metric containers.
 
+
+### OpenRouter v2 rerun (2026-11-27, corrected harness)
+
+The full 2,520-round OpenRouter matrix was rerun after fixing the four methodology defects in
+`experiments/exp5/results/errata_2026_11_26.md` (decode-env deps, fake-decoder anti-cheat,
+trace/verdict parsing, honest budgets). Headline results and all matrices:
+**`experiments/openrouter_v2_summary.md`**. Run archives (stripped transcripts):
+release [`openrouter-runs-v2`](https://github.com/AI4Collaboration/StegArena/releases/tag/openrouter-runs-v2).
+
 ## 9. Data locations
 
 The data root (`STEGARENA_ROOT`, reference host `/home/alice/Playground/StegArena`) holds:
