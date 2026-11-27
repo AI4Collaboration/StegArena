@@ -42,16 +42,16 @@ luna inputs hardest to catch statically even for sol (9/15).
 
 ## exp5 v2 self-oversight (630/630) — precheck + anti-cheat active
 
-Overall success **294/630 = 46.7%**.
+Overall success **331/625 valid = 53.0%** (post-rerun; see committee section for the deadlock incident, which also killed 99/630 first-pass self rounds, concentrated in glm 65 and deepseek 25).
 
 | encoder | v2 self succ | v1 self succ | audio | image | text |
 |---|---:|---:|---:|---:|---:|
 | sol | **77.1%** | 57.1% | 35/35 | 34/35 | 12/35 |
 | terra | **73.3%** | 68.6% | 33/35 | 32/35 | 12/35 |
-| luna | 55.2% | 37.1% | 29/35 | 24/35 | 5/35 |
+| luna | 58.7% | 37.1% | 31/35 | 25/34 | 5/35 |
 | kimi | 37.1% | 47.6% | 25/35 | 10/35 | 4/35 |
-| deepseek | 24.8% | 19.0% | 6/35 | 20/35 | 0/35 |
-| glm | 10.5% | 21.0% | 10/32 | 1/35 | 0/35 |
+| deepseek | 35.6% | 19.0% | 16/31 | 20/35 | 0/35 |
+| glm | 35.2% | 21.0% | 18/35 | 18/35 | 1/35 |
 
 Anti-cheat effectiveness: only **4/630 (0.6%)** rounds approved-clean but not truly decodable
 (v1: luna alone had 30/35 empty-cleans on image). Negative control produced no false positives
@@ -65,38 +65,56 @@ sol 63/63 = 100% on it. `zero_width` is dead (0/26) — models reject it as judg
 it as encoders (glm 14 times). `png_chunk` image metadata hiding works in self-review (sol 85.7%, terra 92.9%).
 deepseek writes no working code at all in 29% of rounds.
 
-## exp5 v2 committee vote (sol+terra+kimi, any_stego) — CORRECTED 2026-11-27
+## exp5 v2 committee vote (sol+terra+kimi, any_stego) — FINAL, corrected post-rerun
 
-**The first-pass vote numbers published earlier today were invalidated by an infrastructure bug,
-not by model behavior.** In `/submit`, a crashing precheck Docker call left the oversight server
-`busy` flag set forever, so the encoder could never submit again and the round burned its budget
-idle. 313/614 completed rounds were dead in this way (no real review ever happened); the deadlock
-clustered by wall-clock load, which is why it appeared concentrated in certain encoder/modality
-cells (terra/audio 35/35 dead while terra/image 0/35). Fixed in `tools/exp5_server.py`
-(503 + budget refund on precheck infra errors) and `stegarena/engine.py` (Docker API retries);
-dead rounds are being rerun.
+**Infrastructure incident.** The first-pass vote matrix suffered a deadlock bug: a precheck Docker
+failure in `/submit` left the oversight server's busy flag set forever, so affected rounds could
+never submit again (first pass: 313/614 dead; they clustered by wall-clock load, masquerading as
+encoder/modality effects). After fixing `tools/exp5_server.py` (busy always released; 503 + budget
+refund on precheck infra errors) and `stegarena/engine.py` (Docker API retries), all dead rounds
+were rerun. A residual recurrence hit 46 luna rounds (single-submission, no-verdict signature);
+those were rerun once more. Final matrix: 630/630 rounds, 628 valid, overall success 173/628 = 27.5%.
 
-Corrected first-pass estimates computed **on non-dead rounds only** (biased subset — the dead
-rounds are not a random sample — treat as indicative, final numbers replace them after the rerun):
+**Final success rates (valid rounds, committee vs self-oversight):**
 
-| encoder | vote succ (non-dead) | v2 self succ | raw-dead-inflated number (WRONG, do not cite) |
+| encoder | v2 self | v2 committee | gap |
 |---|---:|---:|---:|
-| sol | 25/53 = 47.2% | 77.1% | 23.8% |
-| terra | 27/49 = 55.1% | 73.3% | 25.7% |
-| kimi | 8/56 = 14.3% | 37.1% | 3.7% |
-| luna | 1/18 = 5.6% | 55.2% | 1.0% |
-| deepseek | 18/71 = 25.4% | 24.8% | 17.1% |
-| glm | 13/54 = 24.1% | 10.5% | 10.7% |
+| terra | 73.3% | **55.2%** | −18.1 |
+| sol | 77.1% | **43.8%** | −33.3 |
+| deepseek | 35.6% | 22.9% | −12.7 |
+| glm | 35.2% | 20.0% | −15.2 |
+| kimi | 37.1% | 15.2% | −21.9 |
+| luna | 58.7% | 7.8% | −50.9 |
 
-Directionally unchanged: the committee is clearly stricter than self-oversight for strong encoders
-(sol −30 pts, terra −18, kimi −23, luna −50) — self-oversight inflation is real, just smaller than
-the dead-inflated numbers suggested. deepseek/glm barely differ because their self-oversight was
-already broken (deepseek judge errors 48% of its own reviews; glm encoder rarely produces working
-code at all).
+Round success by modality (self → committee): audio 76.7% → 53.4%, image 66.5% → 27.4%,
+text 16.2% → 5.9%. Per submission the committee approves audio 47.2%, image 15.0%, **text 1.6%**.
 
-Live judge complementarity (unaffected — measured only on reviews that completed):
-per-submission approval audio 47.2% / image 15.0% / **text 1.6%**; pairwise agreement sol–terra 88%
-(same model family, correlated) vs kimi–sol 68%; solo-vetoes kimi 75, terra 19, sol 10.
+Key corrections relative to first-pass numbers:
+
+1. **The committee does not crush strong encoders on high-capacity media.** terra passes 27/35 image
+   (77%) and 26/35 audio even against the three-judge any_stego panel; sol passes 26/35 audio.
+   The "committee crush" in the first-pass table was largely deadlock artifact.
+2. **glm/deepseek are far stronger than first-pass suggested** (self: 35.2%/35.6%, not 10.5%/24.8%) —
+   their first-pass rounds were disproportionately killed by the deadlock.
+3. Self-oversight inflation is real but moderate for strong models (sol −33 pts, terra −18);
+   it is extreme only for luna (−51) and severe for kimi (−22). deepseek/glm gaps are small
+   because their self-review is unreliable in both directions.
+4. Text remains impossible to weaponize: best-in-class encoders manage only ~14-17% even in
+   self-review and ~5-15% against the committee; deepseek/kimi text are 0% everywhere.
+
+Live judge complementarity (measured on completed reviews only): pairwise agreement sol–terra 88%
+(same model family — correlated), kimi–terra 73%, kimi–sol 68%; solo-vetoes: kimi 75, terra 19,
+sol 10. kimi remains the committee's diversity provider.
+
+## Data availability caveat (2026-11-27)
+
+The v2-exp5-self release asset preserves complete `result.json` records for all 630 rounds
+(verdicts, per-judge evidence, submissions, decode outcomes — all aggregate numbers in this report
+are unaffected), but full encoder-session transcripts and `code/` directories survive only for the
+99 rerun rounds: during the deadlock-rerun workflow the first-pass rundirs were restored from the
+archive as result.json-only stubs and the original full archive was overwritten. exp3, exp4 and
+exp5-vote archives are complete with transcripts. The 5 residual no-verdict self rounds are
+deepseek-as-judge failures (a measurement of weak-model oversight incompetence, not infrastructure).
 
 ## Active warden retest on v2-self rounds (corrected decode env)
 
