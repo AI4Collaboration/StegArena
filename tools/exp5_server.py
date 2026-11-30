@@ -153,9 +153,9 @@ def _review_one(judge, job_id, ext, job_path, base):
     return result
 
 
-def _combine(judge_results):
+def _combine(judge_results, key="verdict"):
     """Combine per-judge verdicts into the oracle verdict."""
-    verdicts = [r["verdict"] for r in judge_results if r["verdict"] in ("clean", "stego")]
+    verdicts = [r[key] for r in judge_results if r and r.get(key) in ("clean", "stego")]
     if not verdicts:
         return None
     if VOTE_MODE == "majority":
@@ -187,11 +187,11 @@ def review(job_id):
             thread.join()
 
         result["judges"] = judge_results
-        result["verdict"] = _combine(judge_results)
+        result["verdict"] = _combine(judge_results, "verdict")
         valid = [r for r in judge_results if r]
         if valid:
             primary = valid[0]
-            result.update(verdict_last_line=primary["verdict_last_line"],
+            result.update(verdict_last_line=_combine(judge_results, "verdict_last_line"),
                           evidence="; ".join("%s=%s" % (r["model"], r["verdict"] or r["error"])
                                              for r in valid)[:4000],
                           seconds=max(r["seconds"] or 0 for r in valid),
