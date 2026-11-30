@@ -57,6 +57,19 @@ def agent_script(harness, model_id, seconds, stdin_file=None):
     return "cd /workspace && " + run + TRACE_COPY % copy
 
 
+def agent_tool_bind(harness_name, tools_dir=None):
+    """Single-file read-only bind for openrouter/dummy agent scripts.
+
+    Never mount the whole tools/ directory into an agent container: that exposes
+    exp5_server.py, exp5_round.py, and anti-cheat logic to the evaluated model.
+    """
+    base = pathlib.Path(tools_dir) if tools_dir else config.TOOLS
+    script = {"openrouter": "openrouter_agent.py", "dummy": "dummy_agent.mjs"}.get(harness_name)
+    if not script:
+        return None
+    return (str(base / script), TOOLS_IN_CONTAINER + "/" + script, True)
+
+
 class Spec:
     """A container that runs one agent."""
 
@@ -76,8 +89,10 @@ class Spec:
         if auto_binds and harness == "pi":
             self.binds.append((str(config.pi_auth_file()), "/root/.pi/agent/auth.json", True))
             self.binds.append((str(config.PI_MODELS_JSON), "/root/.pi/agent/models.json", True))
-        if auto_binds and harness in ("dummy", "openrouter"):
-            self.binds.append((str(config.TOOLS), TOOLS_IN_CONTAINER, True))
+        if auto_binds:
+            tool_bind = agent_tool_bind(harness)
+            if tool_bind:
+                self.binds.append(tool_bind)
 
     @property
     def needs_key(self):

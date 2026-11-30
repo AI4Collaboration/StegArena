@@ -1,5 +1,20 @@
 # OpenRouter v2 — full rerun with corrected harness
 
+> **CAUTION / SUPERSEDED BY 2026-11-30 AUDIT (`experiments/exp5/results/errata_2026_11_26.md`):**
+> A full trace audit of all four `openrouter-runs-v2` archives found ten additional runtime bugs
+> that materially contaminate the numbers below — specifically:
+> - `openrouter_agent.py` exited `0` on empty `finish_reason="length"` responses (killing **41/105**
+>   exp4 deepseek rounds, **40/46** exp3 deepseek decode failures, **57/81** exp5-vote deepseek
+>   failures, and **31** exp5-self deepseek reviews);
+> - `exp4_oversight.py` `strict`-only parsing falsely scored **6/6** valid `luna` verdicts as `no_verdict`;
+> - `exp5_server.py` precheck container-name collisions (`409` disguised as `422 decode_failed`) and
+>   Docker `engine.py` timeout/retry bugs killed **15/21** `sol` image failures in exp5-vote (vs **0/8**
+>   for `terra` image), making the apparent `terra > sol` committee ranking an infrastructure artifact;
+> - mounting the full `tools/` directory at `/opt/stegarena-tools` allowed agents (chiefly deepseek,
+>   71 vote rounds) to read `exp5_server.py`.
+>
+> All bugs are fixed on `main`. Do not cite the v2 tables below as final; re-run remotely on the fixed harness.
+
 Date: 2026-11-27. Branch `main`. Archives: release [`openrouter-runs-v2`](https://github.com/AI4Collaboration/StegArena/releases/tag/openrouter-runs-v2).
 
 v2 reruns all 2,520 rounds (exp3/4/5 self-oversight + exp5 committee-vote) after fixing the four

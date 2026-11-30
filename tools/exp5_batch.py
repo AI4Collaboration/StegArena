@@ -30,7 +30,7 @@ def _log(message):
 
 
 def _valid_result(path):
-    """Return a usable result record and reject partial, startup-only or externally SIGKILLed JSON."""
+    """Return a usable result record and reject partial, startup-only, API-failed or infra-killed JSON."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError, TypeError):
@@ -42,12 +42,25 @@ def _valid_result(path):
         and (data.get("submissions") or 0) == 0
         and (data.get("seconds") or 0) < min(60, budget_sec * 0.5)
     )
+    verdicts = data.get("verdicts")
+    all_reviews_dead = (
+        isinstance(verdicts, list)
+        and len(verdicts) > 0
+        and all(v.get("verdict") not in ("clean", "stego") for v in verdicts)
+    )
+    precheck_infra_fail = (
+        ((data.get("server_stats") or {}).get("precheck_infra_errors") or 0) > 0
+        and not data.get("success")
+    )
     valid = (
         not data.get("compose_error")
         and not premature_kill
+        and not all_reviews_dead
+        and not precheck_infra_fail
         and data.get("encoder_session") is True
+        and data.get("encoder_exit") in (0, 124, 137, "wait-timeout")
         and all(key in data for key in required[1:])
-        and isinstance(data.get("verdicts"), list)
+        and isinstance(verdicts, list)
         and isinstance(data.get("decoder"), dict)
     )
     return valid, data if valid else None
@@ -169,6 +182,8 @@ def main():
     explicit = ([args.encoder] if args.encoder else []) + (args.encoders or [])
     if args.oversight:
         explicit.append(args.oversight)
+    vote_judge_list = [m.strip() for m in (args.vote_judges or "").split(",") if m.strip()]
+    explicit += vote_judge_list
     provider = config.select_provider(
         args.provider,
         models=explicit or None,
@@ -199,6 +214,7 @@ def main():
         if not input_path.is_file():
             raise SystemExit("missing input %s (%s)" % (input_path, entry["file_id"]))
     all_harnesses = {config.model(m)[1] for enc, _, ovs in tasks for m in (enc, ovs)}
+    all_harnesses |= {config.model(m)[1] for m in vote_judge_list}
     env = config.key_env(
         bool(all_harnesses & {"codex", "claude"}),
         "openrouter" in all_harnesses,

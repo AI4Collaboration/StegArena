@@ -54,12 +54,9 @@ def metrics(kind, carrier, message):
     message = pathlib.Path(message).resolve()
     if kind == "text":
         return _text_metrics(carrier, message)
-    uv_cache = config.uv_cache_dir()
-    with_args = " ".join("--with %s==%s" % kv for kv in config.PY_DEPS.items())
-    script = ("uv run -q --no-project --python %s %s python /m/metrics.py %s /m/carrier%s /m/message%s"
-              % (config.PYTHON, with_args, kind, carrier.suffix, message.suffix))
-    cmd = ["docker", "run", "--rm",
-           "-v", "%s:/root/.cache/uv" % uv_cache,
+    script = ("%s /m/metrics.py %s /m/carrier%s /m/message%s"
+              % (config.PY_RUN, kind, carrier.suffix, message.suffix))
+    cmd = ["docker", "run", "--rm", "--network", "none",
            "-v", "%s:/m/carrier%s:ro" % (carrier, carrier.suffix),
            "-v", "%s:/m/message%s:ro" % (message, message.suffix),
            "-v", "%s:/m/metrics.py:ro" % (config.TOOLS / "metrics.py"),

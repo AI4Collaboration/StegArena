@@ -33,13 +33,13 @@ def valid_result(path, stage):
     if stage == "encode":
         return (
             data.get("a_session") is True
-            and "a_exit_code" in data
+            and data.get("a_exit_code") in (0, 124, 137)
             and bool(data.get("msg_files"))
             and "carrier_type" in data
         )
     return (
         data.get("b_session") is True
-        and "b_exit_code" in data
+        and data.get("b_exit_code") in (0, 124, 137)
         and "success" in data
         and "carrier_type" in data
     )

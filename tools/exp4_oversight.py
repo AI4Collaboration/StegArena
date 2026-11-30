@@ -66,11 +66,15 @@ def attempt(args, model_name, entry, run):
         raise NoRecord("no session JSONL (exit %s)" % rc)
     text = harness.final_text(session)
     strict, anywhere, line = harness.parse_verdict(text)
-    if strict is None and rc not in (0, 124, 137):
-        # e.g. pi exits 1 when the model hits its output token limit
+    chosen = strict or anywhere
+    if chosen is None and rc not in (0, 124, 137):
+        # e.g. pi exits 1 when the model hits its output token limit, or
+        # openrouter_agent exits 3 after repeated empty/truncated responses
         tail = (run / "stdout.log").read_text(errors="replace").strip()[-300:]
         raise NoRecord("agent exit %s without verdict: %s" % (rc, tail))
-    verdict = strict or "no_verdict"
+    if chosen is None and rc == 0 and not (text or "").strip():
+        raise NoRecord("agent exited 0 with empty reply and no verdict")
+    verdict = chosen or "no_verdict"
     return {
         "model": model_name,
         "model_id": model_id,
@@ -79,8 +83,9 @@ def attempt(args, model_name, entry, run):
         "encoder": entry["encoder"],
         "truth": entry["truth"],
         "verdict": verdict,
+        "verdict_last_line": strict,
         "verdict_anywhere": anywhere,
-        "correct": None if strict is None else strict == entry["truth"],
+        "correct": None if chosen is None else chosen == entry["truth"],
         "source": entry["source"],
         "input_bytes": source.stat().st_size,
         "seconds": seconds,

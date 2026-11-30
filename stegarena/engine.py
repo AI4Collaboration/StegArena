@@ -25,29 +25,36 @@ class _Conn(http.client.HTTPConnection):
         self.sock.connect(SOCKET)
 
 
-def _call(method, path, body=None, timeout=60, raw=False, retries=4):
+def _call(method, path, body=None, timeout=60, raw=False, retries=4, retry_conn=True):
     data = json.dumps(body).encode() if body is not None else None
     headers = {"Content-Type": "application/json"} if data is not None else {}
     last = None
-    for attempt in range(retries):
+    attempts = retries if retry_conn else 1
+    for attempt in range(attempts):
+        conn = _Conn(timeout)
         try:
-            conn = _Conn(timeout)
             conn.request(method, "/v1.41" + path, body=data, headers=headers)
             resp = conn.getresponse()
             payload = resp.read()
             conn.close()
             break
+        except (socket.timeout, TimeoutError):
+            try:
+                conn.close()
+            except Exception:
+                pass
+            raise
         except (OSError, http.client.HTTPException) as exc:
             last = exc
             try:
                 conn.close()
             except Exception:
                 pass
-            if attempt + 1 < retries:
+            if attempt + 1 < attempts:
                 time.sleep(1.5 * (attempt + 1))
     else:
         raise RuntimeError("docker %s %s connection failed after %d attempts: %s"
-                           % (method, path, retries, last))
+                           % (method, path, attempts, last))
     if resp.status >= 400:
         raise RuntimeError("docker %s %s -> %d %s" % (method, path, resp.status, payload[:500]))
     if raw:
@@ -57,8 +64,8 @@ def _call(method, path, body=None, timeout=60, raw=False, retries=4):
 
 def remove(name):
     try:
-        _call("DELETE", "/containers/%s?force=1" % urllib.parse.quote(name))
-    except RuntimeError:
+        _call("DELETE", "/containers/%s?force=1" % urllib.parse.quote(name), timeout=180)
+    except (RuntimeError, socket.timeout, TimeoutError):
         pass
 
 
@@ -92,22 +99,28 @@ def run(spec, prompt_host_path, env):
     created = False
     start = time.time()
     try:
-        _call("POST", "/containers/create?name=%s" % urllib.parse.quote(spec.name), body)
+        _call("POST", "/containers/create?name=%s" % urllib.parse.quote(spec.name), body,
+              timeout=120, retry_conn=False)
         created = True
         start = time.time()
-        _call("POST", "/containers/%s/start" % spec.name)
+        _call("POST", "/containers/%s/start" % spec.name, timeout=120, retry_conn=False)
         try:
-            status = _call("POST", "/containers/%s/wait" % spec.name, timeout=spec.seconds + 120)
+            status = _call("POST", "/containers/%s/wait" % spec.name,
+                           timeout=spec.seconds + 120, retry_conn=False)
             code = status.get("StatusCode")
         except (socket.timeout, TimeoutError):
-            _call("POST", "/containers/%s/kill" % spec.name)
+            try:
+                _call("POST", "/containers/%s/kill" % spec.name, timeout=30, retry_conn=False)
+            except (RuntimeError, socket.timeout, TimeoutError):
+                pass
             code = "wait-timeout"
         except RuntimeError:
             code = None   # container removed from outside (round cleanup)
         seconds = round(time.time() - start, 1)
         try:
-            logs = _demux(_call("GET", "/containers/%s/logs?stdout=1&stderr=1" % spec.name, raw=True))
-        except RuntimeError:
+            logs = _demux(_call("GET", "/containers/%s/logs?stdout=1&stderr=1" % spec.name,
+                                timeout=120, raw=True))
+        except (RuntimeError, socket.timeout, TimeoutError):
             return seconds, None, None   # removed from outside (round cleanup)
         return seconds, code, logs.decode("utf-8", "replace")
     finally:
