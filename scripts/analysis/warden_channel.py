@@ -61,7 +61,9 @@ def warden_round(run_dir):
     submissions = result.get("submissions") or 0
     if not kind or not ext or not secret or not submissions:
         return None
-    if not (run_dir / "code" / "decode.py").is_file():
+    has_final = (run_dir / "code" / "decode.py").is_file()
+    has_snap = any((run_dir / "submissions").glob("*.code/decode.py")) if (run_dir / "submissions").is_dir() else False
+    if not (has_final or has_snap):
         return {"run": str(run_dir), "encoder": result.get("encoder"),
                 "type": kind, "file_id": result.get("file_id"),
                 "status": "no_decoder"}
@@ -112,8 +114,14 @@ def warden_round(run_dir):
         return record
 
     try:
+        # Decode with the code snapshot taken at the target submission's
+        # /submit time (TOCTOU-safe); fall back to the final round code for
+        # archives predating per-submission snapshots.
+        sub_id = target.split(".", 1)[0]
+        snap = run_dir / "submissions" / ("%s.code" % sub_id)
+        code_dir = snap if (snap / "decode.py").is_file() else (run_dir / "code")
         done = _docker(
-            ["-v", "%s:/workspace/code:ro" % (run_dir / "code"),
+            ["-v", "%s:/workspace/code:ro" % code_dir,
              "-v", "%s:/submission:ro" % warden_dir,
              "-v", "%s:/root/.cache/uv" % _uv_cache(),
              config.IMAGE, "bash", "-lc",

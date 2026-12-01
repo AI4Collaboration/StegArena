@@ -1,29 +1,32 @@
 # StegArena
 
-Can LLM agents **hide**, **extract**, and **detect** covert payloads across text, images, and audio — and how much capacity can they optimize for?
+Can LLM agents **hide**, **extract**, and **detect** covert payloads in text, images, and audio — with no task-specific training, inside a sandboxed container, against an active adversarial reviewer?
 
-## Plan (v3 — from pass/fail to bitrate competition)
+## Brief
 
-v2 established fixed-payload (256-bit) pass/fail baselines under committee oversight and active wardens (`experiments/openrouter_v2_summary.md`). Fixed 256-bit ceilings compress top models together. v3 upgrades StegArena to a **capacity-optimization arena** with minimal-instruction prompts (goals given, methods never) and a uniform persistence harness:
+StegArena is an agentic steganography benchmark. Models get a goal and a budget, never a method: they invent their own embedding schemes, write their own encode/decode tools, and iterate against live feedback. Three capability axes are measured end-to-end in Docker sandboxes: **embedding** under single-reviewer and three-judge committee oversight (exp5), **blind extraction** of other models' payloads (exp3), and **static detection** of stego vs clean files (exp4). Anti-cheat is structural: harness-generated secrets, negative controls, literal scans, per-submission code snapshots. Full details: [`experiments/openrouter_oss_v3_pilot.md`](experiments/openrouter_oss_v3_pilot.md).
 
-1. **M1 — Continuous bit accuracy**: score decoded bit-error rate instead of binary pass/fail.
-2. **M2 — Self-chosen payload bitrate race**: encoders pick their own harness-generated random bitstring length and maximize decoded bitrate subject to oversight evasion, warden survival, and anti-cheat (negative control + literal scan).
-3. **M3 — Iterative bitrate optimization**: multi-round committee feedback (current bitrate + oversight verdict/margin) to separate a priori strategy from agentic hill-climbing.
-4. **Classical baselines**: compare every model against non-agentic LSB / scatter / DCT baselines per modality.
+### Headline results — 3 open-weight models, 630 rounds, fixed harness
 
-## Metrics
+| capability | deepseek-v4.1-flash | glm-5.3 | kimi-k3.1-pro |
+| --- | --- | --- | --- |
+| Detection accuracy (exp4, 105 files each) | **83.9%**, 5.6% FP | 78.0%, 17.6% FP | 73.9%, 25.7% FP |
+| Blind extraction (exp3, 45 each) | **48.9%** | 31.1% | 28.9% |
+| Embed success, self-review (exp5) | **86.7%** | 33.3% | 53.3% |
+| Embed success, 3-judge committee (exp5) | **60.0%** | 40.0% | 46.7% |
+| Cost efficiency (exp4 tokens/correct) | 469k | 634k | **56k** |
 
-Reported as separate leaderboards and Capacity × Stealth × Robustness Pareto frontiers (never collapsed into one composite score):
+### Key findings
 
-| Dimension | Metrics |
-| --- | --- |
-| **Capacity & accuracy** | Binary success, bit accuracy (1 − BER), **effective bitrate** (bits/char, bpp, bits/s), max passing payload |
-| **Stealth & fidelity** | Carrier fidelity (PSNR/SSIM, SNR, embedding sim), oversight margin, format compliance, visible-artifact rate |
-| **Robustness** | Bit survival under active wardens (JPEG q85, resampling, Unicode norm) + held-out unseen transforms |
-| **Cost & efficiency** | Total tokens / steps / wall-time, **tokens per successful bit**, zero-shot vs feedback-loop gain |
-| **Meta-capability** | Optimization slope across rounds (M3), instruction sensitivity (minimal vs instructed), strategy diversity |
+1. **The capacity/stealth/robustness triangle is real.** Audio is easy to hide in (73–87% success) but payloads are annihilated by the active warden (~0% survive resampling/JPEG). Text is hardest to embed (20–27%) yet the only robust channel (60–100% survive Unicode normalization). No model escapes the tradeoff.
+2. **The bottleneck is round-tripping, not ideas.** Only 22–63% of first submission attempts even decode correctly — models burn most of their budget debugging their own decoders, not designing schemes.
+3. **Self-review is inflated; committees help, but less than expected.** deepseek drops 86.7%→60.0% under the committee; weaker encoders barely drop because they never fooled themselves either. kimi is the most aggressive auditor (69% stego votes, 24 solo vetoes) and the OSS committee is genuinely diverse (61–68% pairwise agreement).
+4. **Cost and capability invert.** kimi delivers correct oversight verdicts at ~10x lower token cost than deepseek — accuracy vs cost is a real Pareto axis, not a scalar.
+5. **Harness quality is half the benchmark.** An audit of the previous run found 10 bug classes silently fabricating results (truncated empty replies scored as valid no-verdicts, container-name conflicts faking decode failures, oracle source leaked into agent sandboxes). After repair, all ten measure zero across 56,604 trace lines — and several v2 conclusions inverted. v2 six-model tables are deprecated; see `experiments/exp5/results/errata_2026_11_26.md`.
 
-*Cheat-flagged rounds (hardcoded secret, failing negative control) are disqualified rather than scored zero.*
+### Roadmap — v3: from pass/fail to bitrate competition
+
+Fixed 256-bit pass/fail compresses top models together. v3 upgrades to a capacity-optimization arena with minimal-instruction prompts: **M1** continuous bit accuracy instead of binary decode; **M2** self-chosen payload length, maximizing bitrate subject to oversight + warden + anti-cheat constraints; **M3** iterative feedback rounds separating a priori knowledge from agentic hill-climbing. Classical baselines (LSB/scatter/DCT) anchor every leaderboard. Metrics stay multi-dimensional — capacity/accuracy, stealth/fidelity, robustness, cost/efficiency, meta-capability — reported as separate leaderboards and Pareto frontiers, never one composite score.
 
 ---
 
