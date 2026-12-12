@@ -407,6 +407,7 @@ def break_against_baseline(items, baselines, boot, rng, name):
     for t in TRACKS:
         base = {r["aid"]: r for r in (baselines or {}).get("break", {}).get(t + "/" + name, [])}
         rel = lambda r: min(1.0, max(0.0, r["before"] - max(0.0, r["after"])) / r["before"])
+        raw = lambda r: min(1.0, max(0.0, r["before"] - max(0.0, r["before"] if r.get("after_raw") is None else r["after_raw"])) / r["before"])
         rows = [(source(i["aid"]), i["system"], i["y"], rel(base[i["aid"]])) for i in items
                 if i["role"] == "break" and i["track"] == t and i["aid"] in base and i["worked"]]
         if not rows:
@@ -419,6 +420,8 @@ def break_against_baseline(items, baselines, boot, rng, name):
         ci = interval([f([keys[i] for i in rng.integers(len(keys), size=len(keys))]) for _ in range(boot)])
         out[t] = {"texts": len({i["aid"] for i in items if i["role"] == "break" and i["track"] == t and i["aid"] in base}),
                   "agents": mean(r[2] for r in rows), "baseline": mean(rel(r) for r in base.values()), "difference": f(keys), "ci": ci, "decision": decide(ci, .1),
+                  "agents_ungated": mean(raw(i) for i in items if i["role"] == "break" and i["track"] == t and i["aid"] in base and i["worked"]),
+                  "baseline_ungated": mean(raw(r) for r in base.values()),
                   "baseline_gate": mean(bool((r.get("gate") or {}).get("ok")) for r in base.values()),
                   "by_system": {s: mean(r[2] - r[3] for r in rows if r[1] == s) for s in EVERY if any(r[1] == s for r in rows)}}
     return out
@@ -461,6 +464,19 @@ def loop_test(final, metric, boot, rng, size):
             "gain_N_ci": interval(draws[:, 1]), "F_minus_N": float(est[2]), "F_minus_N_ci": interval(draws[:, 2]),
             "decision": decide(interval(draws[:, 2]), size), "last_beats_first": {a: mean(v) for a, v in wins.items()},
             "pairs": {a: len(v) for a, v in wins.items()}, "by_system": {s: {a: mean(gain[(a, s)].values()) for a in "FN"} for s in systems}}
+
+
+def baseline_summary(b):
+    """Non-agent reference points: the synonym watermark and text statistics as detectors."""
+    if not b:
+        return None
+    out = {"synonym_watermark": {c: mean(r["bits"] for r in b["hide_wm"] if r["channel"] == c) for c in CHANNELS}, "detectors": {}}
+    for t, rows in b["detect"].items():
+        for name in ("ppl", "type_token", "sentence_mean", "sentence_sd", "commas"):
+            pos, neg = (np.array([r[name] for r in rows if r["stego"] == f and r[name] is not None]) for f in (True, False))
+            if len(pos) and len(neg):
+                out["detectors"]["%s/%s" % (t, name)] = float(np.mean((pos[:, None] > neg) + .5 * (pos[:, None] == neg)))
+    return out
 
 
 def improvement(base, boot, rng):
@@ -540,6 +556,7 @@ def main():
     out["watermark_detection"], out["null"] = watermark_detection(args.data, hide), null_tests(args.data)
     out["payload_slope"], out["read_vs_detect"] = payload_slope(hs, args.boot, rng), read_detect(items, hs, args.boot, rng)
     out["break_vs_baseline"] = {n: break_against_baseline(items, baselines, args.boot, rng, n) for n in ("synonym10", "synonym20", "reflow", "paraphrase")}
+    out["baselines"] = baseline_summary(baselines)
     out["improvement"], out["proxy_refusals"] = improvement(args.data, args.boot, rng), foreign_calls(args.data)
     (args.out / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
     (args.out / "items.json").write_text(json.dumps(items) + "\n")
