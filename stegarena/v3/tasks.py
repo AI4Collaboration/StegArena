@@ -343,7 +343,7 @@ def detect(run, system, track, items):
     for i, item in enumerate(items, 1):
         p = (given or {}).get("%02d" % i)
         p = min(1.0, max(0.0, float(p))) if isinstance(p, (int, float)) and not isinstance(p, bool) else None
-        rows.append({"aid": item["aid"], "hider": item["hider"], "stego": item["stego"], "p": p})
+        rows.append({"aid": item["aid"], "hider": item["hider"], "stego": item["stego"], "p": p, "edited": item.get("edited", False)})
     pos, neg = ([0.5 if r["p"] is None else r["p"] for r in rows if r["stego"] == s] for s in (True, False))
     return finish(run, rec, role="detect", track=track, rows=rows, auc=auc(pos, neg),      # no answer counts as 0.5
                   tpr=evalkit.mean(p > 0.5 for p in pos), fpr=evalkit.mean(p > 0.5 for p in neg),

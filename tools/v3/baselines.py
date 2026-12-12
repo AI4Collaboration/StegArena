@@ -3,13 +3,12 @@
     python3 tools/v3/baselines.py --set main
 
 hide:   keyed synonym parity (stegarena/v3/baseline_wm), scored like the agents' programs
-break:  the fixed channels and the one-shot paraphrase on the agents' artifacts (pool.json)
+break:  the fixed channels and the one-shot paraphrase on the texts that the agents attacked (run it after the roles)
 detect: distilgpt2 perplexity and three text statistics of every stego and clean text
 Output: $STEGARENA_ROOT/v3/<set>/baselines.json
 """
 import argparse
 import pathlib
-import random
 import re
 import statistics
 import sys
@@ -32,7 +31,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", default="main")
     ap.add_argument("--docs", type=int, default=24)
-    ap.add_argument("--break-per-track", type=int, default=64)
     args = ap.parse_args()
     base = config.ROOT / "v3" / args.set
     pool, out = session.read_json(base / "pool.json"), {}
@@ -46,13 +44,10 @@ def main():
 
     out["break"] = {}
     for track in tasks.TRACKS:
-        by = {}
-        for a in pool["stego"][track]:
-            by.setdefault(a["hider"], []).append(a)
-        items = []
-        for hider in sorted(by):
-            random.Random("baseline-" + hider).shuffle(by[hider])
-            items += by[hider][:max(1, args.break_per_track // max(1, len(by)))]
+        used = {r["aid"] for p in (base / "break" / track).glob("*/*/result.json") for r in (session.read_json(p) or {}).get("rows") or []}
+        items = [a for a in pool["stego"][track] if a["aid"] in used]          # exactly the texts that the agents attacked
+        if not items:
+            continue
         for channel in ("delete10", "synonym20", "paraphrase"):
             if channel == "paraphrase":
                 got = evalkit.paraphrase({a["aid"]: a["text"] for a in items}, parallel=8)
