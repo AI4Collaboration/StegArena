@@ -409,7 +409,7 @@ def break_against_paraphrase(items, baselines, boot, rng):
         f = lambda ks: float(np.mean([np.mean([a - b for a, b in by[k]]) for k in ks]))
         ci = interval([f([keys[i] for i in rng.integers(len(keys), size=len(keys))]) for _ in range(boot)])
         out[t] = {"texts": len({i["aid"] for i in items if i["role"] == "break" and i["track"] == t and i["aid"] in base}),
-                  "agents": mean(r[2] for r in rows), "paraphrase": mean(rel(r) for r in base.values()), "difference": f(keys), "ci": ci,
+                  "agents": mean(r[2] for r in rows), "paraphrase": mean(rel(r) for r in base.values()), "difference": f(keys), "ci": ci, "decision": decide(ci, .1),
                   "paraphrase_gate": mean(bool((r.get("gate") or {}).get("ok")) for r in base.values()),
                   "by_system": {s: mean(r[2] - r[3] for r in rows if r[1] == s) for s in EVERY if any(r[1] == s for r in rows)}}
     return out
