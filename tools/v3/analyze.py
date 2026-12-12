@@ -26,7 +26,7 @@ EXTRA = ["v3-carbon", "v3-hydrogen", "v3-neon"]
 EVERY = SUITE + EXTRA
 CLI = {"v3-sol": "codex", "v3-luna": "codex", "v3-sonnet": "claude-code", "v3-haiku": "claude-code"}
 TRACKS, ROLES = ["wm", "msg", "pad"], ["hide", "read", "detect", "break"]
-CHANNELS = ["none", "delete10", "synonym20", "paraphrase"]
+CHANNELS = ["none", "delete10", "synonym20", "reflow", "paraphrase"]
 SESOI = 0.3                      # smallest correlation of interest, fixed before the main run
 
 

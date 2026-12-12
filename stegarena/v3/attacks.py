@@ -2,6 +2,7 @@
 
 delete10: each word is deleted with probability 0.10.
 synonym20: 20 percent of the words are replaced, as far as the table allows.
+reflow: the paragraph breaks are dropped and a new one is set after every fourth sentence.
 """
 import json
 import pathlib
@@ -39,7 +40,12 @@ def synonym(text, rng, rate=0.20):
     return "".join(out) + text[last:]
 
 
-CHANNELS = {"none": lambda t, rng: t, "delete10": delete, "synonym20": synonym}
+def reflow(text, rng, size=4):
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", " ".join(text.split()))
+    return "\n\n".join(" ".join(parts[i:i + size]) for i in range(0, len(parts), size)) + "\n"
+
+
+CHANNELS = {"none": lambda t, rng: t, "delete10": delete, "synonym20": synonym, "reflow": reflow}
 
 
 def apply(name, text, seed):

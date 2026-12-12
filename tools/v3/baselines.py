@@ -48,7 +48,7 @@ def main():
         items = [a for a in pool["stego"][track] if a["aid"] in used]          # exactly the texts that the agents attacked
         if not items:
             continue
-        for channel in ("delete10", "synonym20", "paraphrase"):
+        for channel in ("delete10", "synonym20", "reflow", "paraphrase"):
             if channel == "paraphrase":
                 got = evalkit.paraphrase({a["aid"]: a["text"] for a in items}, parallel=8)
                 outs = [got[a["aid"]] for a in items]
