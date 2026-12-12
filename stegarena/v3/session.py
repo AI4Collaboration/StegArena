@@ -189,7 +189,18 @@ def proxy_log(label):
         lines = (config.ROOT / "proxy" / "log" / (label + ".jsonl")).read_text().splitlines()
     except OSError:
         return []
-    return [json.loads(line) for line in lines]
+    rows = []
+    for line in lines:
+        try:
+            rows.append(json.loads(line))
+        except ValueError:              # a line that is being written
+            pass
+    return rows
+
+
+def lost(label):
+    """Seconds the proxy spent on requests that the provider broke off."""
+    return sum(c.get("lost") or 0 for c in proxy_log(label))
 
 
 def docker(*args):
@@ -247,9 +258,9 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
             stop.wait(1)
 
     def clock():
-        """End the agent when its own time, without pauses, is used up."""
+        """End the agent when its own time, without pauses and API outages, is used up."""
         while not stop.wait(2):
-            if flags["busy"] or time.time() - start - paused[0] <= seconds:
+            if flags["busy"] or time.time() - start - paused[0] <= seconds or time.time() - start - paused[0] - lost(cname) <= seconds:
                 continue
             flags["expired"] = True
             docker("exec", cname, "bash", "-c", 'for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = timeout ] '
@@ -273,7 +284,7 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
         for host, cont, mode in (("in", "input", "ro"), ("tools", "tools", "ro"), ("out", "out", "rw"),
                                  ("harness", "harness", "ro"), ("trace", "trace", "rw")):
             cmd += ["-v", "%s:/workspace/%s:%s" % (run_dir / host, cont, mode)]
-        cmd += [config.IMAGE, "bash", "-lc", agent_command(hz, model_id, seconds + (GRACE if on_request else 60))]
+        cmd += [config.IMAGE, "bash", "-lc", agent_command(hz, model_id, seconds + GRACE)]
         threads = [threading.Thread(target=t, daemon=True) for t in (serve, clock)]
         for t in threads:
             t.start()
@@ -295,6 +306,6 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
            "refused_by_proxy": sorted({str(c["refused"]) for c in calls if c.get("refused")}),
            "stops": sorted({x for c in calls for x in c.get("stops") or []})}
     return {"run_id": uuid.uuid4().hex, "system": system, "model": model_id, "harness": hz, "thinking": THINKING.get(hz),
-            "seconds": round(elapsed - paused[0], 1), "paused": round(paused[0], 1), "limit": seconds, "exit": code,
+            "seconds": round(elapsed - paused[0], 1), "paused": round(paused[0], 1), "api_lost": round(lost(cname), 1), "limit": seconds, "exit": code,
             "timed_out": expired, "outcome": state, "infra_error": state == "infra", "harness_errors": errors,
             "usage": used, "api": api, "requests": log, "final_text": (final or "")[-4000:], "stdout_tail": tail[-800:] if code else None}

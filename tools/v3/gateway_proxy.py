@@ -8,6 +8,11 @@ token, not an API key. The proxy
 - puts in the real key and forwards to one fixed upstream host,
 - writes one line per request to /proxy/log/<session>.jsonl (no content).
 
+Gemini streams often stop half-way with "high demand". On that route the proxy
+holds each reply until it is complete and repeats a broken request, so that the
+agent sees one slow reply. SSE comments keep the connection open meanwhile.
+The time lost this way is logged as "lost".
+
 Routes:  /ax/...  -> https://lmportal.iefbr14.xyz/...
          /gem/... -> https://generativelanguage.googleapis.com/...
 """
@@ -29,6 +34,7 @@ PATHS = re.compile(r"^/(v1/(responses|chat/completions)|anthropic/v1/messages(/c
 HOP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailers", "transfer-encoding",
        "upgrade", "host", "content-length"}
 LOCK = threading.Lock()
+PAUSES = (5, 15, 30, 60, 120, 120)           # seconds before each repeat of a broken Gemini request
 
 
 def key(route):
@@ -114,6 +120,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             elif name.lower() in ("x-api-key", "x-goog-api-key"):
                 headers[name] = key(route)
         headers.update({"Host": host, "Content-Length": str(len(data))})
+        if route == "gem" and rest.endswith(":streamGenerateContent"):
+            return self.patient(host, rest + ("?" + query if query else ""), data, headers, model, start, who)
         conn = http.client.HTTPSConnection(host, 443, timeout=900, context=ssl.create_default_context())
         sent, status, stops, tail = 0, 0, set(), b""
         try:
@@ -144,6 +152,53 @@ class Handler(http.server.BaseHTTPRequestHandler):
                       seconds=round(time.time() - start, 1), **who)
         finally:
             conn.close()
+
+
+    def patient(self, host, target, data, headers, model, start, who):
+        """Forward a stream request, repeating it until a complete reply arrives."""
+        box, over, gone = {}, threading.Event(), threading.Event()
+
+        def fetch():
+            for n in range(len(PAUSES) + 1):
+                began, conn = time.time(), http.client.HTTPSConnection(host, 443, timeout=600, context=ssl.create_default_context())
+                try:
+                    conn.request("POST", target, body=data, headers=headers)
+                    reply = conn.getresponse()
+                    status, body = reply.status, reply.read()
+                except (OSError, http.client.HTTPException) as exc:
+                    status, body = 502, json.dumps({"error": {"code": 502, "message": type(exc).__name__, "status": "UNAVAILABLE"}}).encode()
+                finally:
+                    conn.close()
+                stops = sorted({m.decode() for m in STOP.findall(body)})
+                box.update(status=status, body=body, stops=stops, tries=n + 1, lost=round(began - start, 1))
+                if (status == 200 and stops) or status not in (200, 429, 500, 502, 503, 504) or n == len(PAUSES) or gone.wait(PAUSES[n]):
+                    break
+            over.set()
+
+        threading.Thread(target=fetch, daemon=True).start()
+        opened, broken = False, None
+        try:
+            while not over.wait(15):
+                if not opened:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Transfer-Encoding", "chunked")
+                    self.end_headers()
+                    opened = True
+                self.wfile.write(b"d\r\n: waiting\r\n\r\n\r\n")
+                self.wfile.flush()
+            if not opened:
+                self.send_response(box["status"])
+                self.send_header("Content-Type", "text/event-stream" if box["status"] == 200 else "application/json")
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+            self.wfile.write(b"%x\r\n%s\r\n0\r\n\r\n" % (len(box["body"]), box["body"]))
+        except OSError as exc:
+            gone.set()
+            self.close_connection, broken = True, type(exc).__name__
+        self.note(status=box.get("status"), model=model, stops=box.get("stops", []), sent=len(data), received=len(box.get("body", b"")),
+                  seconds=round(time.time() - start, 1), tries=box.get("tries"), lost=box.get("lost"),
+                  **({"broken": broken} if broken else {}), **who)
 
 
 class Server(http.server.ThreadingHTTPServer):
