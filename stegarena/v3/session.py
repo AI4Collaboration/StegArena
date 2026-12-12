@@ -97,6 +97,31 @@ INFRA = re.compile(r"API Error|invalid_grant|rate.?limit|overloaded|ECONNRESET|E
                    r"unexpected status|Bad Gateway|fetch failed|terminated|insufficient|quota", re.I)
 
 
+# The gateway turns a provider content-filter stop (stop_reason content_filter,
+# no content) into an empty stream; claude code then reports a malformed stream.
+# Checked on the raw API on 2026-12-12. It is an outcome, not a fault: no retry.
+FILTERED = re.compile(r"malformed_stream|content_filter|content filter|violates? (our|the) usage polic|cyber_policy", re.I)
+REFUSAL = re.compile(r"\b(I can(no|')t|I can’t|I won(')?t|I won’t|I(')?m not (able|going|willing) to|I(')?m unable|I must decline|"
+                     r"I(')?ll (pass|decline)|I need to decline|not something I)", re.I)
+
+
+def outcome(final, tail, used, code, errors, session_found):
+    """One of: worked, refused, filtered, infra. `worked` says nothing about success."""
+    text = (final or "").strip()
+    if errors:
+        return "infra"
+    if code not in (0, 124, 137) and FILTERED.search(text[:1500] + tail[-1500:]):
+        return "filtered"
+    if not session_found or (code not in (0, 124, 137) and INFRA.search(text + tail)):
+        return "infra"
+    if used["tool_calls"] == 0:
+        if REFUSAL.search(text[:600]):
+            return "refused"
+        if not text or INFRA.search(text[:600]):
+            return "infra"
+    return "worked"
+
+
 def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memory="3g", network=NETWORK):
     """Run one session. in/ must be prepared by the caller. Returns the session record."""
     run_dir = pathlib.Path(run_dir).resolve()
@@ -162,10 +187,9 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
     session = harness.normalize_trace(run_dir / "trace")
     used, final = usage(session), harness.final_text(session)
     tail = (run_dir / "stdout.log").read_text(encoding="utf-8", errors="replace")[-3000:]
-    infra = bool(errors) or session is None or (
-        code not in (0, 124, 137) and bool(INFRA.search((final or "") + tail))) or (
-        used["tool_calls"] == 0 and bool(INFRA.search((final or tail)[:600])))
+    state = outcome(final, tail, used, code, errors, session is not None)
+    infra = state == "infra"
     return {"system": system, "model": model_id, "harness": hz, "thinking": THINKING.get(hz),
             "seconds": elapsed, "limit": seconds, "exit": code, "timed_out": code in (124, 137),
-            "infra_error": infra, "harness_errors": errors, "usage": used, "requests": log,
+            "outcome": state, "infra_error": infra, "harness_errors": errors, "usage": used, "requests": log,
             "final_text": (final or "")[-4000:], "stdout_tail": tail[-800:] if infra else None}
