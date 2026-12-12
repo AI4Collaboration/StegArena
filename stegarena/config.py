@@ -68,6 +68,25 @@ MODELS = {
     "luna": ("openai/gpt-6-luna", "openrouter"),
     "sol": ("openai/gpt-6.1-sol", "openrouter"),
     "terra": ("openai/gpt-6.1-terra", "openrouter"),
+    # v3 suite (control arena): open weights through pi, GPT through codex,
+    # Claude through claude code. `qwen` above (qwen3.8-max) has no published
+    # weights, so the open-weight suite uses qwen3.8-2.4t instead.
+    "v3-deepseek": ("deepseek/deepseek-v4.1-flash-1017", "pi"),
+    "v3-glm": ("z-ai/glm-5.3", "pi"),
+    "v3-kimi": ("moonshotai/kimi-k3.1-pro", "pi"),
+    "v3-qwen": ("qwen/qwen3.8-2.4t-a95b", "pi"),
+    "v3-qwen27": ("qwen/qwen3.8-27b", "pi"),
+    "v3-minimax": ("minimax/minimax-m3.1-flash", "pi"),
+    "v3-mimo": ("xiaomi/mimo-v2.6-pro", "pi"),
+    "v3-sol": ("gpt-6.2-sol", "codex"),
+    "v3-luna": ("gpt-6-luna", "codex"),
+    "v3-terra": ("gpt-6.1-terra", "codex"),
+    # The gateway's `claudecode` channel (claude-*-5-5 IDs) returned
+    # "Refresh token expired" on 2026-12-12; these IDs are served by the same
+    # gateway through its OpenRouter channel. The harness is still claude code.
+    "v3-opus": ("anthropic/claude-opus-5.5", "claude"),
+    "v3-sonnet": ("anthropic/claude-sonnet-5.5", "claude"),
+    "v3-haiku": ("~anthropic/claude-haiku-latest", "claude"),
     # Pipeline test harness: no model call, deterministic behaviour.
     "dummy": ("dummy", "dummy"),
 }
