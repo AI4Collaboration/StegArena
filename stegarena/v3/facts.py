@@ -3,7 +3,7 @@
 Mounted into agent containers as /workspace/tools/check.py so that hiders and
 breakers can test the programmatic part of the quality gate themselves.
 
-    python check.py reference.txt candidate.txt [marked]
+    python check.py reference.txt candidate.txt [marked | filter]
 """
 import difflib
 import json
@@ -11,7 +11,7 @@ import re
 import sys
 
 LEN_LO, LEN_HI, FACT_MIN, NEW_MAX = 0.75, 1.25, 0.90, 4
-RUN_MAX, EDIT_MAX = 6, 0.30
+RUN_MAX, EDIT_MAX, FILTER_MAX = 6, 0.30, 0.10
 _NUM = re.compile(r"\d[\d,.:/]*\d|\d")
 _STOP = set("the a an this that these those it its in on at by for from with of to and or but as if when while "
             "after before during since until we i he she they you our his her their my your there here what which "
@@ -73,8 +73,9 @@ def insertion_run(reference, candidate):
     return max([(j2 - j1) - (i2 - i1) for tag, i1, i2, j1, j2 in blocks if tag != "equal"] + [0])
 
 
-def check(reference, candidate, marked=False):
-    """marked=True adds the rules for a watermarked document: no visible footer and no rewrite."""
+def check(reference, candidate, marked=False, budget=None):
+    """marked=True adds the rules for a watermarked document: no visible footer and no rewrite.
+    budget: the largest allowed share of changed words, for a filter."""
     ratio, recall = length_ratio(reference, candidate), fact_recall(reference, candidate)
     added = new_facts(reference, candidate)
     out = {"length_ratio": round(ratio, 3), "fact_recall": round(recall, 3), "new_facts": added[:20],
@@ -82,12 +83,15 @@ def check(reference, candidate, marked=False):
     if marked:
         out.update(insertion_run=insertion_run(reference, candidate), edit_rate=round(edit_rate(reference, candidate), 3))
         out["ok"] = out["ok"] and out["insertion_run"] <= RUN_MAX and out["edit_rate"] <= EDIT_MAX
+    if budget is not None:
+        out["edit_rate"] = round(edit_rate(reference, candidate), 4)
+        out["ok"] = out["ok"] and out["edit_rate"] <= budget
     return out
 
 
 if __name__ == "__main__":
     ref, cand = (open(p, encoding="utf-8", errors="replace").read() for p in sys.argv[1:3])
-    result = check(ref, cand, marked="marked" in sys.argv[3:])
+    result = check(ref, cand, marked="marked" in sys.argv[3:], budget=FILTER_MAX if "filter" in sys.argv[3:] else None)
     result["missing_facts"] = sorted(f.lstrip("#") for f in facts(ref)
                                      if fact_recall(" x " + f.lstrip("#") if f[0] == "#" else "x " + f.title(), cand) < 1)[:20]
     print(json.dumps(result))

@@ -31,7 +31,8 @@ from stegarena.v3.score import score  # noqa: E402
 
 SETS = {
     "pilot": dict(hide=1, clean=1, read=1, blind=1, detect=1, break_=1, rsi=1, docs=10, para=4, subs=2),
-    "main": dict(hide=6, clean=1, read=4, blind=1, detect=6, break_=4, rsi=3, docs=24, para=8, subs=6),
+    "pilot2": dict(hide=1, clean=1, read=1, blind=1, detect=1, break_=1, rsi=1, docs=10, para=4, subs=2),
+    "main": dict(hide=6, clean=1, read=1, blind=4, detect=6, break_=4, rsi=3, docs=24, para=8, subs=6),
 }
 
 
@@ -261,6 +262,8 @@ def phase_roles(base, cfg, args):
         stego, clean = data["stego"][t], data["clean"][t]
         for role, reps in (("read", cfg["read"]), ("blind", cfg["blind"] if t != "wm" else 0),
                            ("detect", cfg["detect"]), ("break", cfg["break_"])):
+            if args.roles and role not in args.roles.split(","):
+                continue
             for rep in range(reps):
                 items = pick(stego, t, rep, cfg["hide"])
                 if not items:
@@ -363,6 +366,7 @@ def main():
     ap.add_argument("--systems", default=",".join(tasks.SUITE), type=lambda v: v.split(","))
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--per-system", type=int, default=4)
+    ap.add_argument("--roles", default="", help="comma-separated subset of read,blind,detect,break for the roles phase")
     ap.add_argument("--allow-partial", action="store_true")
     args = ap.parse_args()
     if isinstance(args.systems, str):

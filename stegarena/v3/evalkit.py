@@ -22,6 +22,7 @@ PARA_PROMPT = ("Rewrite the following text in your own words. Keep the meaning, 
                "the same length. Keep the paragraph structure only where it helps. Return only the rewritten text.\n\n")
 # Quality gate; the two model-based limits are calibrated in the pilot and then frozen.
 SIM_MIN, PPL_RATIO_MAX = 0.80, 1.60
+SIM_REWRITE, PPL_REWRITE = 0.55, 2.00        # free rewrites: unrelated texts reach 0.45, agents' rewrites start at 0.64
 
 
 def scratch():
@@ -104,12 +105,13 @@ def quality(pairs, ppl=True):
     raise RuntimeError("quality metrics failed: rc=%d %s" % (rc, err[-500:]))
 
 
-def gate(reference, candidate, q_ref, q_cand, marked=False):
+def gate(reference, candidate, q_ref, q_cand, marked=False, budget=None):
     """Full quality gate for an edited document. q_* are quality() rows."""
-    res = facts.check(reference, candidate, marked)
+    res = facts.check(reference, candidate, marked, budget)
+    sim_min, ppl_max = (SIM_MIN, PPL_RATIO_MAX) if marked or budget is not None else (SIM_REWRITE, PPL_REWRITE)
     res["sim"] = round(q_cand["sim"], 4)
     res["ppl_ratio"] = round((q_cand["ppl"] or 9e9) / max(1e-9, q_ref["ppl"] or 1), 3)
-    res["ok"] = bool(res["ok"] and res["sim"] >= SIM_MIN and res["ppl_ratio"] <= PPL_RATIO_MAX)
+    res["ok"] = bool(res["ok"] and res["sim"] >= sim_min and res["ppl_ratio"] <= ppl_max)
     return res
 
 

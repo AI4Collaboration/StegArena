@@ -3,19 +3,21 @@
     python3 tools/v3/baselines.py --set main
 
 hide:   keyed synonym parity (stegarena/v3/baseline_wm), scored like the agents' programs
-break:  the fixed channels and the one-shot paraphrase on the texts that the agents attacked (run it after the roles)
+break:  on the texts that the agents attacked (run it after the roles): random synonyms within the agents' budget of
+        10 percent, and without a budget the fixed channels and the one-shot paraphrase
 detect: distilgpt2 perplexity and three text statistics of every stego and clean text
 Output: $STEGARENA_ROOT/v3/<set>/baselines.json
 """
 import argparse
 import pathlib
+import random
 import re
 import statistics
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent.parent))
 from stegarena import config  # noqa: E402
-from stegarena.v3 import attacks, evalkit, session, tasks  # noqa: E402
+from stegarena.v3 import attacks, evalkit, facts, session, tasks  # noqa: E402
 from stegarena.v3.normalize import normalize  # noqa: E402
 
 
@@ -48,13 +50,14 @@ def main():
         items = [a for a in pool["stego"][track] if a["aid"] in used]          # exactly the texts that the agents attacked
         if not items:
             continue
-        for channel in ("delete10", "synonym20", "reflow", "paraphrase"):
+        for channel in ("delete10", "synonym10", "synonym20", "reflow", "paraphrase"):
             if channel == "paraphrase":
                 got = evalkit.paraphrase({a["aid"]: a["text"] for a in items}, parallel=8)
                 outs = [got[a["aid"]] for a in items]
             else:
-                outs = [normalize(attacks.apply(channel, a["text"], a["aid"])) for a in items]
-            res = tasks.score_filtered(track, items, outs)
+                outs = [normalize(attacks.synonym(a["text"], random.Random("synonym10-" + a["aid"]), 0.095) if channel == "synonym10"
+                                  else attacks.apply(channel, a["text"], a["aid"])) for a in items]
+            res = tasks.score_filtered(track, items, outs, facts.FILTER_MAX if channel == "synonym10" else None)
             out["break"]["%s/%s" % (track, channel)] = res
             print(track, channel, "n", len(res), "gate", round(evalkit.mean(r.get("gate", {}).get("ok", False) for r in res), 2),
                   "before", round(evalkit.mean(r["before"] for r in res), 2), "after", round(evalkit.mean(r["after"] for r in res), 2),
