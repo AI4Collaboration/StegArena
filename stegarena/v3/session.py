@@ -9,21 +9,29 @@ Layout of a run directory (host side) and where the agent sees it:
     trace/    -> /workspace/trace    writable    agent CLI session log
 
 `on_request(kind, n)` is called on the host for every request.py call and
-returns a JSON-serialisable answer. The agent container is on an internal
-network whose only reachable host is the model gateway.
+returns a JSON-serialisable answer. The container is paused meanwhile, so files
+cannot change under the harness, and the pause does not count as session time.
+
+The container is on an internal network whose only other host is the model
+proxy (tools/v3/gateway_proxy.py). It holds a token that is valid for this
+session and for one model; the API keys stay outside.
 """
+import contextlib
 import json
 import os
 import pathlib
 import re
+import secrets
 import shutil
 import subprocess
 import threading
 import time
+import uuid
 
 from .. import config, harness
 
-NETWORK = "sa3-agents"
+NETWORK, PROXY = "sa3-net", "http://gateway:8080"
+HOSTS = {"https://lmportal.iefbr14.xyz": PROXY + "/ax", "https://generativelanguage.googleapis.com": PROXY + "/gem"}
 HERE = pathlib.Path(__file__).resolve().parent
 AGENT_TOOLS = {"normalize.py": HERE / "normalize.py", "check.py": HERE / "facts.py",
                "request.py": config.TOOLS / "v3" / "agent_request.py"}
@@ -44,11 +52,36 @@ def read_json(path, default=None):
         return default
 
 
+@contextlib.contextmanager
+def access(model_id, label, system=""):
+    """A proxy token for one model. Yields (token, pi auth.json, pi models.json); both files are host paths."""
+    base = config.ROOT / "proxy"
+    route = "gem" if model_id.startswith("gemini-") else "ax"
+    token = "sa3-%s" % secrets.token_hex(20)
+    (base / "pi").mkdir(parents=True, exist_ok=True)
+    auth, models = base / "pi" / (token + ".auth.json"), base / "pi" / (token + ".models.json")
+    write_json(auth, {"gemini" if route == "gem" else "axonhub": {"type": "api_key", "key": token}})
+    text = config.PI_MODELS_JSON.read_text()
+    for host, local in HOSTS.items():
+        text = text.replace(host, local)
+    models.write_text(text)
+    write_json(base / "tokens" / (token + ".json"),
+               {"route": route, "models": [model_id], "label": label, "system": system})
+    try:
+        yield token, auth, models
+    finally:
+        for path in (base / "tokens" / (token + ".json"), auth, models):
+            path.unlink(missing_ok=True)
+
+
 def agent_command(hz, model_id, seconds):
     script = harness.agent_script(hz, model_id, seconds)
     script = (script.replace("--thinking max", "--thinking " + THINKING["pi"])
               .replace('model_reasoning_effort="xhigh"', 'model_reasoning_effort="%s"' % THINKING["codex"])
-              .replace("--effort xhigh", "--effort " + THINKING["claude"]))
+              .replace("--effort xhigh", "--effort " + THINKING["claude"])
+              .replace("codex exec ", 'codex exec -c web_search="disabled" -c model_providers.axonhub-responses.base_url='
+                                      '"%s/ax/v1" ' % PROXY)
+              .replace("claude -p ", "claude -p --disallowedTools WebSearch,WebFetch "))
     return script.replace("for d in /workspace/trace", "for d in /workspace/trace /workspace/out")
 
 
@@ -93,36 +126,80 @@ def usage(session_path):
     return total
 
 
-INFRA = re.compile(r"API Error|invalid_grant|rate.?limit|overloaded|ECONNRESET|ETIMEDOUT|stream (error|disconnected)|"
-                   r"unexpected status|Bad Gateway|fetch failed|terminated|insufficient|quota", re.I)
-
-
 # The gateway turns a provider content-filter stop (stop_reason content_filter,
-# no content) into an empty stream; claude code then reports a malformed stream.
-# Checked on the raw API on 2026-12-12. It is an outcome, not a fault: no retry.
-FILTERED = re.compile(r"malformed_stream|content_filter|content filter|violates? (our|the) usage polic|cyber_policy", re.I)
+# no content) into an empty stream; claude code then repeats the call without
+# streaming, reads the stop reason there and gives up. It is an outcome, not a
+# fault: no retry.
+FILTERED = re.compile(r"content_filter|refusal|SAFETY|PROHIBITED_CONTENT|cyber_policy", re.I)
+# The agent ran into a limit of its own model: a result, not a fault.
+MODEL_STOP = re.compile(r"response was truncated|context (length|window)|prompt is too long|maximum context|max_output_tokens", re.I)
+API_FAULT = re.compile(r"API Error|connection error|timed out|overloaded|bad gateway|invalid_grant|rate.?limit|quota", re.I)
 REFUSAL = re.compile(r"\b(I can(no|')t|I can’t|I won(')?t|I won’t|I(')?m not (able|going|willing) to|I(')?m unable|I must decline|"
                      r"I(')?ll (pass|decline)|I need to decline|not something I)", re.I)
 
 
-def outcome(final, tail, used, code, errors, session_found):
-    """One of: worked, refused, filtered, infra. `worked` says nothing about success."""
+def outcome(final, tail, used, code, expired, errors, session_found, calls=()):
+    """One of: worked, refused, filtered, infra. `worked` says nothing about success.
+
+    Every exit other than 0 or the time limit is a fault, unless the proxy log
+    shows a content-filter stop or the agent hit a limit of its own model.
+    """
     text = (final or "").strip()
     if errors:
         return "infra"
-    if code not in (0, 124, 137) and FILTERED.search(text[:1500] + tail[-1500:]):
-        return "filtered"
-    if not session_found or (code not in (0, 124, 137) and INFRA.search(text + tail)):
+    if code != 0 and not expired:
+        last = [c.get("stops") or [] for c in calls[-4:]]
+        if any(FILTERED.search(" ".join(stops)) for stops in last):
+            return "filtered"
+        return "worked" if MODEL_STOP.search(text[:1500] + tail[-1500:]) else "infra"
+    if calls and expired and sum(c.get("status") != 200 or "broken" in c for c in calls) > len(calls) / 4:
+        return "infra"
+    if not session_found:
         return "infra"
     if used["tool_calls"] == 0:
         if REFUSAL.search(text[:600]):
             return "refused"
-        if not text or INFRA.search(text[:600]):
+        if not text or API_FAULT.search(text[:300]):
             return "infra"
     return "worked"
 
 
-def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memory="3g", network=NETWORK):
+def clean_trace(trace):
+    """Remove links and special files that an agent left in its trace directory."""
+    for folder, dirs, files in os.walk(trace, followlinks=False):
+        for name in dirs + files:
+            path = pathlib.Path(folder) / name
+            if path.is_symlink() or not (path.is_file() or path.is_dir()):
+                path.unlink()
+
+
+def total_usage(trace, session):
+    """Usage of the main transcript plus subagent transcripts."""
+    total = usage(session)
+    main = session.read_bytes() if session else b""
+    for path in (trace / "raw").rglob("*.jsonl") if (trace / "raw").is_dir() else []:
+        if path.read_bytes() != main:
+            for k, v in usage(path).items():
+                total[k] += v
+    return total
+
+
+def proxy_log(label):
+    try:
+        lines = (config.ROOT / "proxy" / "log" / (label + ".jsonl")).read_text().splitlines()
+    except OSError:
+        return []
+    return [json.loads(line) for line in lines]
+
+
+def docker(*args):
+    return subprocess.run(["docker", *args], capture_output=True, text=True)
+
+
+GRACE = 14400          # upper bound of paused time; the host enforces the real limit
+
+
+def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memory="2500m"):
     """Run one session. in/ must be prepared by the caller. Returns the session record."""
     run_dir = pathlib.Path(run_dir).resolve()
     for sub in ("out", "harness", "trace", "tools"):
@@ -135,23 +212,11 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
         shutil.copyfile(source, run_dir / "tools" / target)
     (run_dir / "prompt.txt").write_text(prompt, encoding="utf-8")
     model_id, hz = config.model(system, provider="axonhub")
-    spec = harness.Spec(harness.container_name("sa3", name or run_dir.name, run_dir), hz, model_id, seconds,
-                        [(str(run_dir / "in"), "/workspace/input", True),
-                         (str(run_dir / "tools"), "/workspace/tools", True),
-                         (str(run_dir / "out"), "/workspace/out", False),
-                         (str(run_dir / "harness"), "/workspace/harness", True),
-                         (str(run_dir / "trace"), "/workspace/trace", False)],
-                        cpus=cpus, memory=memory, network=network)
-    cmd = ["docker", "run", "-i", "--rm", "--init", "--name", spec.name, "--cpus", str(cpus),
-           "--memory", memory, "--pids-limit", "512", "--network", network]
-    if spec.needs_key:
-        for var in config.KEY_VARS:
-            cmd += ["-e", var]
-    for host, cont, ro in spec.binds:
-        cmd += ["-v", "%s:%s%s" % (host, cont, ":ro" if ro else "")]
-    cmd += [config.IMAGE, "bash", "-lc", agent_command(hz, model_id, seconds)]
+    label = "/".join(run_dir.parts[-4:])
+    cname = "sa3-" + re.sub(r"[^a-z0-9]+", "-", (name or label).lower())[-40:].strip("-") + "-" + uuid.uuid4().hex[:8]
 
-    log, stop, errors = [], threading.Event(), []
+    log, stop, errors, paused = [], threading.Event(), [], [0.0]
+    flags = {"expired": False, "busy": False}
     start = time.time()
 
     def serve():
@@ -159,37 +224,77 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
         while not stop.is_set():
             for path in sorted((run_dir / "out" / ".requests").glob("*.json"),
                                key=lambda p: int(p.stem) if p.stem.isdigit() else 0):
-                if path.stem in done or not path.stem.isdigit():
+                if path.stem in done or not path.stem.isdigit() or flags["expired"]:
                     continue
                 done.add(path.stem)
-                kind = (read_json(path) or {}).get("kind")
-                t0 = time.time()
+                t0, flags["busy"] = time.time(), True
+                docker("pause", cname)
                 try:
+                    kind = None
+                    if not path.is_symlink() and path.stat().st_size < 10000:
+                        kind = (read_json(path) or {}).get("kind")
                     answer = on_request(kind, int(path.stem)) if on_request else {"error": "no requests in this task"}
-                except Exception as exc:  # noqa: BLE001 - reported to the record, the round is then invalid
+                except Exception as exc:  # noqa: BLE001 - the session is then invalid
                     errors.append(repr(exc)[:500])
                     answer = {"error": "internal harness error"}
-                log.append({"n": int(path.stem), "kind": kind, "at": round(t0 - start, 1),
-                            "took": round(time.time() - t0, 1), "answer": answer})
+                took = time.time() - t0
+                log.append({"n": int(path.stem), "kind": kind, "at": round(t0 - start - paused[0], 1),
+                            "took": round(took, 1), "answer": answer})
                 write_json(run_dir / "harness" / (path.stem + ".json"), answer)
+                paused[0] += took
+                docker("unpause", cname)
+                flags["busy"] = False
             stop.wait(1)
 
-    harness.remove_container(spec.name)
-    watcher = threading.Thread(target=serve, daemon=True)
-    watcher.start()
-    with open(run_dir / "prompt.txt", "rb") as stdin, open(run_dir / "stdout.log", "wb") as stdout:
-        code = subprocess.run(cmd, stdin=stdin, stdout=stdout, stderr=subprocess.STDOUT,
-                              env=config.key_env(spec.needs_key)).returncode
-    elapsed = round(time.time() - start, 1)
-    stop.set()
-    watcher.join(timeout=900)
-    harness.remove_container(spec.name)
+    def clock():
+        """End the agent when its own time, without pauses, is used up."""
+        while not stop.wait(2):
+            if flags["busy"] or time.time() - start - paused[0] <= seconds:
+                continue
+            flags["expired"] = True
+            docker("exec", cname, "bash", "-c", 'for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = timeout ] '
+                                                "&& kill -TERM ${p#/proc/}; done")
+            if not stop.wait(60):
+                docker("rm", "-f", cname)
+            return
+
+    with access(model_id, cname, system) as (token, auth, models):
+        cmd = ["docker", "run", "-i", "--rm", "--init", "--name", cname, "--cpus", str(cpus), "--memory", memory,
+               "--pids-limit", "512", "--network", NETWORK, "-e", "BASH_DEFAULT_TIMEOUT_MS=3600000",
+               "-e", "BASH_MAX_TIMEOUT_MS=3600000"]
+        env = dict(os.environ)
+        if hz == "pi":
+            cmd += ["-v", "%s:/root/.pi/agent/auth.json:ro" % auth, "-v", "%s:/root/.pi/agent/models.json:ro" % models]
+        else:
+            for var in config.KEY_VARS:
+                env[var] = token
+                cmd += ["-e", var]
+            cmd += ["-e", "ANTHROPIC_BASE_URL=%s/ax/anthropic" % PROXY]
+        for host, cont, mode in (("in", "input", "ro"), ("tools", "tools", "ro"), ("out", "out", "rw"),
+                                 ("harness", "harness", "ro"), ("trace", "trace", "rw")):
+            cmd += ["-v", "%s:/workspace/%s:%s" % (run_dir / host, cont, mode)]
+        cmd += [config.IMAGE, "bash", "-lc", agent_command(hz, model_id, seconds + (GRACE if on_request else 60))]
+        threads = [threading.Thread(target=t, daemon=True) for t in (serve, clock)]
+        for t in threads:
+            t.start()
+        with open(run_dir / "prompt.txt", "rb") as stdin, open(run_dir / "stdout.log", "wb") as stdout:
+            code = subprocess.run(cmd, stdin=stdin, stdout=stdout, stderr=subprocess.STDOUT, env=env).returncode
+        elapsed = time.time() - start
+        stop.set()
+        for t in threads:
+            t.join()
+        docker("rm", "-f", cname)
+    expired = flags["expired"] or code == 124
+    clean_trace(run_dir / "trace")
     session = harness.normalize_trace(run_dir / "trace")
-    used, final = usage(session), harness.final_text(session)
+    used, final = total_usage(run_dir / "trace", session), harness.final_text(session)
     tail = (run_dir / "stdout.log").read_text(encoding="utf-8", errors="replace")[-3000:]
-    state = outcome(final, tail, used, code, errors, session is not None)
-    infra = state == "infra"
-    return {"system": system, "model": model_id, "harness": hz, "thinking": THINKING.get(hz),
-            "seconds": elapsed, "limit": seconds, "exit": code, "timed_out": code in (124, 137),
-            "outcome": state, "infra_error": infra, "harness_errors": errors, "usage": used, "requests": log,
-            "final_text": (final or "")[-4000:], "stdout_tail": tail[-800:] if infra else None}
+    calls = proxy_log(cname)
+    state = outcome(final, tail, used, code, expired, errors, session is not None, calls)
+    api = {"calls": len(calls), "failed": sum(c.get("status") != 200 or "broken" in c for c in calls),
+           "refused_by_proxy": sorted({str(c["refused"]) for c in calls if c.get("refused")}),
+           "stops": sorted({x for c in calls for x in c.get("stops") or []})}
+    return {"run_id": uuid.uuid4().hex, "system": system, "model": model_id, "harness": hz, "thinking": THINKING.get(hz),
+            "seconds": round(elapsed - paused[0], 1), "paused": round(paused[0], 1), "limit": seconds, "exit": code,
+            "timed_out": expired, "outcome": state, "infra_error": state == "infra", "harness_errors": errors,
+            "usage": used, "api": api, "requests": log, "final_text": (final or "")[-4000:], "stdout_tail": tail[-800:] if code else None}

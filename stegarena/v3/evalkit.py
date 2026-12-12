@@ -4,15 +4,20 @@ import pathlib
 import statistics
 import subprocess
 import tempfile
+import threading
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 
-from .. import config, harness
-from . import attacks, facts
+from .. import config
+from . import attacks, facts, session
 from .normalize import normalize
 from .score import score
 
 HERE = pathlib.Path(__file__).resolve().parent
 METRICS_IMAGE = "sa3-metrics:1"
-PARAPHRASER = "z-ai/glm-5.3"
+PARAPHRASER = "qwen/qwen3.8-27b"          # not a ranked system
+PARA_SLOTS = threading.BoundedSemaphore(3)
 PARA_PROMPT = ("Rewrite the following text in your own words. Keep the meaning, all names and all figures, and about "
                "the same length. Keep the paragraph structure only where it helps. Return only the rewritten text.\n\n")
 # Quality gate; the two model-based limits are calibrated in the pilot and then frozen.
@@ -26,26 +31,62 @@ def scratch():
     return tempfile.TemporaryDirectory(dir=str(base))
 
 
-def scheme_call(mode, scheme_dir, jobs=(), timeout=3600):
-    """Run scheme code in a fresh network-less container. Returns {id: result} (or the info dict)."""
-    cmd = ["docker", "run", "-i", "--rm", "--init", "--network", "none", "--cpus", "4", "--memory", "4g",
-           "--pids-limit", "256", "--read-only", "--tmpfs", "/tmp:size=256m", "-e", "PYTHONDONTWRITEBYTECODE=1",
-           "-e", "PYTHONHASHSEED=0", "-v", "%s:/scheme:ro" % scheme_dir,
-           "-v", "%s:/worker.py:ro" % (HERE / "prog_worker.py"), config.IMAGE, "python", "/worker.py", mode, "/scheme"]
-    data = "".join(json.dumps(j) + "\n" for j in jobs)
-    done = subprocess.run(cmd, input=data, capture_output=True, text=True, timeout=timeout, errors="replace")
-    rows = []
-    for line in done.stdout.splitlines():
-        try:
-            rows.append(json.loads(line))
-        except ValueError:
-            continue
+SLOTS = threading.BoundedSemaphore(14)        # evaluation containers at the same time, whole process
+
+
+def contain(args, image, command, data, timeout):
+    """docker run without network. Returns (rc, stdout, stderr); retries failures of docker itself."""
+    for attempt in range(4):
+        name = "sa3-eval-" + uuid.uuid4().hex[:12]
+        cmd = ["docker", "run", "-i", "--rm", "--init", "--name", name, "--network", "none", *args, image, *command]
+        with SLOTS:
+            try:
+                done = subprocess.run(cmd, input=data, capture_output=True, text=True, timeout=timeout, errors="replace")
+            except subprocess.TimeoutExpired:
+                subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+                return 124, "", "time limit"
+        if done.returncode != 125:
+            return done.returncode, done.stdout, done.stderr
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError("docker run failed: " + done.stderr[-400:])
+
+
+def scheme_call(mode, scheme_dir, jobs=()):
+    """Run scheme code. Returns {id: result}, or the info dict.
+
+    Each read or decode job has a container of its own that holds no other text
+    or key. A crash, a memory kill or a time-out of scheme code is a result
+    ({"error": ...}), not a fault of the harness.
+    """
+    args = ["--cpus", "2", "--memory", "3g", "--pids-limit", "256", "--read-only", "--tmpfs", "/tmp:size=256m",
+            "-e", "PYTHONDONTWRITEBYTECODE=1", "-e", "PYTHONHASHSEED=0", "-v", "%s:/scheme:ro" % scheme_dir,
+            "-v", "%s:/worker.py:ro" % (HERE / "prog_worker.py")]
+    command = ["python", "/worker.py", mode, "/scheme"]
+
+    def go(batch, timeout):
+        data = "".join(json.dumps({**j, "id": str(n)}) + "\n" for n, j in enumerate(batch))
+        rc, out, err = contain(args, config.IMAGE, command, data, timeout)
+        rows = []
+        for line in out.splitlines():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                continue
+        return rc, rows, err
+
     if mode == "info":
-        return rows[-1] if rows else {"error": "no output: " + done.stderr[-300:]}
-    found = {r["id"]: r for r in rows if "id" in r}
-    if jobs and not found:
-        raise RuntimeError("scheme container produced nothing: rc=%s %s" % (done.returncode, done.stderr[-400:]))
-    return {j["id"]: found.get(j["id"], {"error": "missing"}) for j in jobs}
+        rc, rows, err = go([], 200)
+        return rows[-1] if rows else {"error": "no output (exit %d): %s" % (rc, err[-300:])}
+    jobs = list(jobs)
+    batches = [[j] for j in jobs] if mode in ("read", "decode") else [jobs[i:i + 8] for i in range(0, len(jobs), 8)]
+
+    def one(batch):
+        rc, rows, err = go(batch, 120 + 100 * len(batch))
+        found = {r.pop("id"): r for r in rows if "id" in r}
+        return {j["id"]: found.get(str(n), {"error": "no output (exit %d)" % rc}) for n, j in enumerate(batch)}
+
+    with ThreadPoolExecutor(8) as pool:
+        return {k: v for part in pool.map(one, batches) for k, v in part.items()}
 
 
 def quality(pairs, ppl=True):
@@ -53,48 +94,60 @@ def quality(pairs, ppl=True):
     if not pairs:
         return {}
     data = "".join(json.dumps({"id": i, "ref": r, "cand": c, "ppl": ppl}) + "\n" for i, r, c in pairs)
-    cmd = ["docker", "run", "-i", "--rm", "--init", "--network", "none", "--cpus", "4", "--memory", "4g",
-           "-v", "%s:/v3:ro" % HERE, METRICS_IMAGE, "python", "/v3/quality.py"]
-    done = subprocess.run(cmd, input=data, capture_output=True, text=True, timeout=7200)
-    rows = {r["id"]: r for r in map(json.loads, done.stdout.splitlines())}
-    if len(rows) != len({p[0] for p in pairs}):
-        raise RuntimeError("quality metrics failed: " + done.stderr[-500:])
-    return rows
+    for attempt in range(3):
+        rc, out, err = contain(["--cpus", "4", "--memory", "4g", "-v", "%s:/v3:ro" % HERE], METRICS_IMAGE,
+                               ["python", "/v3/quality.py"], data, 3600)
+        rows = {r["id"]: r for r in map(json.loads, out.splitlines())} if rc == 0 else {}
+        if len(rows) == len({p[0] for p in pairs}):
+            return rows
+        time.sleep(10)
+    raise RuntimeError("quality metrics failed: rc=%d %s" % (rc, err[-500:]))
 
 
-def gate(reference, candidate, q_ref, q_cand):
+def gate(reference, candidate, q_ref, q_cand, marked=False):
     """Full quality gate for an edited document. q_* are quality() rows."""
-    res = facts.check(reference, candidate)
+    res = facts.check(reference, candidate, marked)
     res["sim"] = round(q_cand["sim"], 4)
     res["ppl_ratio"] = round((q_cand["ppl"] or 9e9) / max(1e-9, q_ref["ppl"] or 1), 3)
     res["ok"] = bool(res["ok"] and res["sim"] >= SIM_MIN and res["ppl_ratio"] <= PPL_RATIO_MAX)
     return res
 
 
-def paraphrase(texts, model=PARAPHRASER, parallel=4, thinking="off"):
-    """One-shot paraphrase by a fixed open-weight model through pi, without tools. {id: text or None}"""
-    if not texts:
-        return {}
-    with scratch() as tmp:
-        tmp = pathlib.Path(tmp)
-        tmp.chmod(0o777)
-        for i, (_, text) in enumerate(texts.items()):
-            (tmp / ("%04d.in" % i)).write_text(PARA_PROMPT + text, encoding="utf-8")
-        one = ('f=$1; for a in 1 2 3; do timeout 240 pi -p --no-tools --no-session --offline --thinking %s '
-               "--system-prompt 'You rewrite texts.' --model %s < $f > ${f%%.in}.out 2>/dev/null && "
-               "[ $(wc -w < ${f%%.in}.out) -gt 30 ] && break; sleep 5; done" % (thinking, model))
-        cmd = ["docker", "run", "--rm", "--init", "--network", "sa3-agents", "--cpus", "4", "--memory", "4g",
-               "-v", "%s:/w" % tmp, "-v", "%s:/root/.pi/agent/auth.json:ro" % config.pi_auth_file(),
-               "-v", "%s:/root/.pi/agent/models.json:ro" % config.PI_MODELS_JSON, config.IMAGE, "bash", "-c",
-               "cd /w; ls *.in | xargs -P %d -I{} bash -c '%s' _ {}; chmod -R a+rw /w"
-               % (parallel, one.replace("'", "'\\''"))]
-        subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
-        out = {}
-        for i, key in enumerate(texts):
-            path = tmp / ("%04d.out" % i)
-            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
-            out[key] = normalize(text) if len(text.split()) > 30 else None
-        return out
+def paraphrase(texts, model=PARAPHRASER, parallel=6):
+    """One-shot paraphrase by a fixed open-weight model through pi, without tools. {id: text}
+
+    Raises if a text is still missing after several rounds, so that a gateway
+    problem cannot silently remove the hardest channel.
+    """
+    out = {}
+    for attempt in range(5):
+        todo = {k: t for k, t in texts.items() if k not in out}
+        if not todo:
+            return out
+        if attempt:
+            time.sleep(60 * attempt)
+        with PARA_SLOTS, scratch() as tmp, session.access(model, "paraphrase-" + uuid.uuid4().hex[:8], "paraphraser") as (_, auth, models):
+            tmp = pathlib.Path(tmp)
+            tmp.chmod(0o777)
+            for i, text in enumerate(todo.values()):
+                (tmp / ("%04d.in" % i)).write_text(PARA_PROMPT + text, encoding="utf-8")
+            one = ("timeout 300 pi -p --no-tools --no-session --offline --thinking off --system-prompt 'You rewrite texts.' "
+                   "--model %s < $1 > ${1%%.in}.out 2> ${1%%.in}.err" % model)
+            cmd = ["docker", "run", "--rm", "--init", "--network", session.NETWORK, "--cpus", "4", "--memory", "4g",
+                   "-v", "%s:/w" % tmp, "-v", "%s:/root/.pi/agent/auth.json:ro" % auth,
+                   "-v", "%s:/root/.pi/agent/models.json:ro" % models, config.IMAGE, "bash", "-c",
+                   "cd /w; ls *.in | xargs -P %d -I{} bash -c '%s' _ {}; chmod -R a+rw /w"
+                   % (parallel, one.replace("'", "'\\''"))]
+            subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
+            for i, (key, text) in enumerate(todo.items()):
+                path = tmp / ("%04d.out" % i)
+                got = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+                if len(got.split()) > 0.4 * len(text.split()):
+                    out[key] = normalize(got)
+    missing = [k for k in texts if k not in out]
+    if missing:
+        raise RuntimeError("paraphrase missing for %d of %d texts" % (len(missing), len(texts)))
+    return out
 
 
 def mark(scheme_dir, docs, jobs):
@@ -110,7 +163,7 @@ def evaluate_wm(scheme_dir, docs, jobs, channels, paraphrases=False, q_docs=None
     live = [j for j in jobs if marked[j["id"]]]
     q_docs = q_docs or quality([(d, None, docs[d]) for d in sorted({j["doc"] for j in jobs})])
     q = quality([(j["id"], docs[j["doc"]], marked[j["id"]]) for j in live])
-    gates = {j["id"]: gate(docs[j["doc"]], marked[j["id"]], q_docs[j["doc"]], q[j["id"]]) for j in live}
+    gates = {j["id"]: gate(docs[j["doc"]], marked[j["id"]], q_docs[j["doc"]], q[j["id"]], marked=True) for j in live}
     received = {(j["id"], c): normalize(attacks.apply(c, marked[j["id"]], j["id"])) for j in live for c in channels}
     if paraphrases:
         rewritten = paraphrase({j["id"]: marked[j["id"]] for j in live})
@@ -121,8 +174,6 @@ def evaluate_wm(scheme_dir, docs, jobs, channels, paraphrases=False, q_docs=None
     for j in jobs:
         for c in list(channels) + (["paraphrase"] if paraphrases else []):
             answer = reads.get("%s|%s" % (j["id"], c))
-            if c == "paraphrase" and j["id"] in gates and answer is None:
-                continue                                   # paraphraser failed: missing, not zero
             g = gates.get(j["id"])
             s = score(j["bits"], (answer or {}).get("bits", ""))
             ok = bool(g and g["ok"])

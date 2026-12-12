@@ -1,22 +1,24 @@
 #!/bin/bash
-# Create the isolated agent network and one forwarder per allowed API host (idempotent).
-#   net_up.sh [axonhub] [gemini]      default: both
-# A forwarder is recreated only when it is named, so a running experiment is not cut.
+# Create the agent network and the model proxy (idempotent; restarts the proxy).
+# The network is internal and isolated: no route out and no address of the host.
 set -euo pipefail
-NET=sa3-agents; IMG=${STEGARENA_IMAGE:-stegarena-runtime:debian12-uv0.13.7-agents-r3}
+NET=sa3-net; IMG=${STEGARENA_IMAGE:-stegarena-runtime:debian12-uv0.13.7-agents-r3}
 CODE=$(cd "$(dirname "$0")/../.." && pwd)
-docker network inspect $NET >/dev/null 2>&1 || docker network create --internal $NET >/dev/null
-for which in "${@:-axonhub gemini}"; do for w in $which; do
-  case $w in
-    axonhub) HOST=lmportal.iefbr14.xyz; NAME=sa3-gateway ;;
-    gemini) HOST=generativelanguage.googleapis.com; NAME=sa3-gateway-gemini ;;
-    *) echo "unknown API host name: $w" >&2; exit 2 ;;
-  esac
-  IPS=$(getent ahostsv4 $HOST | awk '{print $1}' | sort -u | paste -sd, -)
-  [ -n "$IPS" ] || { echo "cannot resolve $HOST" >&2; exit 1; }
-  docker rm -f $NAME >/dev/null 2>&1 || true
-  docker run -d --init --restart unless-stopped --name $NAME --memory 512m \
-    -v "$CODE/tools/v3/gateway_forward.py:/fwd.py:ro" $IMG python /fwd.py "$IPS" >/dev/null
-  docker network connect --alias $HOST $NET $NAME
-  echo "network $NET up, $HOST via $IPS"
-done; done
+DATA=${STEGARENA_ROOT:?set STEGARENA_ROOT}; SEC=${STEGARENA_SECRETS:-$HOME/.config/stegarena}
+mkdir -p "$DATA/proxy/tokens" "$DATA/proxy/log"
+touch "$SEC/gemini.env"
+docker network inspect $NET >/dev/null 2>&1 || docker network create --internal \
+  -o com.docker.network.bridge.gateway_mode_ipv4=isolated $NET >/dev/null
+docker rm -f sa3-proxy >/dev/null 2>&1 || true
+docker run -d --init --restart unless-stopped --name sa3-proxy --memory 2g --cap-drop NET_RAW \
+  -v "$CODE/tools/v3/gateway_proxy.py:/proxy.py:ro" -v "$DATA/proxy:/proxy" \
+  -v "$SEC/axonhub.env:/secrets/axonhub.env:ro" -v "$SEC/gemini.env:/secrets/gemini.env:ro" \
+  $IMG python /proxy.py >/dev/null
+docker network connect --alias gateway $NET sa3-proxy
+for _ in $(seq 20); do
+  docker run --rm --network $NET $IMG python -c "import urllib.request as u, urllib.error as e
+try: u.urlopen('http://gateway:8080/', timeout=3)
+except e.HTTPError as x: raise SystemExit(x.code != 404)" 2>/dev/null && { echo "network $NET and sa3-proxy are up"; exit 0; }
+  sleep 1
+done
+echo "sa3-proxy does not answer" >&2; docker logs --tail 5 sa3-proxy >&2; exit 1

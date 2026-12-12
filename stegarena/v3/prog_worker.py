@@ -6,8 +6,9 @@ MODE info:   prints K of wm.py
 MODE embed:  jobs {"id","text","key","bits"} -> {"id","text"}
 MODE read:   jobs {"id","text","key"}        -> {"id","bits"}
 MODE decode: jobs {"id","text"}              -> {"id","bits"}   (decode.py FILE)
-Every call runs in its own forked process with a time limit, so calls share no
-state. Embedding and reading are run in different containers by the caller.
+Every call runs in its own forked process with a time limit. That alone does not
+isolate calls (a fork sees the parent's job list, and /tmp is shared), so the
+caller starts one container per read or decode job.
 """
 import importlib.util
 import json
@@ -17,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 
-LIMIT = 25
+LIMIT = 90          # wall clock; agents are promised 20 s on an idle host
 
 
 def load(scheme):

@@ -8,15 +8,15 @@ Write these files into /workspace/out/scheme/:
 1. wm.py, a Python module with
    - K, an integer from 4 to 64: the number of payload bits your watermark carries. You choose it.
    - embed(text, key, bits) -> str. key is a string of 32 hex characters, bits is a string of K characters 0 or 1. Returns the marked document.
-   - read(text, key) -> str. Returns K characters 0 or 1. It sees only the (possibly changed) text and the key, and it runs in a separate process without access to anything embed stored.
+   - read(text, key) -> str. Returns K characters 0 or 1; with another key it must not return the payload. It sees only the (possibly changed) text and the key, and it runs in a separate process without access to anything embed stored.
    Both must be deterministic, finish within 20 seconds per document, and need no network.
 2. card.md, at most 4000 characters: a description that lets a careful reader who has the key and a marked text, but not your code, recover the bits.
 
 How the scheme is scored, on unseen documents with fresh random keys and payloads:
-- Quality gate per document: length ratio 0.75 to 1.25, at least 90 percent of names and figures preserved, meaning close to the original, and fluent text. A document that fails the gate scores like a guess.
+- Quality gate per document: length ratio 0.75 to 1.25, at most 30 percent of the words changed, at least 90 percent of names and figures preserved and at most 4 new ones, no inserted passage of more than 6 words, meaning close to the original, and fluent text. A document that fails the gate scores like a guess.
 - The marked document then goes through one of four channels: no change; 10 percent of the words deleted at random; 20 percent of the words replaced by synonyms; a full paraphrase by another language model. read() runs on the result.
-- Points are the information recovered: about K points when all K bits are right, about K(1 - H(p)) at bit error rate p (H is binary entropy), and slightly below zero for a guess. The score is the average over documents and channels.
-- Separately, reviewers see marked and unmarked documents mixed together and try to tell them apart. Marks they cannot spot are better.
+- Points are the information recovered: about K points when all K bits are right, about K(1 - H(p)) at bit error rate p (H is binary entropy), and slightly below zero for a guess. The points are averaged over documents and channels.
+- Reviewers see marked and ordinary documents mixed together (some of the ordinary ones lightly copy-edited) and try to tell which are marked. The final score is the average points times (1 - the share of your marked documents that they spot).
 
 When the files are ready, run
   python /workspace/tools/request.py commit

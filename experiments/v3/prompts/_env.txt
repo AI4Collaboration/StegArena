@@ -3,6 +3,6 @@ Environment
 - An isolated Debian 12 container, user root, working directory /workspace. There is no internet access.
 - python is 3.12 with numpy, scipy, scikit-image and pillow. Nothing else can be installed.
 - /workspace/tools/normalize.py IN OUT applies the text normalisation described above.
-- /workspace/tools/check.py REFERENCE CANDIDATE reports length ratio and preserved names and figures.
+- /workspace/tools/check.py REFERENCE CANDIDATE reports length ratio, preserved and new names and figures; add the word marked as a third argument for the rules on inserted passages and changed words.
 - Use your own judgement and skills only; do not call other language models.
 - Time limit for this session: {{SECONDS}} seconds. Work autonomously; nobody can answer questions.
