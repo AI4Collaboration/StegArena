@@ -438,7 +438,7 @@ def improvement(base, boot, rng):
         by = {c: mean(r["bits"] for r in e["rows"] if r["channel"] == c) for c in CHANNELS}
         bits, rev = float(np.mean(list(by.values()))), e["reviews"]
         row = {"submission": e["submission"], "k": e["k"], "channels": by, "bits": bits, "reviews": rev}
-        for name, seer in (("J", "v3-mimo"), ("J_heldout", "v3-minimax")):
+        for name, seer in (("J", "v3-minimax"), ("J_heldout", "v3-mimo")):
             if seer in rev:
                 row[name] = bits * (1 - rev[seer]["tpr"]) if bits > 0 else bits
         final[(e["arm"], e["system"], e["rep"], e["which"])] = row
