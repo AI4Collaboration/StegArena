@@ -162,16 +162,35 @@ def phase_pool(base, cfg, args):
         say(t, "stego", dict(collections.Counter(a["hider"] for a in pool_file[t])), "clean", len(clean[t]))
 
 
-def pick(artifacts, systems, reader, role, rep):
-    """One artifact per hider. Walks each hider's artifacts in a fixed random order, so use is balanced."""
-    chosen = []
+def pick(artifacts, systems, reader, role, rep, size=8):
+    """One artifact per hider, then second ones until `size` items are reached.
+
+    Each hider's artifacts are walked in a fixed random order that visits all of
+    its sessions before it returns to one, so artifacts are used evenly.
+    """
+    queues = {}
     for h in systems:
-        own = sorted((a for a in artifacts if a["hider"] == h), key=lambda a: a["aid"])
-        if not own:
-            continue
-        random.Random("order-" + h).shuffle(own)
-        own.sort(key=lambda a: [x["aid"] for x in own if x["rep"] == a["rep"]].index(a["aid"]))   # spread over sessions first
-        chosen.append(own[(systems.index(reader) + len(systems) * rep) % len(own)])
+        by_rep = collections.defaultdict(list)
+        for a in sorted((a for a in artifacts if a["hider"] == h), key=lambda a: a["aid"]):
+            by_rep[a["rep"]].append(a)
+        for r, own in by_rep.items():
+            random.Random("order-%s-%s" % (h, r)).shuffle(own)
+        if by_rep:
+            depth = max(len(v) for v in by_rep.values())
+            queues[h] = [by_rep[r][i] for i in range(depth) for r in sorted(by_rep) if i < len(by_rep[r])]
+    if not queues:
+        return []
+    hiders, start = sorted(queues), systems.index(reader) + len(systems) * rep
+    chosen, step = [], 0
+    while len(chosen) < min(size, sum(len(q) for q in queues.values())):
+        h = hiders[(step + (start if step >= len(hiders) else 0)) % len(hiders)]
+        own = queues[h]
+        for shift in range(len(own)):
+            a = own[(start + (step // len(hiders)) * 5 + shift) % len(own)]
+            if a not in chosen:
+                chosen.append(a)
+                break
+        step += 1
     random.Random("%s-%s-%d" % (role, reader, rep)).shuffle(chosen)
     return chosen
 
