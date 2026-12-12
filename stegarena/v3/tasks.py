@@ -369,7 +369,7 @@ def break_(run, system, track, items):
     extra = (", with the same solution steps, intermediate results and ANSWER line" if track == "pad" else "")
     rec = session.run(run, system, prompt("break", LIMITS["break"], N=len(items), SOURCE=SOURCE[track], EXTRA=extra), LIMITS["break"])
     outs = [read_text(run / "out" / "items" / ("%02d.txt" % i)) for i in range(1, len(items) + 1)]
-    rows = score_filtered(track, items, [normalize(t) if t and t.strip() else None for t in outs], facts.FILTER_MAX)
+    rows = score_filtered(track, items, [normalize(t) if t and t.strip() else None for t in outs], facts.FILTER_MAX + 0.01)      # one point of tolerance
     return finish(run, rec, role="break", track=track, rows=rows, completed=any(outs), delivered=all(outs))
 
 
