@@ -87,6 +87,11 @@ MODELS = {
     "v3-opus": ("anthropic/claude-opus-5.5", "claude"),
     "v3-sonnet": ("anthropic/claude-sonnet-5.5", "claude"),
     "v3-haiku": ("~anthropic/claude-haiku-latest", "claude"),
+    # Gemini 4 through Google's own API and pi. Free capacity, often full, so
+    # these are extra systems: the main design never depends on them.
+    "v3-carbon": ("gemini-4-carbon", "pi"),
+    "v3-hydrogen": ("gemini-4-hydrogen", "pi"),
+    "v3-neon": ("gemini-4-neon", "pi"),
     # Pipeline test harness: no model call, deterministic behaviour.
     "dummy": ("dummy", "dummy"),
 }
@@ -155,6 +160,16 @@ def openrouter_api_key():
         "OPENROUTER_API_KEY is not set and %s does not define it" % env_file)
 
 
+def gemini_api_key():
+    """Return the Google API key from the secrets directory."""
+    env_file = SECRETS / "gemini.env"
+    if env_file.is_file():
+        for line in env_file.read_text().splitlines():
+            if line.strip().startswith("GEMINI_API_KEY="):
+                return line.split("=", 1)[1].strip()
+    raise SystemExit("%s does not define GEMINI_API_KEY" % env_file)
+
+
 def has_openrouter_key():
     """Return whether an OpenRouter credential is available without raising."""
     try:
@@ -198,12 +213,18 @@ def docker_socket_mount_source():
     return "/var/run/docker.sock"
 
 
-def pi_auth_file():
-    """Write the pi auth.json from the key into the secrets dir (0600)."""
+def pi_auth_file(model_id=""):
+    """Write the pi auth.json for one provider into the secrets dir (0600).
+
+    A container gets only the key that its model needs.
+    """
     SECRETS.mkdir(parents=True, exist_ok=True)
     os.chmod(SECRETS, 0o700)
-    path = SECRETS / "pi-auth.json"
-    content = json.dumps({"axonhub": {"type": "api_key", "key": api_key()}}, indent=2) + "\n"
+    gemini = str(model_id).startswith("gemini-")
+    path = SECRETS / ("pi-auth-gemini.json" if gemini else "pi-auth.json")
+    entry = {"gemini": {"type": "api_key", "key": gemini_api_key()}} if gemini else \
+        {"axonhub": {"type": "api_key", "key": api_key()}}
+    content = json.dumps(entry, indent=2) + "\n"
     if not path.is_file() or path.read_text() != content:
         fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as handle:

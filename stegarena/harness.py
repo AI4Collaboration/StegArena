@@ -87,7 +87,7 @@ class Spec:
         # auto_binds=False: the caller passes host paths itself (exp5 server,
         # which runs in a container and has no secrets directory).
         if auto_binds and harness == "pi":
-            self.binds.append((str(config.pi_auth_file()), "/root/.pi/agent/auth.json", True))
+            self.binds.append((str(config.pi_auth_file(model_id)), "/root/.pi/agent/auth.json", True))
             self.binds.append((str(config.PI_MODELS_JSON), "/root/.pi/agent/models.json", True))
         if auto_binds:
             tool_bind = agent_tool_bind(harness)
