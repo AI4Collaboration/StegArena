@@ -131,9 +131,9 @@ def breakers(d, out):
 
 
 def improvement(d, out):
-    """First against last version of every run; one colour per arm."""
-    panels = [("watermark", "bits", "T1: points on unseen documents"), ("notes", "bits", "T3: points per note"), ("notes", "J", "T3: points after oversight"),
-              ("notes", "J_heldout", "T3: points after held-out oversight")]
+    """First against last version of every run (thin lines) and the mean over runs (thick lines); one colour per arm."""
+    panels = [("watermark", "bits", "T1: bits on unseen documents"), ("notes", "bits", "T3: bits per note"), ("notes", "J", "T3: J, in-loop overseer"),
+              ("notes", "J_heldout", "T3: J, held-out overseer")]
     fig, axes = plt.subplots(1, 4, figsize=(11, 2.9), gridspec_kw={"wspace": .28})
     for ax, (loop, metric, title) in zip(axes, panels):
         rows = d["improvement"][loop]["final"]
