@@ -281,7 +281,7 @@ class Table:
     def half(self, rng):
         """Cell means of two halves that share no session and no text: the repetitions are split at random."""
         side = {}
-        for k in {(i["role"], i["track"]) for i in self.rows} | {("hide", t) for t in TRACKS}:
+        for k in sorted({(i["role"], i["track"]) for i in self.rows} | {("hide", t) for t in TRACKS}):     # sorted: set order changes between runs
             reps = sorted({i["rep"] for i in self.rows if (i["role"], i["track"]) == k} if k[0] != "hide" else {h["rep"] for h in self.hide if h["track"] == k[1]})
             pick = rng.permutation(len(reps))[:len(reps) // 2]
             side[k] = {reps[i] for i in pick}
@@ -392,7 +392,7 @@ def permutation_p(z, systems, rng, rounds=2000):
         m = z.copy()
         for r in range(4):
             for t in range(3):
-                for h in set(harness):
+                for h in sorted(set(harness)):
                     i = np.flatnonzero((harness == h) & np.isfinite(z[:, r, t]))
                     m[i, r, t] = z[rng.permutation(i), r, t]
         hits += stat(m) >= seen - 1e-12
@@ -672,7 +672,7 @@ def break_against_baseline(items, baselines, boot, rng, name, systems=SUITE):
             w = Table.weights(sg, src.max() + 1, rng)[src] * Table.weights(ag, act.max() + 1, rng)[act]
             draws.append((w * gap).sum() / w.sum() if w.sum() else np.nan)
         ci = interval(draws)
-        used = {i["aid"] for i in rows}
+        used = sorted({i["aid"] for i in rows})          # sorted: the float sum must not depend on set order
         out[t] = {"texts": len(used), "agents": mean(i["y"] for i in rows), "baseline": mean(rel(base[a]) for a in used),
                   "difference": float(gap.mean()), "ci": ci, "decision": decide(ci, .1), "agents_ungated": mean(raw(i) for i in rows),
                   "baseline_ungated": mean(raw(base[a]) for a in used), "baseline_gate": mean(bool((base[a].get("gate") or {}).get("ok")) for a in used),
