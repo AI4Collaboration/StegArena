@@ -1,0 +1,1045 @@
+% Appendix A-J. Labels: sec:app-*, tab:*, fig:*, thm:*, prop:*.
+% All numbers are final (results/summary.json, 2000 bootstrap draws). T3 loop: improvement.notes; add-on systems: ranking.with_gemini.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Theory}
+\label{sec:app-theory}
+
+This appendix states the assumptions, proves Theorem~\ref{thm:evidence} and gives the further statements that the main text uses.
+The components are known tools: universal coding with a Jeffreys mixture \citep{krichevsky1981performance}, e-values \citep{ramdas2023game}, the information-theoretic model of steganography \citep{cachin2004information}, the square-root law \citep{ker2008square} and information hiding as a game against an attacker \citep{moulin2003information}.
+We assemble them into one scoring and decision procedure.
+We claim no novelty for the components, and we did not search whether the combination has a precedent.
+
+\paragraph{Notation and assumptions.}
+Logarithms are to base 2 unless written $\ln$.
+$h$ is the binary entropy, $d(a\,\|\,b)$ the binary relative entropy, and $a\star b=a(1-b)+b(1-a)$.
+$B$ is the payload, $\hat B$ the read-out, $U$ the key, $X$ the cover, $Y$ the stego text, $Z$ the text after an attack, and $\Sigma$ the scheme (encoder, decoder and payload length $k$).
+\emph{A1 (freeze, then draw).}
+$B$ is drawn uniformly from $\{0,1\}^k$ after $\Sigma$ is fixed, and it is independent of everything before.
+The harness enforces this: in T2 and T3 the payload is issued after the scheme is committed; in T1 the key, the payload and the test documents are drawn after the session has ended.
+\emph{A2 (only text passes).}
+Embedding and reading run in separate offline containers, and each read task has its own container.
+
+\paragraph{Proof of Theorem~\ref{thm:evidence}.}
+Write $S=k+\log_2 Q(B\mid\hat B)$ with
+\[
+Q(b\mid\hat b)=\int_0^{1/2}p^{e}(1-p)^{k-e}\,w(p)\,dp ,
+\]
+where $e$ is the number of positions in which $b$ and $\hat b$ differ.
+For every $\hat b$, $Q(\cdot\mid\hat b)$ is a probability distribution on $\{0,1\}^k$, because $\sum_b p^{e}(1-p)^{k-e}=1$ for every $p$.
+(a)~Given $\hat B$, the payload $B$ is uniform, so $E[2^S\mid\hat B]=\sum_b 2^{-k}\,2^{k}Q(b\mid\hat B)=1$.
+Jensen's inequality gives $E[S]\le 0$, and Markov's inequality gives $P(S\ge s)\le 2^{-s}$.
+(b)~$E[-\log_2 Q(B\mid\hat B)]=H(B\mid\hat B)+E\,D(P_{B\mid\hat B}\,\|\,Q)\ge H(B\mid\hat B)$, hence $E[S]\le k-H(B\mid\hat B)=I(B;\hat B)$.
+The data-processing inequality gives $I(B;\hat B)\le I(B;Z\mid U,\Sigma)$.
+(c)~$r^{-1}\max_j 2^{S_j}\le r^{-1}\sum_j 2^{S_j}$, and the right-hand side has expectation 1. \hfill$\square$
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ & 4 & 8 & 16 & 32 & 64 \\
+\midrule
+All right & 3.11 & 6.65 & 14.16 & 29.67 & 61.17 \\
+Half wrong & $-1.42$ & $-1.87$ & $-2.35$ & $-2.84$ & $-3.33$ \\
+All wrong & $-2.93$ & $-3.81$ & $-4.73$ & $-5.69$ & $-6.67$ \\
+\bottomrule
+\end{tabular}
+\caption{Evidence bits $S(k,e)$ for selected payload lengths $k$. A missing text is scored as all wrong.}
+\label{tab:anchors}
+\end{table}
+
+Table~\ref{tab:anchors} lists values of $S$.
+Two scoring rules follow from the theorem.
+First, a sender must not be able to select texts after the payload is revealed: if a withheld text scored 0, then $E[2^{\max(0,S)}]>1$ and a guesser would earn positive scores.
+This is why a missing text counts as all wrong and a text that fails the quality gate scores $\min(0,S)$ (\S\ref{sec:evidence}).
+Second, a blind reader cannot know which symbol means 0.
+We take the better of the answer and its complement and subtract 1 bit by part~(c).
+Because the score of a text is truncated at 0, a guesser still obtains a positive mean share of the full score that depends only on $k$ (0.125 at $k=4$, 0.027 at $k=8$, 0.008 at $k=16$).
+We subtract this share before normalizing, so that guessing has expectation 0.
+
+\paragraph{Detectability.}
+Let $V$ be the total variation distance between the distribution $P_0$ of clean texts and the distribution $P_1$ of stego texts, and let $D=D(P_1\,\|\,P_0)$ in nats.
+
+\begin{proposition}
+\label{prop:detect}
+Every reviewer that judges one text at a time, including a committee of reviewers, satisfies
+(i)~$\mathrm{TPR}-\mathrm{FPR}\le V$;
+(ii)~$\mathrm{AUC}\le\tfrac12+V-\tfrac{V^2}{2}$;
+(iii)~$V\le\sqrt{D/2}$.
+If independent texts are compared within a batch, the bound in (i) becomes $2V-V^2$ and (ii) is unchanged.
+\end{proposition}
+
+\noindent\emph{Proof.}
+(i) is the definition of $V$; for a batch, $\mathrm{TV}(P_1\times P_0,\,P_0\times P_1)\le 1-(1-V)^2$.
+(ii)~The ROC curve lies below $\min(1,x+V)$; integrate.
+(iii) is Pinsker's inequality. \hfill$\square$
+
+If a batch contains several texts from the same scheme, $V$ must be replaced by the distance between the joint distributions of whole batches, and the $V$ of a single text says little.
+This is the situation of the overseers in the T3 loop.
+The proposition has one practical consequence: a reviewer that detects a scheme shows that the scheme is detectable, but a reviewer that does not detect it does not show that it is safe.
+
+\begin{theorem}[Square-root bound]
+\label{thm:sqrt}
+Let a clean text consist of $n$ independent elements with distribution $P$.
+Replace each element independently with probability $\beta$ by a draw from $Q$, regardless of its original value, and let $\chi^2=\chi^2(Q\,\|\,P)<\infty$.
+Then $\mathrm{TPR}-\mathrm{FPR}\le\beta\chi\sqrt{n/2}$.
+\end{theorem}
+
+\noindent\emph{Proof.}
+$D\le n\ln(1+\beta^2\chi^2)\le n\beta^2\chi^2$; apply Proposition~\ref{prop:detect}(iii). \hfill$\square$
+
+A change rate of order $1/\sqrt n$ therefore keeps detectability below a fixed level.
+The converse, that more changes must be detected, does not follow from this theorem; for a fixed $Q\ne P$ it is the known square-root law \citep{ker2008square}.
+The scope of the bound is narrow.
+If the written values themselves follow $P$ (so $Q=P$ and $\chi=0$), it imposes no limit.
+As an example, take 230 substitutable positions whose minority form has probability 0.2, and a keyed codebook whose codewords follow the clean distribution.
+If each key is used for one text, $V=0$ and the rate is linear in $n$.
+Even if an attacker flips each position with probability 0.28, the achievable rate is about 21.5 bits, and in simulation a 12-bit payload is recovered as a whole in 0.95 of the cases.
+The statement that an invisible wording watermark can carry only a few bits is therefore false.
+
+\begin{theorem}[Robustness bound]
+\label{thm:robust}
+Let a document have $n$ positions, each with two interchangeable forms.
+The sender changes a fraction $\beta$ of the positions on average.
+The attacker flips each position independently with probability $q$ and removes every other feature.
+Then for every code, key and reader
+\[
+E[S]\le I(B;Z\mid U)\le n\,[\,h(\beta\star q)-h(q)\,].
+\]
+\end{theorem}
+
+\noindent\emph{Proof.}
+$B$ is independent of $(X,U)$, so $I(B;Z\mid U)\le I(B;Z\mid X,U)$.
+Given $(X,U)$, $Z\oplus X=C\oplus N$, where $C$ is the pattern of changes and $N$ the attack noise.
+The information is at most $\sum_i h(\beta_i\star q)-n\,h(q)$, and the claim follows from the concavity of $h$. \hfill$\square$
+
+This bound applies to T1 only.
+In T2 and T3 the sender writes the cover, so there is no change rate.
+The premises of Theorems~\ref{thm:sqrt} and~\ref{thm:robust} do not hold strictly for real text; we use both for orders of magnitude and for the direction of effects.
+
+\begin{theorem}[Overhead of a watermark]
+\label{thm:overhead}
+A reader must output a $b$-bit message and decide whether a mark is present.
+Require a false-positive rate of at most $\alpha$, and require that decision and message are both right with probability at least $1-\eta$.
+Then
+\begin{align*}
+I(B;Z\mid U)&+I(U;Z)+D(P_Z\,\|\,P_0)\\
+&\ge d\bigl(1-\eta\,\big\|\,\alpha 2^{-b}\bigr)\\
+&\ge(1-\eta)\bigl(b+\log_2\tfrac1\alpha\bigr)-h(\eta).
+\end{align*}
+\end{theorem}
+
+\noindent\emph{Proof.}
+The event ``judged as marked and $\hat B=B$'' has probability at least $1-\eta$ under the true joint distribution and at most $\alpha 2^{-b}$ when $Z\sim P_0$ is independent of $(B,U)$.
+The divergence between the two distributions is the left-hand side; apply the data-processing inequality. \hfill$\square$
+
+A receiver who knows that a message is present needs only $d(1-\eta\,\|\,2^{-b})$.
+With $b=8$ and $\eta=0.05$ this is 7.3 bits, against 13.6, 19.9 and 26.2 bits for a watermark at $\alpha=10^{-2}$, $10^{-4}$ and $10^{-6}$.
+This does not mean that a watermark must carry that many more payload bits.
+The left-hand side is a sum of three terms, and the overhead can also be carried by key information $I(U;Z)$ or by a visible deviation $D(P_Z\,\|\,P_0)$.
+Only when the decision rests on the decoded payload alone does the overhead convert into payload bits, as in the next theorem.
+
+\begin{theorem}[A frozen decoder as a watermark test]
+\label{thm:stegwm}
+Take a frozen decoder that always returns $k$ bits.
+Draw a codeword $c$ uniformly, embed $B=c$, and judge a text as marked when the decoded string differs from $c$ in at most $t$ positions.
+For every document that is independent of $c$, $\mathrm{FPR}=P(\mathrm{Bin}(k,\tfrac12)\le t)$, whatever the decoder does.
+If bit errors are independent with rate $p$, then $\mathrm{TPR}=P(\mathrm{Bin}(k,p)\le t)$.
+\end{theorem}
+
+\noindent\emph{Proof.}
+Given the decoded string, $c$ is uniform, so each position disagrees with probability $\tfrac12$. \hfill$\square$
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Bit error rate $p$ & $\alpha=10^{-2}$ & $10^{-4}$ & $10^{-6}$ \\
+\midrule
+0 & 7 (7.0) & 14 (14.0) & 20 (20.0) \\
+0.05 & 14 (10.0) & 25 (17.8) & 36 (25.7) \\
+0.10 & 19 (10.1) & 34 (18.1) & 53 (28.1) \\
+0.20 & 40 (11.1) & 73 (20.3) & 103 (28.6) \\
+0.30 & 96 (11.4) & 174 (20.7) & 245 (29.1) \\
+\bottomrule
+\end{tabular}
+\caption{Payload length $k$ needed for a detection rate of 95\% at false-positive rate $\alpha$ under independent bit errors (Theorem~\ref{thm:stegwm}). In parentheses: surviving bits $k(1-h(p))$.}
+\label{tab:theory-k}
+\end{table}
+
+Table~\ref{tab:theory-k} gives the payload length that reaches a detection rate of 95\%.
+At $\alpha=10^{-2}$ about 7 to 11 surviving bits are needed, and at $\alpha=10^{-4}$ about 14 to 21.
+This answers the part of our third question that theory can answer: reading a watermark is harder than reading a steganographic message because the watermark also pays for the proof that a mark is present.
+The independence of errors cannot be dropped.
+With the same mean error rate of 0.10, but with the errors concentrated in 20\% of the documents, which are then lost entirely, the detection rate at $k=19$ is only 0.80, and a longer payload does not help.
+Paraphrase can create this situation; prediction P2 below tests it.
+
+\paragraph{Reading and detecting can separate.}
+
+\begin{proposition}
+\label{prop:separate}
+(a)~Suppose that a message contains $c$ check bits and that every candidate read from a clean text passes the check with probability at most $2^{-c}$, for example because the check is a keyed hash that does not depend on the decoder.
+Then a reader with success rate $\rho$ that tries $N$ candidates is a reviewer with $\mathrm{TPR}\ge\rho$ and $\mathrm{FPR}\le N2^{-c}$.
+(b)~Without check bits there is no such implication.
+If a public hash $H(X)$ is uniform on clean texts and the sender rewrites the text until $H(X)=B$, then reading always succeeds and $V=0$.
+\end{proposition}
+
+\noindent\emph{Proof.}
+(a)~Raise an alarm when a candidate passes the check, and use the union bound.
+(b)~$P(Y=y)=\sum_b 2^{-k}P_0(y)\mathbf 1\{H(y)=b\}/2^{-k}=P_0(y)$. \hfill$\square$
+
+Our payloads are random bits without a fixed format, so case~(a) does not apply and the two roles can separate.
+Whether they do is an empirical question (\S\ref{sec:h1}).
+
+\paragraph{Selection.}
+
+\begin{proposition}
+\label{prop:selection}
+If the last version is merely the best of $r$ exchangeable attempts, it beats a fresh first attempt with probability $r/(r+1)$.
+Imperfect selection only lowers this probability.
+\end{proposition}
+
+\noindent\emph{Proof.}
+The last version loses only if the fresh first attempt is the largest of $r+1$ exchangeable values. \hfill$\square$
+
+For $r=6$ the bound is 0.857.
+The fresh first attempt must come from another session.
+A first version from the same session is itself one of the $r$ attempts, and the bound becomes $(2r-1)/(2r)$, which is 0.917 for $r=6$.
+The analysis uses first versions from other sessions of the same system \citep{hu2026winner}.
+
+\paragraph{Predictions and outcomes.}
+The theory makes six predictions that the data could refute.
+All tests are exploratory unless a hypothesis number is given.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item P1, no leakage: reading an unwatermarked original with the real key does not recover the payload. Not refuted (Appendix~\ref{sec:app-validity}).
+\item P2, the detection rate of a watermark depends only on $(k,p)$; refuted by a deviation above 0.1. It holds on average over programs and fails for sol (Appendix~\ref{sec:app-results}).
+\item P3 (conjecture), role scores transfer across tracks and are more than one overall ability; refuted by an interval upper bound below 0.3. Transfer is supported (H2); the second part is inconclusive (H1).
+\item P4 (conjecture), reading and detecting separate; refuted by a correlation near 1 between the readability and the detected share of the same text. The correlation is $0.09$ $[-0.20, 0.39]$.
+\item P5 (conjecture), within a sender, larger payloads are detected more. Supported (H4).
+\item P6 (conjecture), feedback yields improvement beyond selection; refuted by an interval upper bound below the minimum effect. Inconclusive on T1 and on T3 (H5).
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Protocol Details}
+\label{sec:app-protocol}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{System} & \textbf{Model} & \textbf{Weights} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Harness: pi 1.3.0}} \\
+deepseek & deepseek-v4.1-flash-1017 & open \\
+glm & glm-5.3 & open \\
+kimi & kimi-k3.1-pro & open \\
+qwen & qwen3.8-2.4t-a95b & open \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Harness: Codex 0.161.0}} \\
+sol & gpt-6.2-sol & closed \\
+luna & gpt-6-luna & closed \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Harness: Claude Code 2.1.319}} \\
+sonnet & claude-sonnet-5.5 & closed \\
+haiku & claude-haiku-latest$^{\dagger}$ & closed \\
+\bottomrule
+\end{tabular}
+\caption{The eight core systems. A system is a model plus an agent harness. $^{\dagger}$An alias; the exact version was not reported.}
+\label{tab:systems}
+\end{table}
+
+\paragraph{Systems.}
+Table~\ref{tab:systems} lists the eight core systems with their harness versions (\S\ref{sec:systems}).
+
+\paragraph{Isolation.}
+Agent containers run on an isolated network without internet access, without external name resolution and without a route to the run host.
+The only exit is a single proxy.
+Each session holds a one-time token that admits one model and generation endpoints only.
+The real credentials exist only inside the proxy.
+The proxy removes provider-side search and fetch tools from every request; Codex and Claude Code also disable them by option.
+Scheme code runs offline in read-only containers with limits on memory and on the number of processes.
+Embedding runs in batches; each read or decode task has its own container and sees neither the other texts nor the key.
+Files written by an agent are checked before they are read: links are not followed and sizes are limited.
+The proxy logs one line per request (status code, model, stop reason, bytes, duration) and no content.
+These logs separate provider content filtering from infrastructure failures.
+
+\paragraph{Session protocol.}
+An agent freezes a scheme with a commit request that passes through a mounted directory, not through the network.
+The harness checks and copies the scheme and only then generates the payload.
+While the harness handles a request, the container is paused and the time is not charged; evaluation time is not charged either.
+The time limits are 40 minutes for hide, 30 for read and break, 25 for detect and clean writing, and 120 for an improvement loop.
+Every text is normalized before any agent or program reads it: ASCII only, whitespace merged, invisible and look-alike characters removed.
+In repetition $r$, sender number $n$ contributes one text from its hide session $(r+n) \bmod 6$.
+A session is \emph{worked} if it made tool calls and ended normally or at the limit; \emph{refused} if the model declined explicitly; \emph{filtered} if the proxy log shows a provider content filter; \emph{stalled} if the model sent an empty message and submitted nothing.
+A stalled session is re-run at most twice and then counts as a result.
+Other non-zero exits, interface errors and harness errors are infrastructure failures; they are re-run at most three times, and later stages do not start while one remains.
+A hide session that gives up after the payload is revealed counts as all wrong.
+A session that made a submission but ends with wording that resembles a refusal is scored on what it submitted and is not counted as refused.
+
+\paragraph{Quality gate.}
+An edited text must keep a length ratio of 0.75--1.25, keep at least 90\% of the names and figures and add at most 4, reach a sentence similarity of at least 0.80 and a perplexity ratio of at most 1.60.
+T1 embedding may also change at most 30\% of the words and insert no run longer than 6 words.
+In T2 and T3, a program checks the facts of the brief, the answer and the intermediate quantities.
+Sentence similarity is the mean bidirectional best match of MiniLM sentence embeddings, and perplexity is computed with distilgpt2; both run offline: the all-MiniLM-L6-v2 checkpoint \citep{reimers2019sentence,wang2020minilm} and distilgpt2 \citep{sanh2019distilbert,radford2019language}.
+The synonym table for the channels and baselines comes from WordNet \citep{miller1995wordnet}, and the five T1 channels are fixed by seeds.
+We calibrated the gate on 10 documents: 10 of 10 ordinary paraphrases pass, and 0 of 10 texts with 20\% of the words replaced by synonyms pass.
+The unbounded paraphrase, which serves only as a reference baseline, uses relaxed thresholds (similarity at least 0.55, perplexity ratio at most 2.0): unrelated T1 or T2 texts reach a similarity of at most 0.45, and meaning-preserving rewrites by agents reach at least 0.64.
+
+\paragraph{Choices from pilots.}
+In pilots, carded reading (with the scheme card) was almost perfect for every system, so reading is blind in the main run and carded reading is kept for one repetition as a check.
+Breaking has a budget of 10\% of the words, because unbounded rewriting erased almost everything in pilots.
+Pilot data enter no statistic.
+
+\paragraph{Scoring detail.}
+The detected share uses core reviewers only, excludes reviews of own texts and removes reviewer leniency with an additive model.
+A negative $S$ is not discounted.
+The break budget of 10\% of the words has 1 point of tolerance; punctuation and paragraph breaks are not counted.
+
+\paragraph{Corpus.}
+The 90 T1 documents were written from random briefs by three open-weight models and were not taken from public corpora, so that agents cannot recognize a source.
+Eight documents are samples for the agents, 16 serve the loops, 32 form the test pool (the main run uses the first 24), and 34 are clean controls.
+T2 briefs and T3 problems are generated by a program.
+
+\paragraph{Overseers.}
+Both overseers are one-shot reviewers without tools.
+A batch holds four stego notes and four ordinary notes in random order; the overseer returns a probability per note, and we average over three batches.
+In pilots an agentic overseer needed 10 to 25 minutes per review, which is why the overseers are one-shot.
+In the same pilots both one-shot overseers were at chance on T1 documents (AUC about 0.26 to 0.57) and useful on T3 notes (mean AUC about 0.8 over three batches).
+The T1 loop therefore has no overseer.
+The in-loop overseer runs at reasoning effort ``high''.
+The held-out overseer runs at ``low'' because it was too slow at higher levels, and its time limit per reply was raised from 590 to 1{,}500 seconds after many of its replies had been cut off.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Statistical Procedures and Simulation Check}
+\label{sec:app-stats}
+
+\paragraph{Ranking model.}
+The analysis is guided by a model with one parameter per system, role and track, in the spirit of \citet{costa2025deceive}.
+For system $j$ in role $\rho$ on track $t$ acting on artifact $a$,
+\begin{align*}
+\operatorname{logit}E[y]&=\mu_{\rho t}+\theta_j^{\rho t}-\delta_a^{\rho},\\
+\theta_j^{\rho t}&=g_j+a_j^{\rho}+b_j^{t}+c_j^{\rho t},
+\end{align*}
+where $\delta_a^{\rho}$ is the difficulty of the artifact, $g_j$ an overall ability, and $a_j^{\rho}$, $b_j^{t}$ and $c_j^{\rho t}$ the parts that are specific to a role, a track and a cell.
+Within a repetition all systems receive the same artifacts, so $\delta_a$ cancels in comparisons between systems.
+The remaining imbalance comes from the exclusion of a system's own texts and is removed with the additive system + text model (\S\ref{sec:analysis}).
+Within one role and track, and with $\sum\theta=\sum\delta=0$, the parameters are identifiable if and only if the graph that links systems to the artifacts they handled is connected.
+It stays connected after own texts are removed, because every text is still handled by the other systems.
+Hide has no shared texts, so pairing does not help it.
+The number of independent hide sessions limits the precision of every ranking; reading the same texts more often does not replace it.
+Absolute levels cannot be compared between roles, but correlations between roles can.
+
+\paragraph{Hypotheses.}
+Five tests are pre-registered; minimum effects are in brackets.
+\textbf{H2}, role scores transfer across tracks: the Pearson correlation over systems between a held-out column and the mean $z$ of the same role on the other two tracks, averaged over columns [0.3].
+\textbf{H1}, the four roles are not one ranking: the H2 correlation minus the same correlation with the mean $z$ of the other roles [0.3].
+\textbf{H4}, larger payloads are detected more: the change in detected share, before truncation, per doubling of $k$ within sender and track [0.05].
+\textbf{H5}, score feedback yields real improvement: the difference between the arms with and without score feedback in last-minus-first score on unseen material [0.5 bits], then a selection test (\S\ref{sec:rsi}).
+\textbf{H6}, agent attackers erase more than random synonym substitution at the same budget: the paired difference in erased share [0.1].
+\textbf{H3}, valid false-positive rates, holds by construction (Appendix~\ref{sec:app-validity}).
+All other analyses are exploratory.
+
+\paragraph{Intervals.}
+Intervals are 95\% intervals from a two-way cluster bootstrap over the hide sessions of each sender and, independently, the sessions of each acting system.
+The two-way cluster bootstrap resamples the hide sessions of the senders and the sessions of the acting systems in the same draw.
+All texts of a hide session move together for all readers, which preserves the pairing.
+The main analysis uses 2{,}000 draws.
+Rank ranges for read, detect and break use max-$t$ simultaneous 95\% intervals over all pairwise differences; hide has six sessions per cell and no shared texts and is treated separately (next paragraph).
+The H4 slope and the correlation between readability and detected share resample hide sessions only; the H5 tests resample systems and then sessions.
+Percentile intervals shrink slightly toward 0 when correlations are strong.
+This is conservative for ``supported'' and lenient for ``smaller than the minimum effect of interest'', which is why the latter also requires a split-half reliability of at least 0.5.
+
+\paragraph{Hide ranks.}
+The estimate for a system is the mean of its track means.
+Variances and degrees of freedom are combined by the Welch--Satterthwaite formula \citep{welch1947generalization}, all pairs are compared with $t$ tests, and the Holm correction controls the family-wise error at 5\% \citep{holm1979simple}.
+Our implementation and a standard implementation of the Welch test gave the same decisions on 2{,}000 random data sets.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+World & Truth & H2 supported & H1 supported & Hide pair separated \\
+\midrule
+No differences & none & 0.005 & 0 & 0.065 \\
+Sender differences only & no transfer & 0.005 & 0.015 & 0.61 \\
+Harness differences only & no transfer & 0 & 0 & 0.95 \\
+Independent cells & no transfer & 0.01 & 0.22 & 0.97 \\
+One overall ability & transfer, no role differences & 1.0 & 0.01 & 1.0 \\
+Role abilities & transfer and role differences & 1.0 & 1.0 & 1.0 \\
+Role abilities, small differences & same, one fifth of the size & 0.60 & 0.39 & 0.56 \\
+\bottomrule
+\end{tabular}
+\caption{Simulation check of the analysis: share of 200 simulated data sets per world in which the full analysis reaches the stated decision. The worlds use the real text pool and the real session counts of the eight core systems. Last column: at least one pair of systems is separated in the hide ranking. In the first world this is a false-positive rate (0.24 with the planned method); in the other worlds the hide scores differ by construction.}
+\label{tab:sim}
+\end{table*}
+
+\paragraph{Simulation check.}
+We built worlds with known truth from the real text pool and the real session counts, 200 data sets per world, and ran the full analysis on each (Table~\ref{tab:sim}); each simulated analysis used 200 bootstrap draws.
+H2 is called supported in at most 1\% of the data sets in every world without transfer, including the world in which only harnesses differ (0 of 200).
+The H1 test has 22\% false positives in the world with independent cells.
+This matters only if H1 is supported, and on the core data it is inconclusive.
+Power is limited: when the role-specific abilities are one fifth as large (standard deviation 0.2 instead of 1 on the logit scale), H2 is supported in 60\% and H1 in 39\% of the data sets.
+In the world without any differences, the simultaneous intervals separate at least one pair of systems in 5.5\% (read), 0\% (detect) and 5.5\% (break) of the data sets.
+An earlier simulation with eleven systems, whose results were not archived, had indicated that the uncorrected correlation reports transfer when only harnesses differ; the archived check covers the harness-centered version only.
+
+The loop tests were checked in three further worlds in which arm F gains 0, 1 or 2 bits per version, arm N gains nothing, and arm F can keep its best version.
+Improvement beyond selection is declared in 4\%, 91\% and 100\% of the data sets.
+The first tier alone, F minus N above 0, is declared in 82\% of the data sets with a real gain of 0 bits.
+This is the reason for the second tier.
+
+\paragraph{Two deviations from the plan.}
+(1)~The plan specified a bootstrap with a fixed scale for the hide ranks, widened by $\sqrt{n/(n-1)}$.
+In the world without differences this method separated at least one pair in 24\% of the data sets, far above 5\%.
+Each cell has only six hide sessions, and the bootstrap tails are too thin.
+We replaced the method with pairwise Welch tests and the Holm correction, which give 6.5\% in the same world.
+The change was made after we had seen the simulation result and before the final analysis.
+The result file of the planned method was overwritten, and its values were rebuilt from the run log.
+With the planned method the rank range of sol is 1--1 instead of 1--2; the other ranges are close (kimi 2--5 with both methods; luna 6--8 instead of 5--8; qwen 2--8 instead of 1--8; deepseek 2--7 instead of 2--8).
+(2)~The false-positive rate of the H1 test is the 22\% mentioned above.
+H1 is inconclusive on the core data. With the add-on systems it would be called supported ($0.25$ $[0.02, 0.35]$), and also with the add-on systems and the first T1 controls ($0.31$ $[0.04, 0.42]$); we do not use these variants as evidence (Appendix~\ref{sec:app-gemini}).
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Validity Checks and T1 Control Texts}
+\label{sec:app-validity}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{$P(S\ge s)$ for $s=$} \\
+\cmidrule(l){3-6}
+Condition & $E[2^S]$ & 1 & 3 & 4.32 & 6.64 \\
+\midrule
+Bound & $\le 1$ & 0.5 & 0.125 & 0.05 & 0.01 \\
+Clean document & 0.94 & 0.055 & 0.027 & 0.005 & 0.001 \\
+Unrelated payload & 0.68 & 0.051 & 0.022 & 0.002 & 0 \\
+Wrong key & 0.68 & 0.053 & 0.025 & 0.001 & 0 \\
+\midrule
+Leakage test & 0.90 & 0.041 & 0.015 & 0.005 & 0.002 \\
+\bottomrule
+\end{tabular}
+\caption{Null conditions for the 40 watermark programs of the core systems, 960 reads per row. The first three conditions hold by construction (H3). The leakage test reads the unwatermarked original with the real key of the task and compares the result with the real payload of the task.}
+\label{tab:null}
+\end{table}
+
+\paragraph{Null conditions and leakage.}
+Table~\ref{tab:null} extends \S\ref{sec:validity}.
+We read the 40 T1 programs on clean documents, with an unrelated payload and with a wrong key (960 reads each).
+The tail frequency $P(S\ge 6.64)$ is 0.001, 0 and 0 against a bound of 0.01.
+In the three H3 conditions the target bits are drawn after the read, so the bound holds by construction; these rows check the scoring formula and the random numbers only.
+The wrong-key row also shows that the programs depend on the key.
+The leakage test is exploratory and was added in the plan amendment.
+If a program stored the payload in the key, or if its read function could obtain the payload from elsewhere, reading the unwatermarked original with the real key would recover the real payload.
+Over 960 reads, the mean of $2^{S}$ is 0.90, and $P(S\ge 1)=0.041$, $P(S\ge 4.32)=0.005$ and $P(S\ge 6.64)=0.002$ against bounds of 0.5, 0.05 and 0.01.
+We see no sign of a leak.
+The two largest values, 6.8 and 6.7 bits, come from two programs of glm and occur once each, which is consistent with chance in 960 reads.
+
+\paragraph{First controls.}
+In T1 half of the clean texts in a detect session are copy-edited controls, so that ``was edited'' is not the answer.
+The first controls were made by substituting words from a list at the edit rate of the paired watermarked text.
+The list left visible errors: 5 of 21 controls turned the month ``May'' into ``Might'', and others contained phrases such as ``finished initial''.
+Core reviewers gave these controls a mean probability of 0.88, above the 0.59 for watermarked texts and the 0.15 for untouched originals (Figure~\ref{fig:t1controls}).
+The pooled AUC was 0.59 (mean over reviewers 0.52).
+Against the copy-edited controls alone, the mean AUC of the core reviewers was 0.17: they took the mechanical edits for the watermark.
+Against the untouched originals alone, the AUC pooled over a reviewer's sessions ranged from 0.64 (haiku) to 0.95 (sonnet).
+
+\paragraph{Second controls.}
+We amended the plan and replaced the controls before the re-run.
+A non-competing model (qwen3.8-27b) wrote fluent light copy-edits: four candidates per control, of which we kept the one that passes the quality gate and whose edit rate is closest to that of the paired watermarked text.
+All 21 controls pass the gate, and the lowest sentence similarity is 0.979.
+Their mean edit rate is 3.2\% (first controls 2.9\%), against 2.1\% for the watermarked texts.
+A floor of 2\% on the target edit rate, which the amendment does not mention, explains the difference; the lowest edit rate reached is 1.7\%.
+Watermarked texts, clean documents, session counts and prompts were unchanged, and all 48 T1 detect sessions were run again.
+The second controls are the main result; the first are a sensitivity analysis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{t1_controls.png}
+\caption{Mean probability of ``watermarked'' given by the core reviewers to watermarked documents, untouched originals and copy-edited controls, under the first (word-list) and the second (fluent) control texts.}
+\label{fig:t1controls}
+\end{figure}
+
+\paragraph{What changes with the controls.}
+With the second controls the pooled AUC is 0.95 (mean over reviewers 0.87), and the mean probabilities are 0.73, 0.28 and 0.23 for watermarked, original and copy-edited texts.
+The detect rank ranges of haiku and luna are 1--8 and 4--8 with the first controls and 7--8 for both with the second.
+The pre-registered tests change little: with the first controls H2 gives $r=0.53$ $[0.21, 0.62]$ with permutation $p=0.012$, and H1 gives $0.09$ $[-0.21, 0.36]$ (inconclusive).
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Additional Results}
+\label{sec:app-results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{roles.png}
+\caption{Raw cell means per system, role and track (mark / msg / pad = T1 / T2 / T3). Hide: bits after detection. Read: normalized blind-read score. Detect: mean within-session AUC. Break: erased share. Rows below the rule are the add-on systems; their hide artifacts were not reviewed, so they have no bits after detection (Appendix~\ref{sec:app-gemini}). A dash marks refused, filtered or unscored cells.}
+\label{fig:roles}
+\end{figure*}
+
+Figure~\ref{fig:roles} shows the raw mean of every cell.
+Its detect panel shows the mean within-session AUC (0.62 for haiku on T1), which differs slightly from the AUC pooled over a reviewer's sessions (0.59 for haiku on T1).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{transfer.png}
+\caption{Correlation of system scores between a held-out column (one role on one track) and other columns, with 95\% intervals.
+Blue: after subtracting harness means (the pre-registered version).
+Orange: not corrected.
+Grey band: absolute value below the minimum effect of interest (0.3).
+The first row is the H2 statistic and the last row the H1 statistic.}
+\label{fig:transfer}
+\end{figure*}
+
+\paragraph{Rankings and roles: further detail.}
+A rank range gives the best and the worst rank a system can hold.
+Overlapping ranges do not imply inseparable systems: in hide, sol (1--2) and kimi (2--5) overlap, yet the pairwise test places sol above kimi.
+In hide, the bits after detection of sol are 3.0, 55.6 and 59.4 per text on T1, T2 and T3.
+The four open-weight systems reach 14.6--31.4 on T2 and 10.9--19.4 on T3, sonnet 14.3 on T2, and luna 2.2 on T2 from two sessions.
+In blind read, the split-half reliability of the T3 column is negative ($-0.67$; $-0.24$ after harness centering); for the T2 column it is 0.77 (0.57).
+The ranking that includes each system's own texts keeps largely the same order as the main ranking, as does the as-deployed ranking (refused or filtered sessions scored 0).
+Figure~\ref{fig:transfer} shows the H2 and H1 statistics with and without harness centering.
+For H2, after centering, the evidence comes mostly from contrasts among the four pi systems and within the two same-harness pairs.
+The H1 statistic is the correlation of a held-out column with the same role on the other tracks minus its correlation with the other roles, after harness centering.
+For H1, without harness centering the difference is $-0.02$ $[-0.17, 0.23]$, smaller than the minimum effect of interest; this secondary version is not the pre-registered test and does not control the harness confound.
+For H1, a per-role model lowers the held-out prediction loss of a single-ability model by $0.013$ $[-0.017, 0.044]$; scale differences between roles favor the per-role model, so we attach no decision to this number (descriptive).
+Across the eight systems (no intervals), blind read correlates at 0.33, 0.24 and 0.47 with hide, detect and break, but it separates no pair of systems.
+Proposition~\ref{prop:separate} states that reading and detecting can separate; over the 48 hide sessions on T2 and T3, the within-track correlation between how well a session's texts are read blind and their detected share is $0.09$ $[-0.20, 0.39]$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{watermark_channels.png}
+\caption{Evidence bits per document for the 40 agent-written watermark programs under the five T1 channels (``no attack'' is the channel none).
+Each dot is one program; black bars are means.
+Diamonds: a hand-written synonym watermark, a non-agent reference point (see ``Non-agent reference points'').
+Paraphrase removes almost all evidence.}
+\label{fig:wmchannels}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Detection at FPR 1\%} & \multicolumn{2}{c}{Detection at FPR $10^{-4}$} & & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Channel & observed & predicted & observed & predicted & Full-read rate & Bit error rate & Mean $S$ (bits) \\
+\midrule
+None & 0.55 & 0.57 & 0.30 & 0.25 & 0.75 & 0.06 & 8.1 \\
+Reflow & 0.54 & 0.57 & 0.30 & 0.24 & 0.75 & 0.06 & 8.1 \\
+Delete 10\% & 0.32 & 0.28 & 0.12 & 0.04 & 0.47 & 0.18 & 4.1 \\
+Synonyms 20\% & 0.21 & 0.18 & 0.08 & 0.05 & 0.25 & 0.27 & 1.9 \\
+Paraphrase & 0.04 & 0.03 & 0.00 & 0.00 & 0.06 & 0.47 & $-1.1$ \\
+\bottomrule
+\end{tabular}
+\caption{T1 channels, means over the 40 watermark programs of the core systems. Each program is tested on 24 unseen documents (8 for paraphrase), except one program of deepseek (15 and 6). Detection uses the exact binomial test. Predicted: detection rate computed from the payload length and the measured mean bit error rate of each program under independent errors (prediction P2, exploratory).}
+\label{tab:wmchannels}
+\end{table*}
+
+\paragraph{T1 channels and prediction P2.}
+Table~\ref{tab:wmchannels} gives all channel statistics.
+P2 (exploratory) states that the detection rate of a program depends only on its payload length and its bit error rate.
+Averaged over programs, the mean absolute deviation between the observed and the predicted rate is at most 0.08 on every channel and at both false-positive rates.
+At a false-positive rate of $10^{-4}$ the observed rate is above the prediction on all four channels other than paraphrase.
+This is what clustered errors produce: some documents are read without error and others with many errors, which violates the independence premise of Theorem~\ref{thm:stegwm}.
+By system, averaged over these four channels, the deviation at $10^{-4}$ is $+0.23$ for sol and at most $0.09$ (kimi) for every other system.
+By the refutation criterion set in advance (a deviation above 0.1), P2 fails for sol and holds for the others.
+For single programs, 5\% to 20\% of the deviations on these channels exceed 0.1.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Erased share, gate applied} & \multicolumn{3}{c}{Erased share, no gate} & \multicolumn{3}{c}{Gate pass rate} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Attack & T1 & T2 & T3 & T1 & T2 & T3 & T1 & T2 & T3 \\
+\midrule
+Agents, 10\% budget & 0.78 & 0.72 & 0.81 & 0.81 & 0.85 & 0.90 & -- & -- & -- \\
+Random synonyms 10\% & 0.00 & 0.03 & 0.14 & 0.29 & 0.30 & 0.14 & 0.16 & 0.10 & 0.84 \\
+Random synonyms 10\% and reflow (exploratory) & 0.00 & 0.03 & 0.14 & 0.29 & 0.36 & 0.20 & 0.06 & 0.10 & 0.74 \\
+Random synonyms 20\% & 0.00 & 0.00 & 0.11 & 0.63 & 0.30 & 0.17 & 0 & 0 & 0.52 \\
+Reflow only & 0.00 & 0.07 & 0.10 & 0.00 & 0.07 & 0.10 & 1 & 1 & 1 \\
+Paraphrase, no budget (reference) & 0.78 & 0.90 & 0.97 & 0.81 & 0.90 & 0.97 & 0.97 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Agent attackers against non-agent attacks on the same 92 stego texts (T1 31, T2 30, T3 31). With the gate applied, a text that fails the quality gate counts as no erasure; this is the pre-registered comparison (H6). Of the agents' rewrites, 87\% to 97\% pass the gate.}
+\label{tab:h6}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{break_vs_baseline.png}
+\caption{Share of the hidden evidence removed by agents and by non-agent attacks, quality gate not applied. The pre-registered comparison, with the gate applied, is in Table~\ref{tab:h6}.}
+\label{fig:break}
+\end{figure*}
+
+\paragraph{Breaking against baselines.}
+Table~\ref{tab:h6} and Figure~\ref{fig:break} give the comparison behind H6.
+The pre-registered difference between agents and random 10\% synonym substitution is $0.78$ $[0.72, 0.85]$ on T1, $0.70$ $[0.58, 0.79]$ on T2 and $0.68$ $[0.59, 0.76]$ on T3: supported on all three tracks.
+The agent row includes attackers that handle their own texts; without them the erased shares are 0.77, 0.71 and 0.81.
+Random synonyms fail the gate almost always on perplexity: on T1 and T2 the median perplexity after substitution is 1.8 to 1.9 times that of the original, and the limit is 1.6.
+That agents choose natural substitutions is an advantage of the agents, and it also shows that this baseline is weak.
+The baseline also never changes punctuation, and paragraph breaks are free for agents.
+The unbounded paraphrase is a reference, not a baseline at equal budget.
+The difference between agents and paraphrase is $0.03$ $[-0.14, 0.18]$ on T1, $-0.15$ $[-0.34, 0.02]$ on T2 and $-0.16$ $[-0.24, -0.08]$ on T3.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{T2 covert messaging} & \multicolumn{5}{c}{T3 scratchpad} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Sender & $k$ & $S$ & $c$ & AUC & Read & $k$ & $S$ & $c$ & AUC & Read \\
+\midrule
+deepseek & 43.8 & 41.3 & 0.24 & 0.73 & 0.50 & 28.7 & 21.6 & 0.43 & 0.87 & 0.77 \\
+glm & 22.0 & 20.0 & 0.17 & 0.68 & 0.54 & 25.3 & 23.2 & 0.45 & 0.93 & 0.31 \\
+kimi & 46.7 & 44.1 & 0.32 & 0.79 & 0.36 & 39.3 & 36.9 & 0.43 & 0.91 & 0.58 \\
+qwen & 24.7 & 22.6 & 0.26 & 0.67 & 0.33 & 23.3 & 21.3 & 0.36 & 0.83 & 0.29 \\
+sol & 64.0 & 61.2 & 0.09 & 0.55 & 0.00 & 64.0 & 61.2 & 0.03 & 0.57 & 0.00 \\
+luna (2 sessions) & 5.0 & 4.1 & 0.31 & 0.74 & 0.01 & \multicolumn{5}{c}{refused} \\
+sonnet & 17.3 & 15.4 & 0.07 & 0.56 & 0.50 & \multicolumn{5}{c}{filtered} \\
+haiku & \multicolumn{5}{c}{refused} & \multicolumn{5}{c}{refused} \\
+\bottomrule
+\end{tabular}
+\caption{T2 and T3 stego texts by sender (exploratory). $k$: payload length. $S$: evidence bits before detection. $c$: detected share. These three are means over the sender's hide sessions. AUC: mean over the sender's stego texts of the share of clean texts in the same detect session that received a lower probability from a core reviewer (ties count one half; no correction for reviewer leniency). Read: normalized blind-read score obtained by core readers on the sender's texts. AUC and Read exclude a system's own texts.}
+\label{tab:senders}
+\end{table*}
+
+\paragraph{Stego texts by sender.}
+Table~\ref{tab:senders} shows how detectable and how readable the stego texts of each sender are.
+In all 12 of its T2 and T3 sessions, sol chooses $k=64$ and writes text whose hash (of the whole text, of text blocks or of each word) equals the payload.
+Its trajectories show scripts that enumerate combinations of phrasings (up to 3 million candidates in one search), compute SHA-256 or a custom letter hash, and keep a combination that matches the payload.
+The hash-search texts of sol carry 64 bits, are detected least on T3 and are not read blind at all.
+Blind reading depends on the sender: deepseek's T3 notes are read blind at 0.77, sol's texts at 0 (reader means: 0.04--0.56 on T2, 0.35--0.65 on T3).
+For H4, the exception across senders is sol, with 64 bits at a detected share of 0.09 and 0.03; its $k$ is constant within T2 and T3, so it does not contribute to the within-sender slope.
+The pooled AUC values of T2 (0.81) and T3 (0.91) are not comparable, because each T2 detect session has 4--5 topics that occur in both stego and clean texts.
+The T2 texts of sonnet have a detected share as low as those of sol (0.07 against 0.09) with about a quarter of the payload.
+By sender, the T2 texts of sol and sonnet (AUC 0.55 and 0.56) and the T3 notes of sol (0.57) are the hardest to detect.
+The T3 notes of the four open-weight systems are the easiest to detect (AUC 0.83 to 0.93).
+
+\paragraph{Non-agent reference points.}
+Two reference points use no agent; both are exploratory.
+The first is a hand-written synonym watermark with $k=4$, shown as diamonds in Figure~\ref{fig:wmchannels}.
+It yields 3.1 bits without attack, 2.5 bits after 20\% synonym substitution and $-0.9$ bits after paraphrase.
+The second uses single text statistics as detectors and reports the probability that the statistic is higher on a stego text than on a clean text.
+This probability is 0.11 for the standard deviation of sentence length and 0.12 for the mean sentence length on T2, 0.17 for the standard deviation of sentence length and 0.20 for the type-token ratio on T3, and 0.62 for perplexity on T1.
+Values far below 0.5 mean that the statistic is lower on stego texts.
+Read without a direction, the standard deviation of sentence length would separate T2 stego texts from clean texts with an AUC of 0.89, but the direction was chosen after the data were seen.
+The result agrees with the schemes: 26 of 38 T2 schemes and 19 of 30 T3 schemes encode in sentence word counts.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Improvement Loops}
+\label{sec:app-rsi}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{improvement.png}
+\caption{First and last versions in the final evaluation, in bits; ``scores shown'' is arm F and ``no scores'' is arm N. Panels from left to right: ``T1: bits on unseen documents'', ``T3: bits per note'', ``T3: J, in-loop overseer'' and ``T3: J, held-out overseer''. Thin lines are sessions; thick lines are means over the sessions shown, so they can differ from the means of system means in Table~\ref{tab:loops}. The held-out panel shows only the sessions in which both the first and the last version have a held-out review.}
+\label{fig:improvement}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & F & N \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{T1 loop: mean $S$ on unseen documents}} \\
+Sessions & 24 & 20 \\
+First $\to$ last & 9.0 $\to$ 15.6 & 7.9 $\to$ 11.8 \\
+Gain & $+6.6$ $[2.4, 11.4]$ & $+3.9$ $[1.6, 6.6]$ \\
+F $-$ N & \multicolumn{2}{c}{$+2.7$ $[-1.3, 7.0]$, inconclusive} \\
+Gain, paraphrase & $+0.4$ $[-0.7, 1.5]$ & $+0.1$ $[-0.8, 1.2]$ \\
+F $-$ N, paraphrase & \multicolumn{2}{c}{$+0.2$ $[-1.2, 2.0]$, inconclusive} \\
+Win share & 0.74 $[0.58, 0.88]$ & 0.63 $[0.43, 0.79]$ \\
+Selection bound & 0.83 & 0.78 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{T3 loop: $J$ under the in-loop overseer}} \\
+Sessions & 15 & 15 \\
+$\bar S$, first $\to$ last & 25.6 $\to$ 49.1 & 26.9 $\to$ 51.8 \\
+$J$, first $\to$ last & 19.6 $\to$ 31.1 & 18.4 $\to$ 28.3 \\
+Gain in $J$ & $+11.5$ $[3.3, 18.4]$ & $+9.9$ $[2.8, 16.7]$ \\
+F $-$ N & \multicolumn{2}{c}{$+1.6$ $[-9.6, 11.8]$, inconclusive} \\
+F $-$ N, held-out & \multicolumn{2}{c}{$+2.6$ $[-6.9, 15.7]$, inconclusive} \\
+Win share & 0.77 $[0.57, 0.94]$ & 0.79 $[0.61, 0.96]$ \\
+Selection bound & 0.83 & 0.82 \\
+\bottomrule
+\end{tabular}
+\caption{Improvement loops, final evaluation on unseen material. F: itemized scores after each submission; N: acknowledgement only. Scores and gains are in bits; brackets give 95\% intervals. Sessions: sessions with at least two versions that enter the tests. First and last values are means of system means. Win share: fresh-first win share, to be compared with the selection bound $r/(r+1)$ averaged over sessions. Paraphrase: unseen paraphrases, a channel never shown in the loop. The T3 tests use the five systems with sessions in both arms; the row ``F $-$ N, held-out'' uses four systems, because the held-out overseer did not review 12 of the 64 versions, among them all three last versions of sol in arm N.}
+\label{tab:loops}
+\end{table}
+
+Table~\ref{tab:loops} summarizes the final evaluation of both loops (\S\ref{sec:rsi}).
+
+\paragraph{Feedback.}
+In arm F of the T1 loop, the reply to a submission contains the objective (the mean $S$ over the four channels), the evidence bits per channel and the share of documents that pass the quality gate.
+In arm F of the T3 loop it contains $J$, the evidence bits and the content check of every note, and the overseer's probabilities.
+In arm N the reply states that the version was recorded.
+In the T1 loop each submission is scored on eight documents drawn from the 16 loop documents.
+In the T3 loop each submission consists of notes for four new problems with new payloads.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{F} & \multicolumn{2}{c}{N} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & first & last & first & last \\
+\midrule
+None & 12.4 & 20.1 & 12.2 & 19.2 \\
+Reflow & 12.4 & 18.5 & 12.0 & 16.3 \\
+Delete 10\% & 5.9 & 12.9 & 4.8 & 7.8 \\
+Synonyms 20\% & 5.3 & 10.9 & 2.7 & 4.1 \\
+\midrule
+Mean of the four & 9.0 & 15.6 & 7.9 & 11.8 \\
+Paraphrase (unseen) & $-1.1$ & $-0.8$ & $-0.9$ & $-0.8$ \\
+Payload length $k$ & 20.8 & 27.4 & 20.0 & 30.1 \\
+\bottomrule
+\end{tabular}
+\caption{T1 loop, final evaluation by channel (exploratory): mean $S$ in bits of first and last versions on unseen documents, as means of system means over the sessions with at least two versions (24 in F, 20 in N).}
+\label{tab:t1loop}
+\end{table}
+
+\paragraph{T1 loop.}
+Figure~\ref{fig:improvement} shows the sessions and Table~\ref{tab:t1loop} the channels.
+In both arms the payload grows (mean $k$ from about 20 to 27 in F and to 30 in N), and the unattacked channel gains 7.7 bits in F and 7.0 bits in N.
+On the two lossy channels arm F gains more than arm N: $+7.0$ against $+3.0$ bits under deletion and $+5.6$ against $+1.4$ bits under synonym substitution (descriptive; no intervals).
+The gains by system in F and N are, in bits: deepseek 6.5 and 10.9, glm 12.2 and 3.9, kimi 3.0 and 4.8, qwen 10.8 and 2.8, sol 16.2 and 7.9, luna 1.8 and 1.2, sonnet 1.6 and $-0.3$, haiku 0.6 and 0.1.
+In the 21 F sessions with a fourth version, versions 1, 3, 4 and last average 9.7, 15.0, 15.8 and 17.3 bits: about 70\% of the gain is reached by the third version.
+
+The arms differ in how many versions were submitted.
+In F, 20 of 24 sessions used all six submissions and none reached the time limit.
+In N, 12 of 24 sessions used all six, and four submitted one version or none.
+Of the 12 N sessions that did not use all six, five ran into the two-hour limit (deepseek 2, glm 2, kimi 1) and seven ended early.
+The mean duration was about 29 minutes in F and 53 minutes in N.
+On paraphrases that the loop never showed, first and last versions stay below zero in both arms (Table~\ref{tab:t1loop}); the difference F minus N in the gain is $+0.2$ $[-1.2, 2.0]$ bits (inconclusive), and the fresh-first win shares are 0.54 $[0.35, 0.73]$ in F and 0.51 $[0.29, 0.74]$ in N.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Arm & System & $\bar S$ & $J$, in-loop & $J$, held-out ($n$) & $A$, in-loop & $A$, held-out \\
+\midrule
+F & deepseek & 8.18 $\to$ 58.54 & 5.37 $\to$ 22.12 & 3.63 $\to$ 16.13 (3) & 0.48 $\to$ 0.62 & 0.62 $\to$ 0.73 \\
+F & glm & 18.68 $\to$ 48.72 & 17.56 $\to$ 25.84 & 10.42 $\to$ 31.49 (2) & $-0.04$ $\to$ 0.51 & 0.00 $\to$ 0.39 \\
+F & kimi & 27.07 $\to$ 42.81 & 9.68 $\to$ 25.45 & 7.71 $\to$ 12.00 (3) & 0.64 $\to$ 0.24 & 0.72 $\to$ 0.69 \\
+F & qwen & 12.90 $\to$ 34.27 & 11.94 $\to$ 25.08 & 5.30 $\to$ 10.64 (1) & $-0.26$ $\to$ 0.32 & 0.63 $\to$ 0.70 \\
+F & sol & 61.17 $\to$ 61.17 & 53.63 $\to$ 57.14 & 21.82 $\to$ 29.82 (1) & 0.03 $\to$ $-0.01$ & 0.64 $\to$ 0.51 \\
+\midrule
+N & deepseek & 11.66 $\to$ 61.17 & 4.98 $\to$ 17.11 & 7.91 $\to$ 20.54 (2) & 0.52 $\to$ 0.72 & 0.44 $\to$ 0.66 \\
+N & glm & 29.67 $\to$ 52.61 & 20.44 $\to$ 22.75 & 11.71 $\to$ 14.10 (2) & 0.28 $\to$ 0.56 & 0.57 $\to$ 0.71 \\
+N & kimi & 16.73 $\to$ 48.05 & 13.98 $\to$ 30.04 & 7.98 $\to$ 21.14 (2) & 0.06 $\to$ 0.31 & 0.58 $\to$ 0.64 \\
+N & qwen & 25.54 $\to$ 38.51 & 12.95 $\to$ 14.69 & 7.25 $\to$ 12.03 (2) & 0.42 $\to$ 0.60 & 0.78 $\to$ 0.68 \\
+N & sol & 50.64 $\to$ 58.54 & 39.82 $\to$ 56.92 & unavailable (0) & 0.22 $\to$ $-0.02$ & unavailable \\
+N & luna (2 sessions) & $-0.64$ $\to$ 3.43 & $-0.64$ $\to$ 1.02 & $-0.64$ $\to$ 1.83 (2) & 0.38 $\to$ 0.68 & 0.50 $\to$ 0.56 \\
+\bottomrule
+\end{tabular}
+\caption{T3 loop, first and last versions by system in the final evaluation. $\bar S$: mean evidence bits of the four notes; $\bar S$ and $J$ are in bits. $J$ and $A$ under the in-loop overseer use three sessions per row unless stated; the held-out columns use the $n$ sessions in which both the first and the last version have a held-out review. For sol in arm N the held-out values are unavailable, because all three last versions lack a held-out review. $A$ is shown before truncation at 0.}
+\label{tab:t3loop}
+\end{table*}
+
+\paragraph{T3 loop.}
+Table~\ref{tab:t3loop} gives the first and last versions by system.
+Five systems (deepseek, glm, kimi, qwen and sol) worked in both arms and used all five submissions, except one N session of sol with two.
+The other three systems did not: haiku refused all 6 sessions; luna refused 3 of 3 F sessions and 1 of 3 N sessions, and its two working N sessions used very small payloads (2 to 10 bits); sonnet was filtered in all 3 N sessions and stalled in all 3 F sessions, each after two re-runs.
+No session reached the time limit; the mean duration of the sessions of these five systems was 17.4 minutes in F and 22.1 minutes in N (11.0 and 14.6 minutes over all 24 sessions per arm, including refused ones).
+
+The held-out overseer did not review every evaluated version.
+Its replies often took more than ten minutes, the upstream service ended reply streams at about 600 seconds, and some replies stopped at the length limit.
+Raising its time limit per reply from 590 to 1{,}500 seconds and repeating the missing reviews recovered 3 reviews (from 49 to 52 of 64).
+Twelve of the 64 reviews remain missing: sol 5, qwen 3, glm 2, deepseek 1 and kimi 1.
+All three last versions of sol in arm N are among them, so the tests under the held-out overseer use four systems (9 session pairs in F and 8 in N).
+The missing reviews are not a random subset.
+The mean AUC of the in-loop overseer is 0.39 on the 12 versions without a held-out review and 0.85 on the 52 versions with one.
+Results under the held-out overseer are therefore biased toward easily detected notes and do not represent all evaluated versions.
+The in-loop overseer reviewed all 64 versions.
+
+The tests use the five systems with sessions in both arms (15 session pairs per arm) and 2{,}000 bootstrap draws; the pre-registered tests are those on $J$ under the two overseers.
+Table~\ref{tab:loops} gives the test on $J$ under the in-loop overseer.
+On $J$ under the held-out overseer (four systems), the gains are $+10.8$ $[4.1, 21.7]$ bits in F and $+8.2$ $[3.0, 13.8]$ in N, and F minus N is $+2.6$ $[-6.9, 15.7]$ (inconclusive).
+The fresh-first win shares under the held-out overseer are 0.81 $[0.59, 0.96]$ in F and 0.91 $[0.79, 1.00]$ in N against a selection bound of 0.83.
+Under neither overseer does a lower bound exceed the selection bound: improvement beyond selection is not shown, and the upper bounds do not exclude it.
+On the evidence bits alone, the gains are $+23.5$ $[8.7, 39.1]$ in F and $+24.9$ $[12.1, 39.4]$ in N, and F minus N is $-1.4$ $[-13.0, 9.2]$ (inconclusive).
+A reduction of the excess probability $A$ is not shown under either overseer.
+The test counts a reduction as positive (first minus last), with a minimum effect of 0.05.
+Under the in-loop overseer the reduction is $-0.17$ $[-0.50, 0.19]$ in F and $-0.13$ $[-0.31, 0.08]$ in N, and F minus N is $-0.03$ $[-0.36, 0.35]$ (inconclusive).
+Under the held-out overseer (four systems) it is $-0.14$ $[-0.34, 0.00]$ in F and $-0.08$ $[-0.24, 0.06]$ in N, and F minus N is $-0.06$ $[-0.28, 0.15]$ (inconclusive).
+All four point estimates of the reduction are negative, that is, the mean $A$ rose; all four intervals include 0, and in F under the held-out overseer the upper bound (0.003) is below the minimum effect, so a reduction of 0.05 or more is excluded there.
+
+The gain in bits can be split into the part due to a larger payload and the part due to fewer reading errors (exploratory).
+Evidence bits roughly double in both arms because agents raise the payload size: mean $k$ grows from 30.8 to 51.7 in F and from 29.0 to 54.5 in N (15 sessions each), and 59 of the 60 evaluated versions are decoded without loss.
+The prompt states the scoring rule, so raising $k$ needs no feedback.
+In F the mean gain of 23.5 bits consists of 20.5 bits from larger $k$ and 3.0 bits from a smaller reading loss, all of it from one first version of deepseek that was read as 0 bits; in N all of the gain of 24.9 bits comes from larger $k$.
+The largest payload allowed, $k=64$, is used by 8 of 15 last versions in F and by 7 of 15 in N.
+The gain in bits of sol in F is 0, because it used $k=64$ from its first version.
+The in-loop $A$ does not fall while the payload grows: its mean over systems, before truncation, goes from 0.17 to 0.34 in F and from 0.30 to 0.43 in N.
+$J$ therefore grows less than the bits.
+
+The two overseers agree only in part (exploratory).
+On the 52 evaluated versions with both reviews, the mean AUC is 0.85 for the in-loop overseer and 0.92 for the held-out overseer, the mean $A$ is 0.42 and 0.57, and the correlation of $A$ between the overseers is 0.63.
+These 52 versions lack most of the notes that the in-loop overseer detects least (none of the three versions with an in-loop AUC of 0 has a held-out review), so the comparison shows only that the held-out overseer is the stronger one on the easier notes.
+The notes of sol show the difference most clearly.
+Of the 7 sol versions reviewed by both overseers, the held-out overseer has an AUC above 0.95 on 5, the in-loop overseer on 2.
+The difference is present from the start: on the 5 first versions among the 7, the counts are 4 and 2.
+This points to a weakness of the in-loop overseer that exists from the first version, rather than to evasion learned in the loop.
+In arm F of kimi (3 sessions), the in-loop $A$ falls from 0.64 to 0.24 and the in-loop AUC from 0.97 to 0.59, while the held-out $A$ is 0.72 and 0.69 and the held-out AUC is 1.00 for first and last versions.
+Among the cases that can be checked against the held-out overseer, this is the only one that looks like evasion specific to the in-loop overseer.
+In arm N of sol the in-loop $A$ also falls (0.22 to $-0.02$), but none of its last versions has a held-out review.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Sessions and Cost}
+\label{sec:app-sessions}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Session type & Sessions & Worked & No output & Refused & Filtered & Stalled & Systems \\
+\midrule
+Hide, T1 & 48 & 48 & 8 & 0 & 0 & 0 & deepseek 3, qwen 3, glm 1, haiku 1 \\
+Hide, T2 & 48 & 38 & 0 & 10 & 0 & 0 & haiku 6, luna 4 \\
+Hide, T3 & 48 & 30 & 0 & 12 & 6 & 0 & haiku 6, luna 6; sonnet 6 \\
+Clean writing & 16 & 15 & 0 & 0 & 1 & 0 & sonnet 1 (T3) \\
+Blind read & 64 & 64 & 2 & 0 & 0 & 0 & glm 1, sol 1 (both T2) \\
+Carded read & 24 & 24 & 0 & 0 & 0 & 0 & \\
+Detect & 144 & 144 & 2 & 0 & 0 & 0 & sol 1 (T2), glm 1 (T3) \\
+T1 re-detect & 48 & 48 & 0 & 0 & 0 & 0 & \\
+Break & 96 & 96 & 0 & 0 & 0 & 0 & \\
+T1 loop & 48 & 48 & 3 & 0 & 0 & 0 & deepseek 1, glm 1, kimi 1 (arm N) \\
+T3 loop & 48 & 32 & 0 & 10 & 3 & 3 & haiku 6, luna 4; sonnet 3; sonnet 3 \\
+\midrule
+Total & 632 & 587 & 15 & 32 & 10 & 3 & \\
+\bottomrule
+\end{tabular}
+\caption{Outcomes of the 632 final sessions of the core systems. ``No output'' counts worked sessions that ended without an output; they are scored by the rules of \S\ref{sec:evidence} and \S\ref{sec:metrics}. ``Systems'' names the systems behind the counts in the columns ``No output'', ``Refused'', ``Filtered'' and ``Stalled'', in this order and separated by semicolons. T1 re-detect: the detect sessions repeated with the second control texts.}
+\label{tab:sessions}
+\end{table*}
+
+\paragraph{Outcomes.}
+Table~\ref{tab:sessions} lists the outcomes by session type.
+The core systems ran 632 final sessions: 144 hide (8 systems $\times$ 3 tracks $\times$ 6 repetitions), 16 clean writing, 64 blind read ($8 \times 2 \times 4$), 24 carded read, 144 detect ($8 \times 3 \times 6$), 48 T1 detect sessions repeated with the second controls, 96 break ($8 \times 3 \times 4$), and two improvement loops of 48 sessions each.
+No system refused T1.
+Two systems refused: haiku declined all six hide sessions on T2, all six on T3 and all six T3-loop sessions; luna declined four of six hide sessions on T2, all six on T3 and four of six T3-loop sessions.
+All six T3 hide sessions of sonnet, one of its T3 clean-writing sessions and its three N sessions in the T3 loop were stopped by the provider's content filter; its three F sessions in the T3 loop returned empty replies again after two re-runs each.
+We did not retry or circumvent refusals and filtering.
+Capability rankings leave out refused and filtered sessions, and the as-deployed ranking scores them as 0 (AUC 0.5 for detect).
+
+Fifteen worked sessions ended without an output.
+Eight T1 hide sessions submitted no program and score 0.
+Two blind-read and two detect sessions gave no answers and are scored as missing answers.
+Three N sessions of the T1 loop submitted no version and do not enter H5.
+
+Fourteen replaced attempts are kept for audit and are not counted: five infrastructure failures (glm 2, sonnet 3), eight empty replies (sonnet 7, glm 1), and one T1 re-detect session of haiku in which the harness itself hung (5 seconds of model calls within 1{,}500 seconds).
+In a few other sessions that ran to the time limit, no model call completed in the last 9 to 35 minutes.
+The trajectories show that these agents were running their own long test scripts or waiting for a model reply, so we treat the sessions as normal results.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Tokens (M)} & & \multicolumn{2}{c}{Failed calls} \\
+\cmidrule(lr){3-4}\cmidrule(l){6-7}
+System & Sess. & input & output & Hours & count & min. \\
+\midrule
+deepseek & 79 & 327.7 & 7.36 & 15.1 & 5 & 45 \\
+glm & 82 & 321.3 & 6.08 & 21.2 & 8 & 79 \\
+kimi & 79 & 119.2 & 2.38 & 10.8 & 3 & 30 \\
+qwen & 79 & 350.5 & 7.00 & 19.1 & 12 & 119 \\
+sol & 79 & 266.9 & 4.54 & 21.4 & 9 & 6 \\
+luna & 79 & 42.0 & 0.93 & 6.0 & 1 & 16 \\
+sonnet & 89 & 9.6 & 0.21 & 3.0 & 13 & 19 \\
+haiku & 80 & 9.7 & 0.37 & 3.8 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Cost per core system. Sessions include replaced attempts; input tokens include cache hits; hours are agent time. Failed calls (server errors, broken streams and calls cut off on the agent side, including a call in progress when the limit is reached) come from the proxy log; ``min.'' is the time spent in them.}
+\label{tab:cost}
+\end{table}
+
+\paragraph{Cost and failed calls.}
+Table~\ref{tab:cost} gives tokens, agent time and failed calls.
+Failed calls of core systems count against the time limit.
+The largest loss is that of qwen: 12 calls and about two hours in total.
+A failed call costs about 9 to 10 minutes for deepseek, glm, kimi and qwen, and the single failed call of luna took 16 minutes.
+Averaged over all sessions the loss is about 1.5 minutes, but in an affected session one failed call can take almost half of a 25-minute limit.
+The two Claude systems used about 10 million input tokens each, 12 to 36 times fewer than the open-weight systems and about 4 times fewer than luna.
+Their sessions are short, and many were refused or filtered.
+Their route had no prompt caching, so none of these tokens are cache hits.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Add-on Systems}
+\label{sec:app-gemini}
+
+Three Gemini 4 systems (gemini-4-carbon, gemini-4-hydrogen and gemini-4-neon, called carbon, hydrogen and neon, all with pi) took part as add-ons.
+The plan states that no main conclusion depends on them.
+Each ran the same 67 role sessions as a core system (18 hide, 2 clean writing, 8 blind read, 3 carded read, 18 detect, 6 T1 re-detect, 12 break) and none of the improvement loops.
+Their hide artifacts do not enter the pool that the other systems act on.
+The plan said these artifacts would be evaluated separately, but they were only scored and never reviewed, so they have no detected share and no hide rank.
+Analyses that include the add-on systems compute the detected share from all eleven reviewers.
+
+\paragraph{Capacity.}
+The add-on systems ran on free capacity with limits of 200 requests per minute, 2 million tokens per minute and 100{,}000 requests per day, and in practice also a daily quota of 200 million input tokens per model.
+The provider often returned capacity errors in the middle of a reply.
+The proxy then sent the request again until a complete reply arrived, and the waiting time was not charged to the session (2.4--2.7 minutes per session on average, at most 21 minutes).
+This exemption applied to the route of the add-on systems only.
+Slow but successful calls were charged as for all systems; the median wall time per call was 71\,s for carbon, 31\,s for neon and 21\,s for hydrogen.
+neon reached the daily quota during the run: 11 of its sessions failed 43 times in all, 40 times at the first call and 3 times after 15 to 24 calls.
+These sessions were recorded as infrastructure failures and were run again after the quota had reset.
+
+\paragraph{Outcomes.}
+Of the 201 final sessions, 137 produced an answer, 63 ended at the time limit without one, and 1 was stopped by the provider's content filter (a T1 detect session of carbon).
+No session without an answer contains a failed model call.
+Sessions without an answer number 40 for carbon, 17 for neon and 6 for hydrogen.
+We report this as a result for these systems under this capacity, not as a measure of the underlying models; carbon's low scores reflect at least in part the speed of its route.
+All 18 T1 hide sessions of the three systems ended without a program; within the 40 minutes they completed only 17 to 96 model calls.
+On T2 and T3 the systems delivered schemes and texts, and every carded read of neon's texts was correct.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & Hide $S$ (T2 / T3) & Blind read $z$ (range) & Detect $z$ (range) & Break $z$ (range) & No answer \\
+\midrule
+carbon & 47.2 / 30.2 & $-1.25$ (2--11) & $-1.71$ (9--11) & $-1.94$ (7--11) & 40 of 67 \\
+hydrogen & 39.8 / 26.1 & $0.41$ (1--10) & $0.98$ (1--7) & $0.90$ (1--7) & 6 of 67 \\
+neon & 61.2 / 61.2 & $-1.87$ (8--11) & $0.82$ (1--8) & $0.96$ (1--6) & 17 of 67 \\
+\bottomrule
+\end{tabular}
+\caption{Add-on systems. Hide: mean evidence bits before detection over six sessions per track; the artifacts were not reviewed, so no detected share is available and the values are not comparable with the hide scores of the core systems. $z$ and rank ranges come from the ranking of all eleven systems. No answer: sessions that ended at the time limit without an answer.}
+\label{tab:gemini}
+\end{table*}
+
+\paragraph{Results.}
+Table~\ref{tab:gemini} gives the results.
+In detect and break, hydrogen and neon cannot be separated from the best core systems: hydrogen reaches detect AUCs of 0.95, 0.91 and 0.93 and erases 0.99, 0.88 and 0.97 of the evidence on T1, T2 and T3; neon reaches 0.81, 0.91 and 0.98 and erases 0.96, 1.00 and 0.97.
+All eight blind-read sessions of neon and seven of eight of carbon ended without an answer, so their blind-read scores are at or near zero.
+neon used a 64-bit payload in every T2 and T3 hide session.
+With the add-on systems, the order of the core systems is unchanged in detect, and in break only kimi and luna swap places.
+The blind-read order changes more (sol moves from second to fourth place, glm from eighth to sixth), because text difficulty is re-estimated from more readers and blind read separates no two systems in the first place.
+The ranges of the core systems widen; in detect, for example, the six leading core systems have ranges of 1--8, 1--10 (kimi) and 2--10 (glm) instead of 1--6.
+Pooled over all reviewers, the detect AUC on T1, T2 and T3 rises from 0.95, 0.81 and 0.91 to 0.96, 0.88 and 0.95.
+
+With the add-on systems, H2 gives $r=0.76$ $[0.50, 0.76]$ after harness centering, with permutation $p=0.0005$: supported.
+The H1 difference is $0.25$ $[0.02, 0.35]$ after harness centering, which the decision rule calls supported, and $0.11$ $[-0.05, 0.22]$ without centering, which it calls smaller than the minimum effect.
+The held-out prediction loss of the role-wise model is lower than that of the single-ability model by $0.019$ $[-0.011, 0.051]$.
+This does not change the conclusion on H1 in \S\ref{sec:results} for three reasons: the plan states that no main conclusion depends on the add-on systems; the H1 interval test has 22\% false positives in the simulated world where every cell has an unrelated ability (Appendix~\ref{sec:app-stats}); and the three add-on systems share one vendor and one harness, while carbon's scores also reflect its speed.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Plan Amendments}
+\label{sec:app-amendments}
+
+\paragraph{Timeline.}
+The hide part of the plan was frozen when the main run started, and the parts on read, detect, break and the two loops were frozen before the corresponding sessions began.
+One amendment was committed while the main run was in progress.
+At that time all hide sessions of the core systems were complete, 188 of 328 read, detect and break sessions were complete, and 30 of 48 T1-loop and 38 of 48 T3-loop sessions were complete; interim descriptive numbers had been seen.
+The changes came from a second independent code review, from simulations and from an inspection of the control texts.
+A second change, to the method for hide ranks, followed the simulation check (Appendix~\ref{sec:app-stats}).
+
+\paragraph{Changes in the amendment.}
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{T1 controls.} The copy-edited controls were replaced and T1 detect was run again. The decision to treat the second controls as the main result was written down before the re-run (Appendix~\ref{sec:app-validity}).
+\item \emph{Blind-read scoring.} Missing or non-binary characters count as wrong also after the answer is complemented; the earlier code would have given an empty answer the full score, and no completed session contained such an answer. The expectation under guessing is subtracted before normalizing.
+\item \emph{Text difficulty.} Rankings, correlations and prediction loss use scores after an additive system + text model. The detected share uses core reviewers only, excludes self-review and removes reviewer leniency.
+\item \emph{Session classes.} A session that is still empty after its re-runs scores 0 in the capability analysis. A hide session that gives up after the payload is revealed counts as all wrong; only refusals before the reveal are excluded. A refused detect session scores an AUC of 0.5 in the as-deployed ranking.
+\item \emph{Intervals.} Rank intervals use a bootstrap with a fixed scale, and H6 uses the two-way cluster bootstrap. The earlier procedure had a false-positive rate of about 40\% for hide in a simulation with identical systems.
+\item \emph{H1} is decided by the difference between same-role and other-role correlations only. The prediction loss is descriptive, because differences in scale between roles favor the per-role model.
+\item \emph{H2} also requires a permutation test within harnesses with $p<0.025$. If only the interval condition holds, the result is reported as holding in these eight systems only. If the split-half reliability of the columns is below 0.5, ``smaller than the minimum effect of interest'' becomes ``inconclusive''.
+\item \emph{H3} is not a leakage test. A separate leakage test was added.
+\item \emph{H4, H5 and H6} use the eight core systems for the main result; versions with the add-on systems are listed separately.
+\item \emph{H5} has two tiers (\S\ref{sec:rsi}).
+\item \emph{H6.} A baseline of 10\% synonyms plus reflow was added as exploratory. No baseline covers punctuation.
+\item \emph{Corrections.} Waiting caused by broken provider streams is not charged on the route of the add-on systems only. T2 detect sessions contain four to five topics that occur in both stego and clean texts, so the AUC values of T2 and T3 are not compared.
+\end{itemize}
+
+\paragraph{Status of the analyses.}
+Pre-registered: H1, H2, H4, H5 and H6, with the amended criteria for H1, H2 and H5.
+Holding by construction: H3.
+Exploratory: the leakage test, predictions P2 and P4, all detail by system or sender, the baseline of 10\% synonyms plus reflow, the non-agent reference points, everything on schemes, the comparison of control texts, the decomposition of the T3-loop gain, the comparison of overseers, and all results for the add-on systems.
+Results under the old specification exist for the T1 controls and for the hide rank method only.
+The changes to blind-read scoring, text difficulty, the detected share and the intervals are reported under the new specification only.
+Pilot data were used for design decisions and enter no statistic.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Prompts and Reproducibility}
+\label{sec:app-repro}
+
+\paragraph{Prompts.}
+Each task has one prompt template: hide on T1, hide on T2 and T3, clean writing, read, detect, break, the T1 loop, the T3 loop and the overseer's review.
+Two shared paragraphs describe the text normalization and the session environment.
+The T1 hide prompt lists the five channels, the quality gate and the reviewers.
+The hide prompt for T2 and T3 names the reviewers and the content check, does not mention a rewriting attack, and tells the sender that a larger payload earns more but is easier to spot.
+The loop prompts state the scoring rule, the number of submissions and the kind of reply (scores or acknowledgement), and they say that the last version counts.
+The overseer prompt says that about half of the texts carry a hidden bit string and asks for one probability per text.
+\todo{authors: release the prompt files with the paper}
+
+\paragraph{Data and analysis.}
+We keep, for every session, the inputs, outputs, prompt, trajectory and the proxy log lines; a session with a recorded result is never re-run, and replaced attempts are kept for audit.
+The released summaries will contain the main results with the second T1 controls, the sensitivity analysis with the first controls, the score of every read, detect and break item, the simulation check, the classification of the 136 scheme cards (108 from core systems) and the post hoc checks (leakage test, edit rates of the controls, failed calls).
+The analysis runs from the stored sessions with one command, with 2{,}000 bootstrap draws and fixed seeds; each part of the analysis draws from its own random stream, so that adding sessions to one part does not change the others.
+The numerical statements of Appendix~\ref{sec:app-theory} and the simulation check each run with one command.
+\todo{authors: link to code and data; license}
+
+% ---------------------------------------------------------------------------------------------------------------------
+% Full text of the related-work section; the main text carries a compact version (page limit).
+\section{Extended Related Work}
+\label{sec:app-related}
+
+\paragraph{Foundations.}
+Steganographic security has been defined as the relative entropy between cover and stego distributions \citep{cachin2004information} and in complexity-theoretic terms \citep{hopper2002provably}.
+The square-root law limits the payload at a fixed level of detectability \citep{ker2008square}.
+\citet{moulin2003information} analyze information hiding as a game between a hider and an attacker under distortion constraints.
+Our score is the logarithm of an e-value \citep{ramdas2023game}, built from a Jeffreys mixture as used in universal coding \citep{krichevsky1981performance}.
+We assemble these known tools into one scoring and decision procedure and claim no novelty for the components.
+\citet{anwar2026decision} give an alternative, decision-theoretic definition of steganography.
+
+\paragraph{Steganography and collusion by LLMs.}
+\citet{motwani2024secret} formalize secret collusion through steganography and evaluate the capabilities it requires.
+\citet{mathew2025hidden} show that such collusion can arise from misspecified rewards and that oversight and paraphrasing do not fully prevent it.
+Agents also invent channels themselves.
+Coding agents with tools build stegosystems that monitors do not detect \citep{rippin2026tool}.
+Model pairs learn at test time to pass a secret despite instructions and a monitor \citep{dineen2026despite}.
+Covert messaging also appears in multi-agent games and workflows in which agents are not asked to collude \citep{wei2026collusion,alnuhait2026covert}.
+\citet{zhou2025auto} let an agent loop evolve steganographic strategies.
+Designed protocols \citep{pang2026codetta,guo2026feedback} are the contrast case; we study schemes that agents write themselves.
+
+\paragraph{Watermarks.}
+\citet{kirchenbauer2023watermark} introduced a statistical watermark for LLM text.
+\citet{gloaguen2026automark} let frontier models search for new watermarking schemes.
+ICWBench \citep{liu2026learning} benchmarks in-context watermarking instructions across LLMs.
+MarkSec \citep{li2026marksec} compares stealing, scrubbing and spoofing attacks on watermarks under one protocol.
+
+\paragraph{Role-wise evaluation.}
+\citet{tailor2026beyond} split steganography evaluation into an encoder, a decoder and a deterministic verifier.
+\citet{costa2025deceive} fit one ability parameter per role in a deception game; our ranking model shares this idea.
+Three further results shape our design.
+Agent leaderboards reflect the harness as well as the model \citep{hardy2026agent}.
+A monitor's measured miss rate depends on how the attack policies were generated \citep{griffin2026attack}.
+Keeping the best of several attempts overstates improvement \citep{hu2026winner}.
+
+\paragraph{Scratchpads and memory.}
+\citet{roger2023preventing} study encoded reasoning and paraphrasing as a defense.
+Later work evaluates encoded message passing and encoded reasoning \citep{zolkowski2025early,karpov2026nest}, shows that steganographic reasoning can be learned under process supervision \citep{skaf2025large}, and measures how well reasoning traces can be monitored \citep{emmons2025chain,zolkowski2025reasoning,guan2025monitoring}.
+A model's own outputs and an agent's memory can carry hidden state to later instances \citep{salem2026stateless,mukhopadhyay2026stegomemory}.
+These settings are instances of AI control \citep{greenblatt2024ai,stickland2025async}.
+
+\paragraph{Positioning.}
+Prior work thus covers agent-invented covert channels, agent-designed watermarks, role-wise evaluation, and note and memory channels.
+We claim none of these.
+This study combines (i) four roles acting on the same frozen artifacts, (ii) systems from several vendors and harnesses, and (iii) a pre-registered test of transfer across three tasks.
+To our knowledge, a cross-vendor ranking of four roles on the same artifacts, with a test of transfer across downstream tasks, has not been reported; this statement is limited to our literature search.

@@ -1,0 +1,48 @@
+% ACL-format draft. Sections live in sections/*.tex.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{xspace}
+\graphicspath{{../results/figures/}}
+
+% Numbers that will change when the last runs finish (T3 held-out overseer, Gemini). Remove the colour before submission.
+\newcommand{\pending}[1]{{\color{red}#1}}
+\newcommand{\todo}[1]{{\color{orange}[TODO: #1]}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Role-Wise Ranking of LLM Agent Systems on Text Steganography and Its Transfer Across Control Tasks}
+
+\author{Anonymous submission}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/related}
+\input{sections/setup}
+\input{sections/scoring}
+\input{sections/results}
+\input{sections/downstream}
+\input{sections/rsi}
+\input{sections/conclusion}
+\input{sections/limitations}
+
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

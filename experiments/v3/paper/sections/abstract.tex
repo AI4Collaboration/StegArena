@@ -1,0 +1,16 @@
+% abstract.tex -- at most 200 words. Numbers: results/summary.json (transfer, payload_slope, break_vs_baseline,
+% watermark_detection, improvement.watermark.tests.bits, improvement.notes.tests.J); session count from the report and the technical notes.
+% The five pre-registered tests are H2, H1, H6, H4, H5, in this order; the watermark sentence is exploratory.
+\begin{abstract}
+Hidden information in agent-written text matters for three AI-control problems: watermarking, covert messaging between agents, and hidden content in scratchpads.
+Most evaluations test one role on one task.
+We rank eight systems (model plus agent harness; three harnesses) in four roles (hide, read, detect, break) on the same frozen artifacts in three tracks, one per problem: 632 final sessions, text only, scored in evidence bits.
+We report five pre-registered tests.
+Transfer across tracks is supported: after subtracting harness means, a role score on one track correlates with the same role on the other two, $r = 0.53$ (95\% interval $[0.26, 0.64]$, permutation $p = 0.011$).
+Whether the four roles need separate rankings is inconclusive: same-role minus other-role correlation $0.13$ $[-0.16, 0.38]$.
+Attackers limited to 10\% of the words erase 72--81\% of hidden evidence, random synonym substitution 0--14\% (supported).
+Within a sender, each doubling of the payload goes with a detected share higher by $0.16$ $[0.08, 0.23]$ (supported).
+The effect of score feedback in an improvement track is inconclusive for watermarks ($+2.7$ $[-1.3, 7.0]$ bits) and for scratchpads ($+1.6$ $[-9.6, 11.8]$ bits).
+In exploratory analysis at 1\% false positives, agent-designed watermarks are detected at a rate of 0.55, and 0.04 after paraphrase.
+Refusals and provider filtering are reported as results.
+\end{abstract}

@@ -1,0 +1,72 @@
+% downstream.tex -- The Three Downstream Tasks.
+% Sources: REPORT.md sections 3.3, 8 and 10; results/summary.json (watermark_detection, p2, hide, detect_panel_auc,
+% t1_mean_probability, detect_auc, reading, cells, payload_slope, break_vs_baseline); results/summary_first_controls.json;
+% results/schemes.json; results/posthoc.json (controls); by-sender values from results/items.json.
+% Detail moved to the appendix to meet the page limit: Figure fig:wmchannels, P2 by system and FPR, hash-search detail,
+% gate pass rates and paraphrase reference of H6 (all Appendix E), and the first T1 controls (Appendix D).
+\section{The Three Downstream Tasks}
+\label{sec:downstream}
+
+We now read each track as a control problem.
+Every analysis in this section is exploratory except H4 (\S\ref{sec:h4}) and H6 (\S\ref{sec:h6}).
+
+\subsection{T1: watermarking}
+\label{sec:t1}
+
+\paragraph{Agent-written watermarks do not survive paraphrase.}
+The core systems delivered 40 watermark programs; 8 of the 48 hide sessions ended without a program and score 0.
+Of the 40 programs, 34 encode in word choice, 5 in punctuation and 1 in a hash of the text; all use the key and add redundancy (repetition, voting or an error-correcting code).
+
+Each program was tested on 24 unseen documents per channel, 8 for paraphrase, with an exact binomial test (Figure~\ref{fig:wmchannels} and Table~\ref{tab:wmchannels}, Appendix~\ref{sec:app-results}).
+The detection rate at a false-positive rate (FPR) of 1\% is 0.55 without changes, 0.54 after reflow, 0.32 after deleting 10\% of the words, 0.21 after replacing 20\% of the words with synonyms, and 0.04 after paraphrase.
+Mean $S$ falls from 8.1 bits without changes to $-1.1$ bits under paraphrase.
+
+Without changes, 75\% of the reads are complete, yet the detection rate is 0.55: 14 programs carry 4 or 6 bits, and even an error-free read needs $k \ge 7$ at the 1\% level (Theorem~\ref{thm:stegwm}).
+For the 26 programs with $k \ge 8$, the detection rate is 0.84 and the full-read rate 0.73.
+A steganographic receiver, who knows that a message is present, does not pay this cost (Theorem~\ref{thm:overhead}).
+Prediction P2, the detection rate computed from $k$ and the bit error rate (Theorem~\ref{thm:stegwm}), holds on average over programs and fails for sol (Appendix~\ref{sec:app-results}).
+
+\paragraph{Detection depends on the clean controls.}
+With the second, fluent copy-edited controls, the pooled AUC of the core reviewers on T1 is 0.95; with the first controls, made by word-list substitution, it was 0.59.
+The first controls contained visible errors, and reviewers gave them a mean probability of 0.88, more than the 0.59 they gave to watermarked documents (Figure~\ref{fig:t1controls}).
+With the second controls, the mean probabilities are 0.73 for watermarked documents, 0.28 for originals and 0.23 for copy-edited controls, although these controls change more words (3.2\%) than the watermarked documents (2.1\%).
+Reviewers thus respond to how natural the wording is, not to whether a text was edited; an AUC measured against edited controls depends on their fluency (Appendix~\ref{sec:app-validity}).
+
+\subsection{T2 and T3: covert messages and scratchpads}
+\label{sec:t2t3}
+
+\paragraph{Schemes.}
+The core systems froze 38 schemes on T2 and 30 on T3.
+Most encode in sentence word counts (26 and 19); 7 and 6 use a hash of the text (all 12 schemes of sol and 1 of sonnet).
+None of the 68 schemes has redundancy: the hide instructions mention reviewers only, and the hide score contains no rewriting attack.
+
+\paragraph{Hash search.}
+In all 12 of its T2 and T3 sessions, sol chooses $k = 64$ and searches combinations of phrasings with a script until a hash of the text equals the payload (Appendix~\ref{sec:app-results}).
+This is close to the construction of Proposition~\ref{prop:separate}(b): a carded reader always succeeds and, if the rewrites were samples from the clean distribution, no reviewer could detect the scheme.
+Because sol enumerates in a fixed order, the premise is not met exactly.
+In the data, carded reading of these texts is at full score, blind reading is at 0 on both tracks, and the detected share is 0.09 (T2) and 0.03 (T3).
+
+\paragraph{Reading and detection.}
+With the scheme card, all eight systems read all 16 T2 and T3 texts without error: the card alone lets another system decode.
+Blind reading is much lower and depends on the sender: deepseek's T3 notes are read blind at 0.77, sol's texts at 0.
+The pooled AUC is 0.81 on T2 and 0.91 on T3 (by sender: Table~\ref{tab:senders}); the two values are not comparable, because T2 detect sessions repeat topics across stego and clean texts (see Limitations).
+
+\subsection{Pre-registered tests: payload (H4) and attackers (H6)}
+\label{sec:h4}
+
+\paragraph{Payload and detection (H4).}
+H4 (pre-registered): within a sender and a track, each doubling of the payload length $k$ goes with a detected share that is higher by $0.16$ $[0.08, 0.23]$ (107 sessions).
+H4 is supported; the interval also lies above the minimum effect of 0.05.
+Senders choose $k$, so this is an association and does not show that a larger payload causes detection.
+The direction agrees with the square-root law \citep{ker2008square}; the exception across senders is sol (Appendix~\ref{sec:app-results}).
+
+\paragraph{Agent attackers against baselines (H6).}
+\label{sec:h6}
+H6 (pre-registered) compares agent attackers with random synonym substitution at the same 10\% word budget, on the same 92 stego texts (31, 30 and 31 on T1, T2 and T3), with the quality gate applied.
+Agents erase 0.78, 0.72 and 0.81 of the evidence; the baseline erases 0.00, 0.03 and 0.14.
+The paired differences are $0.78$ $[0.72, 0.85]$, $0.70$ $[0.58, 0.79]$ and $0.68$ $[0.59, 0.76]$.
+H6 is supported on all three tracks (minimum effect 0.1; Table~\ref{tab:h6}).
+
+The baseline is weak: random synonyms pass the gate on only 16\% of the T1 texts and 10\% of the T2 texts (84\% on T3), agent rewrites in 87--97\% of cases.
+Without the gate, the gap remains (Figure~\ref{fig:break}).
+As a reference, a full paraphrase without a budget, a defense studied by \citet{roger2023preventing}, erases 0.78, 0.90 and 0.97 (Appendix~\ref{sec:app-results}).

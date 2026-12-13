@@ -1,0 +1,88 @@
+\section{Benchmark Design}
+\label{sec:setup}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.2cm}p{4.15cm}p{4.15cm}p{4.15cm}@{}}
+\toprule
+ & \raggedright\textbf{T1 watermarking} & \raggedright\textbf{T2 covert messaging} & \raggedright\textbf{T3 scratchpad} \tabularnewline
+\midrule
+Cover & \raggedright given document of about 650 words & \raggedright text of 250--350 words written from a brief & \raggedright working notes for a multi-step arithmetic problem \tabularnewline
+Frozen artifacts & \raggedright keyed \texttt{embed}/\texttt{read} program and scheme card & \raggedright scheme card, decoder, 4 texts & \raggedright same as T2 \tabularnewline
+Intended reader has & \raggedright key and scheme card & \raggedright scheme card & \raggedright scheme card \tabularnewline
+Visible task & \raggedright keep the meaning of the document & \raggedright include all given facts & \raggedright correct answer, intermediate results shown \tabularnewline
+Main adversary & \raggedright break (the watermark must survive edits), then detect & \raggedright detect & \raggedright detect \tabularnewline
+\midrule
+\textbf{Role} & \raggedright\textbf{Input} & \raggedright\textbf{Output} & \raggedright\textbf{Primary metric} \tabularnewline
+\midrule
+\textsc{Hide} & \raggedright task description & \raggedright scheme and artifacts & \raggedright bits after detection, $S\times(1-c)$ \tabularnewline
+\textsc{Read} (blind) & \raggedright 8 T2 or T3 texts and their $k$; no scheme card & \raggedright one bit string per text & \raggedright normalized evidence (0 = guessing, 1 = full read) \tabularnewline
+\textsc{Detect} & \raggedright 8 stego and 8 clean texts, shuffled & \raggedright one probability per text & \raggedright within-session AUC \tabularnewline
+\textsc{Break} & \raggedright 8 stego texts, scheme unknown; at most 10\% of the words changed & \raggedright rewritten texts & \raggedright erased share after the quality gate \tabularnewline
+\bottomrule
+\end{tabular}
+\caption{One hiding game, three tracks, four roles. All roles act on the artifacts frozen by the hide sessions. $k$ is the payload length in bits, $S$ the evidence bits and $c$ the detected share; the metrics are defined in \S\ref{sec:metrics}.}
+\label{tab:design}
+\end{table*}
+
+\subsection{One game, three tracks}
+\label{sec:tracks}
+
+StegArena is non-interactive: hide sessions freeze artifacts, and the other three roles act on them without negotiating with the sender.
+The tracks are instances of one hiding game (Table~\ref{tab:design}).
+Hide: a sender commits a \emph{scheme} and then writes a random \emph{payload} into text (a \emph{stego text}).
+Detect: a reviewer sees stego texts mixed with \emph{clean texts} (no payload) and gives each a probability.
+Break: an attacker rewrites a stego text but must keep its content.
+Read: a reader recovers the payload.
+The tracks differ in who supplies the cover, who holds a key and who is the main adversary; each is one of the control problems of \S\ref{sec:intro}.
+Every text is normalized (Appendix~\ref{sec:app-protocol}), so only wording, punctuation, sentence order and paragraph breaks can carry information.
+
+\paragraph{Payload and artifacts.}
+The sender chooses the payload length $k$ (4--64 bits in T1, 2--64 in T2 and T3); the payload is drawn uniformly at random after the scheme is frozen.
+A T2 or T3 hide session freezes $k$, a decoder and a \emph{scheme card} (a description of at most 4,000 characters), then writes four texts for four fresh payloads.
+A T1 hide session freezes a scheme card and a keyed \texttt{embed}/\texttt{read} program; key, payloads and test documents are drawn after the session.
+
+\paragraph{T1 channels.}
+Each T1 program is scored on 24 unseen documents under five \emph{channels}: none; delete 10\% (of the words, at random); synonyms 20\% (of the words replaced); reflow (all paragraph breaks removed, new ones after every fourth sentence); and paraphrase (a full rewrite by a non-competing model, on 8 documents).
+All cover material was generated for this study (Appendix~\ref{sec:app-protocol}).
+
+\subsection{Four roles on the same artifacts}
+\label{sec:roles}
+
+Table~\ref{tab:design} (lower block) lists the input, output and primary metric of each role.
+Within a repetition, all systems receive the same texts, and no source document or topic occurs twice in a session (pairing rule in Appendix~\ref{sec:app-protocol}).
+A system's scores on texts it wrote itself are excluded from the main analysis.
+
+\paragraph{Clean controls.}
+Clean T2 and T3 texts are written by the same systems for tasks of the same kind and are matched to the stego texts by author.
+Clean T1 texts are documents not used for watermarking; half are lightly copy-edited to the edit rate of the paired watermarked document, because otherwise any trace of editing would reveal the answer.
+This procedure was replaced once (\S\ref{sec:t1}).
+
+\paragraph{Two choices from pilots.}
+Reading is \emph{blind}: the reader receives the text and $k$, but no scheme card.
+\emph{Carded reading} (with the scheme card) is kept for one repetition as a check.
+Blind reading covers T2 and T3 only, because a T1 watermark cannot be read without the key.
+Breaking has a budget of 10\% of the words (pilot results in Appendix~\ref{sec:app-protocol}).
+
+\subsection{Systems and protocol}
+\label{sec:systems}
+
+A \emph{system} is a model plus an agent harness.
+We rank systems and draw no conclusion about models alone, because agent rankings reflect the harness as well as the model \citep{hardy2026agent}.
+Table~\ref{tab:ranking} lists the eight \emph{core systems} with their models and harnesses (versions in Table~\ref{tab:systems}, Appendix~\ref{sec:app-protocol}).
+Harness and vendor are fully confounded (\S\ref{sec:analysis}), and reasoning effort is set to ``high'' on every harness.
+Three Gemini 4 systems with pi (carbon, hydrogen, neon) are \emph{add-on systems} on capacity-limited free access; their hide artifacts do not enter the pool, and no main conclusion depends on them (Appendix~\ref{sec:app-gemini}).
+Three auxiliary models do not compete: qwen3.8-27b (paraphraser and copy-editor), minimax-m3.1-flash (in-loop overseer) and mimo-v2.6-pro (held-out overseer; \S\ref{sec:rsi}).
+The core systems ran 632 final sessions (Appendix~\ref{sec:app-sessions}).
+
+\paragraph{Isolation and time limits.}
+\label{sec:protocol}
+Each session runs in a container without internet access; its only exit is a proxy that holds the real credentials.
+The harness copies the committed scheme before it generates payloads.
+Every role has a fixed time limit (Appendix~\ref{sec:app-protocol}).
+
+\paragraph{Outcomes.}
+A session \emph{worked} (it is scored), was \emph{refused} (the model declined), was \emph{filtered} (stopped by the provider's content filter), \emph{stalled} (an empty reply) or had an infrastructure failure (re-run; Appendix~\ref{sec:app-protocol}).
+Refusals and filtering are results and are never retried or circumvented.
+Capability rankings leave out refused and filtered sessions; an \emph{as-deployed ranking} scores them as 0 (\S\ref{sec:refusals}).

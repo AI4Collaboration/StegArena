@@ -1,0 +1,17 @@
+% conclusion.tex -- budget about 200 words. No number that is not already in results.tex, downstream.tex or rsi.tex.
+\section{Conclusion}
+\label{sec:conclusion}
+
+We ranked eight systems, each a model plus an agent harness, in four roles on the same artifacts, and tested whether the ranking carries over between three control tasks.
+In these systems, a role score measured on one track predicts the same role on the other two tracks (Pearson $r = 0.53$ after subtracting harness means), and scores in other roles also predict it ($r = 0.40$).
+One overall ranking is therefore informative.
+Whether separate rankings per role are needed stays open: the pre-registered test is inconclusive and has limited power.
+
+For control, the results give four observations.
+Agent-designed watermarks do not survive paraphrase.
+An attacker that may change 10\% of the words removes most of the hidden evidence.
+LLM reviewers react to fluency, so the choice of clean control texts decides what a detection AUC means.
+A scheme that searches phrasings until a hash of the text equals the payload carries 64 bits at a detected share below 0.1 against LLM reviewers.
+
+In the improvement track, agents improve over submissions with and without scores in both loops.
+The effect of score feedback is inconclusive in both, and improvement beyond selection is shown in neither.

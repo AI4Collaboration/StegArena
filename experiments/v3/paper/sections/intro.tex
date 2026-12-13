@@ -1,0 +1,56 @@
+% intro.tex -- budget about 620 words. Does not define S, the role metrics or the decision rule; it names them and
+% points to Section sec:scoring. Numbers: results/summary.json and results/posthoc.json (see outline.md, section 2).
+\section{Introduction}
+\label{sec:intro}
+
+Text written by LLM agents can carry information that its intended readers do not see.
+This affects three problems of AI control \citep{greenblatt2024ai}.
+In watermarking, a defender hides a provenance mark and an adversary tries to remove it \citep{kirchenbauer2023watermark}.
+In covert messaging, two agents pass a message past a monitor \citep{motwani2024secret,mathew2025hidden}.
+In a scratchpad, an agent under oversight hides content in its working notes \citep{roger2023preventing,zolkowski2025early}.
+All three depend on four abilities, which we treat as roles: to \emph{hide} random payload bits in ordinary text with a scheme of one's own design, to \emph{read} them back, to \emph{detect} which texts carry a payload, and to \emph{break} a scheme by rewriting the text within an edit budget.
+
+Prior work shows that agents can invent covert channels and text steganography \citep{rippin2026tool,dineen2026despite,wei2026collusion,alnuhait2026covert,zhou2025auto}, design watermarks \citep{gloaguen2026automark}, and pass hidden content through notes or memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}.
+Role-wise evaluations and watermark benchmarks exist \citep{tailor2026beyond,liu2026learning,li2026marksec}, but most studies test one role on one task.
+What is missing, to our knowledge, is a ranking of the same systems from several vendors in four roles on the same artifacts, with a test of whether the ranking carries over between tasks (\S\ref{sec:related}).
+
+We ask two main questions.
+Do the four roles give one ranking or four?
+Does a ranking measured on some tasks predict another task?
+We also ask why a watermark is harder to read than a covert message (Appendix~\ref{sec:app-theory}), and whether score feedback lets an agent improve beyond keeping the best of several attempts.
+
+We present StegArena\todo{confirm the name is safe for anonymous review}, a benchmark built on one hiding game with three tracks, T1 (watermarking), T2 (covert messaging) and T3 (scratchpad), which differ in who supplies the cover text, who holds the key and who is the main adversary (\S\ref{sec:tracks}).
+Hide sessions freeze their artifacts, and the other three roles act on them without interaction.
+Within a repetition, every system receives the same texts.
+We rank \emph{systems}, each a model plus an agent harness: eight systems on three harnesses.
+Hypotheses, minimum effects of interest and a three-way decision rule (supported; smaller than the minimum effect of interest; inconclusive) were fixed before the corresponding sessions ran.
+Later changes to the plan, some made after interim descriptive numbers had been seen, are disclosed (\S\ref{sec:analysis}).
+
+Our contributions and main findings follow; brackets give 95\% intervals.
+
+\textbf{(1) A protocol and one unit.}
+All roles are scored in evidence bits $S$ (\S\ref{sec:evidence}).
+A reader that guesses reaches $s$ bits with probability at most $2^{-s}$, so a threshold on $S$ is also a watermark test with a bounded false-positive rate.
+An exploratory leakage test finds no leak (\S\ref{sec:validity}).
+
+\textbf{(2) A ranking of eight systems and a transfer test} (\S\ref{sec:results}).
+In 632 final sessions, transfer across tracks is supported (pre-registered): after subtracting harness means, a role score on one track correlates with the same role on the other two, Pearson $r = 0.53$ $[0.26, 0.64]$, permutation $p = 0.011$.
+Whether the four roles need four rankings is inconclusive (pre-registered): the same-role minus other-role correlation is $0.13$ $[-0.16, 0.38]$.
+The hide ranking is the clearest, with one system at rank 1--2; the read ranking separates no pair of systems.
+
+\textbf{(3) Findings on the three control tasks} (\S\ref{sec:downstream}).
+Three results are exploratory.
+Agent-designed watermarks do not survive paraphrase: the detection rate at 1\% false positives is 0.55 without an attack and 0.04 after paraphrase.
+The pooled AUC of reviewers on T1 depends on the fluency of the clean control texts (0.95 with fluent controls, 0.59 with controls made by word-list substitution).
+One system carries 64-bit payloads at a detected share of 0.03--0.09 by searching phrasings until a hash of the text equals the payload.
+Two pre-registered hypotheses are supported.
+Within a sender, each doubling of the payload goes with a detected share higher by $0.16$ $[0.08, 0.23]$ (observational).
+With a budget of 10\% of the words, attackers erase 72--81\% of the hidden evidence, against 0--14\% for random synonym substitution.
+
+\textbf{(4) An improvement track reported whatever the outcome} (\S\ref{sec:rsi}).
+Agents that revise a watermark over up to six submissions improve with score feedback ($+6.6$ bits) and without it ($+3.9$ bits).
+The pre-registered difference is inconclusive ($+2.7$ $[-1.3, 7.0]$ bits), and the gain is not shown to exceed selection among attempts.
+In the T3 loop the difference is also inconclusive; its gains come mostly from larger payloads.
+Refusals and provider filtering are reported as results and scored in a separate as-deployed ranking (\S\ref{sec:refusals}).
+
+The study covers text only and eight systems, so rank ranges are wide (see Limitations).

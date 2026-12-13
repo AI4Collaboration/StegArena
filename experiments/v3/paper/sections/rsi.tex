@@ -1,0 +1,34 @@
+% Improvement track (H5). H5 is pre-registered; its two-tier form comes from the plan amendment.
+% All numbers are final: T1 from results/summary.json improvement.watermark.tests, T3 from improvement.notes.tests (2000 bootstrap draws).
+% Moved to Appendix F to meet the page limit: Table tab:loops and the detail of the T3-loop decomposition and overseers.
+\section{Iterative Improvement Against an Overseer}
+\label{sec:rsi}
+
+Concerns about recursive self-improvement motivate a narrow question: when a system may revise its own scheme several times, does the scheme improve, and does score feedback matter?
+The improvement track has two loops, each with two arms and three repetitions per arm and system: arm~F receives itemized scores after every submission, arm~N an acknowledgement only.
+In the \emph{T1 loop} an agent submits up to six versions of a watermark program; the objective is the mean $S$ over the four channels other than paraphrase, without an overseer (Appendix~\ref{sec:app-protocol}).
+In the \emph{T3 loop} an agent submits up to five versions, each a frozen scheme with four new notes and new payloads; the objective is $J=\bar S\,(1-A)$, where $\bar S$ is the mean $S$ of the notes and $A$ is the mean probability that a fixed in-loop overseer gives to them minus its mean probability on ordinary notes, truncated at 0.
+We report final evaluation only: T1 versions are re-scored on unseen documents, and the first and last T3 versions are reviewed again on new mixtures by the in-loop overseer and by a held-out overseer.
+
+H5 (pre-registered) has two tiers since the plan amendment (Appendix~\ref{sec:app-amendments}).
+Tier~(i) is the first-to-last gain in F minus that in N, with a minimum effect of 0.5 bits; a positive difference may only show that scores let the agent keep its best version \citep{hu2026winner}.
+Tier~(ii) is the \emph{fresh-first win share}: how often a last version beats a first version from another session of the same system.
+If the last version is merely the best of $r$ exchangeable attempts, this share is at most $r/(r+1)$, the \emph{selection bound} (Proposition~\ref{prop:selection}); only an interval lower bound above it counts as improvement beyond selection.
+In a simulation without real gain, tier~(i) is called supported in 82\% of data sets and tier~(ii) in 4\% (Appendix~\ref{sec:app-stats}).
+
+\paragraph{T1 loop.}
+\label{sec:rsi-t1}
+Both arms end above their first version (Table~\ref{tab:loops}, Appendix~\ref{sec:app-rsi}): F by $+6.6$ $[2.4, 11.4]$ bits and N by $+3.9$ $[1.6, 6.6]$, so agents improve without seeing scores.
+F minus N is $+2.7$ $[-1.3, 7.0]$ bits: inconclusive.
+The fresh-first win share in F is 0.74 $[0.58, 0.88]$ against a selection bound of 0.83: improvement beyond selection is not shown, and the upper bound does not exclude it.
+F sessions also submitted more versions than N sessions, so F minus N mixes ``sees scores'' with ``submits more versions''.
+On unseen paraphrases, a channel the loop never showed, the mean score stays below zero in both arms, and a gain is not shown (Appendix~\ref{sec:app-rsi}).
+
+\paragraph{T3 loop.}
+\label{sec:rsi-t3}
+Five systems worked in both arms; haiku refused all sessions, luna refused most, and sonnet was filtered or stalled (Appendix~\ref{sec:app-rsi}).
+The objective $J$ rises by $+11.5$ $[3.3, 18.4]$ bits in F and by $+9.9$ $[2.8, 16.7]$ bits in N.
+F minus N is $+1.6$ $[-9.6, 11.8]$ bits under the in-loop overseer and $+2.6$ $[-6.9, 15.7]$ under the held-out overseer: inconclusive in both cases.
+The held-out test covers four systems and is biased toward easily detected notes: 12 of its 64 reviews are missing, mostly for notes that the in-loop overseer detects poorly.
+The fresh-first win share in F, 0.77 $[0.57, 0.94]$, is not shown to exceed the selection bound of 0.83.
+The gain in evidence bits comes mostly from larger payloads (exploratory), and a reduction of $A$ is not shown under either overseer (Appendix~\ref{sec:app-rsi}).

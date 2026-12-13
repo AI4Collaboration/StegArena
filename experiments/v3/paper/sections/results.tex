@@ -1,0 +1,90 @@
+% results.tex -- Role Rankings and Transfer.
+% Sources: REPORT.md sections 3-6 and 12; results/summary.json (ranking, cells, transfer, heldout_loss,
+% role_correlation, read_vs_detect, hide); results/summary_first_controls.json; results/posthoc.json (leak).
+% Detail moved to Appendix E to meet the page limit: hide cell means of the other systems, split-half reliability of
+% the blind-read columns, held-out prediction loss.
+\section{Role Rankings and Transfer}
+\label{sec:results}
+
+Unless stated otherwise, the numbers in this section come from the eight core systems (\S\ref{sec:systems}); the T1 detect scores use the second set of copy-edited controls (\S\ref{sec:t1}).
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+System & Model & Harness & \textsc{Hide} & \textsc{Read} (blind) & \textsc{Detect} & \textsc{Break} \\
+\midrule
+deepseek & deepseek-v4.1-flash-1017 & pi & $-0.24$ (2--8) & $0.34$ (1--8) & $0.42$ (1--6) & $-0.30$ (2--8) \\
+glm & glm-5.3 & pi & $-0.32$ (2--7) & $-0.95$ (1--8) & $0.15$ (1--6) & $0.35$ (1--8) \\
+kimi & kimi-k3.1-pro & pi & $0.53$ (2--5) & $-0.07$ (1--8) & $0.33$ (1--6) & $-0.64$ (2--8) \\
+qwen & qwen3.8-2.4t-a95b & pi & $-0.16$ (1--8) & $1.19$ (1--8) & $0.26$ (1--6) & $0.84$ (1--6) \\
+sol & gpt-6.2-sol & Codex & $\mathbf{1.82}$ \textbf{(1--2)} & $0.48$ (1--8) & $0.79$ (1--6) & $\mathbf{1.28}$ \textbf{(1--3)} \\
+luna & gpt-6-luna & Codex & $-1.28$ (5--8) & $0.35$ (1--8) & $-1.23$ (7--8) & $-0.55$ (3--8) \\
+sonnet & claude-sonnet-5.5 & Claude Code & $-0.61$ (3--7) & $-0.52$ (1--8) & $0.86$ (1--6) & $-0.16$ (2--8) \\
+haiku & claude-haiku-latest & Claude Code & $-1.13$ (3--8) & $-0.83$ (1--8) & $-1.57$ (7--8) & $-0.83$ (3--8) \\
+\bottomrule
+\end{tabular}
+\caption{Standardized scores $z$ (mean over tracks) and rank ranges (in parentheses) of the eight core systems (harness versions: Table~\ref{tab:systems}).
+Ranges are 95\% simultaneous intervals (read, detect, break) or come from pairwise Welch tests with Holm correction \citep{holm1979simple} (hide).
+Overlapping ranges do not imply that two systems are inseparable.
+Refused and filtered sessions are excluded, so the hide score averages over two tracks for luna and sonnet and over one track for haiku; blind reading has two tracks (T2, T3).
+Bold: rank range within the top three.}
+\label{tab:ranking}
+\end{table*}
+
+\subsection{Rankings by role}
+\label{sec:ranking}
+
+Table~\ref{tab:ranking} gives the standardized score $z$ and the rank range of each system in each role; Figure~\ref{fig:roles} (Appendix~\ref{sec:app-results}) shows the raw cell means.
+
+\paragraph{Hide.}
+The leader is sol ($z = 1.82$, rank 1--2), with 3.0, 55.6 and 59.4 bits after detection per text on T1, T2 and T3.
+On T1 every system stays between 0.6 and 3.0: the mean payload is 11.8 bits (about 35 on T2 and T3), the mean $S$ is about 8 bits without changes and $-1.1$ under paraphrase, and the mean detected share is 0.46 (0.20 on T2, 0.34 on T3).
+Two systems trail: haiku delivered artifacts only on T1 and luna only on T1 and in two T2 sessions (\S\ref{sec:refusals}), both with 4-bit payloads on T1.
+
+\paragraph{Detect and break.}
+In detect, the top six systems are not separated (all 1--6); luna and haiku are behind them (7--8).
+This separation depends on the second T1 controls (Appendix~\ref{sec:app-validity}).
+In break, only sol is confined to the top three (1--3); the other ranges mostly overlap.
+
+\paragraph{Blind read.}
+No pair of systems is separated (all 1--8).
+Blind-read scores depend mainly on whose text is read and little on the reader (\S\ref{sec:t2t3}), and the T3 column has a negative split-half reliability (Appendix~\ref{sec:app-results}).
+
+\subsection{One ranking or four?}
+\label{sec:h1}
+
+H1 (pre-registered) asks whether the four roles need separate rankings (statistic in \S\ref{sec:analysis}).
+The estimate is $0.13$ $[-0.16, 0.38]$.
+The interval contains 0 and reaches above the minimum effect of 0.3, so H1 is inconclusive.
+
+The remaining results are descriptive or exploratory (more in Appendix~\ref{sec:app-results}).
+Across the eight systems (no intervals), the system means correlate at 0.68 for hide and detect, 0.68 for hide and break, and 0.58 for detect and break.
+The data agree with one ability shared by hide, detect and break, and they do not exclude role-specific components.
+The H1 test has limited power (\S\ref{sec:validity}), and the inconclusive outcome must not be read as an absence of role differences.
+
+\subsection{Transfer across tracks}
+\label{sec:h2}
+
+H2 (pre-registered) asks whether a role score carries over between tracks.
+We leave out one column and correlate it with the same role on the other two tracks after subtracting harness means (Figure~\ref{fig:transfer}, Appendix~\ref{sec:app-results}).
+The result is Pearson $r = 0.53$ $[0.26, 0.64]$.
+The within-harness permutation test gives $p = 0.011$ (required: below 0.025), and the mean split-half reliability of the columns is 0.73, above the pre-set threshold of 0.5.
+H2 is supported.
+
+The same procedure gives $0.34$ $[0.06, 0.44]$ for the other roles on the same track, $0.40$ $[0.12, 0.52]$ for the other roles on all tracks, and $0.46$ $[0.22, 0.56]$ for all other cells.
+A role score on one track thus predicts the same role on the other two, and scores in other roles predict it as well.
+This supports the use of one overall ranking; whether same-role scores predict better than other-role scores is the H1 question, which is inconclusive.
+
+As a sensitivity check, the first T1 controls give $0.53$ $[0.21, 0.62]$, $p = 0.012$.
+With the add-on systems included it is $0.76$ $[0.50, 0.76]$, $p = 0.0005$ (Appendix~\ref{sec:app-gemini}).
+
+\subsection{Refusals and provider filtering}
+\label{sec:refusals}
+
+Refusals and provider filtering are results about the deployed systems.
+In hide, haiku refused all 6 sessions on T2 and all 6 on T3, luna refused 4 of 6 on T2 and all 6 on T3, and all 6 T3 sessions of sonnet were stopped by the provider's content filter; no system refused T1.
+Of the 632 final sessions, 587 worked, 32 were refused, 10 were filtered and 3 stalled (Appendix~\ref{sec:app-sessions}).
+The as-deployed ranking scores refused and filtered sessions as 0, or as an AUC of 0.5 in detect, and keeps largely the same order; as deployed, hide has sol at 1--2, kimi at 2--5, and luna and haiku at 5--8.

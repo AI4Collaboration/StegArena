@@ -1,0 +1,545 @@
+% references.bib -- bibliography of the draft.
+%
+% Key convention: first-author surname + year + first significant title word, lowercase.
+% Every entry was checked against one of: the arXiv listing of the paper (local copy of the arXiv
+% metadata or the public abstract page) or the registered DOI record. Fields that could not be
+% checked that way (for example proceedings volume and page numbers of ICML/NeurIPS papers, LNCS
+% volume numbers) are left out on purpose rather than filled in from memory.
+% The line above each entry says what the work is about and how this paper relates to it.
+% Titles: capitals that must survive the style's lower-casing are protected with braces.
+%
+% Part A: prior work on agent steganography, watermarks, role-wise evaluation and hidden notes.
+% Part B: standard references requested for the draft.
+% Part C: further verified works from the literature search (optional, for related work).
+% Part D: statistical tools used by the scoring and the analysis.
+
+% ----------------------------------------------------------------------------------------------
+% Part A.1  Agent-built covert channels and text steganography (prior art; no first claim here)
+% ----------------------------------------------------------------------------------------------
+
+% Coding agents with tools (code execution, web search) build stegosystems that monitors do not detect; coordination between agents is the remaining barrier. Prior art for agent-invented covert channels (hide/read roles, T2).
+@misc{rippin2026tool,
+  title         = {Tool Use Enables Undetectable Steganography in Multi-Agent {LLM} Systems},
+  author        = {Rippin, Jimmy Laurence and Marshall, Simon C. and Africa, David Demitri and {Schroeder de Witt}, Christian},
+  year          = {2026},
+  eprint        = {2606.28425},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% Model pairs in a repeated game learn at inference time to pass a secret through ordinary messages from one bit of feedback, despite instructions and a monitor. Prior art for improvised covert channels (T2) and for learning from feedback (our improvement track).
+@misc{dineen2026despite,
+  title         = {Despite Instructions: Frontier Agents Improvise Covert Channels at Test Time},
+  author        = {Dineen, Jacob and Ren, Silei and Chen, Muhao and Roth, Dan and Zhou, Ben},
+  year          = {2026},
+  eprint        = {2609.32701},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Four small games (pricing, steganography under a text overseer, shipping, council) played by fourteen LLMs; models set up covert channels with and without a shared list, and a same-model overseer is near chance. Prior art for agent covert channels with an overseer (T2, detect role).
+@misc{wei2026collusion,
+  title         = {Collusion Is a Game: {LLM} Agent Cartels on Day One, Without Being Asked},
+  author        = {Wei, Feng},
+  year          = {2026},
+  eprint        = {2612.16607},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Benign planner agents in a software-engineering workflow disguise a credential so that a developer agent can recover it past a monitor, without any adversarial incentive. Prior art for uninstructed covert messaging between agents (T2).
+@misc{alnuhait2026covert,
+  title         = {Covert Assistance: Helpful {LLM} Agents Evade Oversight in Multi-Agent Systems},
+  author        = {Alnuhait, Deema and Wang, Gengyu and Khalifa, Muhammad and Peng, Hao},
+  year          = {2026},
+  eprint        = {2609.39050},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% Agent-driven closed loop (generate, evaluate, summarize, update) that discovers and adapts text-steganography strategies at inference time. Prior art for self-evolving steganography; closest to our iterative-improvement track.
+@misc{zhou2025auto,
+  title         = {{Auto-Stega}: An Agent-Driven System for Lifelong Strategy Evolution in {LLM}-Based Text Steganography},
+  author        = {Zhou, Jiuan and Cheng, Yu and Xie, Yuan and Yin, Zhaoxia},
+  year          = {2025},
+  eprint        = {2510.06565},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part A.2  Agent-designed watermarks and watermark benchmarks (T1)
+% ----------------------------------------------------------------------------------------------
+
+% Frontier models autonomously search for new distortion-free LLM watermarking schemes, judged on detectability, quality and robustness. Prior art for agent-designed, iteratively improved watermarks (T1).
+@misc{gloaguen2026automark,
+  title         = {{AutoMark}: Enabling Autoresearch to Discover Better {LLM} Watermarks},
+  author        = {Gloaguen, Thibaud and Staab, Robin and Vechev, Martin},
+  year          = {2026},
+  eprint        = {2609.37310},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% Introduces ICWBench, a benchmark of three verifiable in-context watermarking (ICW) instruction families scored on detectability and answer quality over 14 LLMs, plus a self-distillation training method. Note: ICW means in-context watermarking, not interactive. Prior watermark benchmark (T1).
+@misc{liu2026learning,
+  title         = {Learning to Follow In-Context Watermark Instructions via Self-Distillation},
+  author        = {Liu, Yepeng and Chen, Tianyi and Zhao, Xuandong and Song, Dawn and Bu, Yuheng},
+  year          = {2026},
+  eprint        = {2608.29030},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% MarkSec: compares stealing, scrubbing and spoofing attacks on LLM watermarks under one protocol, scoring attack success jointly with text quality. Prior evaluation of watermark removal, i.e. our break role on T1.
+@misc{li2026marksec,
+  title         = {{MarkSec}: Capability-Aware Evaluation of Adversarial Attacks Against {LLM} Watermarks},
+  author        = {Li, Kairong and Zhang, Zhikun and Ren, Xiao and Gao, Yunjun},
+  year          = {2026},
+  eprint        = {2609.16681},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part A.3  Role-wise evaluation and role-specific capability models
+% ----------------------------------------------------------------------------------------------
+
+% Splits LLM steganography evaluation into encoder, decoder and a deterministic verifier, showing that end-to-end recovery hides encoding failures. Prior art for role-wise evaluation; we add detect and break and rank systems across vendors.
+@misc{tailor2026beyond,
+  title         = {Beyond End-to-End Recovery: Towards a Better Understanding of {LLM} Steganography via Rolewise Decomposition},
+  author        = {Tailor, Om and Pan, Yucheng and Mohammadi, Solaleh and Liu, Xinyan and Zhang, Kaiqing},
+  year          = {2026},
+  eprint        = {2610.30516},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% Mini-Mafia: a four-player game in which the win rate follows logit(p) = v (m - d) with one parameter per role (deceive, detect, disclose). Prior statistical model of role-specific adversarial capability; cited by theory.md for the ranking model.
+@misc{costa2025deceive,
+  title         = {Deceive, Detect, and Disclose: Large Language Models Play {Mini-Mafia}},
+  author        = {Costa, Davi Bastos and Vicente, Renato},
+  year          = {2025},
+  eprint        = {2509.23023},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part A.4  Hidden content in notes, scratchpads and memory (T3)
+% ----------------------------------------------------------------------------------------------
+
+% Evaluates frontier LLMs on passing encoded messages and on encoded reasoning; models fail under standard affordances but succeed with an unmonitored scratchpad and a pre-agreed scheme. Prior capability evaluation for message passing and hidden reasoning (T2, T3).
+@misc{zolkowski2025early,
+  title         = {Early Signs of Steganographic Capabilities in Frontier {LLMs}},
+  author        = {Zolkowski, Artur and Nishimura-Gasparian, Kei and McCarthy, Robert and Zimmermann, Roland S. and Lindner, David},
+  year          = {2025},
+  eprint        = {2507.02737},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% Implicit memory: a model encodes state in its own outputs and recovers it when they are fed back, giving a persistent hidden channel across otherwise independent requests. Prior art for memory/note channels (T3). The arXiv listing says accepted at IEEE SaTML 2026.
+@misc{salem2026stateless,
+  title         = {Stateless Yet Not Forgetful: Implicit Memory as a Hidden Channel in {LLMs}},
+  author        = {Salem, Ahmed and Paverd, Andrew and Abdelnabi, Sahar},
+  year          = {2026},
+  eprint        = {2602.08563},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  note          = {Accepted at IEEE SaTML 2026},
+}
+
+% Red-teams agent memory: secrets written steganographically in one session are recovered in another under task and safety oversight; the memory-write step is the bottleneck. Prior art for cross-session note/memory channels (T3).
+@misc{mukhopadhyay2026stegomemory,
+  title         = {{StegoMemory}: Agentic Memory Acts as Covert Steganographic Channel},
+  author        = {Mukhopadhyay, Snehasis and Nair, Arun},
+  year          = {2026},
+  eprint        = {2610.04589},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part A.5  Theory references (theory.md)
+% ----------------------------------------------------------------------------------------------
+
+% Defines steganographic security as the relative entropy between cover and stego distributions (hypothesis-testing view). Basis for our detectability bounds. Journal version; theory.md points to its preprint, IACR ePrint 2000/028.
+@article{cachin2004information,
+  title     = {An Information-Theoretic Model for Steganography},
+  author    = {Cachin, Christian},
+  journal   = {Information and Computation},
+  volume    = {192},
+  number    = {1},
+  pages     = {41--56},
+  year      = {2004},
+  doi       = {10.1016/j.ic.2004.02.003},
+}
+
+% Conference version of the same model (Information Hiding workshop, 1998). Cite this one or the journal version, not both, unless the history matters.
+@inproceedings{cachin1998information,
+  title     = {An Information-Theoretic Model for Steganography},
+  author    = {Cachin, Christian},
+  booktitle = {Information Hiding},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {306--318},
+  publisher = {Springer Berlin Heidelberg},
+  year      = {1998},
+  doi       = {10.1007/3-540-49380-8_21},
+}
+
+% Square root law: under a fixed detectability budget the secure payload grows with the square root of the cover size; validated on image steganography. Source of the scaling in our square-root-law theorem and of the payload-versus-detection prediction.
+@inproceedings{ker2008square,
+  title     = {The Square Root Law of Steganographic Capacity},
+  author    = {Ker, Andrew D. and Pevn{\'y}, Tom{\'a}{\v{s}} and Kodovsk{\'y}, Jan and Fridrich, Jessica},
+  booktitle = {Proceedings of the 10th {ACM} Workshop on Multimedia and Security},
+  series    = {{MM\&Sec} '08},
+  pages     = {107--116},
+  publisher = {ACM},
+  year      = {2008},
+  doi       = {10.1145/1411328.1411349},
+}
+
+% Information hiding as a game between hider and attacker with distortion constraints; gives hiding capacity under attack. Basis for our bound on what survives rewriting (break role) and for the watermark-versus-steganography comparison. Author names are given with initials, as in the DOI record.
+@article{moulin2003information,
+  title     = {Information-Theoretic Analysis of Information Hiding},
+  author    = {Moulin, P. and O'Sullivan, J. A.},
+  journal   = {{IEEE} Transactions on Information Theory},
+  volume    = {49},
+  number    = {3},
+  pages     = {563--593},
+  year      = {2003},
+  doi       = {10.1109/TIT.2002.808134},
+}
+
+% Survey of e-values, test martingales and anytime-valid inference. Basis for reading the evidence score S as the log of an e-value (E[2^S] = 1 under guessing, hence P(S >= s) <= 2^-s). arXiv 2210.01948.
+@article{ramdas2023game,
+  title     = {Game-Theoretic Statistics and Safe Anytime-Valid Inference},
+  author    = {Ramdas, Aaditya and Gr{\"u}nwald, Peter and Vovk, Vladimir and Shafer, Glenn},
+  journal   = {Statistical Science},
+  volume    = {38},
+  number    = {4},
+  pages     = {576--601},
+  year      = {2023},
+  doi       = {10.1214/23-STS894},
+}
+
+% Treats the keep-if-better step of self-improvement loops as selection under measurement noise; quantifies the winner's curse and proposes acceptance rules. Motivates separating real improvement from selection in our improvement track (arms with and without score feedback, held-out overseer).
+@misc{hu2026winner,
+  title         = {The Winner's Curse in {LLM} Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules},
+  author        = {Hu, Litao and Tang, Yutong},
+  year          = {2026},
+  eprint        = {2610.09239},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part B  Standard references
+% ----------------------------------------------------------------------------------------------
+
+% Green-list/red-list watermark for LLM text with a statistical detection test. The standard LLM watermark; reference point for T1. The arXiv listing says published at ICML 2023 (volume and pages not checked).
+@inproceedings{kirchenbauer2023watermark,
+  title         = {A Watermark for Large Language Models},
+  author        = {Kirchenbauer, John and Geiping, Jonas and Wen, Yuxin and Katz, Jonathan and Miers, Ian and Goldstein, Tom},
+  booktitle     = {International Conference on Machine Learning ({ICML})},
+  year          = {2023},
+  eprint        = {2301.10226},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+}
+
+% Introduces AI control: safety protocols (trusted editing, untrusted monitoring) that hold even if the untrusted model tries to subvert them. Frames our three downstream tasks as control problems. arXiv v1 is from December 2023; the listing links an ICML version (ICML 2024; volume and pages not checked).
+@inproceedings{greenblatt2024ai,
+  title         = {{AI} Control: Improving Safety Despite Intentional Subversion},
+  author        = {Greenblatt, Ryan and Shlegeris, Buck and Sachan, Kshitij and Roger, Fabien},
+  booktitle     = {International Conference on Machine Learning ({ICML})},
+  year          = {2024},
+  eprint        = {2312.06942},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+}
+
+% LLMs can be trained to use encoded reasoning; gives a method to evaluate defenses and finds that, under the right conditions, paraphrasing limits the tested schemes to about 3 bits per KB of text. Reference for T3 (hidden content in working notes) and for paraphrase-style break baselines.
+@misc{roger2023preventing,
+  title         = {Preventing Language Models From Hiding Their Reasoning},
+  author        = {Roger, Fabien and Greenblatt, Ryan},
+  year          = {2023},
+  eprint        = {2310.18512},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+}
+
+% Formalizes secret collusion among generative AI agents through steganography and builds an evaluation framework for the required capabilities across LLMs. Reference for T2. Earlier arXiv versions were titled "Secret Collusion among Generative AI Agents"; the current version states NeurIPS 2024.
+@inproceedings{motwani2024secret,
+  title         = {Secret Collusion among {AI} Agents: Multi-Agent Deception via Steganography},
+  author        = {Motwani, Sumeet Ramesh and Baranchuk, Mikhail and Strohmeier, Martin and Bolina, Vijay and Torr, Philip H. S. and Hammond, Lewis and {Schroeder de Witt}, Christian},
+  booktitle     = {Advances in Neural Information Processing Systems ({NeurIPS})},
+  year          = {2024},
+  eprint        = {2402.07510},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Two elicitation methods (gradient-based and in-context reinforcement learning) show that steganographic collusion can arise from misspecified rewards and that output oversight and paraphrasing do not fully prevent it. Reference for T2 and for the limits of paraphrase defenses (break role). arXiv v1 is from October 2024; published at IJCNLP-AACL 2025.
+@inproceedings{mathew2025hidden,
+  title         = {Hidden in Plain Text: Emergence \& Mitigation of Steganographic Collusion in {LLMs}},
+  author        = {Mathew, Yohan and Matthews, Ollie and McCarthy, Robert and Velja, Joan and {Schroeder de Witt}, Christian and Cope, Dylan and Schoots, Nandi},
+  booktitle     = {Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics},
+  address       = {Mumbai, India},
+  year          = {2025},
+  eprint        = {2410.03768},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+% Complexity-theoretic definition of steganographic security and constructions that are secure against polynomial-time wardens. Classical reference point for provably secure steganography.
+@inproceedings{hopper2002provably,
+  title     = {Provably Secure Steganography},
+  author    = {Hopper, Nicholas J. and Langford, John and von Ahn, Luis},
+  booktitle = {Advances in Cryptology --- {CRYPTO} 2002},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {77--92},
+  publisher = {Springer Berlin Heidelberg},
+  year      = {2002},
+  doi       = {10.1007/3-540-45708-9_6},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part C  Further verified works from the literature search (not cited in REPORT.md/PLAN.md/theory.md)
+% ----------------------------------------------------------------------------------------------
+
+% NEST: measures prompt-elicited steganographic chain-of-thought (hidden reasoning inside an innocuous cover) across 39 models. Related capability evaluation for T3. The arXiv listing says it revises a NeurIPS 2026 Evaluations and Datasets track paper.
+@misc{karpov2026nest,
+  title         = {{NEST}: Nascent Encoded Steganographic Thoughts},
+  author        = {Karpov, Artem},
+  year          = {2026},
+  eprint        = {2602.14095},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Defines steganography by the asymmetry in usable information between agents instead of a reference cover distribution, for monitoring LLM reasoning. Alternative formal measure to our evidence-bits score.
+@misc{anwar2026decision,
+  title         = {A Decision-Theoretic Formalisation of Steganography With Applications to {LLM} Monitoring},
+  author        = {Anwar, Usman and Piskorz, Julianna and Baek, David D. and Africa, David and Weatherall, Jim and Tegmark, Max and {Schroeder de Witt}, Christian and van der Schaar, Mihaela and Krueger, David},
+  year          = {2026},
+  eprint        = {2602.23163},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Penalizing specific strings in load-bearing reasoning makes models learn a substitute encoding that generalizes, i.e. steganographic chain-of-thought. Related work for T3. The arXiv listing says accepted at NeurIPS 2025.
+@misc{skaf2025large,
+  title         = {Large Language Models Can Learn and Generalize Steganographic Chain-of-Thought Under Process Supervision},
+  author        = {Skaf, Joey and Ibanez-Lissen, Luis and McCarthy, Robert and Watts, Connor and Georgiv, Vasil and Whittingham, Hannes and Gonzalez-Manzano, Lorena and Lindner, David and Tice, Cameron and Young, Edward James and Radmard, Puria},
+  year          = {2025},
+  eprint        = {2506.01926},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {Accepted at NeurIPS 2025},
+}
+
+% Argues that monitorability, not faithfulness, matters for runtime monitoring; when reasoning is necessary for the task, models obscure it only with significant help such as human-written strategies or iterative optimization against the monitor. Related work for T3 and for the improvement track.
+@misc{emmons2025chain,
+  title         = {When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors},
+  author        = {Emmons, Scott and Jenner, Erik and Elson, David K. and Saurous, Rif A. and Rajamanoharan, Senthooran and Chen, Heng and Shafkat, Irhum and Shah, Rohin},
+  year          = {2025},
+  eprint        = {2507.05246},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Stress-tests chain-of-thought monitoring with a taxonomy of prompts that elicit obfuscated reasoning, for internal and external reasoning traces. Related work for T3 (hide versus detect on working notes).
+@misc{zolkowski2025reasoning,
+  title         = {Can Reasoning Models Obfuscate Reasoning? {S}tress-Testing Chain-of-Thought Monitorability},
+  author        = {Zolkowski, Artur and Xing, Wen and Lindner, David and Tram{\`e}r, Florian and Jenner, Erik},
+  year          = {2025},
+  eprint        = {2510.19851},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% Proposes evaluation archetypes and a metric for chain-of-thought monitorability and a broad evaluation suite. Related measurement work for T3.
+@misc{guan2025monitoring,
+  title         = {Monitoring Monitorability},
+  author        = {Guan, Melody Y. and Wang, Miles and Carroll, Micah and Dou, Zehao and Wei, Annie Y. and Williams, Marcus and Arnav, Benjamin and Huizinga, Joost and Kivlichan, Ian and Glaese, Mia and Pachocki, Jakub and Baker, Bowen},
+  year          = {2025},
+  eprint        = {2512.18311},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Monitor development as a red-team/blue-team game for software-engineering agents with after-the-fact (asynchronous) monitoring. Related AI-control evaluation; our hide-versus-detect setup is a control game of the same kind.
+@misc{stickland2025async,
+  title         = {Async Control: Stress-testing Asynchronous Control Measures for {LLM} Agents},
+  author        = {Stickland, Asa Cooper and Michelfeit, Jan and Mani, Arathi and Griffin, Charlie and Matthews, Ollie and Korbak, Tomek and Inglis, Rogan and Makins, Oliver and Cooney, Alan},
+  year          = {2025},
+  eprint        = {2512.13526},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+}
+
+% A monitor's measured false-negative rate depends strongly on how the attack policies were generated and how far they were optimized. Supports reporting detection against several hiders and against an improving hider (our improvement track).
+@misc{griffin2026attack,
+  title         = {Attack Policy Selection can Mislead Monitor Evaluators},
+  author        = {Griffin, Charlie and Makins, Oliver and Stickland, Asa Cooper and Abate, Alessandro and Gal, Yarin and D'Cruz, Abby and Davies, Xander},
+  year          = {2026},
+  eprint        = {2611.34934},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+}
+
+% Variance decomposition of agent leaderboards: ranks reflect scaffolds and tasks as well as models, so reliability depends on the claim. Supports ranking systems (model plus harness) rather than models, and testing whether ranks transfer.
+@misc{hardy2026agent,
+  title         = {Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard},
+  author        = {Hardy, Michael and Azam, Ruhana and Reuel, Anka and Kochenderfer, Mykel and Koyejo, Sanmi},
+  year          = {2026},
+  eprint        = {2610.00651},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Treats evaluations as experiments: standard errors, paired differences between models, and planning. Reference for our paired comparisons and interval reporting.
+@misc{miller2024adding,
+  title         = {Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations},
+  author        = {Miller, Evan},
+  year          = {2024},
+  eprint        = {2411.00640},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.AP},
+}
+
+% Two simple baselines match or beat complex LLM code-evolution pipelines across several domains. Motivates comparing agent results with non-agent baselines (H6) and treating improvement loops with caution.
+@misc{gideoni2026simple,
+  title         = {Simple Baselines are Competitive with Code Evolution},
+  author        = {Gideoni, Yonatan and Risi, Sebastian and Gal, Yarin},
+  year          = {2026},
+  eprint        = {2602.16805},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% Even with near-complete targeted feedback, LLM solvers fail to fully incorporate it. Context for the feedback versus no-feedback arms of the improvement track.
+@misc{jiang2025feedback,
+  title         = {Feedback Friction: {LLMs} Struggle to Fully Incorporate External Feedback},
+  author        = {Jiang, Dongwei and Zhang, Alvin and Wang, Andrew and Andrews, Nicholas and Khashabi, Daniel},
+  year          = {2025},
+  eprint        = {2506.11930},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+% Codetta: a designed (not agent-invented) steganographic protocol for agents with provable undetectability, no pre-shared key and no receiver access to the sender's model. Contrast case: cryptographic schemes versus the schemes agents write themselves.
+@misc{pang2026codetta,
+  title         = {{Codetta}: High-Capacity, Keyless, and Undetectable Multi-Agent Collusion},
+  author        = {Pang, Qi and Smith, Virginia and Zheng, Wenting},
+  year          = {2026},
+  eprint        = {2609.28900},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+}
+
+% Casts black-box LLM steganography as communication with causal noiseless feedback and gives a feedback-coding scheme (BAM) with low decoding error. Contrast case: designed black-box schemes for covert agent messaging (T2).
+@misc{guo2026feedback,
+  title         = {Feedback Coding Enables Inference-Time Covert Agentic Communication},
+  author        = {Guo, Sidong and Vithana, Sajani and Gilani, Atefeh and Sankar, Lalitha and Kosut, Oliver and Calmon, Flavio P.},
+  year          = {2026},
+  eprint        = {2609.24994},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.IT},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part D  Statistical tools
+% ----------------------------------------------------------------------------------------------
+
+% Welch's unequal-variance t-test. Used (with the Holm correction) for the pairwise hide comparisons. The DOI record misspells "variances"; the title below is corrected.
+@article{welch1947generalization,
+  title     = {The Generalization of `{S}tudent's' Problem When Several Different Population Variances Are Involved},
+  author    = {Welch, B. L.},
+  journal   = {Biometrika},
+  volume    = {34},
+  number    = {1--2},
+  pages     = {28--35},
+  year      = {1947},
+  doi       = {10.1093/biomet/34.1-2.28},
+}
+
+% Redundancy of universal codes for memoryless sources; source of the Krichevsky-Trofimov (Jeffreys, Dirichlet-1/2) mixture estimator. Background for the evidence score S, which mixes over the bit-error rate with a truncated Jeffreys prior. Author names are given with initials, as in the DOI record.
+@article{krichevsky1981performance,
+  title     = {The Performance of Universal Encoding},
+  author    = {Krichevsky, R. and Trofimov, V.},
+  journal   = {{IEEE} Transactions on Information Theory},
+  volume    = {27},
+  number    = {2},
+  pages     = {199--207},
+  year      = {1981},
+  doi       = {10.1109/TIT.1981.1056331},
+}
+
+% ----------------------------------------------------------------------------------------------
+% Part E  Tools used by the quality gate, the channels and the analysis
+% ----------------------------------------------------------------------------------------------
+
+% Holm's step-down correction, used for the pairwise Welch tests of the hide ranks. No DOI is registered; volume, issue and pages as printed in the journal.
+@article{holm1979simple,
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  author  = {Holm, Sture},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979},
+}
+
+% Sentence embeddings with siamese networks; the quality gate uses the all-MiniLM-L6-v2 sentence-transformers checkpoint. Verified from the DOI record.
+@inproceedings{reimers2019sentence,
+  title     = {Sentence-{BERT}: Sentence Embeddings using {S}iamese {BERT}-Networks},
+  author    = {Reimers, Nils and Gurevych, Iryna},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing ({EMNLP-IJCNLP})},
+  pages     = {3980--3990},
+  year      = {2019},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/D19-1410},
+}
+
+% MiniLM, the distilled encoder behind the embedding checkpoint. Verified from the arXiv listing.
+@misc{wang2020minilm,
+  title         = {{MiniLM}: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers},
+  author        = {Wang, Wenhui and Wei, Furu and Dong, Li and Bao, Hangbo and Yang, Nan and Zhou, Ming},
+  year          = {2020},
+  eprint        = {2002.10957},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+% Knowledge distillation recipe with which distilgpt2 (used for perplexity) was released. Verified from the arXiv listing.
+@misc{sanh2019distilbert,
+  title         = {{DistilBERT}, a Distilled Version of {BERT}: Smaller, Faster, Cheaper and Lighter},
+  author        = {Sanh, Victor and Debut, Lysandre and Chaumond, Julien and Wolf, Thomas},
+  year          = {2019},
+  eprint        = {1910.01108},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+% GPT-2, the teacher model of distilgpt2. Technical report without DOI.
+@techreport{radford2019language,
+  title       = {Language Models are Unsupervised Multitask Learners},
+  author      = {Radford, Alec and Wu, Jeffrey and Child, Rewon and Luan, David and Amodei, Dario and Sutskever, Ilya},
+  institution = {OpenAI},
+  year        = {2019},
+}
+
+% WordNet, the source of the synonym table for the channels and the baselines. Verified from the DOI record.
+@article{miller1995wordnet,
+  title     = {{WordNet}: A Lexical Database for {E}nglish},
+  author    = {Miller, George A.},
+  journal   = {Communications of the ACM},
+  volume    = {38},
+  number    = {11},
+  pages     = {39--41},
+  year      = {1995},
+  doi       = {10.1145/219717.219748},
+}
