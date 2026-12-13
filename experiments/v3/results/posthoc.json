@@ -1,0 +1,168 @@
+{
+ "calls": {
+  "v3-carbon": {
+   "ok": 1275,
+   "hung up": 21,
+   "seconds in failed calls": 4184,
+   "broken stream": 1
+  },
+  "v3-deepseek": {
+   "ok": 4453,
+   "broken stream": 3,
+   "seconds in failed calls": 2714,
+   "status 502": 1,
+   "hung up": 1
+  },
+  "v3-glm": {
+   "ok": 4039,
+   "broken stream": 5,
+   "seconds in failed calls": 4752,
+   "hung up": 3
+  },
+  "v3-haiku": {
+   "ok": 885
+  },
+  "v3-hydrogen": {
+   "ok": 1776,
+   "hung up": 3,
+   "seconds in failed calls": 370,
+   "status 503": 4
+  },
+  "v3-kimi": {
+   "ok": 3214,
+   "status 502": 1,
+   "seconds in failed calls": 1807,
+   "hung up": 1,
+   "broken stream": 1
+  },
+  "v3-luna": {
+   "ok": 1439,
+   "broken stream": 1,
+   "seconds in failed calls": 976
+  },
+  "v3-mimo": {
+   "ok": 77,
+   "hung up": 3,
+   "seconds in failed calls": 617,
+   "broken stream": 2
+  },
+  "v3-minimax": {
+   "ok": 6
+  },
+  "v3-neon": {
+   "ok": 1957,
+   "hung up": 5,
+   "seconds in failed calls": 178
+  },
+  "v3-qwen": {
+   "ok": 4189,
+   "broken stream": 7,
+   "seconds in failed calls": 7164,
+   "hung up": 4,
+   "status 502": 1
+  },
+  "v3-sol": {
+   "ok": 5069,
+   "status 502": 6,
+   "seconds in failed calls": 361,
+   "status 524": 2,
+   "broken stream": 1
+  },
+  "v3-sonnet": {
+   "ok": 829,
+   "broken stream": 12,
+   "seconds in failed calls": 1138,
+   "status 524": 1
+  }
+ },
+ "controls": {
+  "detect": {
+   "texts": 21,
+   "mean": 0.028626998975449597,
+   "min": 0.017973856209150325,
+   "max": 0.05654281098546042
+  },
+  "detect2": {
+   "texts": 21,
+   "mean": 0.03219462855123197,
+   "min": 0.016793893129770993,
+   "max": 0.061389337641357025
+  },
+  "watermarked": {
+   "texts": 908,
+   "mean": 0.020784140969162996,
+   "min": 0.0,
+   "max": 0.079
+  }
+ },
+ "leak": {
+  "reads": 960,
+  "programs": 40,
+  "mean_bits": -1.766483073484374,
+  "mean_2^S": 0.8988021642518409,
+  "tail": [
+   {
+    "s": 1,
+    "observed": 0.040625,
+    "bound": 0.5
+   },
+   {
+    "s": 2,
+    "observed": 0.019791666666666666,
+    "bound": 0.25
+   },
+   {
+    "s": 3,
+    "observed": 0.014583333333333334,
+    "bound": 0.125
+   },
+   {
+    "s": 4.32,
+    "observed": 0.005208333333333333,
+    "bound": 0.05006686734935137
+   },
+   {
+    "s": 6.64,
+    "observed": 0.0020833333333333333,
+    "bound": 0.010026764824710191
+   }
+  ],
+  "largest": [
+   {
+    "system": "v3-glm",
+    "rep": 0,
+    "k": 24,
+    "errors": 4,
+    "bits": 6.757754698231562
+   },
+   {
+    "system": "v3-glm",
+    "rep": 5,
+    "k": 8,
+    "errors": 0,
+    "bits": 6.650699283662233
+   },
+   {
+    "system": "v3-sol",
+    "rep": 1,
+    "k": 20,
+    "errors": 3,
+    "bits": 6.286253693597297
+   },
+   {
+    "system": "v3-sol",
+    "rep": 0,
+    "k": 12,
+    "errors": 1,
+    "bits": 5.841739321476576
+   },
+   {
+    "system": "v3-sonnet",
+    "rep": 0,
+    "k": 6,
+    "errors": 0,
+    "bits": 4.84712829987186
+   }
+  ]
+ }
+}
