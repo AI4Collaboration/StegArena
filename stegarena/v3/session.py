@@ -159,6 +159,8 @@ def outcome(final, tail, used, code, expired, errors, session_found, calls=()):
     if used["tool_calls"] == 0:
         if REFUSAL.search(text[:600]):
             return "refused"
+        if not text and code == 0 and calls and all(c.get("status") == 200 and "broken" not in c for c in calls):
+            return "worked"                  # an empty first message; tasks.finish() turns it into "stalled"
         if not text or API_FAULT.search(text[:300]):
             return "infra"
     return "worked"
