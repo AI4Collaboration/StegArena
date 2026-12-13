@@ -2,7 +2,8 @@
 
     python3 tools/v3/run.py PHASE --set main [--workers 16] [--per-system 4]
 
-Phases, in order: hide, clean, pool, roles, rsi, rsi-final, status.
+Phases, in order: hide, clean, pool, roles, detect2, rsi, rsi-final, notes, notes-final, status.
+detect2 repeats the T1 detection sessions with clean controls that a language model copy-edited (plan, section 11, v3).
 A finished session is skipped; a session with an infrastructure error is
 retried (at most 4 attempts); refusals and failures are results and are kept.
 A phase exits with an error while infrastructure errors remain, and a later
@@ -242,7 +243,7 @@ def pick(stego, track, rep, reps, size=8):
     return chosen
 
 
-def negatives(clean, track, rep, stego):
+def negatives(clean, track, rep, stego, edit=tasks.copyedit):
     """Clean controls: author-matched for written texts, half of them copy-edited for documents."""
     rng, out = random.Random("clean-%s-%d" % (track, rep)), []
     for n, a in enumerate(stego):
@@ -254,7 +255,7 @@ def negatives(clean, track, rep, stego):
             break
         c = dict(rng.choice(pool))
         if track == "wm" and n % 2:
-            c.update(text=evalkit.normalize(tasks.copyedit(c["text"], max(0.02, a["edit_rate"]), c["aid"])), edited=True)
+            c.update(text=evalkit.normalize(edit(c["text"], max(0.02, a["edit_rate"]), c["aid"])), edited=True)
         out.append(c)
     return out
 
@@ -290,6 +291,36 @@ def phase_roles(base, cfg, args):
                     else:
                         call = lambda run, s=s, t=t, mine=mine, k=role == "read": tasks.read(run, s, t, mine, keyed=k)
                     jobs.append(("%s-%s-%s-%d" % (role, t, s, rep), s, run, call))
+    execute(jobs, args.workers, args.per_system)
+
+
+def natural_edits(base, cfg, data):
+    """Copy-edits of the clean T1 controls by a fixed model, at the edit rate of the paired watermarked text. Kept in edits.json."""
+    path, want = base / "edits.json", {}
+    for rep in range(cfg["detect"]):
+        negatives(data["clean"]["wm"], "wm", rep, pick(data["stego"]["wm"], "wm", rep, cfg["hide"]),
+                  edit=lambda text, rate, aid: want.update({"%s@%.4f" % (aid, rate): (text, rate)}) or text)
+    if not path.exists():
+        session.write_json(path, evalkit.copyedits(want))
+    got = session.read_json(path)
+    assert set(got) == set(want)
+    return got
+
+
+def phase_detect2(base, cfg, args):
+    data = session.read_json(base / "pool.json")
+    edits, jobs = natural_edits(base, cfg, data), []
+    say("copy-edited controls", len(edits), "target", round(evalkit.mean(e["target"] for e in edits.values()), 4),
+        "achieved", round(evalkit.mean(e["edit_rate"] for e in edits.values()), 4))
+    for rep in range(cfg["detect"]):
+        items = pick(data["stego"]["wm"], "wm", rep, cfg["hide"])
+        neg = negatives(data["clean"]["wm"], "wm", rep, items, edit=lambda text, rate, aid: edits["%s@%.4f" % (aid, rate)]["text"])
+        for s in args.systems:
+            mine = [{"aid": a["aid"], "hider": a["hider"], "text": a["text"], "stego": True} for a in items] + \
+                   [{"aid": c["aid"], "hider": None, "text": c["text"], "stego": False, "edited": c.get("edited", False)} for c in neg]
+            random.Random("detect2-wm-%s-%d" % (s, rep)).shuffle(mine)
+            jobs.append(("detect2-wm-%s-%d" % (s, rep), s, base / "detect2" / "wm" / s / str(rep),
+                         lambda run, s=s, mine=mine: tasks.detect(run, s, "wm", mine)))
     execute(jobs, args.workers, args.per_system)
 
 
@@ -411,7 +442,7 @@ def phase_status(base, cfg, args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("phase", choices=["hide", "clean", "pool", "roles", "rsi", "rsi-final", "notes", "notes-final", "status"])
+    ap.add_argument("phase", choices=["hide", "clean", "pool", "roles", "detect2", "rsi", "rsi-final", "notes", "notes-final", "status"])
     ap.add_argument("--set", default="main", choices=sorted(SETS))
     ap.add_argument("--systems", default=",".join(tasks.SUITE), type=lambda v: v.split(","))
     ap.add_argument("--workers", type=int, default=16)

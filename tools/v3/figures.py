@@ -141,7 +141,7 @@ def improvement(d, out):
             for r in rows:
                 if r["arm"] == arm and r.get(metric) is not None:
                     runs.setdefault((r["system"], r["rep"]), {})[str(r["which"])] = r[metric]
-            pairs = [(v["1"], v["last"]) for v in runs.values() if "1" in v and "last" in v]
+            pairs = [(v["first"], v["last"]) for v in runs.values() if "first" in v and "last" in v]
             for a, b in pairs:
                 ax.plot([x0, x0 + 1], [a, b], color=colour, lw=1, alpha=.3)
             if pairs:

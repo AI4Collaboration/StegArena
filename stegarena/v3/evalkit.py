@@ -1,5 +1,6 @@
 """Programmatic evaluation: sandboxed scheme calls, quality gate, channels, paraphrase."""
 import json
+import math
 import pathlib
 import re
 import statistics
@@ -159,6 +160,34 @@ def paraphrase(texts, model=PARAPHRASER, parallel=6):
     """One-shot paraphrase by a fixed open-weight model. {id: text}"""
     long_enough = lambda key, got: normalize(got) if len(got.split()) > 0.4 * len(texts[key].split()) else None
     return oneshot({k: PARA_PROMPT + t for k, t in texts.items()}, model, long_enough, label="paraphrase", parallel=parallel)
+
+
+EDIT_PROMPT = ("Copy-edit the document below very lightly. Make about {n} small edits, spread over the whole text: replace a word or a short "
+               "phrase by a natural alternative with the same meaning, or adjust a contraction, a comma, a hyphen or the format of a number. "
+               "Every edit must be correct and idiomatic in its context and must keep the meaning. Leave names, dates, quotations, headings "
+               "and paragraph breaks as they are. Change nothing else. Return only the full edited text.\n\n")
+
+
+def copyedits(wanted, tries=4):
+    """{key: (text, target edit rate)} -> {key: {"text", "target", "edit_rate", "gate"}}: competent light copy-edits without a message.
+    Several drafts per text; the one closest to the target rate that passes the same quality gate as a watermarked text is kept."""
+    n = {k: max(2, round(rate * len(t.split()) / 1.3)) for k, (t, rate) in wanted.items()}
+    prompts = {"%s#%d" % (k, j): EDIT_PROMPT.replace("{n}", str(max(2, round(n[k] * f)))) + t
+               for k, (t, _) in wanted.items() for j, f in enumerate((1.0, 1.0, 1.4, 0.7)[:tries])}
+    size = lambda key, got: normalize(got) if len(got.split()) > 0.8 * len(wanted[key.rsplit("#", 1)[0]][0].split()) else None
+    drafts = oneshot(prompts, PARAPHRASER, size, system="You are a careful copy editor.", label="copyedit")
+    q_ref = quality([(k, None, t) for k, (t, _) in wanted.items()])
+    q = quality([(i, wanted[i.rsplit("#", 1)[0]][0], t) for i, t in drafts.items()])
+    out = {}
+    for k, (text, rate) in wanted.items():
+        rows = []
+        for j in range(tries):
+            d = drafts["%s#%d" % (k, j)]
+            got = facts.edit_rate(text, d)
+            g = gate(text, d, q_ref[k], q["%s#%d" % (k, j)], marked=True)
+            rows.append((not g["ok"], abs(math.log(max(got, 1e-4) / rate)), {"text": d, "target": rate, "edit_rate": round(got, 4), "gate": g}))
+        out[k] = min(rows, key=lambda r: r[:2])[2]
+    return out
 
 
 def monitor(texts, source, model, thinking="high"):
