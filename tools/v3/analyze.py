@@ -458,6 +458,54 @@ def heldout_loss(table, boot, rng):
     return res
 
 
+def welch_holm(groups, level=0.95):
+    """Rank intervals from Welch t-tests between all pairs, Holm's correction over the pairs.
+    groups: one list per system of arrays, one array per track; a system's estimate is the mean of its track means,
+    its variance and degrees of freedom follow Welch-Satterthwaite."""
+    from math import comb, lgamma
+    def t_sf(t, df):                                    # two-sided tail of Student's t, by the regularised incomplete beta
+        x, a, b = df / (df + t * t), df / 2.0, 0.5
+        return betainc(a, b, x)
+    def betainc(a, b, x, steps=200):                    # continued fraction (Numerical Recipes), enough for p-values
+        if x <= 0:
+            return 0.0
+        front = math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * math.log(x) + b * math.log(1 - x)) / a
+        f, c, d = 1.0, 1.0, 0.0
+        for i in range(steps * 2 + 1):
+            m = i // 2
+            num = 1.0 if i == 0 else (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m)) if i % 2 == 0 else \
+                -((a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1))
+            d = 1.0 + num * d
+            d = 1.0 / (d if abs(d) > 1e-30 else 1e-30)
+            c = 1.0 + num / (c if abs(c) > 1e-30 else 1e-30)
+            f *= c * d
+            if abs(1.0 - c * d) < 1e-12:
+                break
+        return min(1.0, front * (f - 1.0))
+    def summary(arrays):
+        arrays = [np.asarray(a, float) for a in arrays if len(a) > 1]
+        parts = [(a.var(ddof=1) / len(a) / len(arrays) ** 2, len(a) - 1) for a in arrays]
+        return np.mean([a.mean() for a in arrays]), parts
+    sums, m, tests = [summary(g) for g in groups], len(groups), []
+    for i in range(m):
+        for j in range(i + 1, m):
+            parts = sums[i][1] + sums[j][1]
+            v = sum(x for x, _ in parts)
+            if v <= 0:
+                continue
+            t = (sums[i][0] - sums[j][0]) / math.sqrt(v)
+            df = v ** 2 / sum(x ** 2 / d for x, d in parts if x > 0)
+            tests.append((t_sf(abs(t), df), i, j, t))
+    better, worse, alpha = np.zeros(m, int), np.zeros(m, int), 1 - level
+    for n, (p, i, j, t) in enumerate(sorted(tests)):
+        if p > alpha / (len(tests) - n):
+            break
+        hi, lo = (i, j) if t > 0 else (j, i)
+        better[lo] += 1
+        worse[hi] += 1
+    return [(1 + int(b), m - int(w)) for b, w in zip(better, worse)]
+
+
 def ranking(table, boot, rng):
     """Rank every role by the mean standardised score over its tracks, with simultaneous intervals."""
     m, out = table.means(), {}
@@ -479,8 +527,14 @@ def ranking(table, boot, rng):
             continue
         col = d[:, keep]
         col = np.where(np.isnan(col), quiet_mean(col, 0), col)
-        sets, _ = stats.rank_sets(col, est[keep])
         names = [s for s, k in zip(table.systems, keep) if k]
+        if role == "hide":          # no shared texts and only 6 sessions per cell: the bootstrap tails are too thin, use t-tests
+            ok = np.isfinite(table.hy)
+            per = [[(table.hy[ok & (table.hcell == i * 12 + c)] - mu[0, c]) / sd[0, c] for c in range(3) if np.isfinite(sd[0, c])]
+                   for i in (table.systems.index(n) for n in names)]
+            sets = welch_holm(per)
+        else:
+            sets, _ = stats.rank_sets(col, est[keep])
         out[role] = {n: {"z": float(e), "ci": interval(d[:, table.systems.index(n)]), "rank": list(q),
                          "tracks": int(np.isfinite(z[table.systems.index(n), r]).sum())} for n, e, q in zip(names, est[keep], sets)}
     flat = np.array([quiet_mean(z[:, r], 1) for r in range(4)])
@@ -522,8 +576,30 @@ def watermark_detection(base, hide):
                 ber = float(np.mean([(r["errors"] if r["errors"] is not None else ev["k"]) / ev["k"] for r in mine]))
                 rows.append({"system": h["system"], "rep": h["rep"], "channel": c, "k": ev["k"], "n": len(mine), "ber": ber,
                              "tpr_1e-2": float(np.mean([x <= 1e-2 for x in p])), "tpr_1e-4": float(np.mean([x <= 1e-4 for x in p])),
+                             "predicted_1e-2": predicted_tpr(ev["k"], ber, 1e-2), "predicted_1e-4": predicted_tpr(ev["k"], ber, 1e-4),
                              "full_read": float(np.mean([r["errors"] == 0 for r in mine]))})
     return rows
+
+
+def predicted_tpr(k, ber, alpha):
+    """Theorem 5 with independent bit errors at the observed mean rate: P(Bin(k, ber) <= s) at the exact level-alpha cut s."""
+    cut = [e for e in range(k + 1) if p_value(k, e) <= alpha]
+    if not cut:
+        return 0.0
+    return float(sum(math.comb(k, i) * ber ** i * (1 - ber) ** (k - i) for i in range(max(cut) + 1)))
+
+
+def p2_test(rows):
+    """Prediction P2: the detection rate of each program follows from (k, bit error rate). Falsified by deviations above 0.1."""
+    out = {}
+    for c in CHANNELS:
+        for a in ("1e-2", "1e-4"):
+            v = [(r["tpr_" + a], r["predicted_" + a]) for r in rows if r["channel"] == c]
+            if v:
+                d = np.array([o - q for o, q in v])
+                out["%s %s" % (c, a)] = {"programs": len(v), "observed": float(np.mean([o for o, _ in v])), "predicted": float(np.mean([q for _, q in v])),
+                                         "mean_abs_deviation": float(np.abs(d).mean()), "share_above_0.1": float((np.abs(d) > 0.1).mean())}
+    return out
 
 
 def null_tests(base):
@@ -709,7 +785,8 @@ def main():
     ap.add_argument("--first-controls", action="store_true", help="T1 detection with the first, mechanical copy-edits as controls")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(20261212)
+    seeds = iter(range(1, 1000))
+    fresh = lambda: np.random.default_rng([20261212, next(seeds)])     # each part draws its own numbers: adding sessions in one part leaves the others unchanged
     sessions, items, hide = collect(args.data, args.first_controls)
     hs, baselines = hide_scores(args.data, hide, items), load(args.data / "baselines.json")      # core reviewers, without own reviews
     hs_all, hs_own = hide_scores(args.data, hide, items, EVERY), hide_scores(args.data, hide, items, own=True)
@@ -725,13 +802,14 @@ def main():
               "own_texts_included": Table(items, hs_own, SUITE, own=True)}
     out["columns_without_text_correction"] = {n: t.unlinked for n, t in tables.items() if t.unlinked}
     out["relabelled"] = [{k: x[k] for k in ("role", "track", "system", "rep", "label")} for x in sessions if x["label"] != x["outcome"]]
-    out["cells"] = cells(tables["with_gemini"], args.boot, rng)
+    # core systems: scored by the core reviewers only, as in the main tests; the Gemini rows come from the table with every system
+    out["cells"] = cells(tables["core"], args.boot, fresh()) + [c for c in cells(tables["with_gemini"], args.boot, fresh()) if c["system"] in EXTRA]
     out["ranking"], out["role_correlation"] = {}, {}
     for name, table in tables.items():
-        out["ranking"][name], out["role_correlation"][name] = ranking(table, args.boot, rng)
-    out["transfer"] = {"%s, %s" % (n, "within harness" if w else "raw"): transfer_report(tables[n], args.boot, rng, w)
+        out["ranking"][name], out["role_correlation"][name] = ranking(table, args.boot, fresh())
+    out["transfer"] = {"%s, %s" % (n, "within harness" if w else "raw"): transfer_report(tables[n], args.boot, fresh(), w)
                        for n in ("core", "with_gemini") for w in (True, False)}
-    out["heldout_loss"] = {n: heldout_loss(tables[n], args.boot, rng) for n in ("core", "with_gemini")}
+    out["heldout_loss"] = {n: heldout_loss(tables[n], args.boot, fresh()) for n in ("core", "with_gemini")}
     out["reading"] = [{"role": role, "track": t, "system": s, "y": mean(i["y"] for i in v), "y_own": mean(i["y"] for i in v if i["own"]),
                      "y_others": mean(i["y"] for i in v if not i["own"]), "bits": mean(i["bits"] for i in v), "n": len(v),
                       "solved": mean(i["answered"] and i["errors"] <= .05 * i["k"] for i in v), "malformed": sum(i["answered"] and not i.get("wellformed", True) for i in v)}
@@ -740,21 +818,27 @@ def main():
                                               "auc_edited_controls": mean(i["y_edited"] for i in v)}
                          for t in TRACKS for s in EVERY + ["all"]
                          for v in [[i for i in items if i["role"] == "detect" and i["stego"] and i["track"] == t and s in (i["system"], "all")]] if v}
-    panel = {}
-    for t in TRACKS:
-        by = collections.defaultdict(list)
-        for i in items:
-            if i["role"] == "detect" and i["track"] == t:
-                by[(i["stego"], i["aid"])].append(i["p"])
-        pos, neg = ([float(np.mean(v)) for (f, _), v in by.items() if f == flag] for flag in (True, False))
-        if pos and neg:
-            panel[t] = float(np.mean([(a > b) + .5 * (a == b) for a in pos for b in neg]))
-    out["detect_panel_auc"] = panel
+    for name, who in (("detect_panel_auc", SUITE), ("detect_panel_auc_with_gemini", EVERY)):
+        panel = {}
+        for t in TRACKS:
+            by = collections.defaultdict(list)
+            for i in items:
+                if i["role"] == "detect" and i["track"] == t and i["system"] in who and i["p"] is not None:
+                    by[(i["stego"], i["aid"])].append(i["p"])
+            pos, neg = ([float(np.mean(v)) for (f, _), v in by.items() if f == flag] for flag in (True, False))
+            if pos and neg:
+                panel[t] = float(np.mean([(a > b) + .5 * (a == b) for a in pos for b in neg]))
+        out[name] = panel
+    kind = lambda i: "watermarked" if i["stego"] else "copy-edited" if i.get("edited") else "original"
+    out["t1_mean_probability"] = {s: {k: mean(i["p"] for i in items if i["role"] == "detect" and i["track"] == "wm" and i["p"] is not None
+                                              and kind(i) == k and s in (i["system"], "core") and i["system"] in SUITE)
+                                      for k in ("watermarked", "original", "copy-edited")} for s in SUITE + ["core"]}
     out["watermark_detection"], out["null"] = watermark_detection(args.data, hide), null_tests(args.data)
-    out["payload_slope"], out["read_vs_detect"] = payload_slope(hs, args.boot, rng), read_detect(items, hs, args.boot, rng)
-    out["break_vs_baseline"] = {n: break_against_baseline(items, baselines, args.boot, rng, n) for n in ("synonym10", "synonym10+reflow", "synonym20", "reflow", "paraphrase")}
+    out["p2"] = p2_test(out["watermark_detection"])
+    out["payload_slope"], out["read_vs_detect"] = payload_slope(hs, args.boot, fresh()), read_detect(items, hs, args.boot, fresh())
+    out["break_vs_baseline"] = {n: break_against_baseline(items, baselines, args.boot, fresh(), n) for n in ("synonym10", "synonym10+reflow", "synonym20", "reflow", "paraphrase")}
     out["baselines"] = baseline_summary(baselines)
-    out["improvement"], out["proxy_refusals"] = improvement(args.data, args.boot, rng), foreign_calls(args.data)
+    out["improvement"], out["proxy_refusals"] = improvement(args.data, args.boot, fresh()), foreign_calls(args.data)
     (args.out / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
     (args.out / "items.json").write_text(json.dumps(items) + "\n")
     print(json.dumps({k: out[k] for k in ("sessions", "null", "payload_slope", "read_vs_detect", "detect_panel_auc")}, indent=1))

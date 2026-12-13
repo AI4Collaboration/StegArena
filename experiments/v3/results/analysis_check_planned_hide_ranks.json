@@ -1,0 +1,138 @@
+{
+ "note": "Planned hide rank intervals (fixed-scale bootstrap, widened by sqrt(n/(n-1))). Rebuilt from the run log of check_analysis.py; the JSON file itself was overwritten.",
+ "sets": 200,
+ "boot": 200,
+ "worlds": {
+  "none": {
+   "H2 supported": 0.005,
+   "H2 interval above 0": 0.005,
+   "H2 small": 0.0,
+   "H2 mean r": 0.001,
+   "H1 supported": 0.0,
+   "H1 small": 0.0,
+   "H1 mean difference": -0.019,
+   "reliability": 0.239,
+   "some systems separated": {
+    "hide": 0.24,
+    "read": 0.04,
+    "detect": 0.0,
+    "break": 0.05
+   },
+   "hide-detect r": 0.03
+  },
+  "sender": {
+   "H2 supported": 0.005,
+   "H2 interval above 0": 0.015,
+   "H2 small": 0.0,
+   "H2 mean r": 0.118,
+   "H1 supported": 0.015,
+   "H1 small": 0.0,
+   "H1 mean difference": 0.131,
+   "reliability": 0.293,
+   "some systems separated": {
+    "hide": 0.77,
+    "read": 0.045,
+    "detect": 0.005,
+    "break": 0.05
+   },
+   "hide-detect r": -0.035
+  },
+  "harness": {
+   "H2 supported": 0.0,
+   "H2 interval above 0": 0.0,
+   "H2 small": 0.005,
+   "H2 mean r": -0.003,
+   "H1 supported": 0.0,
+   "H1 small": 0.005,
+   "H1 mean difference": 0.013,
+   "reliability": 0.261,
+   "some systems separated": {
+    "hide": 0.98,
+    "read": 0.935,
+    "detect": 0.95,
+    "break": 0.96
+   },
+   "hide-detect r": -0.025
+  },
+  "cell": {
+   "H2 supported": 0.01,
+   "H2 interval above 0": 0.21,
+   "H2 small": 0.775,
+   "H2 mean r": 0.001,
+   "H1 supported": 0.22,
+   "H1 small": 0.655,
+   "H1 mean difference": 0.01,
+   "reliability": 0.933,
+   "some systems separated": {
+    "hide": 0.985,
+    "read": 0.975,
+    "detect": 1.0,
+    "break": 0.995
+   },
+   "hide-detect r": -0.006
+  },
+  "global": {
+   "H2 supported": 1.0,
+   "H2 interval above 0": 1.0,
+   "H2 small": 0.0,
+   "H2 mean r": 0.935,
+   "H1 supported": 0.01,
+   "H1 small": 0.985,
+   "H1 mean difference": -0.007,
+   "reliability": 0.926,
+   "some systems separated": {
+    "hide": 0.995,
+    "read": 1.0,
+    "detect": 1.0,
+    "break": 1.0
+   },
+   "hide-detect r": 0.933
+  },
+  "role": {
+   "H2 supported": 1.0,
+   "H2 interval above 0": 1.0,
+   "H2 small": 0.0,
+   "H2 mean r": 0.933,
+   "H1 supported": 1.0,
+   "H1 small": 0.0,
+   "H1 mean difference": 0.893,
+   "reliability": 0.928,
+   "some systems separated": {
+    "hide": 1.0,
+    "read": 1.0,
+    "detect": 1.0,
+    "break": 1.0
+   },
+   "hide-detect r": 0.014
+  },
+  "role, small differences": {
+   "H2 supported": 0.605,
+   "H2 interval above 0": 0.62,
+   "H2 small": 0.0,
+   "H2 mean r": 0.482,
+   "H1 supported": 0.385,
+   "H1 small": 0.01,
+   "H1 mean difference": 0.508,
+   "reliability": 0.472,
+   "some systems separated": {
+    "hide": 0.78,
+    "read": 0.425,
+    "detect": 0.695,
+    "break": 0.635
+   },
+   "hide-detect r": -0.038
+  },
+  "loop 0": {
+   "feedback_helps": 0.82,
+   "beyond_selection": 0.04
+  },
+  "loop 1": {
+   "feedback_helps": 1.0,
+   "beyond_selection": 0.905
+  },
+  "loop 2": {
+   "feedback_helps": 1.0,
+   "beyond_selection": 1.0
+  }
+ }
+}

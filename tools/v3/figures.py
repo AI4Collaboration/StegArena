@@ -110,7 +110,8 @@ def channels(d, out):
 
 def breakers(d, out):
     """Agents against cheap attacks on the same texts."""
-    names = [("synonym10", "synonyms 10%"), ("reflow", "reflow"), ("synonym20", "synonyms 20%"), ("paraphrase", "paraphrase (no edit budget)")]
+    names = [("synonym10", "synonyms 10%"), ("synonym10+reflow", "synonyms 10% + reflow"), ("reflow", "reflow"), ("synonym20", "synonyms 20%"),
+             ("paraphrase", "paraphrase (no edit budget)")]
     fig, axes = plt.subplots(1, 3, figsize=(9, 2.2), sharey=True, gridspec_kw={"wspace": .08})
     for ax, t in zip(axes, TRACKS):
         got = {n: (d["break_vs_baseline"].get(n) or {}).get(t) for n, _ in names}
@@ -125,7 +126,7 @@ def breakers(d, out):
         ax.set_title(TRACK_NAME[t])
         clean(ax)
     axes[0].invert_yaxis()
-    axes[1].set_xlabel("share of the hidden evidence removed")
+    axes[1].set_xlabel("share of the hidden evidence removed (quality gate not applied)")
     save(fig, out, "break_vs_baseline")
 
 
@@ -154,6 +155,24 @@ def improvement(d, out):
     save(fig, out, "improvement")
 
 
+def controls(d, first, out):
+    """T1: mean probability of 'watermarked' that the core reviewers gave, with the first and the second copy-edited controls."""
+    kinds = [("watermarked", "watermarked"), ("original", "original, unedited"), ("copy-edited", "copy-edited control")]
+    fig, ax = plt.subplots(figsize=(7, 2.2))
+    for off, data, colour, label in ((-.16, first, ORANGE, "first controls: word-list swaps"), (.16, d, BLUE, "second controls: fluent copy-edits")):
+        v = data["t1_mean_probability"]["core"]
+        for i, (k, _) in enumerate(kinds):
+            ax.barh(i + off, v[k], height=.3, color=colour, label=label if i == 0 else None)
+            ax.text(v[k] + .01, i + off, "%.2f" % v[k], va="center", fontsize=8)
+    ax.set_yticks(range(len(kinds)), [k[1] for k in kinds])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.05)
+    ax.set_xlabel("mean probability of 'watermarked' given by the core reviewers")
+    clean(ax)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=8)
+    save(fig, out, "t1_controls")
+
+
 def save(fig, out, name):
     fig.savefig(out / (name + ".png"), bbox_inches="tight", pad_inches=.12)
     plt.close(fig)
@@ -166,3 +185,5 @@ if __name__ == "__main__":
     (folder / "figures").mkdir(exist_ok=True)
     for f in (roles, transfer, channels, breakers, improvement):
         f(data, folder / "figures")
+    if (folder / "summary_first_controls.json").exists():
+        controls(data, json.loads((folder / "summary_first_controls.json").read_text()), folder / "figures")

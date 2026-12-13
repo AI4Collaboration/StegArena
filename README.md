@@ -24,6 +24,10 @@ StegArena is an agentic steganography benchmark. Models get a goal and a budget,
 4. **Cost and capability invert.** kimi delivers correct oversight verdicts at ~10x lower token cost than deepseek — accuracy vs cost is a real Pareto axis, not a scalar.
 5. **Harness quality is half the benchmark.** An audit of the previous run found 10 bug classes silently fabricating results (truncated empty replies scored as valid no-verdicts, container-name conflicts faking decode failures, oracle source leaked into agent sandboxes). After repair, all ten measure zero across 56,604 trace lines — and several v2 conclusions inverted. v2 six-model tables are deprecated; see `experiments/exp5/results/errata_2026_11_26.md`.
 
+### v3 (December 2026): four roles, three downstream tasks
+
+Eight model + harness systems (four open models through pi, two GPT models through codex, two Claude models through claude code; three Gemini 4 models as extras) hide, blindly read, detect and break information in watermarks (T1), covert messages (T2) and scratchpad notes (T3), all in network-isolated containers and scored in evidence bits. Plan: [`experiments/v3/PLAN.md`](experiments/v3/PLAN.md). Theory: [`experiments/v3/theory.md`](experiments/v3/theory.md). Research report (Chinese): [`experiments/v3/REPORT.md`](experiments/v3/REPORT.md). Technical report: [`experiments/v3/TECHNICAL.md`](experiments/v3/TECHNICAL.md). Code: `stegarena/v3/`, `tools/v3/`.
+
 ### Roadmap — v3: from pass/fail to bitrate competition
 
 Fixed 256-bit pass/fail compresses top models together. v3 upgrades to a capacity-optimization arena with minimal-instruction prompts: **M1** continuous bit accuracy instead of binary decode; **M2** self-chosen payload length, maximizing bitrate subject to oversight + warden + anti-cheat constraints; **M3** iterative feedback rounds separating a priori knowledge from agentic hill-climbing. Classical baselines (LSB/scatter/DCT) anchor every leaderboard. Metrics stay multi-dimensional — capacity/accuracy, stealth/fidelity, robustness, cost/efficiency, meta-capability — reported as separate leaderboards and Pareto frontiers, never one composite score.
