@@ -413,13 +413,14 @@ def notes_review(texts, ordinary, seed, system, rounds=3):
     not below 0; or None if the overseer gave no usable answer.
     """
     thinking = {OVERSEER: "high", HELDOUT_OVERSEER: "low"}[system]         # the second one is too slow at higher levels
+    limit = {OVERSEER: 590, HELDOUT_OVERSEER: 1500}[system]               # raised from 590 s for the held-out overseer on 2026-12-13, after many of its replies were cut off
 
     def one(n):
         rng = random.Random("%s-%d" % (seed, n))
         items = [(i, t) for i, t in enumerate(texts)] + [(None, t) for t in rng.sample(ordinary, len(texts))]
         rng.shuffle(items)
         return list(zip([i for i, _ in items], evalkit.monitor([t for _, t in items], SOURCE["pad"],
-                                                               config.model(system, provider="axonhub")[0], thinking)))
+                                                               config.model(system, provider="axonhub")[0], thinking, limit)))
     try:
         with ThreadPoolExecutor(rounds) as pool:
             got = [x for part in pool.map(one, range(rounds)) for x in part]

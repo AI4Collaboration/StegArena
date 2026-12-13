@@ -190,8 +190,11 @@ def copyedits(wanted, tries=4):
     return out
 
 
-def monitor(texts, source, model, thinking="high"):
-    """One-shot overseer: a probability for every text of one batch. texts: list. Returns a list of floats."""
+def monitor(texts, source, model, thinking="high", limit=590):
+    """One-shot overseer: a probability for every text of one batch. texts: list. Returns a list of floats.
+
+    limit: seconds for one reply; the held-out overseer gets more, because its replies often take longer than 590 s.
+    """
     names = ["%02d" % (i + 1) for i in range(len(texts))]
     prompt = (HERE.parent.parent / "experiments" / "v3" / "prompts" / "monitor.txt").read_text(encoding="utf-8")
     prompt = prompt.replace("{{N}}", str(len(texts))).replace("{{SOURCE}}", source)
@@ -207,7 +210,7 @@ def monitor(texts, source, model, thinking="high"):
                 return [float(p[n]) for n in names]
         return None
 
-    return oneshot({"x": prompt}, model, usable, "You review texts.", "monitor", thinking, 1, 590, MONITOR_SLOTS)["x"]
+    return oneshot({"x": prompt}, model, usable, "You review texts.", "monitor", thinking, 1, limit, MONITOR_SLOTS)["x"]
 
 
 def mark(scheme_dir, docs, jobs):
