@@ -92,7 +92,8 @@ def one_set(job):
     ranks, corr = A.ranking(table, boot, rng)
     n = len(A.SUITE)
     return {"h2": rep["same role"]["decision"], "h2_interval_only": bool(rep["same role"]["ci"][0] > 0), "h2_r": rep["same role"]["r"],
-            "h1": rep["same role - other roles"]["decision"], "h1_r": rep["same role - other roles"]["r"], "reliability": rep["reliability"]["mean"],
+            "h1": rep["same role - other roles"]["decision"], "h1_interval_only": bool(rep["same role - other roles"]["ci"][0] > 0),
+            "h1_r": rep["same role - other roles"]["r"], "reliability": rep["reliability"]["mean"],
             "separated": {r: any(tuple(x["rank"]) != (1, n) for x in ranks[r].values()) for r in ranks}, "hide_detect_r": corr[0][2]}
 
 
@@ -128,7 +129,8 @@ def main():
             out["worlds"][name] = {
                 "H2 supported": share([g["h2"] == "supported" for g in got]), "H2 interval above 0": share([g["h2_interval_only"] for g in got]),
                 "H2 small": share([g["h2"] == "smaller than of interest" for g in got]), "H2 mean r": share([g["h2_r"] for g in got]),
-                "H1 supported": share([g["h1"] == "supported" for g in got]), "H1 small": share([g["h1"] == "smaller than of interest" for g in got]),
+                "H1 supported": share([g["h1"] == "supported" for g in got]), "H1 interval above 0": share([g["h1_interval_only"] for g in got]),
+                "H1 small": share([g["h1"] == "smaller than of interest" for g in got]),
                 "H1 mean difference": share([g["h1_r"] for g in got]), "reliability": share([g["reliability"] for g in got]),
                 "some systems separated": {r: share([g["separated"][r] for g in got]) for r in A.ROLES}, "hide-detect r": share([g["hide_detect_r"] for g in got])}
             print(name, json.dumps(out["worlds"][name]), flush=True)

@@ -14,10 +14,12 @@ and, independently, the sessions of every acting system.
 """
 import argparse
 import collections
+import itertools
 import json
 import math
 import pathlib
 import sys
+import warnings
 
 import numpy as np
 
@@ -323,7 +325,8 @@ class Table:
 
 def standard(m):
     """Standardise every column over the systems."""
-    with np.errstate(all="ignore"):
+    with warnings.catch_warnings(), np.errstate(all="ignore"):
+        warnings.simplefilter("ignore", RuntimeWarning)
         sd = np.nanstd(m, 0, keepdims=True)
         return (m - np.nanmean(m, 0, keepdims=True)) / np.where(sd > 1e-9, sd, np.nan)
 
@@ -331,10 +334,11 @@ def standard(m):
 def within_cli(z, systems):
     """Remove the mean of every harness; a harness with one system left in a column carries no information."""
     out = np.full(z.shape, np.nan)
-    for name in {CLI.get(s, "pi") for s in systems}:
+    for name in sorted({CLI.get(s, "pi") for s in systems}):
         rows = [n for n, s in enumerate(systems) if CLI.get(s, "pi") == name]
         part = z[rows]
-        with np.errstate(all="ignore"):
+        with warnings.catch_warnings(), np.errstate(all="ignore"):
+            warnings.simplefilter("ignore", RuntimeWarning)
             part = part - np.nanmean(part, 0, keepdims=True)
         part[:, (~np.isnan(part)).sum(0) < 2] = np.nan
         out[rows] = part
@@ -351,7 +355,8 @@ def transfer(z):
             masks = {"all other cells": keep, "same role": keep & (np.arange(4)[:, None] == r), "same track": keep & (np.arange(3) == t),
                      "other roles": keep & (np.arange(4)[:, None] != r)}
             for name, mask in masks.items():
-                with np.errstate(all="ignore"):
+                with warnings.catch_warnings(), np.errstate(all="ignore"):
+                    warnings.simplefilter("ignore", RuntimeWarning)
                     p = np.nanmean(np.where(mask, z, np.nan), axis=(1, 2))
                 ok = ~np.isnan(p) & ~np.isnan(z[:, r, t])
                 flat = ok.sum() < 4 or p[ok].std() < 1e-9 or z[ok, r, t].std() < 1e-9
@@ -360,10 +365,68 @@ def transfer(z):
 
 
 def quiet_mean(v, axis=None):
-    import warnings
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         return np.nanmean(v, axis=axis)
+
+
+def _h1_stat(z):
+    """Fast exact computation of same-role minus other-role held-out correlation."""
+    same_vals, other_vals = [], []
+    with warnings.catch_warnings(), np.errstate(all="ignore"):
+        warnings.simplefilter("ignore", RuntimeWarning)
+        for r in range(4):
+            for t in range(3):
+                col = z[:, r, t]
+                if np.isnan(col).all():
+                    continue
+                p_same = np.nanmean(np.delete(z[:, r, :], t, axis=1), axis=1)
+                ok = ~np.isnan(p_same) & ~np.isnan(col)
+                if ok.sum() >= 4:
+                    a, b = p_same[ok], col[ok]
+                    a = a - a.mean()
+                    b = b - b.mean()
+                    da, db = float(np.dot(a, a)), float(np.dot(b, b))
+                    if da > 1e-18 and db > 1e-18:
+                        same_vals.append(float(np.dot(a, b) / math.sqrt(da * db)))
+                p_oth = np.nanmean(np.delete(z, r, axis=1).reshape(z.shape[0], -1), axis=1)
+                ok2 = ~np.isnan(p_oth) & ~np.isnan(col)
+                if ok2.sum() >= 4:
+                    a, b = p_oth[ok2], col[ok2]
+                    a = a - a.mean()
+                    b = b - b.mean()
+                    da, db = float(np.dot(a, a)), float(np.dot(b, b))
+                    if da > 1e-18 and db > 1e-18:
+                        other_vals.append(float(np.dot(a, b) / math.sqrt(da * db)))
+    if not same_vals or not other_vals:
+        return float("nan")
+    return float(np.mean(same_vals) - np.mean(other_vals))
+
+
+_ROLE_PERMS = [list(p) for p in itertools.permutations((0, 1, 2, 3))]
+
+
+def h1_permutation_p(z):
+    """Exact track-stratified role-label permutation test for H1 (576 permutations).
+
+    Holds track 0 (wm, where blind read is structurally absent) fixed by global
+    role-relabeling symmetry and enumerates all 4! x 4! = 576 role assignments
+    on tracks 1 (msg) and 2 (pad). Controls false positives under independent
+    cells while preserving track structure.
+    """
+    obs = _h1_stat(z)
+    if not np.isfinite(obs):
+        return 1.0
+    m = np.empty_like(z)
+    m[:, :, 0] = z[:, :, 0]
+    hits = 0
+    for p1 in _ROLE_PERMS:
+        m[:, :, 1] = z[:, p1, 1]
+        for p2 in _ROLE_PERMS:
+            m[:, :, 2] = z[:, p2, 2]
+            if _h1_stat(m) >= obs - 1e-12:
+                hits += 1
+    return hits / float(len(_ROLE_PERMS) ** 2)
 
 
 def reliability(table, prep, rng, splits=40):
@@ -423,6 +486,10 @@ def transfer_report(table, boot, rng, inside):
         out["same role"]["permutation_p"] = p
         if out["same role"]["decision"] == "supported" and p >= .025:
             out["same role"]["decision"] = "only among these systems"
+        h1_p = h1_permutation_p(full)
+        out["same role - other roles"]["permutation_p"] = h1_p
+        if out["same role - other roles"]["decision"] == "supported" and h1_p >= .025:
+            out["same role - other roles"]["decision"] = "inconclusive"
     return out | {"reliability": rel, "columns": {k: dict(zip(["%s/%s" % (r, t) for r in ROLES for t in TRACKS], v)) for k, v in point.items()}}
 
 

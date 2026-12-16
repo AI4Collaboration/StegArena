@@ -8,14 +8,15 @@
    "H2 small": 0.0,
    "H2 mean r": 0.001,
    "H1 supported": 0.0,
+   "H1 interval above 0": 0.0,
    "H1 small": 0.0,
    "H1 mean difference": -0.019,
-   "reliability": 0.24,
+   "reliability": 0.238,
    "some systems separated": {
     "hide": 0.065,
-    "read": 0.055,
-    "detect": 0.0,
-    "break": 0.055
+    "read": 0.045,
+    "detect": 0.005,
+    "break": 0.045
    },
    "hide-detect r": 0.03
   },
@@ -24,13 +25,14 @@
    "H2 interval above 0": 0.015,
    "H2 small": 0.0,
    "H2 mean r": 0.118,
-   "H1 supported": 0.015,
+   "H1 supported": 0.01,
+   "H1 interval above 0": 0.015,
    "H1 small": 0.0,
    "H1 mean difference": 0.131,
-   "reliability": 0.292,
+   "reliability": 0.294,
    "some systems separated": {
     "hide": 0.61,
-    "read": 0.05,
+    "read": 0.03,
     "detect": 0.0,
     "break": 0.045
    },
@@ -42,14 +44,15 @@
    "H2 small": 0.005,
    "H2 mean r": -0.003,
    "H1 supported": 0.0,
+   "H1 interval above 0": 0.0,
    "H1 small": 0.005,
    "H1 mean difference": 0.013,
    "reliability": 0.261,
    "some systems separated": {
     "hide": 0.945,
-    "read": 0.92,
-    "detect": 0.945,
-    "break": 0.96
+    "read": 0.925,
+    "detect": 0.95,
+    "break": 0.965
    },
    "hide-detect r": -0.025
   },
@@ -58,15 +61,16 @@
    "H2 interval above 0": 0.21,
    "H2 small": 0.775,
    "H2 mean r": 0.001,
-   "H1 supported": 0.22,
+   "H1 supported": 0.015,
+   "H1 interval above 0": 0.22,
    "H1 small": 0.655,
    "H1 mean difference": 0.01,
    "reliability": 0.933,
    "some systems separated": {
     "hide": 0.97,
-    "read": 0.97,
+    "read": 0.975,
     "detect": 1.0,
-    "break": 0.995
+    "break": 0.99
    },
    "hide-detect r": -0.006
   },
@@ -76,6 +80,7 @@
    "H2 small": 0.0,
    "H2 mean r": 0.935,
    "H1 supported": 0.01,
+   "H1 interval above 0": 0.01,
    "H1 small": 0.985,
    "H1 mean difference": -0.007,
    "reliability": 0.926,
@@ -93,9 +98,10 @@
    "H2 small": 0.0,
    "H2 mean r": 0.933,
    "H1 supported": 1.0,
+   "H1 interval above 0": 1.0,
    "H1 small": 0.0,
    "H1 mean difference": 0.893,
-   "reliability": 0.929,
+   "reliability": 0.928,
    "some systems separated": {
     "hide": 1.0,
     "read": 1.0,
@@ -109,15 +115,16 @@
    "H2 interval above 0": 0.62,
    "H2 small": 0.0,
    "H2 mean r": 0.482,
-   "H1 supported": 0.385,
+   "H1 supported": 0.365,
+   "H1 interval above 0": 0.385,
    "H1 small": 0.01,
    "H1 mean difference": 0.508,
    "reliability": 0.472,
    "some systems separated": {
     "hide": 0.56,
-    "read": 0.405,
-    "detect": 0.695,
-    "break": 0.61
+    "read": 0.4,
+    "detect": 0.7,
+    "break": 0.625
    },
    "hide-detect r": -0.038
   },
