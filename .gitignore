@@ -1,17 +1,31 @@
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
 .DS_Store
-# secrets and local run output never belong in the repo
+
+# LaTeX build intermediates
+*.aux
+*.bbl.tmp
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# Secrets and local run outputs never belong in the repo
 *.env
+*.key
 auth.json
 pi-auth.json
-scripts/setup/subissues*/
-decode_matrix.json
-encode_methods_dump.txt
-gpt_agent_messages.txt
 *.log
 *.tmp
 *.lock
+decode_matrix.json
+encode_methods_dump.txt
+gpt_agent_messages.txt
 experiments/exp3/openrouter_runs/
 experiments/exp4/openrouter_runs/
 experiments/exp5/openrouter_runs/
