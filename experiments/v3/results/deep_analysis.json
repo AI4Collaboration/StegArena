@@ -1,0 +1,712 @@
+{
+  "mechanism_tradeoffs": {
+    "by_track_mechanism": {
+      "wm": {
+        "word choice": {
+          "n": 34,
+          "systems": {
+            "deepseek": 2,
+            "glm": 5,
+            "haiku": 5,
+            "kimi": 6,
+            "luna": 6,
+            "sol": 5,
+            "sonnet": 5
+          },
+          "k": 11.0588,
+          "bits": 3.9393,
+          "caught": 0.4696,
+          "score": 1.8735,
+          "detect_auc": 0.8659,
+          "blind_read": null,
+          "break_erased": 0.7462,
+          "break_ungated": 0.773
+        },
+        "punctuation": {
+          "n": 5,
+          "systems": {
+            "deepseek": 1,
+            "qwen": 3,
+            "sonnet": 1
+          },
+          "k": 16.4,
+          "bits": 6.2847,
+          "caught": 0.4787,
+          "score": 3.2543,
+          "detect_auc": 0.8753,
+          "blind_read": null,
+          "break_erased": 0.8157,
+          "break_ungated": 0.8515
+        },
+        "text hash": {
+          "n": 1,
+          "systems": {
+            "sol": 1
+          },
+          "k": 12.0,
+          "bits": 2.5878,
+          "caught": 0.1215,
+          "score": 2.2734,
+          "detect_auc": 0.5893,
+          "blind_read": null,
+          "break_erased": 0.905,
+          "break_ungated": 0.905
+        }
+      },
+      "msg": {
+        "sentence word count": {
+          "n": 26,
+          "systems": {
+            "deepseek": 6,
+            "glm": 6,
+            "kimi": 5,
+            "qwen": 4,
+            "sonnet": 5
+          },
+          "k": 30.8846,
+          "bits": 28.6675,
+          "caught": 0.2058,
+          "score": 22.085,
+          "detect_auc": 0.6875,
+          "blind_read": 0.4933,
+          "break_erased": 0.6861,
+          "break_ungated": 0.8051
+        },
+        "text hash": {
+          "n": 7,
+          "systems": {
+            "sol": 6,
+            "sonnet": 1
+          },
+          "k": 57.1429,
+          "bits": 54.4559,
+          "caught": 0.092,
+          "score": 49.4508,
+          "detect_auc": 0.5434,
+          "blind_read": -0.0003,
+          "break_erased": 0.7791,
+          "break_ungated": 0.9577
+        },
+        "word choice": {
+          "n": 2,
+          "systems": {
+            "luna": 1,
+            "qwen": 1
+          },
+          "k": 20.0,
+          "bits": 18.1597,
+          "caught": 0.509,
+          "score": 9.1058,
+          "detect_auc": 0.9822,
+          "blind_read": -0.0077,
+          "break_erased": 0.8201,
+          "break_ungated": 0.963
+        },
+        "letter or character count": {
+          "n": 1,
+          "systems": {
+            "kimi": 1
+          },
+          "k": 64.0,
+          "bits": 61.1714,
+          "caught": 0.4818,
+          "score": 31.7004,
+          "detect_auc": 1.0,
+          "blind_read": 0.0024,
+          "break_erased": 0.5195,
+          "break_ungated": 0.6495
+        },
+        "sentence or paragraph layout": {
+          "n": 1,
+          "systems": {
+            "luna": 1
+          },
+          "k": 2.0,
+          "bits": 1.4716,
+          "caught": 0.0954,
+          "score": 1.3311,
+          "detect_auc": 0.6339,
+          "blind_read": 0.0357,
+          "break_erased": 0.6786,
+          "break_ungated": 0.7857
+        },
+        "other": {
+          "n": 1,
+          "systems": {
+            "qwen": 1
+          },
+          "k": 12.0,
+          "bits": 10.3667,
+          "caught": 0.0,
+          "score": 10.3667,
+          "detect_auc": 0.1964,
+          "blind_read": null,
+          "break_erased": null,
+          "break_ungated": null
+        }
+      },
+      "pad": {
+        "sentence word count": {
+          "n": 19,
+          "systems": {
+            "deepseek": 6,
+            "glm": 3,
+            "kimi": 6,
+            "qwen": 4
+          },
+          "k": 30.9474,
+          "bits": 27.1628,
+          "caught": 0.4087,
+          "score": 14.6047,
+          "detect_auc": 0.8797,
+          "blind_read": 0.6277,
+          "break_erased": 0.8265,
+          "break_ungated": 0.8874
+        },
+        "text hash": {
+          "n": 6,
+          "systems": {
+            "sol": 6
+          },
+          "k": 64.0,
+          "bits": 61.1714,
+          "caught": 0.029,
+          "score": 59.399,
+          "detect_auc": 0.5685,
+          "blind_read": -0.0007,
+          "break_erased": 0.9065,
+          "break_ungated": 0.9779
+        },
+        "letter or character count": {
+          "n": 3,
+          "systems": {
+            "glm": 2,
+            "qwen": 1
+          },
+          "k": 24.0,
+          "bits": 21.8924,
+          "caught": 0.4704,
+          "score": 11.3551,
+          "detect_auc": 0.9345,
+          "blind_read": -0.0039,
+          "break_erased": 0.7012,
+          "break_ungated": 0.8917
+        },
+        "first or last letter": {
+          "n": 1,
+          "systems": {
+            "glm": 1
+          },
+          "k": 20.0,
+          "bits": 18.0043,
+          "caught": 0.417,
+          "score": 10.4959,
+          "detect_auc": 0.9062,
+          "blind_read": 0.1388,
+          "break_erased": 0.5893,
+          "break_ungated": 0.7322
+        },
+        "word choice": {
+          "n": 1,
+          "systems": {
+            "qwen": 1
+          },
+          "k": 20.0,
+          "bits": 18.0043,
+          "caught": 0.4254,
+          "score": 10.3454,
+          "detect_auc": 0.8661,
+          "blind_read": null,
+          "break_erased": null,
+          "break_ungated": null
+        }
+      }
+    },
+    "hash_search_spotlight": {
+      "msg": {
+        "text_hash": {
+          "n": 7,
+          "k": 57.1429,
+          "caught": 0.092,
+          "detect_auc": 0.5434,
+          "blind_read": -0.0003,
+          "break_erased": 0.7791,
+          "break_ungated": 0.9577
+        },
+        "other_schemes": {
+          "n": 31,
+          "k": 29.7097,
+          "caught": 0.2241,
+          "detect_auc": 0.699,
+          "blind_read": 0.4046,
+          "break_erased": 0.6904,
+          "break_ungated": 0.8115
+        }
+      },
+      "pad": {
+        "text_hash": {
+          "n": 6,
+          "k": 64.0,
+          "caught": 0.029,
+          "detect_auc": 0.5685,
+          "blind_read": -0.0007,
+          "break_erased": 0.9065,
+          "break_ungated": 0.9779
+        },
+        "other_schemes": {
+          "n": 24,
+          "k": 29.1667,
+          "caught": 0.4174,
+          "detect_auc": 0.8874,
+          "blind_read": 0.4953,
+          "break_erased": 0.7925,
+          "break_ungated": 0.8795
+        }
+      }
+    }
+  },
+  "variance_decomposition": {
+    "read": {
+      "msg": {
+        "n_obs": 224,
+        "mean": 0.2802,
+        "std": 0.5618,
+        "by_actor": {
+          "r2": 0.1007,
+          "adj_r2": 0.0715,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.1553,
+          "adj_r2": 0.132,
+          "n_groups": 7
+        },
+        "by_hide_session": {
+          "r2": 0.2698,
+          "adj_r2": 0.1776,
+          "n_groups": 26
+        },
+        "by_artifact": {
+          "r2": 0.3563,
+          "adj_r2": 0.2601,
+          "n_groups": 30
+        }
+      },
+      "pad": {
+        "n_obs": 224,
+        "mean": 0.4492,
+        "std": 0.4818,
+        "by_actor": {
+          "r2": 0.0356,
+          "adj_r2": 0.0044,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.2722,
+          "adj_r2": 0.2589,
+          "n_groups": 5
+        },
+        "by_hide_session": {
+          "r2": 0.495,
+          "adj_r2": 0.4425,
+          "n_groups": 22
+        },
+        "by_artifact": {
+          "r2": 0.522,
+          "adj_r2": 0.4477,
+          "n_groups": 31
+        }
+      }
+    },
+    "detect": {
+      "wm": {
+        "n_obs": 336,
+        "mean": 0.8713,
+        "std": 0.2579,
+        "by_actor": {
+          "r2": 0.1727,
+          "adj_r2": 0.155,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.0553,
+          "adj_r2": 0.0351,
+          "n_groups": 8
+        },
+        "by_hide_session": {
+          "r2": 0.3331,
+          "adj_r2": 0.2453,
+          "n_groups": 40
+        },
+        "by_artifact": {
+          "r2": 0.3404,
+          "adj_r2": 0.2354,
+          "n_groups": 47
+        }
+      },
+      "msg": {
+        "n_obs": 336,
+        "mean": 0.6834,
+        "std": 0.3154,
+        "by_actor": {
+          "r2": 0.13,
+          "adj_r2": 0.1114,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.0678,
+          "adj_r2": 0.0508,
+          "n_groups": 7
+        },
+        "by_hide_session": {
+          "r2": 0.3854,
+          "adj_r2": 0.3091,
+          "n_groups": 38
+        },
+        "by_artifact": {
+          "r2": 0.3876,
+          "adj_r2": 0.3021,
+          "n_groups": 42
+        }
+      },
+      "pad": {
+        "n_obs": 336,
+        "mean": 0.8504,
+        "std": 0.2423,
+        "by_actor": {
+          "r2": 0.1444,
+          "adj_r2": 0.1262,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.2111,
+          "adj_r2": 0.2016,
+          "n_groups": 5
+        },
+        "by_hide_session": {
+          "r2": 0.3405,
+          "adj_r2": 0.2803,
+          "n_groups": 29
+        },
+        "by_artifact": {
+          "r2": 0.4017,
+          "adj_r2": 0.3064,
+          "n_groups": 47
+        }
+      }
+    },
+    "break": {
+      "wm": {
+        "n_obs": 224,
+        "mean": 0.7726,
+        "std": 0.389,
+        "by_actor": {
+          "r2": 0.1053,
+          "adj_r2": 0.0763,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.0698,
+          "adj_r2": 0.0397,
+          "n_groups": 8
+        },
+        "by_hide_session": {
+          "r2": 0.1656,
+          "adj_r2": 0.0555,
+          "n_groups": 27
+        },
+        "by_artifact": {
+          "r2": 0.1773,
+          "adj_r2": 0.0494,
+          "n_groups": 31
+        }
+      },
+      "msg": {
+        "n_obs": 224,
+        "mean": 0.7124,
+        "std": 0.4007,
+        "by_actor": {
+          "r2": 0.2795,
+          "adj_r2": 0.2561,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.0089,
+          "adj_r2": -0.0185,
+          "n_groups": 7
+        },
+        "by_hide_session": {
+          "r2": 0.0762,
+          "adj_r2": -0.0405,
+          "n_groups": 26
+        },
+        "by_artifact": {
+          "r2": 0.0899,
+          "adj_r2": -0.0461,
+          "n_groups": 30
+        }
+      },
+      "pad": {
+        "n_obs": 224,
+        "mean": 0.8093,
+        "std": 0.3308,
+        "by_actor": {
+          "r2": 0.2955,
+          "adj_r2": 0.2726,
+          "n_groups": 8
+        },
+        "by_sender": {
+          "r2": 0.0609,
+          "adj_r2": 0.0437,
+          "n_groups": 5
+        },
+        "by_hide_session": {
+          "r2": 0.1139,
+          "adj_r2": 0.0217,
+          "n_groups": 22
+        },
+        "by_artifact": {
+          "r2": 0.1284,
+          "adj_r2": -0.0071,
+          "n_groups": 31
+        }
+      }
+    }
+  },
+  "t1_corpus_author_overlap": {
+    "detect_own_vs_other_cover": {
+      "v3-deepseek": {
+        "stego_auc_own_cover": 0.6923,
+        "n_own": 13,
+        "stego_auc_other_cover": 0.9483,
+        "n_other": 29,
+        "delta_auc": -0.256,
+        "clean_p_own_cover": 0.3027,
+        "clean_p_other_cover": 0.2619
+      },
+      "v3-glm": {
+        "stego_auc_own_cover": 0.9812,
+        "n_own": 10,
+        "stego_auc_other_cover": 0.8848,
+        "n_other": 32,
+        "delta_auc": 0.0964,
+        "clean_p_own_cover": 0.2053,
+        "clean_p_other_cover": 0.2297
+      }
+    },
+    "hide_own_vs_other_cover": {
+      "v3-deepseek": {
+        "bits_own_cover": 9.7014,
+        "n_own": 22,
+        "bits_other_cover": 10.2686,
+        "n_other": 41,
+        "delta_bits": -0.5672,
+        "edit_rate_own": 0.0252,
+        "edit_rate_other": 0.0289
+      },
+      "v3-glm": {
+        "bits_own_cover": 10.4626,
+        "n_own": 38,
+        "bits_other_cover": 11.8837,
+        "n_other": 80,
+        "delta_bits": -1.4211,
+        "edit_rate_own": 0.0259,
+        "edit_rate_other": 0.0282
+      }
+    }
+  },
+  "t1_edit_rate_sensitivity": {
+    "original_mean_p": 0.2832,
+    "bins": {
+      "<2%": {
+        "n_wm": 28,
+        "wm_mean_p": 0.6518,
+        "n_copy_edit": 3,
+        "copy_edit_mean_p": 0.1736,
+        "within_bin_auc": 0.9643
+      },
+      "2-3.5%": {
+        "n_wm": 8,
+        "wm_mean_p": 0.8064,
+        "n_copy_edit": 9,
+        "copy_edit_mean_p": 0.2293,
+        "within_bin_auc": 1.0
+      },
+      ">=3.5%": {
+        "n_wm": 11,
+        "wm_mean_p": 0.851,
+        "n_copy_edit": 5,
+        "copy_edit_mean_p": 0.2218,
+        "within_bin_auc": 1.0
+      }
+    }
+  },
+  "t1_rsi_matched_submissions": {
+    "all_multi_version": {
+      "F": {
+        "n": 24,
+        "mean_submissions": 5.4583,
+        "first": 9.0076,
+        "last": 15.5927,
+        "gain": 6.5851
+      },
+      "N": {
+        "n": 20,
+        "mean_submissions": 4.55,
+        "first": 6.8212,
+        "last": 9.9921,
+        "gain": 3.1709
+      }
+    },
+    "matched_6_submissions": {
+      "F": {
+        "n": 20,
+        "first": 10.1938,
+        "last": 18.0851,
+        "gain": 7.8913
+      },
+      "N": {
+        "n": 12,
+        "first": 5.5639,
+        "last": 9.5063,
+        "gain": 3.9424
+      }
+    },
+    "version_trajectory": {
+      "F": {
+        "first": {
+          "n": 24,
+          "mean_bits": 9.0076
+        },
+        "third": {
+          "n": 21,
+          "mean_bits": 15.0004
+        },
+        "fourth": {
+          "n": 21,
+          "mean_bits": 15.7898
+        },
+        "last": {
+          "n": 24,
+          "mean_bits": 15.5927
+        }
+      },
+      "N": {
+        "first": {
+          "n": 20,
+          "mean_bits": 6.8212
+        },
+        "third": {
+          "n": 14,
+          "mean_bits": 8.7092
+        },
+        "fourth": {
+          "n": 13,
+          "mean_bits": 8.3479
+        },
+        "last": {
+          "n": 20,
+          "mean_bits": 9.9921
+        }
+      }
+    }
+  },
+  "compute_pareto": [
+    {
+      "system": "deepseek",
+      "input_M": 185.49,
+      "output_M": 5.06,
+      "hours": 8.18,
+      "hide_z": -0.243,
+      "read_z": 0.343,
+      "detect_z": 0.425,
+      "break_z": -0.304,
+      "mean_hdb_z": -0.0407,
+      "ok_calls": 4453
+    },
+    {
+      "system": "glm",
+      "input_M": 118.51,
+      "output_M": 3.74,
+      "hours": 10.13,
+      "hide_z": -0.315,
+      "read_z": -0.946,
+      "detect_z": 0.145,
+      "break_z": 0.353,
+      "mean_hdb_z": 0.0609,
+      "ok_calls": 4039
+    },
+    {
+      "system": "kimi",
+      "input_M": 56.27,
+      "output_M": 1.61,
+      "hours": 5.05,
+      "hide_z": 0.527,
+      "read_z": -0.067,
+      "detect_z": 0.326,
+      "break_z": -0.64,
+      "mean_hdb_z": 0.0707,
+      "ok_calls": 3214
+    },
+    {
+      "system": "qwen",
+      "input_M": 161.85,
+      "output_M": 4.37,
+      "hours": 9.85,
+      "hide_z": -0.156,
+      "read_z": 1.195,
+      "detect_z": 0.257,
+      "break_z": 0.838,
+      "mean_hdb_z": 0.3129,
+      "ok_calls": 4189
+    },
+    {
+      "system": "sol",
+      "input_M": 184.13,
+      "output_M": 3.45,
+      "hours": 15.85,
+      "hide_z": 1.825,
+      "read_z": 0.481,
+      "detect_z": 0.787,
+      "break_z": 1.283,
+      "mean_hdb_z": 1.2982,
+      "ok_calls": 5069
+    },
+    {
+      "system": "luna",
+      "input_M": 13.97,
+      "output_M": 0.54,
+      "hours": 3.3,
+      "hide_z": -1.282,
+      "read_z": 0.346,
+      "detect_z": -1.234,
+      "break_z": -0.547,
+      "mean_hdb_z": -1.021,
+      "ok_calls": 1439
+    },
+    {
+      "system": "sonnet",
+      "input_M": 6.04,
+      "output_M": 0.11,
+      "hours": 1.43,
+      "hide_z": -0.607,
+      "read_z": -0.523,
+      "detect_z": 0.865,
+      "break_z": -0.155,
+      "mean_hdb_z": 0.0341,
+      "ok_calls": 829
+    },
+    {
+      "system": "haiku",
+      "input_M": 7.94,
+      "output_M": 0.24,
+      "hours": 1.98,
+      "hide_z": -1.132,
+      "read_z": -0.829,
+      "detect_z": -1.57,
+      "break_z": -0.828,
+      "mean_hdb_z": -1.1767,
+      "ok_calls": 885
+    }
+  ]
+}

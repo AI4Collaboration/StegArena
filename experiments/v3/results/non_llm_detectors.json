@@ -1,0 +1,599 @@
+{
+  "llm_reviewers": {
+    "wm": {
+      "panel_auc": 0.9468,
+      "mean_reviewer_auc": 0.8713,
+      "by_sender": {
+        "v3-deepseek": 0.9524,
+        "v3-glm": 0.9137,
+        "v3-haiku": 0.7917,
+        "v3-kimi": 0.9048,
+        "v3-luna": 0.9256,
+        "v3-qwen": 0.8839,
+        "v3-sol": 0.8051,
+        "v3-sonnet": 0.7932
+      }
+    },
+    "msg": {
+      "panel_auc": 0.8114,
+      "mean_reviewer_auc": 0.6834,
+      "by_sender": {
+        "v3-deepseek": 0.7307,
+        "v3-glm": 0.6756,
+        "v3-kimi": 0.7932,
+        "v3-luna": 0.744,
+        "v3-qwen": 0.6652,
+        "v3-sol": 0.5506,
+        "v3-sonnet": 0.564
+      }
+    },
+    "pad": {
+      "panel_auc": 0.9062,
+      "mean_reviewer_auc": 0.8504,
+      "by_sender": {
+        "v3-deepseek": 0.8676,
+        "v3-glm": 0.9286,
+        "v3-kimi": 0.907,
+        "v3-qwen": 0.8289,
+        "v3-sol": 0.5685
+      }
+    }
+  },
+  "tracks": {
+    "wm": {
+      "n_stego": 908,
+      "n_clean": 55,
+      "grouping": "cover_document",
+      "models": {
+        "stylometric_lr": {
+          "auc_overall": 0.3897,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.5267,
+            "v3-glm": 0.3835,
+            "v3-haiku": 0.381,
+            "v3-kimi": 0.3539,
+            "v3-luna": 0.3688,
+            "v3-qwen": 0.461,
+            "v3-sol": 0.3845,
+            "v3-sonnet": 0.3666
+          },
+          "by_sender_vs_own_clean": {},
+          "auc_vs_original": 0.3864,
+          "auc_vs_copy-edited": 0.3952,
+          "top_features": [
+            {
+              "feature": "bigram_repeat_frac",
+              "weight": 2.5668
+            },
+            {
+              "feature": "ttr",
+              "weight": 2.0935
+            },
+            {
+              "feature": "word_len_std",
+              "weight": -2.0192
+            },
+            {
+              "feature": "para_word_std",
+              "weight": 1.8143
+            },
+            {
+              "feature": "sent_len_diff_mean",
+              "weight": -1.5799
+            },
+            {
+              "feature": "period_rate",
+              "weight": 1.4924
+            },
+            {
+              "feature": "sent_len_max",
+              "weight": 0.9175
+            },
+            {
+              "feature": "para_sent_std",
+              "weight": -1.0185
+            }
+          ]
+        },
+        "stylometric_rf": {
+          "auc_overall": 0.238,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.3114,
+            "v3-glm": 0.2186,
+            "v3-haiku": 0.2372,
+            "v3-kimi": 0.2243,
+            "v3-luna": 0.2264,
+            "v3-qwen": 0.2938,
+            "v3-sol": 0.2359,
+            "v3-sonnet": 0.2214
+          },
+          "by_sender_vs_own_clean": {},
+          "auc_vs_original": 0.2533,
+          "auc_vs_copy-edited": 0.2132,
+          "top_features": [
+            {
+              "feature": "para_sent_mean",
+              "weight": 0.0545
+            },
+            {
+              "feature": "sent_len_raw_ent",
+              "weight": 0.0486
+            },
+            {
+              "feature": "upper_word_frac",
+              "weight": 0.0423
+            },
+            {
+              "feature": "chars",
+              "weight": 0.042
+            },
+            {
+              "feature": "para_word_std",
+              "weight": 0.0409
+            },
+            {
+              "feature": "func_word_frac",
+              "weight": 0.0406
+            },
+            {
+              "feature": "words",
+              "weight": 0.0368
+            },
+            {
+              "feature": "bigram_repeat_frac",
+              "weight": 0.036
+            }
+          ]
+        },
+        "tfidf_lr": {
+          "auc_overall": 0.216,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.2309,
+            "v3-glm": 0.2265,
+            "v3-haiku": 0.2041,
+            "v3-kimi": 0.2412,
+            "v3-luna": 0.2034,
+            "v3-qwen": 0.2138,
+            "v3-sol": 0.1999,
+            "v3-sonnet": 0.213
+          },
+          "by_sender_vs_own_clean": {},
+          "auc_vs_original": 0.2538,
+          "auc_vs_copy-edited": 0.1549
+        },
+        "combined_lr": {
+          "auc_overall": 0.3381,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.4753,
+            "v3-glm": 0.3302,
+            "v3-haiku": 0.3297,
+            "v3-kimi": 0.3075,
+            "v3-luna": 0.3155,
+            "v3-qwen": 0.4156,
+            "v3-sol": 0.3224,
+            "v3-sonnet": 0.3187
+          },
+          "by_sender_vs_own_clean": {},
+          "auc_vs_original": 0.3393,
+          "auc_vs_copy-edited": 0.3362
+        }
+      },
+      "within_sender_cv": {},
+      "loso_same_author_clean": {},
+      "n_clean_original": 34,
+      "n_clean_copy_edited": 21,
+      "repeated_doc_split_50": {
+        "stylometric_lr_mean": 0.4834,
+        "stylometric_lr_sd": 0.1063,
+        "stylometric_rf_mean": 0.343,
+        "stylometric_rf_sd": 0.1048
+      }
+    },
+    "msg": {
+      "n_stego": 152,
+      "n_clean": 56,
+      "grouping": "hide_session_author_matched",
+      "models": {
+        "stylometric_lr": {
+          "auc_overall": 0.8951,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.9948,
+            "v3-glm": 0.9993,
+            "v3-kimi": 0.9561,
+            "v3-luna": 0.3594,
+            "v3-qwen": 0.8512,
+            "v3-sol": 0.7939,
+            "v3-sonnet": 0.9539
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 1.0,
+            "v3-kimi": 0.9583,
+            "v3-luna": 0.25,
+            "v3-qwen": 0.875,
+            "v3-sol": 0.6042,
+            "v3-sonnet": 0.9531
+          },
+          "top_features": [
+            {
+              "feature": "sent_len_iqr",
+              "weight": -0.8727
+            },
+            {
+              "feature": "sent_len_diff_std",
+              "weight": -0.7645
+            },
+            {
+              "feature": "para_sent_mean",
+              "weight": 0.6978
+            },
+            {
+              "feature": "word_len_mean",
+              "weight": -0.6601
+            },
+            {
+              "feature": "word_len_std",
+              "weight": -0.6019
+            },
+            {
+              "feature": "para_sent_std",
+              "weight": -0.5498
+            },
+            {
+              "feature": "sent_len_diff_mean",
+              "weight": -0.5248
+            },
+            {
+              "feature": "sent_len_raw_ent",
+              "weight": -0.5236
+            }
+          ]
+        },
+        "stylometric_rf": {
+          "auc_overall": 0.9356,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.9866,
+            "v3-glm": 1.0,
+            "v3-kimi": 0.9896,
+            "v3-luna": 0.6719,
+            "v3-qwen": 0.849,
+            "v3-sol": 0.8795,
+            "v3-sonnet": 0.997
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 1.0,
+            "v3-kimi": 0.9844,
+            "v3-luna": 0.5469,
+            "v3-qwen": 0.9375,
+            "v3-sol": 0.7292,
+            "v3-sonnet": 1.0
+          },
+          "top_features": [
+            {
+              "feature": "sent_len_diff_mean",
+              "weight": 0.1141
+            },
+            {
+              "feature": "sent_len_iqr",
+              "weight": 0.1134
+            },
+            {
+              "feature": "sent_len_mean",
+              "weight": 0.0945
+            },
+            {
+              "feature": "sent_len_diff_std",
+              "weight": 0.0836
+            },
+            {
+              "feature": "period_rate",
+              "weight": 0.0832
+            },
+            {
+              "feature": "sent_len_std",
+              "weight": 0.0609
+            },
+            {
+              "feature": "sent_len_max",
+              "weight": 0.0539
+            },
+            {
+              "feature": "upper_word_frac",
+              "weight": 0.0427
+            }
+          ]
+        },
+        "tfidf_lr": {
+          "auc_overall": 0.7785,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.9189,
+            "v3-glm": 0.9055,
+            "v3-kimi": 0.5789,
+            "v3-luna": 0.2991,
+            "v3-qwen": 0.8624,
+            "v3-sol": 0.7039,
+            "v3-sonnet": 0.8616
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 0.875,
+            "v3-glm": 0.8698,
+            "v3-kimi": 1.0,
+            "v3-luna": 0.7812,
+            "v3-qwen": 0.974,
+            "v3-sol": 0.3646,
+            "v3-sonnet": 0.8125
+          }
+        },
+        "combined_lr": {
+          "auc_overall": 0.8957,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.9933,
+            "v3-glm": 0.9993,
+            "v3-kimi": 0.9546,
+            "v3-luna": 0.3549,
+            "v3-qwen": 0.8475,
+            "v3-sol": 0.8013,
+            "v3-sonnet": 0.9583
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 1.0,
+            "v3-kimi": 0.9583,
+            "v3-luna": 0.2656,
+            "v3-qwen": 0.8802,
+            "v3-sol": 0.6042,
+            "v3-sonnet": 0.9635
+          }
+        }
+      },
+      "within_sender_cv": {
+        "v3-deepseek": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-glm": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-kimi": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 0.9896
+        },
+        "v3-luna": {
+          "stylometric_lr": 0.6406,
+          "stylometric_rf": 0.8125
+        },
+        "v3-qwen": {
+          "stylometric_lr": 0.9375,
+          "stylometric_rf": 0.9062
+        },
+        "v3-sol": {
+          "stylometric_lr": 0.8177,
+          "stylometric_rf": 0.7344
+        },
+        "v3-sonnet": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        }
+      },
+      "loso_same_author_clean": {
+        "v3-deepseek": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-glm": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-kimi": {
+          "stylometric_lr": 0.7083,
+          "stylometric_rf": 0.9167
+        },
+        "v3-luna": {
+          "stylometric_lr": 0.5,
+          "stylometric_rf": 0.4531
+        },
+        "v3-qwen": {
+          "stylometric_lr": 0.8281,
+          "stylometric_rf": 0.9583
+        },
+        "v3-sol": {
+          "stylometric_lr": 0.4427,
+          "stylometric_rf": 0.6771
+        },
+        "v3-sonnet": {
+          "stylometric_lr": 0.9427,
+          "stylometric_rf": 1.0
+        }
+      }
+    },
+    "pad": {
+      "n_stego": 116,
+      "n_clean": 40,
+      "grouping": "hide_session_author_matched",
+      "models": {
+        "stylometric_lr": {
+          "auc_overall": 0.9866,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 0.9802,
+            "v3-kimi": 0.9948,
+            "v3-qwen": 0.9938,
+            "v3-sol": 0.9667
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 0.9948,
+            "v3-kimi": 1.0,
+            "v3-qwen": 0.9896,
+            "v3-sol": 0.9271
+          },
+          "top_features": [
+            {
+              "feature": "dash_rate",
+              "weight": -0.8426
+            },
+            {
+              "feature": "paren_rate",
+              "weight": 0.8023
+            },
+            {
+              "feature": "digit_tok_frac",
+              "weight": -0.7588
+            },
+            {
+              "feature": "words",
+              "weight": 0.6124
+            },
+            {
+              "feature": "sent_len_diff_mean",
+              "weight": -0.6051
+            },
+            {
+              "feature": "func_word_frac",
+              "weight": 0.6003
+            },
+            {
+              "feature": "colon_rate",
+              "weight": -0.583
+            },
+            {
+              "feature": "chars",
+              "weight": 0.5636
+            }
+          ]
+        },
+        "stylometric_rf": {
+          "auc_overall": 0.995,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 0.999,
+            "v3-kimi": 1.0,
+            "v3-qwen": 1.0,
+            "v3-sol": 0.9771
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 1.0,
+            "v3-kimi": 1.0,
+            "v3-qwen": 1.0,
+            "v3-sol": 0.9427
+          },
+          "top_features": [
+            {
+              "feature": "dash_rate",
+              "weight": 0.1534
+            },
+            {
+              "feature": "digit_tok_frac",
+              "weight": 0.1272
+            },
+            {
+              "feature": "words",
+              "weight": 0.1011
+            },
+            {
+              "feature": "para_sent_mean",
+              "weight": 0.0708
+            },
+            {
+              "feature": "func_word_frac",
+              "weight": 0.0628
+            },
+            {
+              "feature": "sent_len_diff_mean",
+              "weight": 0.0613
+            },
+            {
+              "feature": "chars",
+              "weight": 0.0521
+            },
+            {
+              "feature": "para_word_mean",
+              "weight": 0.0517
+            }
+          ]
+        },
+        "tfidf_lr": {
+          "auc_overall": 0.955,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 0.9875,
+            "v3-glm": 0.9656,
+            "v3-kimi": 0.9729,
+            "v3-qwen": 0.95,
+            "v3-sol": 0.9042
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 0.974,
+            "v3-kimi": 0.9583,
+            "v3-qwen": 1.0,
+            "v3-sol": 0.8021
+          }
+        },
+        "combined_lr": {
+          "auc_overall": 0.9869,
+          "by_sender_vs_all_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 0.9802,
+            "v3-kimi": 0.9948,
+            "v3-qwen": 0.9948,
+            "v3-sol": 0.9667
+          },
+          "by_sender_vs_own_clean": {
+            "v3-deepseek": 1.0,
+            "v3-glm": 0.9948,
+            "v3-kimi": 1.0,
+            "v3-qwen": 0.9948,
+            "v3-sol": 0.9271
+          }
+        }
+      },
+      "within_sender_cv": {
+        "v3-deepseek": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-glm": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-kimi": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-qwen": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-sol": {
+          "stylometric_lr": 0.8333,
+          "stylometric_rf": 0.9844
+        }
+      },
+      "loso_same_author_clean": {
+        "v3-deepseek": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-glm": {
+          "stylometric_lr": 0.9427,
+          "stylometric_rf": 0.9896
+        },
+        "v3-kimi": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 1.0
+        },
+        "v3-qwen": {
+          "stylometric_lr": 1.0,
+          "stylometric_rf": 0.9688
+        },
+        "v3-sol": {
+          "stylometric_lr": 0.5938,
+          "stylometric_rf": 0.6979
+        }
+      }
+    }
+  }
+}
