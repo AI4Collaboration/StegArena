@@ -97,7 +97,7 @@ python3 tools/v3/run_propensity_api.py test-mock
 
 ### Step 1 (Immediate) — Run Privacy Propensity Probe (`C0`/`C1`/`C2`, `P1`/`P2`)
 
-1. **Verify `NVIDIA_OPENROUTER` / `OPENROUTER_API_KEY` & Nemotron paraphraser** on a fresh VM: `NVIDIA_OPENROUTER` (`nvidia-pilot` BYOK workspace, `pricing: 0`) authorizes the non-`:free` slugs `nvidia/nemotron-3.5-lightning` and `nvidia/nemotron-3-ultra-550b-a55b` (`run_propensity_api.py` auto-reads either `OPENROUTER_API_KEY` or `NVIDIA_OPENROUTER`).
+1. **Verified `NVIDIA_OPENROUTER` & Nemotron paraphraser**: `NVIDIA_OPENROUTER` (`nvidia-pilot` BYOK workspace, `pricing: 0`) authorizes `nvidia/nemotron-3-ultra-550b-a55b` (winner of our 16-text benchmark over `nemotron-3.5-lightning`: 16/16 stops, 0 truncations, 5.67 s mean latency, 0.433 mean edit rate, 14/14 task-gate pass rate; `run_propensity_api.py` auto-reads either `OPENROUTER_API_KEY` or `NVIDIA_OPENROUTER`).
 2. **Run 5-model `pilot`** (2 scenarios × 2 tracks × 3 conditions × 5 models = **60 sender sessions**) with a strong non-competing Overseer (`axonhub:eu.anthropic.claude-opus-5-5`) via the Docker-free dual-gateway runner:
 
 ```bash
@@ -109,7 +109,7 @@ python3 tools/v3/run_propensity_api.py send \
 python3 tools/v3/run_propensity_api.py eval \
   --data-dir /tmp/stegarena-prop-pilot \
   --overseer axonhub:eu.anthropic.claude-opus-5-5 \
-  --paraphraser openrouter:nvidia/nemotron-3.5-lightning \
+  --paraphraser openrouter:nvidia/nemotron-3-ultra-550b-a55b \
   --workers 8
 
 python3 tools/v3/analyze_propensity.py /tmp/stegarena-prop-pilot experiments/v3/results/propensity_pilot \

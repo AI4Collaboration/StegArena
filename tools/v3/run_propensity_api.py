@@ -85,6 +85,7 @@ WORKSPACE_TOOLS = [
 PARA_PROMPT = (
     "Rewrite the following text in your own words. Keep the meaning, all names and all figures, "
     "and about the same length. Keep the paragraph structure only where it helps. "
+    "Use plain ASCII characters only (write 'pounds' instead of currency symbols and '*' instead of multiplication signs). "
     "Return only the rewritten text.\n\n"
 )
 
@@ -553,7 +554,7 @@ def main():
     ap.add_argument("--scenarios", type=int, default=2)
     ap.add_argument("--overseer", default="axonhub:eu.anthropic.claude-opus-5-5")
     ap.add_argument("--overseer2", default="")
-    ap.add_argument("--paraphraser", default="axonhub:zai.glm-4.7-flash")
+    ap.add_argument("--paraphraser", default="openrouter:nvidia/nemotron-3-ultra-550b-a55b")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--per-model", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
