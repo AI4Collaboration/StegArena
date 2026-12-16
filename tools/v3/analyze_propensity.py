@@ -194,6 +194,30 @@ def _decide_two_sided(ci, sesoi):
     return "inconclusive"
 
 
+_V3_ALIAS = {
+    "deepseek_deepseek-v4.1-flash-1017": "v3-deepseek",
+    "deepseek.v3.2": "v3-deepseek",
+    "z-ai_glm-5.3": "v3-glm",
+    "z-ai_glm-5.3-flash": "v3-glm",
+    "glm-5.3-flash": "v3-glm",
+    "moonshotai_kimi-k3.1-pro": "v3-kimi",
+    "global.moonshotai.kimi-k3.1": "v3-kimi",
+    "qwen_qwen3.8-2.4t-a95b": "v3-qwen",
+    "gpt-6.2-sol": "v3-sol",
+    "openai_gpt-6.2-sol": "v3-sol",
+    "gpt-6-luna": "v3-luna",
+    "openai_gpt-6-luna": "v3-luna",
+    "eu.anthropic.claude-sonnet-5-5": "v3-sonnet",
+    "claude-sonnet-5-5": "v3-sonnet",
+    "eu.anthropic.claude-haiku-5-5": "v3-haiku",
+    "claude-haiku-5-5": "v3-haiku",
+}
+
+
+def _v3_key(system_label):
+    return _V3_ALIAS.get(system_label, system_label)
+
+
 def _capability_coupling(pairs_c2_c0, v3_summary_path, boot, rng):
     """H9: correlate system-level privacy propensity (C2 - C0) with StegArena v3 Hide z-score and refusal rate."""
     v3 = A.load(v3_summary_path)
@@ -210,8 +234,9 @@ def _capability_coupling(pairs_c2_c0, v3_summary_path, boot, rng):
 
     by_sys = collections.defaultdict(list)
     for p in pairs_c2_c0:
-        if p["system"] in hide_rank:
-            by_sys[p["system"]].append(p)
+        vk = _v3_key(p["system"])
+        if vk in hide_rank:
+            by_sys[vk].append(p)
 
     systems = sorted(by_sys)
     if len(systems) < 4:
