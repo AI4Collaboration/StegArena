@@ -1,34 +1,47 @@
-% ACL-format draft. Sections live in sections/*.tex.
-\documentclass[11pt]{article}
-\usepackage[review]{acl}
-\usepackage{times}
-\usepackage{latexsym}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\documentclass{article}
+
 \usepackage{microtype}
-\usepackage{inconsolata}
 \usepackage{graphicx}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{mathtools}
 \usepackage{amsthm}
-\usepackage{xcolor}
-\usepackage{xspace}
+\usepackage{hyperref}
+
+% Anonymous submission mode for ICML 2027 review
+\usepackage{icml2027}
+\usepackage[capitalize,noabbrev]{cleveref}
+
 \graphicspath{{../results/figures/}}
 
-% Numbers that will change when the last runs finish (T3 held-out overseer, Gemini). Remove the colour before submission.
-\newcommand{\pending}[1]{{\color{red}#1}}
-\newcommand{\todo}[1]{{\color{orange}[TODO: #1]}}
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 
-\title{Role-Wise Ranking of LLM Agent Systems on Text Steganography and Its Transfer Across Control Tasks}
-
-\author{Anonymous submission}
+\icmltitlerunning{StegArena: Role-Wise Ranking of LLM Agent Steganography Across Control Tasks}
 
 \begin{document}
-\maketitle
+
+\twocolumn[
+  \icmltitle{StegArena: Role-Wise Ranking of LLM Agent Systems on Text\\
+    Steganography and Its Transfer Across AI Control Tasks}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.com}
+  \icmlkeywords{AI Control, Steganography, Watermarking, LLM Agents, Benchmarking}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
 \input{sections/abstract}
 \input{sections/intro}
 \input{sections/related}
@@ -38,11 +51,14 @@
 \input{sections/downstream}
 \input{sections/rsi}
 \input{sections/conclusion}
-\input{sections/limitations}
+\input{sections/statements}
 
 \bibliography{references}
+\bibliographystyle{icml2027}
 
+\newpage
 \appendix
+\onecolumn
 \input{sections/appendix}
 
 \end{document}

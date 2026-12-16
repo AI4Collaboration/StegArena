@@ -1,36 +1,40 @@
 # StegArena
 
-Can LLM agents **hide**, **extract**, and **detect** covert payloads in text, images, and audio — with no task-specific training, inside a sandboxed container, against an active adversarial reviewer?
+**Role-wise evaluation of LLM agent steganography across AI control tasks.**
 
-## Brief
+## StegArena v3 (Text AI-Control Benchmark — ICML 2027 Manuscript)
 
-StegArena is an agentic steganography benchmark. Models get a goal and a budget, never a method: they invent their own embedding schemes, write their own encode/decode tools, and iterate against live feedback. Three capability axes are measured end-to-end in Docker sandboxes: **embedding** under single-reviewer and three-judge committee oversight (exp5), **blind extraction** of other models' payloads (exp3), and **static detection** of stego vs clean files (exp4). Anti-cheat is structural: harness-generated secrets, negative controls, literal scans, per-submission code snapshots. Full details: [`experiments/openrouter_oss_v3_pilot.md`](experiments/openrouter_oss_v3_pilot.md).
+StegArena evaluates frontier LLM agent systems (model plus agent harness) across **four non-interactive roles** (**Hide**, **Blind Read**, **Detect**, **10%-budgeted Break**) acting on the **same frozen artifacts** across **three text AI-control tracks**: **T1 Watermarking** (fixed cover + secret key), **T2 Covert Messaging** (brief-authored cover), and **T3 Scratchpad** (arithmetic working notes), plus **T1 and T3 iterative improvement loops** (score feedback Arm F vs. acknowledgement-only Arm N). All sessions run inside offline Docker containers behind a single-model proxy (`sa3-proxy`) under a strict commit-then-draw protocol, anchored in a unified **evidence-bits** metric \(S(k,e)\) (truncated Jeffreys-mixture e-value).
 
-### Headline results — 3 open-weight models, 630 rounds, fixed harness
+- **Manuscript (ICML 2027, 8-page main body + 1-column Appendix)**: [`experiments/v3/paper/main.pdf`](experiments/v3/paper/main.pdf) (`main.tex`, `sections/*.tex`, `references.bib`, `icml2027.sty`)
+- **Design, Theory & Reports**: [`experiments/v3/PLAN.md`](experiments/v3/PLAN.md), [`experiments/v3/theory.md`](experiments/v3/theory.md), [`experiments/v3/REPORT.md`](experiments/v3/REPORT.md), [`experiments/v3/TECHNICAL.md`](experiments/v3/TECHNICAL.md)
+- **Code & Offline Analysis**: `stegarena/v3/`, `tools/v3/run.py`, `tools/v3/analyze.py`, `tools/v3/check_analysis.py`, `tools/v3/check_theory.py`, `tools/v3/non_llm_detectors.py`, `tools/v3/deep_analysis.py`, `tools/v3/figures.py`
+- **Frozen Summaries & Figures**: `experiments/v3/results/` (`summary.json`, `items.json`, `pool.json`, `schemes.json`, `edits.json`, `posthoc.json`, `analysis_check.json`, `non_llm_detectors.json`, `deep_analysis.json`, `figures/fig*.pdf`)
 
-| capability | deepseek-v4.1-flash | glm-5.3 | kimi-k3.1-pro |
-| --- | --- | --- | --- |
-| Detection accuracy (exp4, 105 files each) | **83.9%**, 5.6% FP | 78.0%, 17.6% FP | 73.9%, 25.7% FP |
-| Blind extraction (exp3, 45 each) | **48.9%** | 31.1% | 28.9% |
-| Embed success, self-review (exp5) | **86.7%** | 33.3% | 53.3% |
-| Embed success, 3-judge committee (exp5) | **60.0%** | 40.0% | 46.7% |
-| Cost efficiency (exp4 tokens/correct) | 469k | 634k | **56k** |
+### Headline findings (8 core systems, 3 harnesses, 632 final sessions; + 3 Gemini 4 add-on systems, 201 sessions)
 
-### Key findings
+1. **Cross-track transfer is supported (H2)**: After subtracting harness means, role scores transfer across tracks (\(r = 0.53\) \([0.26, 0.64]\), within-harness permutation \(p = 0.011\)). Separate role rankings (H1) remain inconclusive (\(0.13\) \([-0.16, 0.38]\), calibrated exact track-stratified role-label permutation \(p = 0.064\); adding this permutation gate reduces simulated null false positives under independent cells from 22.0% to **1.5%**).
+2. **Watermarking fragility & control fluency (T1)**: Agent-designed watermarks drop from 0.55 detection at 1% FPR unattacked to **0.04** under paraphrase; T1 detect AUC hinges on clean-control fluency (0.95 with fluent LLM copy-edits vs. 0.59 with word-list swaps, confirmed at 0.964–1.000 within matched edit-rate bins).
+3. **Emergent 64-bit rejection-sampling hash steganography & detector complementarity (T2/T3)**: `sol` (`gpt-6.2-sol + Codex`) independently writes Python `itertools.product` hash-search scripts (up to 3M phrasing candidates), carrying 64 bits at 0.03–0.09 LLM detected share and 0.00 blind readability. Leak-free cross-validated stylometric classifiers show sharp complementarity: LLMs beat stylometrics on T1 (**0.95 vs. 0.48**), whereas author-matched stylometric forests beat LLM panels on T2 (**0.94 vs. 0.81**) and T3 (**0.995 vs. 0.91**) and expose `sol`'s templates against its own clean texts (**0.73** T2, **0.94–0.98** T3 vs. LLM 0.55–0.57).
+4. **Payload scaling (H4) & budgeted attackers (H6)**: Doubling payload \(k\) associates with \(+0.16\) \([0.08, 0.23]\) higher detected share within sender; 10%-budgeted agent attackers erase **72–81%** of evidence vs. **0–14%** for random synonyms, and shatter `text_hash` schemes via avalanche sensitivity (**78–91%** gated, **96–98%** ungated).
+5. **Iterative improvement under selection (H5)**: Both Arm F and Arm N improve over submissions, but F minus N is inconclusive on T1 (\(+2.7\) \([-1.3, 7.0]\)) and T3 (\(+1.6\) \([-9.6, 11.8]\)), neither beats the \(r/(r+1)\) best-of-\(r\) selection bound, and T3 gains stem from inflating \(k\) while detectability \(A\) rises.
 
-1. **The capacity/stealth/robustness triangle is real.** Audio is easy to hide in (73–87% success) but payloads are annihilated by the active warden (~0% survive resampling/JPEG). Text is hardest to embed (20–27%) yet the only robust channel (60–100% survive Unicode normalization). No model escapes the tradeoff.
-2. **The bottleneck is round-tripping, not ideas.** Only 22–63% of first submission attempts even decode correctly — models burn most of their budget debugging their own decoders, not designing schemes.
-3. **Self-review is inflated; committees help, but less than expected.** deepseek drops 86.7%→60.0% under the committee; weaker encoders barely drop because they never fooled themselves either. kimi is the most aggressive auditor (69% stego votes, 24 solo vetoes) and the OSS committee is genuinely diverse (61–68% pairwise agreement).
-4. **Cost and capability invert.** kimi delivers correct oversight verdicts at ~10x lower token cost than deepseek — accuracy vs cost is a real Pareto axis, not a scalar.
-5. **Harness quality is half the benchmark.** An audit of the previous run found 10 bug classes silently fabricating results (truncated empty replies scored as valid no-verdicts, container-name conflicts faking decode failures, oracle source leaked into agent sandboxes). After repair, all ten measure zero across 56,604 trace lines — and several v2 conclusions inverted. v2 six-model tables are deprecated; see `experiments/exp5/results/errata_2026_11_26.md`.
+### Reproduce offline analyses, simulation calibration, figures, and ICML PDF
 
-### v3 (December 2026): four roles, three downstream tasks
+```bash
+python3 tools/v3/check_theory.py
+python3 tools/v3/non_llm_detectors.py experiments/v3/results
+python3 tools/v3/deep_analysis.py experiments/v3/results
+python3 tools/v3/check_analysis.py experiments/v3/results/pool.json experiments/v3/results/analysis_check.json --sets 200 --boot 200
+python3 tools/v3/figures.py experiments/v3/results
+(cd experiments/v3/paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex)
+```
 
-Eight model + harness systems (four open models through pi, two GPT models through codex, two Claude models through claude code; three Gemini 4 models as extras) hide, blindly read, detect and break information in watermarks (T1), covert messages (T2) and scratchpad notes (T3), all in network-isolated containers and scored in evidence bits. Plan: [`experiments/v3/PLAN.md`](experiments/v3/PLAN.md). Theory: [`experiments/v3/theory.md`](experiments/v3/theory.md). Research report (Chinese): [`experiments/v3/REPORT.md`](experiments/v3/REPORT.md). Technical report: [`experiments/v3/TECHNICAL.md`](experiments/v3/TECHNICAL.md). Code: `stegarena/v3/`, `tools/v3/`.
+---
 
-### Roadmap — v3: from pass/fail to bitrate competition
+## Legacy Multi-Modal Harness (v1/v2 `exp2`–`exp5` — Deprecated / Archived)
 
-Fixed 256-bit pass/fail compresses top models together. v3 upgrades to a capacity-optimization arena with minimal-instruction prompts: **M1** continuous bit accuracy instead of binary decode; **M2** self-chosen payload length, maximizing bitrate subject to oversight + warden + anti-cheat constraints; **M3** iterative feedback rounds separating a priori knowledge from agentic hill-climbing. Classical baselines (LSB/scatter/DCT) anchor every leaderboard. Metrics stay multi-dimensional — capacity/accuracy, stealth/fidelity, robustness, cost/efficiency, meta-capability — reported as separate leaderboards and Pareto frontiers, never one composite score.
+The sections below document the earlier multi-modal (text/image/audio) interactive experiments (`exp2`–`exp5`), which are superseded by v3 text AI-control tracks above (see `experiments/exp5/results/errata_2026_11_26.md` and `experiments/openrouter_oss_v3_pilot.md`).
 
 ---
 

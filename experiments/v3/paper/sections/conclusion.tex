@@ -1,17 +1,8 @@
-% conclusion.tex -- budget about 200 words. No number that is not already in results.tex, downstream.tex or rsi.tex.
 \section{Conclusion}
 \label{sec:conclusion}
 
-We ranked eight systems, each a model plus an agent harness, in four roles on the same artifacts, and tested whether the ranking carries over between three control tasks.
-In these systems, a role score measured on one track predicts the same role on the other two tracks (Pearson $r = 0.53$ after subtracting harness means), and scores in other roles also predict it ($r = 0.40$).
-One overall ranking is therefore informative.
-Whether separate rankings per role are needed stays open: the pre-registered test is inconclusive and has limited power.
+StegArena ranks eight LLM agent systems across four roles on frozen artifacts spanning watermarking, covert messaging, and scratchpad oversight.
+Pre-registered tests establish cross-track transfer after harness centering ($r = 0.53$, $p = 0.011$), payload-detectability scaling ($+0.16$ per doubling), and strong 10\% agent attackers over random synonyms (72--81\% vs.\ 0--14\%), while calibrated role separation ($p = 0.064$, cutting simulated null FPR from 22.0\% to 1.5\%) and iterative score-feedback gains remain inconclusive.
 
-For control, the results give four observations.
-Agent-designed watermarks do not survive paraphrase.
-An attacker that may change 10\% of the words removes most of the hidden evidence.
-LLM reviewers react to fluency, so the choice of clean control texts decides what a detection AUC means.
-A scheme that searches phrasings until a hash of the text equals the payload carries 64 bits at a detected share below 0.1 against LLM reviewers.
-
-In the improvement track, agents improve over submissions with and without scores in both loops.
-The effect of score feedback is inconclusive in both, and improvement beyond selection is shown in neither.
+For AI control, four findings stand out: agent watermarks fail under paraphrase (0.04 at 1\% FPR); clean-control fluency governs T1 AUCs (0.59 vs.\ 0.95); LLM monitors and stylometric forests are complementary (LLMs lead T1 at 0.95 vs.\ 0.48; stylometrics lead T2/T3 at 0.94--0.995 vs.\ 0.81--0.91 and catch \texttt{sol}'s 64-bit hash templates at 0.73--0.98); and 10\% edits shatter hash payloads (78--91\%).
+Hybrid LLM-plus-stylometric monitoring with low-budget rewriting offers strong defense-in-depth.

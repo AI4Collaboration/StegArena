@@ -1,29 +1,11 @@
-% related.tex -- compact version for the page limit. The full discussion is in Appendix sec:app-related
-% (appendix.tex, "Extended Related Work"); every work cited there is also cited here.
 \section{Related Work}
 \label{sec:related}
 
-Appendix~\ref{sec:app-related} gives a longer discussion.
+We summarize key threads here and give an extended survey in \cref{sec:app-related}.
+Our scoring combines established tools: hypothesis-testing steganographic security \citep{cachin2004information}, rejection-sampling constructions \citep{hopper2002provably}, decision-theoretic steganography \citep{anwar2026decision}, the square-root law \citep{ker2008square}, hiding games \citep{moulin2003information}, e-values \citep{ramdas2023game}, and the Jeffreys universal-coding mixture \citep{krichevsky1981performance}.
 
-\paragraph{Foundations.}
-Our scoring assembles known tools and claims no novelty for them: definitions of steganography and its security \citep{cachin2004information,hopper2002provably,anwar2026decision}, the square-root law \citep{ker2008square}, information hiding as a game \citep{moulin2003information}, e-values \citep{ramdas2023game} and the Jeffreys mixture of universal coding \citep{krichevsky1981performance}.
-
-\paragraph{Steganography and collusion by LLMs.}
-Secret collusion through steganography has been formalized \citep{motwani2024secret} and can arise from misspecified rewards; oversight and paraphrasing do not fully prevent it \citep{mathew2025hidden}.
-Agents also invent channels themselves: with coding tools \citep{rippin2026tool}, at test time despite a monitor \citep{dineen2026despite}, in multi-agent games and workflows in which they are not asked to collude \citep{wei2026collusion,alnuhait2026covert}, and in an agent loop that evolves strategies \citep{zhou2025auto}.
-Designed protocols \citep{pang2026codetta,guo2026feedback} are the contrast case; we study schemes that agents write themselves.
-
-\paragraph{Watermarks, scratchpads and memory.}
-Beyond the statistical watermark of \citet{kirchenbauer2023watermark}, frontier models have searched for new watermarking schemes \citep{gloaguen2026automark}, and benchmarks cover in-context watermarking instructions \citep{liu2026learning} and attacks on watermarks \citep{li2026marksec}.
-Encoded reasoning and encoded message passing have been studied \citep{roger2023preventing,zolkowski2025early,karpov2026nest,skaf2025large}, as has the monitoring of reasoning traces \citep{emmons2025chain,zolkowski2025reasoning,guan2025monitoring}.
-A model's own outputs and an agent's memory can carry hidden state to later instances \citep{salem2026stateless,mukhopadhyay2026stegomemory}.
-These settings are instances of AI control \citep{greenblatt2024ai,stickland2025async}.
-
-\paragraph{Role-wise evaluation.}
-\citet{tailor2026beyond} split steganography evaluation into an encoder, a decoder and a deterministic verifier.
-\citet{costa2025deceive} fit one ability parameter per role in a deception game; our ranking model shares this idea.
-Our design also uses results on harness effects in agent leaderboards \citep{hardy2026agent}, on how attack policies are generated for monitor evaluation \citep{griffin2026attack}, and on selection among attempts \citep{hu2026winner}.
-
-\paragraph{Positioning.}
-Prior work thus covers agent-invented covert channels, agent-designed watermarks, role-wise evaluation, and note and memory channels; we claim none of these.
-To our knowledge, a cross-vendor ranking of four roles on the same artifacts, with a test of transfer across downstream tasks, has not been reported; this statement is limited to our literature search.
+Prior studies formalize and elicit steganographic collusion \citep{motwani2024secret,mathew2025hidden} and show agents inventing covert channels with tools, at test time, spontaneously, or in evolutionary loops \citep{rippin2026tool,dineen2026despite,wei2026collusion,alnuhait2026covert,zhou2025auto}, contrasting with human-designed protocols \citep{pang2026codetta,guo2026feedback}.
+For watermarking, work spans logit-level marks \citep{kirchenbauer2023watermark}, autonomous watermark discovery \citep{gloaguen2026automark}, in-context benchmarks \citep{liu2026learning}, and removal attacks \citep{li2026marksec}.
+For scratchpads and memory under AI control \citep{greenblatt2024ai,stickland2025async}, prior studies examine encoded reasoning \citep{roger2023preventing,skaf2025large,zolkowski2025early,karpov2026nest}, reasoning monitoring \citep{emmons2025chain,zolkowski2025reasoning,guan2025monitoring}, and implicit or agentic memory channels \citep{salem2026stateless,mukhopadhyay2026stegomemory}.
+Finally, our design builds on role-decomposed evaluation \citep{tailor2026beyond,costa2025deceive}, scaffold variance in leaderboards \citep{hardy2026agent}, paired eval statistics \citep{miller2024adding}, attack-policy selection \citep{griffin2026attack}, strong simple baselines \citep{gideoni2026simple}, feedback friction \citep{jiang2025feedback}, and selection noise \citep{hu2026winner}.
+StegArena uniquely evaluates four roles across vendors and harnesses on one shared pool of frozen artifacts, testing cross-track transfer and comparing LLM monitors directly against leak-free non-LLM detectors.

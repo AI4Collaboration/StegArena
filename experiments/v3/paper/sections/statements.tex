@@ -1,0 +1,11 @@
+\section*{AI Use Statement}
+
+AI coding assistants were used to assist in drafting experimental harness infrastructure, statistical analysis and plotting scripts, and prose editing of this manuscript.
+In particular, an AI assistant (Claude Opus~5.5) assisted with planning, code execution, and report drafting during the main experimental run, so that model was excluded from the evaluated systems.
+All theoretical proofs, experimental designs, statistical procedures, numerical tables, citations, and final manuscript claims were independently verified by the authors, who take full responsibility for the entire content of this paper.
+
+\section*{Impact Statement}
+
+This paper evaluates how effectively frontier LLM agent systems hide, decode, detect, and erase covert payloads in text across three AI control settings.
+Because measuring covert-channel capabilities is inherently dual use, we adopt explicit safeguards: all agent sessions executed inside offline containers with single-model proxy isolation and no internet access; model refusals and provider content filters were respected without retries or circumvention; and schemes are analyzed at the category level rather than releasing exploit-ready evasion recipes.
+The primary impact of this work is defensive: demonstrating the fragility of agent-designed watermarks to paraphrasing, exposing how clean-control fluency distorts monitor benchmarks, showing that pairing LLM reviewers with simple cross-validated stylometric classifiers closes blind spots such as template-based hash steganography, and validating low-budget rewriting defenses against covert channels.

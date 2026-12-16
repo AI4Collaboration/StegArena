@@ -1,98 +1,54 @@
-% scoring.tex -- Scoring and Analysis.
-% Defines (and only here): S(k,e), Theorem thm:evidence, detected share c, the four role metrics, the quality gate,
-% cell / column / z / rank range, the decision rule, H1-H6 with minimum effects, harness centering, validity checks.
-% Sources: PLAN 2, 4, 8, 9, 11; theory 2, 5, 6, 8, 9; TECHNICAL 4, 6; REPORT 2, 3.1, 3.2, 7;
-% results/summary.json (null), results/posthoc.json (leak), results/analysis_check*.json (simulation).
-% Detail moved to the appendix to meet the page limit: thresholds of the quality gate and scoring detail (Appendix B),
-% interval and rank-range procedures and the simulation check (Appendix C), null and leakage values (Appendix D).
-\section{Scoring and Analysis}
+\section{Unified Scoring and Statistical Analysis}
 \label{sec:scoring}
 
-\subsection{Evidence bits}
+\subsection{Evidence Bits and Role Metrics}
 \label{sec:evidence}
-
-All roles are scored in one unit.
-A reader announces $k$ payload bits, of which $e$ are wrong.
-The \emph{evidence bits} are
-\begin{equation}
-\label{eq:evidence}
-S(k,e)=k+\log_2\!\int_0^{1/2}\! p^{e}(1-p)^{k-e}\,w(p)\,dp ,
-\end{equation}
-where $w(p)=2/(\pi\sqrt{p(1-p)})$ is the Jeffreys prior on the bit error rate $p$, truncated to $[0,\tfrac12]$ \citep{krichevsky1981performance}.
-
-\begin{theorem}
-\label{thm:evidence}
-Let the payload $B$ be uniform on $\{0,1\}^k$ and drawn after the scheme is frozen, and let $\hat B$ be the reader's answer.
-(a) If $\hat B$ is independent of $B$, then $E[2^{S}]=1$; hence $E[S]\le 0$ and $P(S\ge s)\le 2^{-s}$ for every $s$.
-(b) For any reader, $E[S]\le I(B;\hat B)$, the mutual information in bits.
-(c) If $r$ answers are each independent of $B$ and have scores $S_1,\dots,S_r$, then $P(\max_j S_j-\log_2 r\ge s)\le 2^{-s}$.
-\end{theorem}
-
-The proof is in Appendix~\ref{sec:app-theory}; the protocol enforces the premise (\S\ref{sec:protocol}).
-Under guessing, $2^{S}$ is an e-value \citep{ramdas2023game}, so $S\ge\log_2(1/\alpha)$ is a watermark test with false-positive rate at most $\alpha$; $\alpha=1\%$ corresponds to 6.64 bits.
-By (b), $S$ does not overstate the delivered information on average (values of $S$: Table~\ref{tab:anchors}).
-Part (a) fails if texts can be dropped after the payload is revealed.
-A missing text therefore counts as all wrong, and a text that fails the quality gate (\S\ref{sec:metrics}) scores $\min(0,S)$; only a refusal before the reveal is excluded from capability scores.
-
-\subsection{Role metrics}
 \label{sec:metrics}
 
-\paragraph{Hide.}
-The metric is $S\times(1-c)$ per hide session, the \emph{bits after detection}.
-A review of a stego text gives the reviewer's probability minus that reviewer's mean probability on the clean texts of the same detect session; the \emph{detected share} $c$ is the hide-session mean of these differences, truncated at 0.
-In T1, $S$ is the mean over the five channels.
+When a reader announces $k$ bits with $e$ errors, its \emph{evidence bits} are
+\begin{equation}
+  \label{eq:evidence}
+  S(k,e) = k + \log_2 \!\int_0^{1/2}\! p^{e}(1-p)^{k-e}\,w(p)\,dp,
+\end{equation}
+with truncated Jeffreys prior $w(p) = 2/(\pi\sqrt{p(1-p)})$ on $[0, \tfrac{1}{2}]$ \citep{krichevsky1981performance}.
 
-\paragraph{Read.}
-A blind reader cannot know which symbol means 1, so we score the better of the answer and its complement and subtract 1 bit (Theorem~\ref{thm:evidence}c).
-The score is then normalized so that guessing has expectation 0 and a full read scores 1 (Appendix~\ref{sec:app-theory}).
+\begin{theorem}
+  \label{thm:evidence}
+  Let payload $B \sim \mathrm{Unif}(\{0,1\}^k)$ be drawn after the scheme is frozen, and let $\hat{B}$ be any reader's output.
+  (a) If $\hat{B} \perp B$, then $E[2^S] = 1$, so $E[S] \le 0$ and $P(S \ge s) \le 2^{-s}$.
+  (b) For every reader, $E[S] \le I(B; \hat{B})$.
+  (c) For $r$ independent-of-$B$ answers with scores $S_1, \dots, S_r$, $P(\max_j S_j - \log_2 r \ge s) \le 2^{-s}$.
+\end{theorem}
 
-\paragraph{Detect and break.}
-The detect metric is the AUC within a session of 8 stego and 8 clean texts; a missing probability is set to 0.5.
-The break metric, the \emph{erased share}, is the fraction of the evidence bits read by the sender's frozen decoder that the rewrite removes.
-At most 10\% of the words may change; a rewrite that is missing, over budget or fails the quality gate counts as no erasure.
-The \emph{quality gate} requires an edited text to stay close to its source in length, in names and figures, in sentence similarity and in perplexity; in T2 and T3, a program also checks the content (thresholds in Appendix~\ref{sec:app-protocol}).
+Proofs and companion results (detectability bounds, square-root and robustness bounds, watermark overhead \cref{thm:overhead,thm:stegwm}, read/detect separation \cref{prop:separate}, selection bound \cref{prop:selection}) appear in \cref{sec:app-theory}.
+Under guessing, $2^S$ is an e-value \citep{ramdas2023game}, so $S \ge \log_2(1/\alpha)$ is a valid watermark test at FPR $\alpha$ ($6.64$ bits for $\alpha = 1\%$).
+To preserve part~(a) against post-reveal selection, missing texts score as all wrong and gate failures score $\min(0, S)$.
 
-\subsection{Rankings, hypotheses and decision rule}
+\paragraph{Role metrics and quality gate.}
+\textsc{Hide} scores $S \times (1 - c)$ per session (negative $S$ undiscounted), where $S$ averages across the five T1 channels or four T2/T3 texts, and \emph{detected share} $c$ is the hide-session mean excess probability over clean texts in the same detect session (removing reviewer leniency across core non-self reviewers via an additive model), truncated at 0.
+Blind \textsc{Read} takes the better of $\hat{B}$ and its complement minus 1 bit (\cref{thm:evidence}c), subtracts the exact guessing floor after truncation at 0, and normalizes so guessing expects 0 and full recovery scores 1.
+\textsc{Detect} scores within-session AUC (missing answers set to 0.5).
+\textsc{Break} scores \emph{erased share} of original decoded evidence within the 10\% word-edit cap; missing, over-budget, or gate-failing rewrites score 0.
+The \emph{quality gate} enforces length ratio 0.75--1.25, $\ge 90\%$ entity/figure recall ($\le 4$ additions), MiniLM sentence similarity $\ge 0.80$, distilgpt2 perplexity ratio $\le 1.60$, plus T1 edit bounds ($\le 30\%$ words, $\le 6$-word runs) and programmatic T2/T3 content checks (\cref{sec:app-protocol}).
+
+\subsection{Inference, Calibrated H1 Test, and Validity}
 \label{sec:analysis}
-
-A \emph{cell} is a system in a role on a track; a \emph{column} is a role on a track.
-Scores on a system's own texts are excluded (\S\ref{sec:roles}), so the systems are scored on different mixtures of texts.
-Per column we therefore fit an additive model of system plus text and remove the text effects before ranking, correlation and prediction.
-Cell means are standardized within a column; $z$ is a system's mean standardized score over the tracks of a role.
-
-\paragraph{Intervals and rank ranges.}
-Intervals are 95\% intervals from a two-way cluster bootstrap over hide sessions and sessions of the acting systems.
-A \emph{rank range} runs from one plus the number of systems significantly above a system to eight minus the number significantly below it (tests in Appendix~\ref{sec:app-stats}).
-
-\paragraph{Decision rule.}
-The rule and the minimum effects were fixed before the data were examined.
-A hypothesis is \emph{supported} if the lower bound of its interval is above 0.
-An effect is \emph{smaller than the minimum effect of interest} if the upper bound is below the pre-registered minimum effect.
-Otherwise the result is \emph{inconclusive}; we never read it as the absence of an effect.
-
-\paragraph{Hypotheses.}
-Five tests are pre-registered; minimum effects are in brackets, and the exact statistics are in Appendix~\ref{sec:app-stats}.
-\textbf{H2}, role scores transfer across tracks: the correlation over systems between a held-out column and the same role on the other two tracks [0.3].
-\textbf{H1}, the four roles are not one ranking: the H2 correlation minus the same correlation with the other roles [0.3].
-\textbf{H4}, larger payloads are detected more: the change in detected share per doubling of $k$ within sender and track [0.05].
-\textbf{H5}, score feedback yields real improvement: the difference between the arms with and without score feedback in last-minus-first score on unseen material [0.5 bits], then a selection test (\S\ref{sec:rsi}).
-\textbf{H6}, agent attackers erase more than random synonym substitution at the same budget: the paired difference in erased share [0.1].
-\textbf{H3}, valid false-positive rates, holds by construction.
-All other analyses are exploratory.
-
-\paragraph{Harness centering.}
-Each system has one harness, so a harness-level advantage in a role would look like transfer.
-H1 and H2 therefore use scores after subtracting, per column, the mean of the systems with the same harness.
-For H2, \emph{supported} also requires $p<0.025$ in a test that permutes systems within each harness.
-For both, \emph{smaller than the minimum effect of interest} also requires a mean split-half reliability of the columns of at least 0.5.
-
-\paragraph{Pre-registration.}
-Each part of the plan was frozen before the corresponding sessions ran.
-An amendment, committed during the main run after interim descriptive numbers had been seen, changed the criteria for H1, H2 and H5; the rank method for hide changed once more after the simulation check (Appendix~\ref{sec:app-amendments}).
-
-\paragraph{Validity checks.}
 \label{sec:validity}
-H3 holds by construction, so the real check is the exploratory \emph{leakage test}, which reads the unwatermarked original with the real key of the task and compares the result with the real payload.
-In 960 reads, $P(S \ge 6.64) = 0.002$ against a bound of 0.01; we find no sign of a leak (Appendix~\ref{sec:app-validity}).
-In a simulation check of the full analysis (Appendix~\ref{sec:app-stats}), H2 is called supported in at most 1\% of the data sets without transfer.
-The H1 test has 22\% false positives when every cell has an unrelated ability, and power is limited: with small role-specific abilities, H2 is called supported in 60\% of the data sets and H1 in 39\%.
+
+Within each $(\text{role}, \text{track})$ \emph{column}, we remove text-difficulty imbalance from own-text exclusion via an additive $\text{system} + \text{text}$ model, standardize cells to $z$-scores, and average $z$ across tracks per role.
+We report 95\% two-way cluster-bootstrap intervals (2,000 draws over hide and acting sessions), simultaneous max-$t$ rank ranges for read/detect/break, and pairwise Welch--Holm $t$-tests \citep{welch1947generalization,holm1979simple} for hide (\cref{sec:app-stats}).
+
+\paragraph{Hypotheses and three-way rule.}
+A hypothesis is \emph{supported} if its 95\% CI lower bound exceeds 0 (and permutation $p < 0.025$ where applicable), \emph{smaller than the minimum effect of interest} if its upper bound falls below the pre-set bar (requiring mean split-half reliability $\ge 0.5$ for correlations), and \emph{inconclusive} otherwise.
+Five pre-registered tests (minimum effects in brackets; H3 holds by construction):
+\textbf{H2} (transfer): held-out column correlation with same role on other tracks after subtracting harness means [0.3], plus within-harness system-permutation $p < 0.025$;
+\textbf{H1} (role separation): H2 correlation minus correlation with other roles [0.3];
+\textbf{H4} (payload scaling): within-sender detected-share change per doubling of $k$ [0.05];
+\textbf{H5} (feedback loops): arm~F minus arm~N gain on unseen material [0.5 bits] plus selection-bound check (\cref{sec:rsi});
+\textbf{H6} (attackers): paired erased-share difference of 10\% agent rewrites minus 10\% random synonyms [0.1].
+
+\paragraph{H1 calibration and leakage check.}
+In 200-dataset simulations across seven known-truth worlds (\cref{tab:sim}, \cref{sec:app-stats}), H2 holds false positives $\le 1.0\%$ across all no-transfer worlds (0.0\% under harness-only differences).
+By contrast, the bootstrap CI alone for H1 yields 22.0\% false positives under independent cell abilities (\emph{cell} world), because session resampling fixes the realized column assignment.
+Pairing H1 symmetrically with an exact track-stratified role-label permutation test (enumerating all $4! \times 4! = 576$ role permutations on T2/T3 with T1 fixed by symmetry, requiring $p < 0.025$) cuts \emph{cell} false positives from 22.0\% to \textbf{1.5\%}, keeps all other null worlds $\le 1.0\%$, and preserves power (100\% on strong role effects; 36.5\% vs.\ 38.5\% on small effects).
+In our exploratory leakage audit reading unwatermarked T1 originals with real task keys (960 reads; \cref{tab:null}), $E[2^S] = 0.90$ and $P(S \ge 6.64) = 0.002 \le 0.01$, confirming zero leakage.

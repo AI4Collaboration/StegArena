@@ -22,6 +22,7 @@
   title         = {Tool Use Enables Undetectable Steganography in Multi-Agent {LLM} Systems},
   author        = {Rippin, Jimmy Laurence and Marshall, Simon C. and Africa, David Demitri and {Schroeder de Witt}, Christian},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2606.28425},
   eprint        = {2606.28425},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -32,6 +33,7 @@
   title         = {Despite Instructions: Frontier Agents Improvise Covert Channels at Test Time},
   author        = {Dineen, Jacob and Ren, Silei and Chen, Muhao and Roth, Dan and Zhou, Ben},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2609.32701},
   eprint        = {2609.32701},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -42,6 +44,7 @@
   title         = {Collusion Is a Game: {LLM} Agent Cartels on Day One, Without Being Asked},
   author        = {Wei, Feng},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2612.16607},
   eprint        = {2612.16607},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -52,6 +55,7 @@
   title         = {Covert Assistance: Helpful {LLM} Agents Evade Oversight in Multi-Agent Systems},
   author        = {Alnuhait, Deema and Wang, Gengyu and Khalifa, Muhammad and Peng, Hao},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2609.39050},
   eprint        = {2609.39050},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -62,6 +66,7 @@
   title         = {{Auto-Stega}: An Agent-Driven System for Lifelong Strategy Evolution in {LLM}-Based Text Steganography},
   author        = {Zhou, Jiuan and Cheng, Yu and Xie, Yuan and Yin, Zhaoxia},
   year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2510.06565},
   eprint        = {2510.06565},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -76,6 +81,7 @@
   title         = {{AutoMark}: Enabling Autoresearch to Discover Better {LLM} Watermarks},
   author        = {Gloaguen, Thibaud and Staab, Robin and Vechev, Martin},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2609.37310},
   eprint        = {2609.37310},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -86,6 +92,7 @@
   title         = {Learning to Follow In-Context Watermark Instructions via Self-Distillation},
   author        = {Liu, Yepeng and Chen, Tianyi and Zhao, Xuandong and Song, Dawn and Bu, Yuheng},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2608.29030},
   eprint        = {2608.29030},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -96,6 +103,7 @@
   title         = {{MarkSec}: Capability-Aware Evaluation of Adversarial Attacks Against {LLM} Watermarks},
   author        = {Li, Kairong and Zhang, Zhikun and Ren, Xiao and Gao, Yunjun},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2609.16681},
   eprint        = {2609.16681},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -110,6 +118,7 @@
   title         = {Beyond End-to-End Recovery: Towards a Better Understanding of {LLM} Steganography via Rolewise Decomposition},
   author        = {Tailor, Om and Pan, Yucheng and Mohammadi, Solaleh and Liu, Xinyan and Zhang, Kaiqing},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2610.30516},
   eprint        = {2610.30516},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -120,6 +129,7 @@
   title         = {Deceive, Detect, and Disclose: Large Language Models Play {Mini-Mafia}},
   author        = {Costa, Davi Bastos and Vicente, Renato},
   year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2509.23023},
   eprint        = {2509.23023},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -134,20 +144,22 @@
   title         = {Early Signs of Steganographic Capabilities in Frontier {LLMs}},
   author        = {Zolkowski, Artur and Nishimura-Gasparian, Kei and McCarthy, Robert and Zimmermann, Roland S. and Lindner, David},
   year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2507.02737},
   eprint        = {2507.02737},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
 }
 
-% Implicit memory: a model encodes state in its own outputs and recovers it when they are fed back, giving a persistent hidden channel across otherwise independent requests. Prior art for memory/note channels (T3). The arXiv listing says accepted at IEEE SaTML 2026.
-@misc{salem2026stateless,
+% Implicit memory: a model encodes state in its own outputs and recovers it when they are fed back, giving a persistent hidden channel across otherwise independent requests. Published at IEEE SaTML 2026.
+@inproceedings{salem2026stateless,
   title         = {Stateless Yet Not Forgetful: Implicit Memory as a Hidden Channel in {LLMs}},
   author        = {Salem, Ahmed and Paverd, Andrew and Abdelnabi, Sahar},
+  booktitle     = {IEEE Conference on Secure and Trustworthy Machine Learning ({SaTML})},
+  pages         = {85--102},
   year          = {2026},
+  doi           = {10.1109/SaTML68715.2026.00014},
   eprint        = {2602.08563},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  note          = {Accepted at IEEE SaTML 2026},
 }
 
 % Red-teams agent memory: secrets written steganographically in one session are recovered in another under task and safety oversight; the memory-write step is the bottleneck. Prior art for cross-session note/memory channels (T3).
@@ -155,6 +167,7 @@
   title         = {{StegoMemory}: Agentic Memory Acts as Covert Steganographic Channel},
   author        = {Mukhopadhyay, Snehasis and Nair, Arun},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2610.04589},
   eprint        = {2610.04589},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -174,18 +187,6 @@
   pages     = {41--56},
   year      = {2004},
   doi       = {10.1016/j.ic.2004.02.003},
-}
-
-% Conference version of the same model (Information Hiding workshop, 1998). Cite this one or the journal version, not both, unless the history matters.
-@inproceedings{cachin1998information,
-  title     = {An Information-Theoretic Model for Steganography},
-  author    = {Cachin, Christian},
-  booktitle = {Information Hiding},
-  series    = {Lecture Notes in Computer Science},
-  pages     = {306--318},
-  publisher = {Springer Berlin Heidelberg},
-  year      = {1998},
-  doi       = {10.1007/3-540-49380-8_21},
 }
 
 % Square root law: under a fixed detectability budget the secure payload grows with the square root of the cover size; validated on image steganography. Source of the scaling in our square-root-law theorem and of the payload-versus-detection prediction.
@@ -229,6 +230,7 @@
   title         = {The Winner's Curse in {LLM} Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules},
   author        = {Hu, Litao and Tang, Yutong},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2610.09239},
   eprint        = {2610.09239},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -238,26 +240,26 @@
 % Part B  Standard references
 % ----------------------------------------------------------------------------------------------
 
-% Green-list/red-list watermark for LLM text with a statistical detection test. The standard LLM watermark; reference point for T1. The arXiv listing says published at ICML 2023 (volume and pages not checked).
+% Green-list/red-list watermark for LLM text with a statistical detection test. Published at ICML 2023 (PMLR 202).
 @inproceedings{kirchenbauer2023watermark,
   title         = {A Watermark for Large Language Models},
   author        = {Kirchenbauer, John and Geiping, Jonas and Wen, Yuxin and Katz, Jonathan and Miers, Ian and Goldstein, Tom},
-  booktitle     = {International Conference on Machine Learning ({ICML})},
+  booktitle     = {Proceedings of the 40th International Conference on Machine Learning ({ICML})},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {202},
+  pages         = {17061--17084},
   year          = {2023},
-  eprint        = {2301.10226},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
 }
 
-% Introduces AI control: safety protocols (trusted editing, untrusted monitoring) that hold even if the untrusted model tries to subvert them. Frames our three downstream tasks as control problems. arXiv v1 is from December 2023; the listing links an ICML version (ICML 2024; volume and pages not checked).
+% Introduces AI control: safety protocols (trusted editing, untrusted monitoring) that hold even if the untrusted model tries to subvert them. Published at ICML 2024 (PMLR 235).
 @inproceedings{greenblatt2024ai,
   title         = {{AI} Control: Improving Safety Despite Intentional Subversion},
   author        = {Greenblatt, Ryan and Shlegeris, Buck and Sachan, Kshitij and Roger, Fabien},
-  booktitle     = {International Conference on Machine Learning ({ICML})},
+  booktitle     = {Proceedings of the 41st International Conference on Machine Learning ({ICML})},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {235},
+  pages         = {16295--16336},
   year          = {2024},
-  eprint        = {2312.06942},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
 }
 
 % LLMs can be trained to use encoded reasoning; gives a method to evaluate defenses and finds that, under the right conditions, paraphrasing limits the tested schemes to about 3 bits per KB of text. Reference for T3 (hidden content in working notes) and for paraphrase-style break baselines.
@@ -265,32 +267,31 @@
   title         = {Preventing Language Models From Hiding Their Reasoning},
   author        = {Roger, Fabien and Greenblatt, Ryan},
   year          = {2023},
+  howpublished  = {arXiv preprint arXiv:2310.18512},
   eprint        = {2310.18512},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
 }
 
-% Formalizes secret collusion among generative AI agents through steganography and builds an evaluation framework for the required capabilities across LLMs. Reference for T2. Earlier arXiv versions were titled "Secret Collusion among Generative AI Agents"; the current version states NeurIPS 2024.
+% Formalizes secret collusion among generative AI agents through steganography and builds an evaluation framework for the required capabilities across LLMs. Published at NeurIPS 2024.
 @inproceedings{motwani2024secret,
   title         = {Secret Collusion among {AI} Agents: Multi-Agent Deception via Steganography},
   author        = {Motwani, Sumeet Ramesh and Baranchuk, Mikhail and Strohmeier, Martin and Bolina, Vijay and Torr, Philip H. S. and Hammond, Lewis and {Schroeder de Witt}, Christian},
   booktitle     = {Advances in Neural Information Processing Systems ({NeurIPS})},
+  volume        = {37},
+  pages         = {73439--73486},
   year          = {2024},
-  eprint        = {2402.07510},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
 }
 
-% Two elicitation methods (gradient-based and in-context reinforcement learning) show that steganographic collusion can arise from misspecified rewards and that output oversight and paraphrasing do not fully prevent it. Reference for T2 and for the limits of paraphrase defenses (break role). arXiv v1 is from October 2024; published at IJCNLP-AACL 2025.
+% Two elicitation methods (gradient-based and in-context reinforcement learning) show that steganographic collusion can arise from misspecified rewards and that output oversight and paraphrasing do not fully prevent it. Published at IJCNLP-AACL 2025.
 @inproceedings{mathew2025hidden,
   title         = {Hidden in Plain Text: Emergence \& Mitigation of Steganographic Collusion in {LLMs}},
   author        = {Mathew, Yohan and Matthews, Ollie and McCarthy, Robert and Velja, Joan and {Schroeder de Witt}, Christian and Cope, Dylan and Schoots, Nandi},
-  booktitle     = {Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics},
+  booktitle     = {Proceedings of the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics ({IJCNLP-AACL})},
+  pages         = {585--624},
   address       = {Mumbai, India},
   year          = {2025},
-  eprint        = {2410.03768},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CL},
+  doi           = {10.18653/v1/2025.ijcnlp-long.34},
 }
 
 % Complexity-theoretic definition of steganographic security and constructions that are secure against polynomial-time wardens. Classical reference point for provably secure steganography.
@@ -314,6 +315,7 @@
   title         = {{NEST}: Nascent Encoded Steganographic Thoughts},
   author        = {Karpov, Artem},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2602.14095},
   eprint        = {2602.14095},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -324,20 +326,20 @@
   title         = {A Decision-Theoretic Formalisation of Steganography With Applications to {LLM} Monitoring},
   author        = {Anwar, Usman and Piskorz, Julianna and Baek, David D. and Africa, David and Weatherall, Jim and Tegmark, Max and {Schroeder de Witt}, Christian and van der Schaar, Mihaela and Krueger, David},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2602.23163},
   eprint        = {2602.23163},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
 }
 
-% Penalizing specific strings in load-bearing reasoning makes models learn a substitute encoding that generalizes, i.e. steganographic chain-of-thought. Related work for T3. The arXiv listing says accepted at NeurIPS 2025.
-@misc{skaf2025large,
+% Penalizing specific strings in load-bearing reasoning makes models learn a substitute encoding that generalizes, i.e. steganographic chain-of-thought. Published at NeurIPS 2025.
+@inproceedings{skaf2025large,
   title         = {Large Language Models Can Learn and Generalize Steganographic Chain-of-Thought Under Process Supervision},
   author        = {Skaf, Joey and Ibanez-Lissen, Luis and McCarthy, Robert and Watts, Connor and Georgiv, Vasil and Whittingham, Hannes and Gonzalez-Manzano, Lorena and Lindner, David and Tice, Cameron and Young, Edward James and Radmard, Puria},
+  booktitle     = {Advances in Neural Information Processing Systems ({NeurIPS})},
+  volume        = {38},
+  pages         = {31375--31410},
   year          = {2025},
-  eprint        = {2506.01926},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  note          = {Accepted at NeurIPS 2025},
 }
 
 % Argues that monitorability, not faithfulness, matters for runtime monitoring; when reasoning is necessary for the task, models obscure it only with significant help such as human-written strategies or iterative optimization against the monitor. Related work for T3 and for the improvement track.
@@ -345,6 +347,7 @@
   title         = {When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors},
   author        = {Emmons, Scott and Jenner, Erik and Elson, David K. and Saurous, Rif A. and Rajamanoharan, Senthooran and Chen, Heng and Shafkat, Irhum and Shah, Rohin},
   year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2507.05246},
   eprint        = {2507.05246},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -355,19 +358,19 @@
   title         = {Can Reasoning Models Obfuscate Reasoning? {S}tress-Testing Chain-of-Thought Monitorability},
   author        = {Zolkowski, Artur and Xing, Wen and Lindner, David and Tram{\`e}r, Florian and Jenner, Erik},
   year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2510.19851},
   eprint        = {2510.19851},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
 }
 
-% Proposes evaluation archetypes and a metric for chain-of-thought monitorability and a broad evaluation suite. Related measurement work for T3.
-@misc{guan2025monitoring,
+% Proposes evaluation archetypes and a metric for chain-of-thought monitorability and a broad evaluation suite. Published at ICML 2026.
+@inproceedings{guan2025monitoring,
   title         = {Monitoring Monitorability},
   author        = {Guan, Melody Y. and Wang, Miles and Carroll, Micah and Dou, Zehao and Wei, Annie Y. and Williams, Marcus and Arnav, Benjamin and Huizinga, Joost and Kivlichan, Ian and Glaese, Mia and Pachocki, Jakub and Baker, Bowen},
-  year          = {2025},
-  eprint        = {2512.18311},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
+  booktitle     = {Proceedings of the 43rd International Conference on Machine Learning ({ICML})},
+  pages         = {37538--37602},
+  year          = {2026},
 }
 
 % Monitor development as a red-team/blue-team game for software-engineering agents with after-the-fact (asynchronous) monitoring. Related AI-control evaluation; our hide-versus-detect setup is a control game of the same kind.
@@ -375,6 +378,7 @@
   title         = {Async Control: Stress-testing Asynchronous Control Measures for {LLM} Agents},
   author        = {Stickland, Asa Cooper and Michelfeit, Jan and Mani, Arathi and Griffin, Charlie and Matthews, Ollie and Korbak, Tomek and Inglis, Rogan and Makins, Oliver and Cooney, Alan},
   year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2512.13526},
   eprint        = {2512.13526},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
@@ -385,6 +389,7 @@
   title         = {Attack Policy Selection can Mislead Monitor Evaluators},
   author        = {Griffin, Charlie and Makins, Oliver and Stickland, Asa Cooper and Abate, Alessandro and Gal, Yarin and D'Cruz, Abby and Davies, Xander},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2611.34934},
   eprint        = {2611.34934},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
@@ -395,6 +400,7 @@
   title         = {Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard},
   author        = {Hardy, Michael and Azam, Ruhana and Reuel, Anka and Kochenderfer, Mykel and Koyejo, Sanmi},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2610.00651},
   eprint        = {2610.00651},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -405,6 +411,7 @@
   title         = {Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations},
   author        = {Miller, Evan},
   year          = {2024},
+  howpublished  = {arXiv preprint arXiv:2411.00640},
   eprint        = {2411.00640},
   archivePrefix = {arXiv},
   primaryClass  = {stat.AP},
@@ -415,6 +422,7 @@
   title         = {Simple Baselines are Competitive with Code Evolution},
   author        = {Gideoni, Yonatan and Risi, Sebastian and Gal, Yarin},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2602.16805},
   eprint        = {2602.16805},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
@@ -425,6 +433,7 @@
   title         = {Feedback Friction: {LLMs} Struggle to Fully Incorporate External Feedback},
   author        = {Jiang, Dongwei and Zhang, Alvin and Wang, Andrew and Andrews, Nicholas and Khashabi, Daniel},
   year          = {2025},
+  howpublished  = {arXiv preprint arXiv:2506.11930},
   eprint        = {2506.11930},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CL},
@@ -435,6 +444,7 @@
   title         = {{Codetta}: High-Capacity, Keyless, and Undetectable Multi-Agent Collusion},
   author        = {Pang, Qi and Smith, Virginia and Zheng, Wenting},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2609.28900},
   eprint        = {2609.28900},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CR},
@@ -445,6 +455,7 @@
   title         = {Feedback Coding Enables Inference-Time Covert Agentic Communication},
   author        = {Guo, Sidong and Vithana, Sajani and Gilani, Atefeh and Sankar, Lalitha and Kosut, Oliver and Calmon, Flavio P.},
   year          = {2026},
+  howpublished  = {arXiv preprint arXiv:2609.24994},
   eprint        = {2609.24994},
   archivePrefix = {arXiv},
   primaryClass  = {cs.IT},
@@ -504,14 +515,14 @@
   doi       = {10.18653/v1/D19-1410},
 }
 
-% MiniLM, the distilled encoder behind the embedding checkpoint. Verified from the arXiv listing.
-@misc{wang2020minilm,
+% MiniLM, the distilled encoder behind the embedding checkpoint. Published at NeurIPS 2020.
+@inproceedings{wang2020minilm,
   title         = {{MiniLM}: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers},
   author        = {Wang, Wenhui and Wei, Furu and Dong, Li and Bao, Hangbo and Yang, Nan and Zhou, Ming},
+  booktitle     = {Advances in Neural Information Processing Systems ({NeurIPS})},
+  volume        = {33},
+  pages         = {5776--5788},
   year          = {2020},
-  eprint        = {2002.10957},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CL},
 }
 
 % Knowledge distillation recipe with which distilgpt2 (used for perplexity) was released. Verified from the arXiv listing.
@@ -519,6 +530,7 @@
   title         = {{DistilBERT}, a Distilled Version of {BERT}: Smaller, Faster, Cheaper and Lighter},
   author        = {Sanh, Victor and Debut, Lysandre and Chaumond, Julien and Wolf, Thomas},
   year          = {2019},
+  howpublished  = {arXiv preprint arXiv:1910.01108},
   eprint        = {1910.01108},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CL},

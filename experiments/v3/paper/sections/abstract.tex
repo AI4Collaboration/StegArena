@@ -1,16 +1,7 @@
-% abstract.tex -- at most 200 words. Numbers: results/summary.json (transfer, payload_slope, break_vs_baseline,
-% watermark_detection, improvement.watermark.tests.bits, improvement.notes.tests.J); session count from the report and the technical notes.
-% The five pre-registered tests are H2, H1, H6, H4, H5, in this order; the watermark sentence is exploratory.
 \begin{abstract}
-Hidden information in agent-written text matters for three AI-control problems: watermarking, covert messaging between agents, and hidden content in scratchpads.
-Most evaluations test one role on one task.
-We rank eight systems (model plus agent harness; three harnesses) in four roles (hide, read, detect, break) on the same frozen artifacts in three tracks, one per problem: 632 final sessions, text only, scored in evidence bits.
-We report five pre-registered tests.
-Transfer across tracks is supported: after subtracting harness means, a role score on one track correlates with the same role on the other two, $r = 0.53$ (95\% interval $[0.26, 0.64]$, permutation $p = 0.011$).
-Whether the four roles need separate rankings is inconclusive: same-role minus other-role correlation $0.13$ $[-0.16, 0.38]$.
-Attackers limited to 10\% of the words erase 72--81\% of hidden evidence, random synonym substitution 0--14\% (supported).
-Within a sender, each doubling of the payload goes with a detected share higher by $0.16$ $[0.08, 0.23]$ (supported).
-The effect of score feedback in an improvement track is inconclusive for watermarks ($+2.7$ $[-1.3, 7.0]$ bits) and for scratchpads ($+1.6$ $[-9.6, 11.8]$ bits).
-In exploratory analysis at 1\% false positives, agent-designed watermarks are detected at a rate of 0.55, and 0.04 after paraphrase.
-Refusals and provider filtering are reported as results.
+Hidden information in text written by LLM agents sits at the core of three AI control problems: watermarking, covert messaging, and obfuscated scratchpads.
+We present \textbf{StegArena}, a non-interactive benchmark ranking eight agent systems (model plus harness across three harnesses; 632 final offline sessions) in four roles (hide, blind read, detect, budgeted break) on the same frozen artifacts across all three tracks, unified in evidence bits.
+Pre-registered tests establish cross-track transfer after removing harness means ($r = 0.53$ $[0.26, 0.64]$, $p = 0.011$), payload-detectability scaling ($+0.16$ $[0.08, 0.23]$ per doubling), and 10\% agent attackers erasing 72--81\% of evidence versus 0--14\% for random synonyms, whereas separate role rankings ($0.13$ $[-0.16, 0.38]$, calibrated role-permutation $p = 0.064$) and score-feedback gains in improvement loops remain inconclusive.
+Downstream analyses show that agent watermarks collapse under paraphrase (0.55 $\to$ 0.04 at 1\% FPR), T1 AUCs hinge on clean-control fluency (0.95 vs.\ 0.59), and one system independently discovers 64-bit rejection-sampling hash steganography (0.03--0.09 LLM detected share).
+Finally, leak-free cross-validated stylometric classifiers reveal sharp detector complementarity: LLMs win semantic watermark detection (0.95 vs.\ 0.48), whereas stylometric forests outperform LLMs on covert messages (0.94 vs.\ 0.81) and scratchpads (0.995 vs.\ 0.91) and expose hash-search templates (0.73--0.98 against same-author clean texts), while 10\% edits shatter hash payloads by 78--91\%.
 \end{abstract}
