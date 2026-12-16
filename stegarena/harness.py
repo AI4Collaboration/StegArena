@@ -1,8 +1,4 @@
-"""One agent run in one container: command, mounts, trace and final reply.
-
-The same spec is executed by the host tools (docker CLI) and by the exp5
-oversight server (Docker Engine API, see engine.py).
-"""
+"""One agent run in one container: command, mounts, trace and final reply."""
 
 import hashlib
 import json
@@ -44,30 +40,14 @@ def agent_script(harness, model_id, seconds, stdin_file=None):
                "--effort xhigh --dangerously-skip-permissions%s"
                % (model_id, model_id, t, model_id, redirect))
         copy = "cp -a /root/.claude/projects/. /workspace/trace/;"
-    elif harness == "dummy":
-        run = "%snode %s/dummy_agent.mjs%s" % (t, TOOLS_IN_CONTAINER, redirect)
-        copy = ""
-    elif harness == "openrouter":
-        run = ("%suv run -q --no-project --python 3.12 python %s/openrouter_agent.py "
-               "--model %s --seconds %d --trace /workspace/trace%s"
-               % (t, TOOLS_IN_CONTAINER, model_id, int(seconds), redirect))
-        copy = ""
     else:
         raise ValueError("unknown harness: %s" % harness)
     return "cd /workspace && " + run + TRACE_COPY % copy
 
 
 def agent_tool_bind(harness_name, tools_dir=None):
-    """Single-file read-only bind for openrouter/dummy agent scripts.
-
-    Never mount the whole tools/ directory into an agent container: that exposes
-    exp5_server.py, exp5_round.py, and anti-cheat logic to the evaluated model.
-    """
-    base = pathlib.Path(tools_dir) if tools_dir else config.TOOLS
-    script = {"openrouter": "openrouter_agent.py", "dummy": "dummy_agent.mjs"}.get(harness_name)
-    if not script:
-        return None
-    return (str(base / script), TOOLS_IN_CONTAINER + "/" + script, True)
+    """Unused hook retained for interface compatibility."""
+    return None
 
 
 class Spec:

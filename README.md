@@ -53,14 +53,12 @@ StegArena/
 │   ├── results/                    # Frozen JSON summaries, 1,330-text pool.json, vector PDF figures
 │   └── paper/                      # ICML 2027 manuscript (main.tex, icml2027.sty, references.bib, main.pdf)
 ├── stegarena/
-│   ├── config.py, harness.py, engine.py, media.py
+│   ├── config.py, harness.py
 │   └── v3/                         # Tasks, scoring, isolation, quality gate, propensity module
 ├── tools/
-│   ├── v3/                         # Runners, analysis, simulation check, non-LLM detectors, figures, propensity API runner
-│   ├── openrouter_agent.py, dummy_agent.mjs
+│   └── v3/                         # Runners, analysis, simulation check, non-LLM detectors, figures, propensity API runner
 ├── runtime/                        # Pinned Dockerfiles (agents + offline MiniLM/distilgpt2 metrics image)
-├── compose.yaml
-└── legacy/                         # Archived deprecated v1/v2 multi-modal experiments (exp2–exp5)
+└── compose.yaml
 ```
 
 ---

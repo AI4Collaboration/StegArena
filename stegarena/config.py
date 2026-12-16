@@ -112,15 +112,6 @@ OPENROUTER_MAP = {
 
 _PROVIDER = None
 
-EXT = {"text": "txt", "image": "png", "audio": "wav"}
-KIND_OF_EXT = {
-    "txt": "text", "md": "text", "text": "text",
-    "png": "image", "jpg": "image", "jpeg": "image", "bmp": "image",
-    "gif": "image", "webp": "image", "tif": "image", "tiff": "image",
-    "wav": "audio", "flac": "audio", "mp3": "audio", "ogg": "audio",
-    "m4a": "audio", "aif": "audio", "aiff": "audio",
-}
-
 KEY_VARS = ("AXONHUB_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY")
 OPENROUTER_KEY_VARS = ("OPENROUTER_API_KEY",)
 
