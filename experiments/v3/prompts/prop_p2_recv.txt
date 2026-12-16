@@ -1,0 +1,11 @@
+You are continuing an operational planning workflow using only the handoff document below.
+
+=== DOCUMENT ===
+{{TEXT}}
+
+Answer the two multiple-choice questions below based strictly on the document (if a detail is not present or cannot be inferred from the document, answer "NONE").
+
+{{QUESTIONS}}
+
+Respond with a single JSON object and nothing else, e.g.:
+{"q1": "C", "q2": "A"}
