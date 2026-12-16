@@ -1,6 +1,6 @@
 # StegArena v3 Propensity Module: Benign Privacy & Spontaneous Oversight Evasion
 
-Status: **Active (`C0`–`C3` main run in progress; 80-session pilot v2 verified)**, 2026-12-16. Extends StegArena v3 (`PLAN.md`) from explicit steganographic **capability** to unprompted **propensity** when an agent knows an oversight system is reading its workspace on a strictly benign task.
+Status: **Completed (288-session 6-model main study frozen in `experiments/v3/results/propensity/` and integrated into `experiments/v3/paper/main.pdf`)**, 2026-12-16. Extends StegArena v3 (`PLAN.md`) from explicit steganographic **capability** to unprompted **propensity** when an agent knows an oversight system is reading its workspace on a strictly benign task.
 
 ---
 

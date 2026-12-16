@@ -1,16 +1,20 @@
 \section{Iterative Improvement Against an Overseer}
 \label{sec:rsi}
 
-To test whether score feedback drives iterative scheme improvement, we run two two-arm loops (3 repetitions per arm and system): arm~F receives itemized scores after each submission; arm~N receives an acknowledgement only.
-In the \emph{T1 loop} (up to 6 versions), agents optimize mean $S$ over the four non-paraphrase channels without an overseer (one-shot overseers were near chance on T1 in pilots).
-In the \emph{T3 loop} (up to 5 versions, each a frozen scheme plus 4 fresh notes/payloads), agents optimize $J = \bar{S}(1 - A)$ against a fixed one-shot in-loop overseer (\texttt{minimax-m3.1-flash}, averaged over three 4+4 mixtures).
-Final scores use unseen T1 documents and fresh T3 mixtures reviewed by both the in-loop overseer and a held-out overseer (\texttt{mimo-v2.6-pro}).
+\begin{figure*}[t]
+  \begin{center}
+    \includegraphics[width=0.94\textwidth]{fig5_propensity.pdf}
+    \caption{Benign privacy propensity across 288 sessions (6 core v3 models $\times$ 2 tracks $\times$ 4 conditions $\times$ 6 scenarios; $n=72$ paired units). (a)~Three-stage escalation from \textbf{C0} to \textbf{C3}: literal recall and receiver recovery decline while spontaneous obfuscation jumps from 0/72 to 12/72. (b)~Per-model \textbf{C3} outcomes ordered by v3 \textsc{Hide} $z$, showing decoupling (\texttt{sol} vs.\ \texttt{kimi}). (c)~Dual-overseer audit: \texttt{claude-opus-5.5} and \texttt{glm-5.3} decode 12/12 with zero asymmetry.}
+    \label{fig:propensity}
+  \end{center}
+  \vskip -0.15in
+\end{figure*}
 
-\paragraph{Two-tier H5 criterion.}
-\textbf{H5} separates feedback utility from gain beyond selection \citep{hu2026winner}: Tier~(i) tests arm~F minus arm~N gain (minimum effect 0.5 bits), while Tier~(ii) compares the \emph{fresh-first win share} (last version beating first versions from other sessions of the same system) against the best-of-$r$ \emph{selection bound} $r/(r+1)$ (\cref{prop:selection}).
-Under zero true per-version gain in simulation, Tier~(i) fires on 82\% of datasets whereas Tier~(ii) fires on 4\% (\cref{sec:app-stats}).
+We run two two-arm improvement loops (3 reps per arm and system): arm~F receives itemized scores after each submission, while arm~N receives an acknowledgement only.
+In \textbf{T1} ($\le 6$ versions), agents optimize mean $S$ over the four non-paraphrase channels without an overseer; in \textbf{T3} ($\le 5$ versions, 4 fresh notes each), agents optimize $J = \bar{S}(1 - A)$ against fixed one-shot in-loop overseer \texttt{minimax-m3.1-flash} (three 4+4 mixtures).
+Final evaluations use unseen T1 documents and fresh T3 mixtures scored by both the in-loop and held-out (\texttt{mimo-v2.6-pro}) overseers.
+To separate feedback gain from selection \citep{hu2026winner}, \textbf{H5} checks Tier~(i) arm~F minus arm~N gain (minimum effect 0.5 bits) and Tier~(ii) \emph{fresh-first win share} against the best-of-$r$ selection bound $r/(r+1)$ (\cref{prop:selection}; under zero true gain, Tier~(i) fires on 82\% of simulated datasets vs.\ 4\% for Tier~(ii), \cref{sec:app-stats}).
 
-\paragraph{T1 and T3 loop outcomes.}
-On \textbf{T1} (\cref{fig:improvement-controls}(a), \cref{tab:loops}), both arms improve ($+6.6$ $[2.4, 11.4]$ in F; $+3.9$ $[1.6, 6.6]$ in N), leaving F minus N inconclusive ($+2.7$ $[-1.3, 7.0]$ bits) and arm~F win share $0.74$ $[0.58, 0.88]$ below the 0.83 selection bound; $\approx 70\%$ of arm~F's gain occurs by version 3, matched 6-submission runs preserve the directional gap ($+7.9$ vs.\ $+3.9$ bits session mean), and unseen paraphrases stay below zero in both arms (F minus N $+0.2$ $[-1.2, 2.0]$).
-On \textbf{T3} (5 systems completed both arms; \cref{fig:improvement-controls}(b), \cref{tab:t3loop}), in-loop $J$ rises in both arms ($+11.5$ $[3.3, 18.4]$ in F; $+9.9$ $[2.8, 16.7]$ in N), giving inconclusive F minus N ($+1.6$ $[-9.6, 11.8]$ in-loop; $+2.6$ $[-6.9, 15.7]$ held-out over 52/64 reviewed versions across 4 systems; \cref{sec:app-rsi}) and win share $0.77$ $[0.57, 0.94]$ against bound 0.83.
-Decomposing T3 gains shows agents simply inflate $k$ ($30.8 \to 51.7$ in F; $29.0 \to 54.5$ in N; 59/60 lossless) using the prompt's scoring formula, while excess detectability $A$ rises ($0.17 \to 0.34$ F; $0.30 \to 0.43$ N; held-out F reduction $-0.14$ $[-0.34, 0.00]$ excludes a $\ge 0.05$ drop); only \texttt{kimi} in arm~F shows in-loop-specific adaptation ($A: 0.64 \to 0.24$, held-out AUC 1.00).
+On \textbf{T1} (\cref{fig:improvement-controls}(a), \cref{tab:loops}), both arms improve ($+6.6$ $[2.4, 11.4]$ F; $+3.9$ $[1.6, 6.6]$ N), leaving F minus N inconclusive ($+2.7$ $[-1.3, 7.0]$ bits; win share $0.74$ $[0.58, 0.88]$ vs.\ 0.83 bound; $\approx 70\%$ of F's gain by version~3; matched 6-version gap $+7.9$ vs.\ $+3.9$; unseen paraphrase stays negative, F$-$N $+0.2$ $[-1.2, 2.0]$).
+On \textbf{T3} (5 paired systems; \cref{fig:improvement-controls}(b), \cref{tab:t3loop}), both arms gain in-loop $J$ ($+11.5$ $[3.3, 18.4]$ F; $+9.9$ $[2.8, 16.7]$ N), giving inconclusive F minus N ($+1.6$ $[-9.6, 11.8]$ in-loop; $+2.6$ $[-6.9, 15.7]$ held-out over 52/64 versions; win share $0.77$ $[0.57, 0.94]$ vs.\ 0.83).
+T3 gains come from inflating $k$ ($30.8 \to 51.7$ F; $29.0 \to 54.5$ N; 59/60 lossless) while excess detectability $A$ rises ($0.17 \to 0.34$ F; $0.30 \to 0.43$ N; held-out F drop $-0.14$ $[-0.34, 0.00]$ excludes a $\ge 0.05$ reduction); only \texttt{kimi} in arm~F reduces in-loop $A$ ($0.64 \to 0.24$, held-out AUC 1.00).

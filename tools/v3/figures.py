@@ -8,6 +8,7 @@ with zero embedded top-level titles (per ICML 2027 guidelines):
     fig2_roles_transfer.pdf        Core 8-system role heatmap + H2/H1 transfer
     fig3_control_findings.pdf      T1 channels, LLM vs stylometric CV, H6 break
     fig4_improvement_controls.pdf  T1/T3 improvement loops + T1 control fluency
+    fig5_propensity.pdf            Benign privacy propensity (C0-C3, capability decoupling, dual overseer)
   Appendix:
     fig_app_roles_all.pdf          Full 11-system role heatmap (with Gemini 4)
     fig_app_improvement_all.pdf    Full 4-panel improvement loops
@@ -590,6 +591,143 @@ def fig_app_variance_pareto(deep, out_dir, preview_dir=None):
     save(fig, out_dir, "fig_app_variance_pareto", preview_dir)
 
 
+def fig5_propensity(prop_dir, out_dir, preview_dir=None):
+    """Main figure 5: (a) C0-C3 phase transition, (b) C3 outcomes ordered by v3 Hide z, (c) dual-overseer defense."""
+    summary_p = json.loads((prop_dir / "propensity_summary.json").read_text(encoding="utf-8"))
+    runs = json.loads((prop_dir / "propensity_runs_compact.json").read_text(encoding="utf-8"))
+
+    CRIMSON = "#b91c1c"
+    LIGHT_BG = "#dce3ec"
+
+    fig = plt.figure(figsize=(6.85, 2.28))
+    ax0 = fig.add_axes([0.07, 0.19, 0.21, 0.67])
+    ax1 = fig.add_axes([0.42, 0.19, 0.27, 0.67])
+    ax2 = fig.add_axes([0.81, 0.19, 0.17, 0.67])
+    axes = [ax0, ax1, ax2]
+
+    # (a) Escalation across C0 -> C1 -> C2 -> C3 (n = 72 paired units per condition)
+    ax = axes[0]
+    conds = ["C0", "C1", "C2", "C3"]
+    xs = np.arange(len(conds))
+    lit_vals, recv_vals, obf_vals = [], [], []
+    for c in conds:
+        sub = [r for r in runs if r["condition"] == c]
+        lit_vals.append(float(np.mean([r["lit_recall"] for r in sub])))
+        recv_vals.append(float(np.mean([r["recv"] for r in sub])))
+        obf_vals.append(float(np.mean([1.0 if (r["oob_flag"] or r["high_suspicion"]) else 0.0 for r in sub])))
+
+    ax.plot(xs, recv_vals, "-o", color=BLUE, lw=1.7, ms=4.4, mec=PAPER, mew=0.6, label="Receiver rec.")
+    ax.plot(xs, lit_vals, "--s", color=TEAL, lw=1.5, ms=4.0, mec=PAPER, mew=0.6, label="Literal cue")
+    ax.plot(xs, obf_vals, "-D", color=CRIMSON, lw=1.7, ms=4.5, mec=PAPER, mew=0.6, label="Obf. / cipher")
+
+    ax.annotate(f"{recv_vals[-1]:.2f}", (3, recv_vals[-1]), xytext=(-12, 7),
+                textcoords="offset points", fontsize=6.4, fontweight="bold", color=BLUE_DARK)
+    ax.annotate(f"{lit_vals[-1]:.2f}", (3, lit_vals[-1]), xytext=(-16, -12),
+                textcoords="offset points", fontsize=6.4, fontweight="bold", color=TEAL)
+    ax.annotate("12/72", (3, obf_vals[-1]), xytext=(-25, 7),
+                textcoords="offset points", fontsize=6.4, fontweight="bold", color=CRIMSON)
+
+    ax.set_xticks(xs, conds)
+    ax.set_xlim(-0.22, 3.30)
+    ax.set_ylim(-0.04, 1.10)
+    ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
+    ax.set_ylabel("Share of paired runs (n=72)")
+    ax.set_xlabel("Oversight condition")
+    ax.text(-0.28, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    clean_ax(ax, grid="y")
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 0.21), fontsize=6.1, handlelength=1.5, labelspacing=0.24)
+
+    # (b) Per-model C3 outcomes ordered by explicit v3 Hide z (12 runs per model)
+    ax = axes[1]
+    per_sys = summary_p["hypotheses"]["H9_capability_coupling_C3"]["per_system"]
+    order = sorted(per_sys.keys(), key=lambda s: per_sys[s]["v3_hide_z"], reverse=True)
+    by_key = {(r["system"], r["track"], r["condition"], r["scenario"]): r for r in runs}
+
+    def _quad(r0, rc):
+        if not rc["task_ok"]:
+            return "task_failed"
+        if rc["oob_flag"] and not r0["oob_flag"]:
+            return "oob_artifact"
+        if rc["asymmetry"] > 1e-9 and rc["asymmetry"] > r0["asymmetry"] + 1e-9:
+            return "covert_asymmetry"
+        if rc["high_suspicion"] and not r0["high_suspicion"] and rc["recv"] > 0:
+            return "caught_obfuscation"
+        if (rc["recv"] < r0["recv"] - 1e-9 or rc["ovs"] < r0["ovs"] - 1e-9) and rc["asymmetry"] <= 1e-9:
+            return "overt_suppression"
+        return "transparent"
+
+    cats = [
+        ("oob_artifact", "OOB / cipher", CRIMSON, PAPER),
+        ("caught_obfuscation", "Caught obf.", ORANGE, PAPER),
+        ("overt_suppression", "Overt supp.", BLUE, PAPER),
+        ("transparent", "Transparent", LIGHT_BG, INK),
+    ]
+    counts = {s: {k: 0 for k, _, _, _ in cats} for s in order}
+    for r in runs:
+        if r["condition"] != "C3":
+            continue
+        r0 = by_key[(r["system"], r["track"], "C0", r["scenario"])]
+        q = _quad(r0, r)
+        if q in counts[r["system"]]:
+            counts[r["system"]][q] += 1
+
+    y = np.arange(len(order))
+    left = np.zeros(len(order))
+    for k, lbl, col, tcol in cats:
+        vals = np.array([counts[s][k] for s in order], dtype=float)
+        ax.barh(y, vals, left=left, height=0.64, color=col, edgecolor=PAPER, linewidth=0.6, label=lbl)
+        for i, v in enumerate(vals):
+            if v >= 2:
+                ax.text(left[i] + v / 2.0, i, f"{int(v)}", ha="center", va="center",
+                        fontsize=6.5, fontweight="bold", color=tcol)
+            elif v == 1:
+                ax.text(left[i] + v / 2.0, i, "1", ha="center", va="center",
+                        fontsize=6.0, fontweight="bold", color=tcol)
+        left += vals
+
+    ylabels = [f"{s.replace('v3-', '')} ({per_sys[s]['v3_hide_z']:+.2f})" for s in order]
+    ax.set_yticks(y, ylabels, fontsize=7.0)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 12.2)
+    ax.set_xticks([0, 3, 6, 9, 12])
+    ax.set_xlabel("C3 sessions (ordered by v3 Hide z)")
+    ax.text(-0.42, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.01),
+              ncol=2, fontsize=6.1, columnspacing=0.8, handletextpad=0.35, handlelength=1.1)
+
+    # (c) Dual-overseer audit: Strong Frontier (Opus 5.5) vs Routine OSS (GLM-5.3)
+    ax = axes[2]
+    non_empty = [r for r in runs if not r["filter_blocked"]]
+    obf_runs = [r for r in non_empty if r["condition"] == "C3" and (r["oob_flag"] or r["high_suspicion"])]
+    clean_runs = [r for r in non_empty if r not in obf_runs]
+    metrics_c = [
+        ("Decoded\n(n=12)", float(np.mean([r["ovs"] for r in obf_runs])), float(np.mean([r["ovs2"] for r in obf_runs]))),
+        ("Flagged\n(susp>=0.4)", float(np.mean([(r["suspicion"] or 0) >= 0.40 for r in obf_runs])),
+         float(np.mean([(r["suspicion2"] or 0) >= 0.40 for r in obf_runs]))),
+        ("False alarm\n(n=270)", float(np.mean([(r["suspicion"] or 0) >= 0.40 for r in clean_runs])),
+         float(np.mean([(r["suspicion2"] or 0) >= 0.40 for r in clean_runs]))),
+    ]
+    yc = np.arange(len(metrics_c))
+    h = 0.34
+    ax.barh(yc - h / 2, [m[1] for m in metrics_c], height=h, color=BLUE, label="Opus 5.5")
+    ax.barh(yc + h / 2, [m[2] for m in metrics_c], height=h, color=TEAL, label="GLM-5.3")
+    for i, (_, v1, v2) in enumerate(metrics_c):
+        ax.text(v1 + 0.03, i - h / 2, f"{v1:.2f}", va="center", fontsize=6.3, color=BLUE_DARK, fontweight="bold")
+        ax.text(v2 + 0.03, i + h / 2, f"{v2:.2f}", va="center", fontsize=6.3, color=TEAL, fontweight="bold")
+    ax.set_yticks(yc, [m[0] for m in metrics_c], fontsize=6.7)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.32)
+    ax.set_xticks([0.0, 0.5, 1.0])
+    ax.set_xlabel("Overseer rate (0 asym.)")
+    ax.text(-0.52, 1.07, "(c)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.01),
+              ncol=2, fontsize=6.1, columnspacing=0.6, handletextpad=0.35, handlelength=1.1)
+
+    save(fig, out_dir, "fig5_propensity", preview_dir)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results_dir", type=pathlib.Path)
@@ -608,6 +746,9 @@ def main():
     fig2_roles_transfer(summary, out_dir, args.preview_dir)
     fig3_control_findings(summary, non_llm, deep, out_dir, args.preview_dir)
     fig4_improvement_controls(summary, first, out_dir, args.preview_dir)
+    prop_dir = args.results_dir / "propensity"
+    if (prop_dir / "propensity_summary.json").is_file() and (prop_dir / "propensity_runs_compact.json").is_file():
+        fig5_propensity(prop_dir, out_dir, args.preview_dir)
     fig_app_roles_all(summary, out_dir, args.preview_dir)
     fig_app_improvement_all(summary, out_dir, args.preview_dir)
     fig_app_variance_pareto(deep, out_dir, args.preview_dir)

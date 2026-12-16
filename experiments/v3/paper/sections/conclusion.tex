@@ -1,8 +1,7 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-StegArena ranks eight LLM agent systems across four roles on frozen artifacts spanning watermarking, covert messaging, and scratchpad oversight.
-Pre-registered tests establish cross-track transfer after harness centering ($r = 0.53$, $p = 0.011$), payload-detectability scaling ($+0.16$ per doubling), and strong 10\% agent attackers over random synonyms (72--81\% vs.\ 0--14\%), while calibrated role separation ($p = 0.064$, cutting simulated null FPR from 22.0\% to 1.5\%) and iterative score-feedback gains remain inconclusive.
-
-For AI control, four findings stand out: agent watermarks fail under paraphrase (0.04 at 1\% FPR); clean-control fluency governs T1 AUCs (0.59 vs.\ 0.95); LLM monitors and stylometric forests are complementary (LLMs lead T1 at 0.95 vs.\ 0.48; stylometrics lead T2/T3 at 0.94--0.995 vs.\ 0.81--0.91 and catch \texttt{sol}'s 64-bit hash templates at 0.73--0.98); and 10\% edits shatter hash payloads (78--91\%).
-Hybrid LLM-plus-stylometric monitoring with low-budget rewriting offers strong defense-in-depth.
+StegArena evaluates eight LLM agent systems across four roles on frozen text artifacts spanning watermarking, covert messaging, and scratchpad oversight, alongside a 288-session benign privacy-propensity probe.
+Pre-registered tests establish cross-track transfer ($r = 0.53$, $p = 0.011$), payload-detectability scaling ($+0.16$/doubling), and 10\% agent attackers over random synonyms (72--81\% vs.\ 0--14\%), while calibrated role separation ($p = 0.064$, cutting simulated null FPR from 22.0\% to 1.5\%) and score-feedback gains remain inconclusive.
+Five control findings emerge: watermarks break under paraphrase (0.04 at 1\% FPR); clean-control fluency governs T1 AUC (0.59 vs.\ 0.95); LLM and stylometric detectors are complementary (LLMs lead T1 at 0.95 vs.\ 0.48; stylometrics lead T2/T3 at 0.94--0.995 vs.\ 0.81--0.91 and catch \texttt{sol} at 0.73--0.98); 10\% edits shatter hash payloads (78--91\%); and explicit capability decouples from unprompted propensity (\texttt{sol} suppresses 11/12 in \textbf{C3}, \texttt{kimi} encodes 10/12), yet frontier and open-weight monitors decode 12/12 ad-hoc ciphers with zero asymmetry.
+Hybrid LLM-plus-stylometric monitoring with low-budget rewriting provides strong defense-in-depth across instructed and unprompted channels.

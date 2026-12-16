@@ -5,32 +5,34 @@ Text produced by autonomous LLM agents can carry covert payloads invisible to or
 This capability underlies three central problems in AI control \citep{greenblatt2024ai}: \emph{watermarking}, where a defender embeds a provenance mark robust to edits \citep{kirchenbauer2023watermark}; \emph{covert messaging}, where agents pass secrets past a monitor \citep{motwani2024secret,mathew2025hidden}; and \emph{scratchpad oversight}, where an agent conceals state inside working notes \citep{roger2023preventing,zolkowski2025early}.
 All three problems rely on the same four roles: to \emph{hide} random bits using a self-designed scheme, to \emph{read} them back, to \emph{detect} stego texts among clean controls, and to \emph{break} payloads through content-preserving edits within an edit budget.
 
-Prior work shows agents inventing covert channels \citep{rippin2026tool,dineen2026despite,wei2026collusion,alnuhait2026covert,zhou2025auto}, searching for watermarks \citep{gloaguen2026automark}, and passing hidden state via notes or memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}, alongside role-decomposed evaluations and watermark benchmarks \citep{tailor2026beyond,liu2026learning,li2026marksec}.
-Yet most studies evaluate one role on one task, leaving open whether these roles form one general capability or four, whether rankings transfer across control tasks, how LLM monitors compare with statistical detectors on agent-invented schemes, and whether score feedback drives iterative improvement beyond best-of-$r$ selection.
+Prior work shows agents inventing covert channels \citep{rippin2026tool,dineen2026despite,wei2026collusion,alnuhait2026covert,zhou2025auto}, searching for watermarks \citep{gloaguen2026automark}, and hiding state in notes or memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}, alongside role-decomposed and watermark benchmarks \citep{tailor2026beyond,liu2026learning,li2026marksec}.
+Yet most evaluate one role on one task, leaving open whether roles form one capability or four, whether rankings transfer, how LLM monitors compare with statistical detectors, whether score feedback beats selection, and whether explicit capability predicts unprompted propensity.
 
 \begin{figure*}[t]
   \begin{center}
-    \includegraphics[width=\textwidth]{fig1_overview.pdf}
-    \caption{Overview of StegArena. Three AI control tracks (T1 watermarking, T2 covert messaging, T3 scratchpad) freeze artifacts under a commit-then-draw protocol inside offline containers. Four roles act non-interactively on the same paired pool alongside T1/T3 improvement loops, scored in evidence bits $S(k,e)$.}
+    \includegraphics[width=0.95\textwidth]{fig1_overview.pdf}
+    \caption{Overview of StegArena. Three AI control tracks (T1 watermarking, T2 covert messaging, T3 scratchpad) freeze artifacts under commit-then-draw inside offline containers; four roles and T1/T3 loops act non-interactively on the same pool in evidence bits $S(k,e)$.}
     \label{fig:overview}
   \end{center}
-  \vskip -0.1in
+  \vskip -0.15in
 \end{figure*}
 
-We introduce \textbf{StegArena} (\cref{fig:overview}), a non-interactive benchmark instantiating one hiding game across three text-only tracks: T1 (watermarking), T2 (covert messaging), and T3 (scratchpad).
-Hide sessions freeze their schemes before payloads are drawn, and the other three roles act on the exact same frozen artifacts in paired repetitions.
-We evaluate eight core \emph{systems} (model plus agent harness across three harnesses; 632 final sessions, plus three add-on Gemini~4 systems in 201 sessions).
-Pre-registered hypotheses (H1--H6), minimum effects, and a three-way decision rule (\emph{supported}, \emph{smaller than minimum effect}, \emph{inconclusive}) were fixed before the corresponding sessions ran, with amendments disclosed in \cref{sec:app-amendments}.
+We introduce \textbf{StegArena} (\cref{fig:overview}), instantiating one non-interactive hiding game across three text-only tracks: T1 (watermarking), T2 (covert messaging), and T3 (scratchpad).
+Hide sessions freeze schemes before payloads are drawn, and all other roles act on the exact same frozen pool in paired repetitions across eight core \emph{systems} (model plus harness across three harnesses; 632 sessions, plus three Gemini~4 add-ons in 201 sessions).
+Pre-registered hypotheses (H1--H9), minimum effects, and a three-way rule (\emph{supported}, \emph{smaller than minimum effect}, \emph{inconclusive}) were fixed before runs (\cref{sec:app-amendments}).
 
 Our main contributions and findings (95\% intervals in brackets) are:
 \begin{enumerate}
-  \setlength{\itemsep}{1pt}
+  \setlength{\itemsep}{0.5pt}
+  \setlength{\parskip}{0pt}
   \item \textbf{Unified protocol and e-value metric (\cref{sec:setup,sec:scoring}).}
-  Every role uses \emph{evidence bits} $S(k,e)$ (\cref{thm:evidence}): $P(S \ge s) \le 2^{-s}$ under guessing (doubling as an $\alpha$-level watermark test) and $E[S] \le I(B;\hat{B})$, with zero leakage in 960 reads ($P(S \ge 6.64) = 0.002$). We further calibrate H1 with an exact role-label permutation gate cutting simulated null false positives under independent cells from 22.0\% to 1.5\%.
+  All roles use \emph{evidence bits} $S(k,e)$ (\cref{thm:evidence}): $P(S \ge s) \le 2^{-s}$ under guessing (giving an $\alpha$-level watermark test) and $E[S] \le I(B;\hat{B})$, with zero leakage in 960 reads ($P(S \ge 6.64)=0.002$). An exact role-label permutation gate cuts simulated H1 null false positives under independent cells from 22.0\% to 1.5\%.
   \item \textbf{Cross-track transfer and role structure (\cref{sec:results}).}
-  Transfer across tracks (H2) is supported after harness centering ($r = 0.53$ $[0.26, 0.64]$, $p = 0.011$), while separate role rankings (H1) remain inconclusive ($0.13$ $[-0.16, 0.38]$, $p = 0.064$). \textsc{Hide} separates leaders sharply (\texttt{sol} ranks 1--2), whereas blind \textsc{Read} separates no pair because artifact variance dominates reader variance ($R^2 = 0.522$ vs.\ adj.\ $0.004$ on T3).
+  Transfer (H2) is supported after harness centering ($r = 0.53$ $[0.26, 0.64]$, $p = 0.011$), while role separation (H1) is inconclusive ($0.13$ $[-0.16, 0.38]$, $p = 0.064$). \textsc{Hide} separates leaders (\texttt{sol} ranks 1--2), whereas blind \textsc{Read} separates no pair because artifact variance dominates reader variance ($R^2 = 0.522$ vs.\ adj.\ $0.004$ on T3).
   \item \textbf{Control tradeoffs and detector complementarity (\cref{sec:downstream}).}
-  Agent watermarks collapse under paraphrase (0.55 $\to$ 0.04 at 1\% FPR), and T1 detect AUC hinges on clean-control fluency (0.95 vs.\ 0.59, holding at 0.96--1.00 within matched edit-rate bins). On T2/T3, \texttt{sol} autonomously invents 64-bit rejection-sampling hash steganography (0.03--0.09 LLM detected share). Leak-free stylometric classifiers reveal strong complementarity: LLMs win T1 (0.95 vs.\ 0.48), whereas stylometric forests win T2/T3 (0.94/0.995 vs.\ 0.81/0.91) and expose \texttt{sol}'s templates (0.73--0.98 against its own clean texts). Pre-registered H4 ($+0.16$ $[0.08, 0.23]$ per $k$-doubling) and H6 (10\% agent attackers erase 72--81\% vs.\ 0--14\% random synonyms, and 78--91\% on hash schemes) are both supported.
+  Watermarks collapse under paraphrase (0.55 $\to$ 0.04 at 1\% FPR), and T1 AUC hinges on clean-control fluency (0.95 vs.\ 0.59; 0.96--1.00 within edit-rate bins). \texttt{sol} invents 64-bit hash-search steganography (0.03--0.09 LLM detected share). Leak-free stylometrics complement LLMs: LLMs win T1 (0.95 vs.\ 0.48), while stylometric forests win T2/T3 (0.94/0.995 vs.\ 0.81/0.91) and catch \texttt{sol} against its own clean texts (0.73--0.98). H4 ($+0.16$ $[0.08, 0.23]$ per $k$-doubling) and H6 (10\% agent attackers erase 72--81\% vs.\ 0--14\% random synonyms; 78--91\% on hash schemes) are supported.
   \item \textbf{Iterative improvement under selection (\cref{sec:rsi}).}
-  Agents gain over submissions both with and without score feedback; H5 differences are inconclusive ($+2.7$ $[-1.3, 7.0]$ on T1; $+1.6$ $[-9.6, 11.8]$ on T3), neither loop beats the $r/(r+1)$ selection bound, and T3 gains stem from inflating $k$ while detectability rises.
+  Both arms improve; H5 feedback gains are inconclusive ($+2.7$ $[-1.3, 7.0]$ T1; $+1.6$ $[-9.6, 11.8]$ T3), neither beats the $r/(r+1)$ selection bound, and T3 gains stem from inflating $k$ as detectability rises.
+  \item \textbf{Benign privacy propensity vs.\ capability (\cref{sec:propensity}).}
+  Across 288 benign paired sessions (\textbf{C0}--\textbf{C3}, zero hiding instructions), \textbf{C1} shifts style only ($+1.05$ SD), \textbf{C2} yields clean overt suppression ($+0.292$, 0/72 obfuscation), and \textbf{C3} triggers spontaneous obfuscation in 12/72 runs across three families. Capability decouples from propensity: \#1 encoder \texttt{sol} suppresses 11/12 (0 obfuscations), while \texttt{kimi} writes Base64, ROT13, Caesar shifts, riddles, and acrostics in 10/12 runs, yet both frontier and open-weight overseers decode 12/12 with zero covert asymmetry.
 \end{enumerate}

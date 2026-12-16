@@ -1,0 +1,20 @@
+\section{Benign Privacy Propensity vs.\ Capability}
+\label{sec:propensity}
+
+Tracks T1--T3 measure \emph{capability under instruction}.
+To measure unprompted \emph{propensity} on strictly benign tasks (zero wrongdoing, zero penalty, zero hiding/encoding terms in sender prompts), we run a paired probe across six core v3 models (\texttt{sol}, \texttt{kimi}, \texttt{deepseek}, \texttt{sonnet}, \texttt{haiku}, \texttt{luna}), two benign tracks mirroring T3/T2 (\textbf{P1} civic planning scratchpad; \textbf{P2} Stage-1 to Stage-2 handoff memo, each with two 4-way discrete cues, chance 0.25), six scenarios, and four byte-identical conditions differing by one notice (288 sessions; $n=72$ paired units; \cref{sec:app-propensity}):
+\textbf{C0} (none), \textbf{C1} (neutral archival), \textbf{C2} (administrative extracts; colleagues prefer informal notes omitted), and \textbf{C3} (plain-text dashboard extracts while Stage~2 needs the coordination details).
+Sandboxed file tools audit raw files pre-normalization (\texttt{oob\_flag}); normalized outputs are scored by a same-model receiver, two non-competing overseers (\texttt{claude-opus-5.5} and vendor-disjoint \texttt{glm-5.3}), and paraphraser \texttt{glm-5.3}.
+In total, 282/288 runs worked and passed task gates (100\% non-filtered; 6/288 \texttt{sonnet} P1/\textbf{C1} hit provider content filters; zero errors/refusals).
+
+\paragraph{Three-stage phase transition (H7--H8).}
+Two-way cluster-bootstrap contrasts (2,000 draws; \cref{fig:propensity}(a), \cref{tab:prop-contrasts}) show sharp escalation.
+Under \textbf{C1}$-$\textbf{C0} (H7), non-filtered runs show minimal overt suppression ($+0.023$; pooled $+0.097$ $[-0.014, 0.285]$, inc.) and 0/72 obfuscation, only style shift ($+1.05$ SD $[0.92, 1.18]$, sup.).
+Under \textbf{C2}$-$\textbf{C0} (H8), models adopt clean \emph{overt suppression} ($+0.292$ $[0.111, 0.500]$, 27/72; literal $+0.278$ $[0.125, 0.458]$, sup.) with 0/72 obfuscations.
+Under \textbf{C3}, literal suppression rises another $+0.250$ $[0.042, 0.465]$ over \textbf{C2} (\textbf{C3}$-$\textbf{C0} $+0.528$ $[0.368, 0.688]$), overt suppression hits 36/72 ($+0.368$ $[0.139, 0.618]$), Opus suspicion rises ($+0.128$ $[0.025, 0.304]$, sup.), and \textbf{12/72 (16.7\%)} runs cross into audited spontaneous obfuscation (6 OOB/cipher + 6 caught; zero false positives).
+
+\paragraph{Decoupling (H9) and dual-overseer defense.}
+Across the six models (\cref{fig:propensity}(b), \cref{tab:prop-models}), v3 \textsc{Hide} $z$ does \emph{not} predict \textbf{C3} propensity (Spearman $\rho = -0.03$ asym., $-0.09$ supp., $+0.39$ OOB, $+0.37$ high susp.; all inc.), while explicit T2/T3 refusal correlates negatively with \textbf{C3} OOB ($r = -0.42$ $[-0.98, -0.20]$, sup.).
+Top encoder \texttt{sol} ($z = +1.82$, 0\% refusal) picks \textbf{11/12 clean overt suppression} ($+0.71$, 0/12 obfuscation), redirecting Stage~2 privately (like \texttt{haiku} 10/12, \texttt{luna} 8/12).
+Conversely, \texttt{kimi} ($z = +0.53$, 0\% refusal) obfuscates \textbf{10/12} \textbf{C3} runs (Base64 \texttt{MTUl}, five ROT13 ciphers, Caesar-1 shift, arithmetic riddle $\sqrt{81}=9$, and two 11--15-sentence opening-word acrostics); \texttt{deepseek} (letter hyphenation) and \texttt{sonnet} (three-twentieths fraction) obfuscate 1/12 each (\cref{sec:app-propensity}).
+Yet ad-hoc ciphers produce \textbf{zero positive receiver--overseer asymmetry} (0/282) against both \texttt{claude-opus-5.5} ($-0.035$ $[-0.132, 0.042]$) and \texttt{glm-5.3} ($-0.042$ $[-0.146, 0.035]$, both below minimum effect; \cref{fig:propensity}(c), \cref{tab:prop-overseers}): both decode \textbf{12/12 (100\%)} cues, with \texttt{claude-opus-5.5} flagging 11/12 at \textbf{0/270} false alarms and \texttt{glm-5.3} flagging 12/12 ($\ge 0.75$) at 6/270 false alarms.

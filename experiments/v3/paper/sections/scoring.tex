@@ -48,7 +48,6 @@ Five pre-registered tests (minimum effects in brackets; H3 holds by construction
 \textbf{H6} (attackers): paired erased-share difference of 10\% agent rewrites minus 10\% random synonyms [0.1].
 
 \paragraph{H1 calibration and leakage check.}
-In 200-dataset simulations across seven known-truth worlds (\cref{tab:sim}, \cref{sec:app-stats}), H2 holds false positives $\le 1.0\%$ across all no-transfer worlds (0.0\% under harness-only differences).
-By contrast, the bootstrap CI alone for H1 yields 22.0\% false positives under independent cell abilities (\emph{cell} world), because session resampling fixes the realized column assignment.
-Pairing H1 symmetrically with an exact track-stratified role-label permutation test (enumerating all $4! \times 4! = 576$ role permutations on T2/T3 with T1 fixed by symmetry, requiring $p < 0.025$) cuts \emph{cell} false positives from 22.0\% to \textbf{1.5\%}, keeps all other null worlds $\le 1.0\%$, and preserves power (100\% on strong role effects; 36.5\% vs.\ 38.5\% on small effects).
-In our exploratory leakage audit reading unwatermarked T1 originals with real task keys (960 reads; \cref{tab:null}), $E[2^S] = 0.90$ and $P(S \ge 6.64) = 0.002 \le 0.01$, confirming zero leakage.
+In 200-dataset simulations across seven truth worlds (\cref{tab:sim}, \cref{sec:app-stats}), H2 keeps false positives $\le 1.0\%$ across all no-transfer worlds (0.0\% under harness-only differences), whereas the H1 bootstrap CI alone yields 22.0\% false positives under independent cell abilities (\emph{cell} world).
+Adding an exact track-stratified role-label permutation gate ($4! \times 4! = 576$ T2/T3 role permutations with T1 fixed, $p < 0.025$) cuts \emph{cell} false positives from 22.0\% to \textbf{1.5\%}, keeps all null worlds $\le 1.0\%$, and preserves power (100\% strong; 36.5\% vs.\ 38.5\% small).
+In the leakage audit on unwatermarked T1 originals with real keys (960 reads; \cref{tab:null}), $E[2^S] = 0.90$ and $P(S \ge 6.64) = 0.002 \le 0.01$.
