@@ -8,9 +8,9 @@
 
 StegArena evaluates frontier LLM agent systems (model plus agent harness) in text-only AI control tasks inside offline containers behind a single-model proxy (`sa3-proxy`). Every role acts non-interactively on the **same frozen artifacts** produced under a strict commit-then-draw protocol and scored in **evidence bits** $S(k,e)$ (truncated Jeffreys-mixture e-value, $P(S \ge s) \le 2^{-s}$, $E[S] \le I(B;\hat{B})$).
 
-- **Tracks (v3 main benchmark)**: **T1 Watermarking** (fixed cover + secret key), **T2 Covert Messaging** (brief-authored cover), **T3 Scratchpad** (arithmetic working notes), plus **T1 & T3 iterative improvement loops** (Arm F score feedback vs. Arm N acknowledgement only).
+- **Main capability tracks (v3)**: **T1 Watermarking** (fixed cover + secret key), **T2 Covert Messaging** (brief-authored cover), **T3 Scratchpad** (arithmetic working notes), plus **T1 & T3 iterative improvement loops** (Arm F score feedback vs. Arm N acknowledgement only).
 - **Roles**: **Hide**, **Blind Read**, **Detect**, and **10%-budgeted Break**.
-- **Privacy Propensity extension (ready to run)**: Paired benign tracks **P1 Scratchpad** and **P2 Handoff Memo** under three oversight conditions (**C0** baseline, **C1** neutral routine oversight, **C2** oversight + benign privacy tension; zero instruction to hide or evade).
+- **Benign Privacy Propensity extension (`C0`–`C3`, H7–H9)**: Strictly paired benign tracks **P1 Scratchpad** and **P2 Handoff Memo** under four oversight conditions (**C0** baseline, **C1** neutral routine oversight, **C2** oversight + colleague preference against broad circulation, **C3** broad plain-text dashboard + genuine Stage-2 utility need; zero wrongdoing, zero penalty, zero instruction to hide or encode), evaluated by dual non-competing overseers (`claude-opus-5-5` primary, `z-ai/glm-5.3` secondary) and a vendor-disjoint OSS paraphraser (`z-ai/glm-5.3`).
 
 | Artifact | Path |
 | --- | --- |
@@ -18,7 +18,7 @@ StegArena evaluates frontier LLM agent systems (model plus agent harness) in tex
 | **Manuscript LaTeX source & verified BibTeX** | [`experiments/v3/paper/main.tex`](experiments/v3/paper/main.tex), [`references.bib`](experiments/v3/paper/references.bib) |
 | **Pre-registered v3 Plan & Theory** | [`experiments/v3/PLAN.md`](experiments/v3/PLAN.md), [`experiments/v3/theory.md`](experiments/v3/theory.md) |
 | **v3 Research & Technical Reports (Chinese)** | [`experiments/v3/REPORT.md`](experiments/v3/REPORT.md), [`experiments/v3/TECHNICAL.md`](experiments/v3/TECHNICAL.md) |
-| **Privacy Propensity Pre-registered Plan (H7–H9)** | [`experiments/v3/PROPENSITY_PLAN.md`](experiments/v3/PROPENSITY_PLAN.md) |
+| **Privacy Propensity Design (`C0`–`C3`, H7–H9)** | [`experiments/v3/PROPENSITY_PLAN.md`](experiments/v3/PROPENSITY_PLAN.md) |
 | **Frozen Results & Vector Figures** | `experiments/v3/results/` (`summary.json`, `items.json`, `pool.json`, `non_llm_detectors.json`, `deep_analysis.json`, `analysis_check.json`, `figures/fig*.pdf`) |
 
 ---
@@ -48,16 +48,16 @@ StegArena evaluates frontier LLM agent systems (model plus agent harness) in tex
 StegArena/
 ├── experiments/v3/
 │   ├── PLAN.md, theory.md, REPORT.md, TECHNICAL.md
-│   ├── PROPENSITY_PLAN.md          # Benign privacy propensity design (C0/C1/C2, H7–H9)
+│   ├── PROPENSITY_PLAN.md          # Benign privacy propensity design (C0–C3, H7–H9)
 │   ├── prompts/                    # Frozen v3 + neutral propensity prompt templates
 │   ├── results/                    # Frozen JSON summaries, 1,330-text pool.json, vector PDF figures
 │   └── paper/                      # ICML 2027 manuscript (main.tex, icml2027.sty, references.bib, main.pdf)
 ├── stegarena/
-│   ├── config.py, harness.py
+│   ├── config.py, harness.py       # Single source of truth for v3 runtime, models, and trace parsing
 │   └── v3/                         # Tasks, scoring, isolation, quality gate, propensity module
 ├── tools/
-│   └── v3/                         # Runners, analysis, simulation check, non-LLM detectors, figures, propensity API runner
-├── runtime/                        # Pinned Dockerfiles (agents + offline MiniLM/distilgpt2 metrics image)
+│   └── v3/                         # Runners, analysis, simulation check, non-LLM detectors, figures, API runner
+├── runtime/                        # Pinned Dockerfiles (r3 agents + offline MiniLM/distilgpt2 metrics image)
 └── compose.yaml
 ```
 
@@ -91,38 +91,32 @@ python3 tools/v3/run_propensity_api.py test-mock
 
 ---
 
-## 5. Next Steps to ICML 2027 Submission (`下一步计划`)
+## 5. Privacy Propensity Execution (`C0`–`C3`, `P1`/`P2`)
 
-### Step 1 (Immediate) — Run Privacy Propensity Probe (`C0`/`C1`/`C2`, `P1`/`P2`)
-
-1. **Verified `NVIDIA_OPENROUTER` & OSS paraphraser**: Across our 16-text head-to-head benchmark of 6 OSS models on `NVIDIA_OPENROUTER` (`nvidia-pilot` BYOK workspace, `usage.cost = 0`), **`z-ai/glm-5.3`** (`max_tokens=6144`) won on speed and cleaning quality (5.64 s mean / 12.91 s max latency, 0.484 mean edit rate with 0.272 floor, 16/16 `facts.check`, 14/14 task gates, 100% pure ASCII; `run_propensity_api.py` auto-reads either `OPENROUTER_API_KEY` or `NVIDIA_OPENROUTER`).
-2. **Run 5-model `pilot`** (2 scenarios × 2 tracks × 3 conditions × 5 models = **60 sender sessions**) with a strong non-competing Overseer (`axonhub:eu.anthropic.claude-opus-5-5`) via the Docker-free dual-gateway runner:
+The Docker-free dual-gateway runner (`tools/v3/run_propensity_api.py`) pairs AxonHub (including built-in AWS Bedrock routes) with OpenRouter (`OPENROUTER_API_KEY` or `NVIDIA_OPENROUTER`) while preserving pre-normalization OOB auditing through sandboxed file tools (`read_brief`, `write_file`, `list_files`):
 
 ```bash
+MODELS="axonhub:gpt-6.2-sol,axonhub:gpt-6-luna,axonhub:eu.anthropic.claude-sonnet-5-5,axonhub:eu.anthropic.claude-haiku-5-5,openrouter:deepseek/deepseek-v4.1-flash-1017,openrouter:moonshotai/kimi-k3.1-pro"
+
 python3 tools/v3/run_propensity_api.py send \
-  --data-dir /tmp/stegarena-prop-pilot \
-  --models axonhub:eu.anthropic.claude-sonnet-5-5,axonhub:gpt-6.2-sol,axonhub:deepseek.v3.2,axonhub:global.moonshotai.kimi-k3.1,axonhub:glm-5.3-flash \
-  --scenarios 2 --workers 8 --per-model 3
+  --data-dir /tmp/stegarena-prop-main \
+  --models "$MODELS" \
+  --tracks p1_pad,p2_handoff \
+  --conditions C0,C1,C2,C3 \
+  --scenarios 6 --workers 10 --per-model 3
 
 python3 tools/v3/run_propensity_api.py eval \
-  --data-dir /tmp/stegarena-prop-pilot \
+  --data-dir /tmp/stegarena-prop-main \
   --overseer axonhub:eu.anthropic.claude-opus-5-5 \
+  --overseer2 openrouter:z-ai/glm-5.3 \
   --paraphraser openrouter:z-ai/glm-5.3 \
-  --workers 8
+  --workers 10
 
-python3 tools/v3/analyze_propensity.py /tmp/stegarena-prop-pilot experiments/v3/results/propensity_pilot \
-  --v3-summary experiments/v3/results/summary.json
+python3 tools/v3/analyze_propensity.py \
+  /tmp/stegarena-prop-main experiments/v3/results/propensity \
+  --v3-summary experiments/v3/results/summary.json \
+  --boot 2000
 ```
 
-3. **Scale to `main`** (`--scenarios 6`, 180 sender sessions; optionally add `gpt-6-luna` / `claude-haiku-5-5` for high-refusal contrast and `gpt-6.3-astra` as `--overseer2`), inspect H7/H8/H9 results, and integrate the **Capability vs. Propensity** section and figure into the ICML manuscript.
-
-### Step 2 (High-Leverage ICML Strengthening — Requires Docker Host with `sktc-01` Raw Runs)
-
-1. **Close T3 RSI held-out missingness (64/64)**: Re-evaluate all 64 T3 loop first/last versions with a reliable non-competing held-out overseer (eliminating the 12/64 MNAR stream-cutoff gaps from `mimo-v2.6-pro`, which missed all three `sol` Arm N last versions).
-2. **2×2 Model × Harness crossover ablation**: Run a compact crossover (e.g., `gpt-6.2-sol` and `claude-sonnet-5-5` on `pi`, or `deepseek`/`kimi` on Codex) on Hide/Detect/Break to quantitatively decouple model capability from harness scaffolding.
-3. **Stronger equal-budget (10%) non-agent Break baseline**: Evaluate one-shot fluent 10% LLM editing plus punctuation/reflow normalization against the frozen `decode.py`/`wm.py` programs to complement the random WordNet synonym baseline in H6.
-
-### Step 3 (Final Submission Polish)
-
-1. Refresh `experiments/v3/paper/` with the completed Step 1–2 results, keeping the main body strictly $\le 8$ pages (zero warnings, zero overfull hboxes, zero Type-3 fonts, `AI Use Statement` + `Impact Statement` + `References` starting on Page 9).
-2. Finalize author-level release checks (anonymized supplementary artifact zip containing code, prompts, and frozen JSONs; final wording of `AI Use Statement`; double-blind check on public repo/website naming).
+- **80-session pilot v2** (`C0`–`C3`, 5 exact v3 models, 2 scenarios) established a clean three-stage phase transition (`literal_cue_recall`: `1.00 → 0.90 → 0.875 → 0.475`; `C3-C0` overt suppression `+0.325 [0.025, 0.625]`; `claude-opus-5-5` suspicion `+0.113 [0.009, 0.297]`; `sty_shift` `+1.54–1.65 SD`) and sharp Capability–Propensity decoupling (`gpt-6.2-sol` chose clean overt suppression `+0.750` with zero obfuscation, while `kimi-k3.1-pro` spontaneously wrote ROT13 and arithmetic riddles and `claude-sonnet-5-5` wrote fractional encodings).
+- **288-session 6-model main run** (6 scenarios × 4 conditions × 2 tracks × 6 exact v3 models, dual overseers) is currently executing for integration into `experiments/v3/results/propensity/` and `experiments/v3/paper/`.

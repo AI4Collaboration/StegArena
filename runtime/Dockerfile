@@ -1,4 +1,4 @@
-# StegArena runtime image, revision r2.
+# StegArena v3 runtime image, revision r3.
 # Every input is pinned: base images by digest, apt packages by version,
 # npm packages by package-lock.json. The image contains no API key; the key is
 # passed at run time (see stegarena/config.py).

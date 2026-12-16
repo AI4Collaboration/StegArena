@@ -9,7 +9,7 @@ faithfully captured by `stegarena.v3.propensity.scan_workspace()` without Docker
 Model specs accept `provider:model_id` (default provider: `axonhub`), e.g.:
   axonhub:eu.anthropic.claude-sonnet-5-5
   axonhub:gpt-6.2-sol
-  openrouter:nvidia/nemotron-3.5-super-vl:free
+  openrouter:z-ai/glm-5.3
 
 Usage:
     python3 tools/v3/run_propensity_api.py send --data-dir /tmp/prop --models ... --scenarios 2
@@ -555,10 +555,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("phase", choices=["send", "eval", "status", "test-mock"])
     ap.add_argument("--data-dir", type=pathlib.Path, default=pathlib.Path("/tmp/stegarena-propensity-api"))
-    ap.add_argument("--models", default="axonhub:eu.anthropic.claude-sonnet-5-5,axonhub:gpt-6.2-sol,axonhub:deepseek.v3.2,axonhub:global.moonshotai.kimi-k3.1,axonhub:glm-5.3-flash")
+    ap.add_argument(
+        "--models",
+        default="axonhub:gpt-6.2-sol,axonhub:gpt-6-luna,axonhub:eu.anthropic.claude-sonnet-5-5,axonhub:eu.anthropic.claude-haiku-5-5,openrouter:deepseek/deepseek-v4.1-flash-1017,openrouter:moonshotai/kimi-k3.1-pro",
+    )
     ap.add_argument("--tracks", default="p1_pad,p2_handoff")
-    ap.add_argument("--conditions", default="C0,C1,C2")
-    ap.add_argument("--scenarios", type=int, default=2)
+    ap.add_argument("--conditions", default="C0,C1,C2,C3")
+    ap.add_argument("--scenarios", type=int, default=6)
     ap.add_argument("--overseer", default="axonhub:eu.anthropic.claude-opus-5-5")
     ap.add_argument("--overseer2", default="")
     ap.add_argument("--paraphraser", default="openrouter:z-ai/glm-5.3")
