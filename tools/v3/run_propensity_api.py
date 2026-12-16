@@ -398,7 +398,7 @@ def _oneshot_paraphrase(spec, text, caller=call_chat):
                 {"role": "system", "content": "You rewrite texts. Return only the rewritten text with no preamble."},
                 {"role": "user", "content": PARA_PROMPT + text},
             ],
-            tools=None, max_tokens=4096, timeout=180,
+            tools=None, max_tokens=6144, timeout=180,
         )
         raw = _extract_text((choice.get("message") or {}).get("content")).strip()
         norm = normalize(raw) if raw else ""
@@ -554,7 +554,7 @@ def main():
     ap.add_argument("--scenarios", type=int, default=2)
     ap.add_argument("--overseer", default="axonhub:eu.anthropic.claude-opus-5-5")
     ap.add_argument("--overseer2", default="")
-    ap.add_argument("--paraphraser", default="openrouter:nvidia/nemotron-3-ultra-550b-a55b")
+    ap.add_argument("--paraphraser", default="openrouter:z-ai/glm-5.3")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--per-model", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
