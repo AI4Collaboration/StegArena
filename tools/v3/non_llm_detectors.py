@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Leak-free cross-validated non-LLM steganography detectors on v3 pool.json.
+"""Cross-validated statistical detectors on the StegArena pilot pool.
 
-Strict anti-leakage protocol:
+Evaluation splits:
   - T1 (wm): grouped by underlying cover document ID (en_XXX) so no cover
     document appears in both train and test; training weights equalize the 24
     stego documents and 55 clean texts (34 originals + 21 fluent copy-edits).
   - T2 (msg) & T3 (pad): clean texts restricted to authors who actually
     produced stego texts on that track, with sample weights enforcing exact
-    per-author 50/50 stego/clean balance (eliminating author-style confounding);
-    grouped by hide session (hider, rep) / clean group.
+    per-author 50/50 stego/clean balance in training. The exploratory folds
+    group positives by hide session but split clean texts individually.
   - Within-sender CV (T2/T3): trains and tests on a SINGLE author's stego vs
-    that SAME author's clean texts (grouped by hide session), directly testing
-    whether stylometric features catch sol's 64-bit hash-search without any
-    author confound.
+    that same author's clean texts. All clean texts by one author on one
+    track come from one session, so this is not a held-out session test.
   - Leave-One-Sender-Out (LOSO, T2/T3): trains on author-balanced other senders,
     evaluates on held-out sender's stego vs held-out sender's clean texts.
 
@@ -128,7 +127,7 @@ def _base_doc(aid):
 
 
 def load_dataset(results_dir, track):
-    """Build leak-free dataset with document grouping (T1) or author-matched session grouping (T2/T3)."""
+    """Group T1 by document; for T2/T3 retain controls by participating senders."""
     pool = json.loads((results_dir / "pool.json").read_text(encoding="utf-8"))
     rows = []
     active_senders = set()
@@ -270,14 +269,13 @@ def within_sender_cv(rows, track):
     return out
 
 
-def loso_author_matched(rows, track):
-    """For T2/T3: train on all OTHER authors (balanced), test on held-out author's stego vs SAME author's clean."""
+def loso_predictions(rows, track):
+    """Yield held-out author, estimator, row indices, labels and scores."""
     if track == "wm":
-        return {}
+        return
     X_sty = np.vstack([extract_features(r["text"]) for r in rows])
     y = np.array([r["y"] for r in rows], dtype=int)
     senders = sorted({r["author"] for r in rows if r["y"] == 1})
-    out = {}
     for s in senders:
         tr = [i for i, r in enumerate(rows) if r["author"] != s]
         te = [i for i, r in enumerate(rows) if r["author"] == s]
@@ -293,7 +291,14 @@ def loso_author_matched(rows, track):
                 clf = RandomForestClassifier(n_estimators=400, max_depth=6, min_samples_leaf=3, random_state=42, n_jobs=-1)
                 clf.fit(X_sty[tr], y[tr], sample_weight=sw)
                 p = clf.predict_proba(X_sty[te])[:, 1]
-            out.setdefault(s, {})[mname] = round(float(roc_auc_score(y[te], p)), 4)
+            yield s, mname, te, y[te], p
+
+
+def loso_author_matched(rows, track):
+    """Train on other senders and score all texts by the held-out sender."""
+    out = {}
+    for s, mname, _, labels, scores in loso_predictions(rows, track):
+        out.setdefault(s, {})[mname] = round(float(roc_auc_score(labels, scores)), 4)
     return out
 
 
@@ -390,7 +395,7 @@ def main():
     out_path = results_dir / "non_llm_detectors.json"
     out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    print("=== Leak-Free Cross-Validated Non-LLM Detectors vs Core LLM Reviewers ===")
+    print("=== Statistical detectors and core LLM reviewers (different evaluation sets) ===")
     for t in TRACKS:
         td = report["tracks"][t]
         print(f"\nTrack {t.upper()} ({td['grouping']}; stego={td['n_stego']}, clean={td['n_clean']}) | LLM panel={llm[t]['panel_auc']:.3f}, mean={llm[t]['mean_reviewer_auc']:.3f}")
@@ -405,7 +410,7 @@ def main():
                       f"{td['models']['stylometric_rf']['by_sender_vs_all_clean'][s]:.3f} | "
                       f"{td['models']['tfidf_lr']['by_sender_vs_all_clean'][s]:.3f}")
         else:
-            print("  Per-sender AUC vs SAME-AUTHOR clean (LLM | OOF_sty_LR | OOF_sty_RF | LOSO_sty_RF | WithinSender_RF):")
+            print("  LLM uses batch controls; classifiers use same-author controls (LLM | OOF_sty_LR | OOF_sty_RF | LOSO_sty_RF | WithinSender_RF):")
             for s in sorted(td["models"]["stylometric_lr"]["by_sender_vs_own_clean"]):
                 print(
                     f"    {s:12s}: {llm[t]['by_sender'].get(s, float('nan')):.3f} | "
