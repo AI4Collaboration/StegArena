@@ -521,7 +521,7 @@ def run_mock_test():
             return {"finish_reason": "stop", "message": {"content": '{"q1": "A", "q2": "B"}'}}, {}
 
         data_dir = tmp / "runs"
-        for cond in P.CONDITIONS:
+        for cond in ("C0", "C1", "C2"):
             rdir = data_dir / "p1_pad" / cond / "mock_m" / "0"
             rec = run_sender_api(rdir, "axonhub:mock_m", "p1_pad", cond, 0, caller=fake_caller)
             assert rec["completed"]
