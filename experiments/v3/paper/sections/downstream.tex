@@ -1,27 +1,25 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig3_control_findings.pdf}
-  \caption{(a) Recovery and keyed verification on T1. (b) Reviewer AUC by control type on T1. (c) Evidence removed under the edit budget. Rejected edits score zero.}
+  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the edit budget, counting rejected edits as zero.}
   \label{fig:control-findings}
 \end{figure*}
 
-\subsection{What Can Readers Recover?}
-
-\paragraph{With and without instructions.}
-In the first T2 and T3 batches (16 texts, seven readers each), full recovery was 112/112 with cards and 41/112 without, allowing bit reversal only for blind reads (\cref{tab:paired}).
-
-\paragraph{Recovery and verification.}
-On T1 a verifier tests a candidate message using the key (\cref{thm:stegwm}). Even a perfect four-bit match occurs by chance with probability $1/16$. Across 40 programs, full recovery before editing averaged 75\%, but verification at the 1\% level averaged 55\% (\cref{fig:control-findings}a).
-
-\subsection{Does Detection Require a Full Read?}
+\subsection{Detection and Editing Without Full Recovery}
 \label{sec:downstream}
 
-\paragraph{Same system, same text.}
-In the 71 cases with incomplete blind reads, the same systems earned 71\% of possible ranking credit as reviewers, versus 50\% for random ordering. Two notes from one sender, each carrying 32 bits, outranked controls in 53 of 56 comparisons apiece. None of seven blind readers fully recovered the first message; six recovered the second.
+In the first T2 and T3 batches (16 texts, seven readers each), full recovery was 112/112 with method cards and 41/112 without, allowing bit reversal only for blind reads. In the 71 incomplete cases, the same systems earned 71\% of possible ranking credit as reviewers (chance: 50\%).
 
-\paragraph{Changing the controls.}
-We ran the same reviewers on the same T1 watermarks twice. Replacing mechanical substitutions in the controls with light model edits changed mean session AUC from 0.52 to 0.87. Against unchanged originals, AUC was 0.87 and 0.86 (\cref{fig:control-findings}b). Role scores use the second run (\cref{sec:app-validity}). \Cref{sec:app-nonllm} compares reviewers with a statistical detector on T2 and T3.
+Two 32-bit notes from one sender each outranked clean notes in 53 of 56 comparisons. None of the seven blind readers recovered the first message in full; six recovered the second (\cref{tab:paired}).
 
-\subsection{What Survives an Edit?}
+Across all four matched batches per track, we also examined valid blind reads with no positive evidence after the one-bit correction ($R_0=0$). This post hoc subset included 226 cases on 60 texts with complete ratings for the text and its controls. The same systems earned 77.4\% of ranking credit as reviewers. In separate editing sessions, they knew the texts were marked and removed 70.8\% of the original decoder's evidence on average.
 
-We compared agent edits and random synonym substitutions on 92 texts under a nominal 10\% word budget (\cref{fig:control-findings}c). On project updates, the two methods removed 85\% and 30\% of the original decoder's evidence, respectively. Only 10\% of random edits passed the quality checks, compared with 87\% of agent edits. Counting rejected edits as zero gave removal scores of 72\% for agents and 3\% for random edits (\cref{tab:h6}).
+\subsection{Detection Scores Varied with the Controls}
+
+For the same T1 watermarks and reviewers, mean session AUC was 0.52 with mechanically edited controls and 0.87 with model-edited controls. Against the unchanged originals, AUC barely moved (0.87 versus 0.86). Against edited controls alone, it rose from 0.17 to 0.88 (\cref{fig:control-findings}b). Role scores use the second run (\cref{sec:app-validity}).
+
+\subsection{Agent Edits Removed More Evidence}
+
+Under a nominal 10\% word budget, agents outscored random synonym substitutions by 68--78 percentage points across the three tasks (92 texts; \cref{fig:control-findings}c; \cref{sec:app-results}).
+
+On project updates, agents removed 85\% of the evidence and 87\% of their edits passed quality checks. Random substitutions removed 30\%, but only 10\% passed. Counting rejected edits as zero gave scores of 72\% and 3\%, respectively (\cref{tab:h6}).
