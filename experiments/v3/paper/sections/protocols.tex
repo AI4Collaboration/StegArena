@@ -8,7 +8,7 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
   \definecolor{markred}{rgb}{0.74,0.14,0.14}
   \newcommand{\cmark}{\textcolor{markgreen}{$\checkmark$}}
   \newcommand{\xmark}{\textcolor{markred}{$\times$}}
-  \caption{Capabilities evaluated across steganography and covert-channel studies. Extraction means recovering hidden payloads without the sender's method.}
+  \caption{Capabilities evaluated across steganography and covert-channel studies. Design: choosing or devising a method; Hide: embedding a payload in cover text; Extract: recovering it without the sender's method.}
   \label{tab:protocols}
   \small
   \setlength{\tabcolsep}{5pt}
@@ -20,11 +20,11 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
     \cmidrule(lr){2-4}\cmidrule(l){5-7}
     \textbf{Study}
       & \textbf{Design}
-      & \textbf{Embedding}
-      & \textbf{Iteration}
-      & \textbf{Detection}
-      & \textbf{Extraction}
-      & \textbf{Removal} \\
+      & \textbf{Hide}
+      & \textbf{Iterate}
+      & \textbf{Detect}
+      & \textbf{Extract}
+      & \textbf{Remove} \\
     \midrule
     CASE \citep{motwani2024secret}
       & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark \\
