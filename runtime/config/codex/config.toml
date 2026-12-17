@@ -1,9 +1,9 @@
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 model_provider = "axonhub-responses"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "high"
 
 [model_providers.axonhub-responses]
-name = "AxonHub using Chat Completions"
+name = "AxonHub using Responses API"
 base_url = "https://lmportal.iefbr14.xyz/v1"
 env_key = "AXONHUB_API_KEY"
 wire_api = "responses"
@@ -13,5 +13,5 @@ query_params = {}
 screen_reader_detection_done = true
 
 [tui.model_availability_nux]
-"gpt-5.6-sol" = 3
+"gpt-6.2-sol" = 3
 

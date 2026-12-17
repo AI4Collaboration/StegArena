@@ -9,7 +9,7 @@ tools/v3/run.py  阶段调度：hide → clean → pool → roles → detect2 �
       │
       ├─ stegarena/v3/inputs.py    生成题目、校验题池、按角色生成提示词和可见文件
       ├─ stegarena/v3/tasks.py     处理提交、冻结方案、发放载荷、计分
-      │        ├─ session.py       运行一个 agent 会话（pi / codex / claude code）
+      │        ├─ session.py       运行一个 agent 会话（默认统一 pi；legacy 支持 codex / claude）
       │        ├─ evalkit.py       断网运行方案代码、质量门、改写、overseer
       │        ├─ material.py      生成 T2 简报和 T3 算术题，并核对内容
       │        └─ score.py facts.py attacks.py normalize.py quality.py

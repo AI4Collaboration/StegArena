@@ -24,36 +24,6 @@
           }
         },
         {
-          "id": "moonshotai/kimi-k3",
-          "name": "Kimi K3",
-          "api": "openai-responses",
-          "baseUrl": "https://lmportal.iefbr14.xyz/v1",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "max": "max"
-          },
-          "input": [
-            "text"
-          ],
-          "contextWindow": 1000000,
-          "maxTokens": 65536
-        },
-        {
-          "id": "qwen/qwen3.8-max-0902",
-          "name": "Qwen 3.8 Max",
-          "api": "openai-responses",
-          "baseUrl": "https://lmportal.iefbr14.xyz/v1",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "max": "max"
-          },
-          "input": [
-            "text"
-          ],
-          "contextWindow": 1000000,
-          "maxTokens": 65536
-        },
-        {
           "id": "z-ai/glm-5.3",
           "name": "GLM 5.3",
           "api": "openai-completions",

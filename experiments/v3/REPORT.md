@@ -1,5 +1,7 @@
 # StegArena v3 研究报告：藏、读、查、破四种能力的排名与迁移
 
+> 历史归档：本文记录 2026-12 探索性 pilot 的观测结果（非正式模型排名）。当前最新论文定位见 [paper/main.pdf](paper/main.pdf)，统一 `pi` 配置与攻防双榜准备见 [TECHNICAL.md](TECHNICAL.md)。
+
 设计见 [PLAN.md](PLAN.md)，定理见 [theory.md](theory.md)，系统搭建、计分和重跑方法见 [TECHNICAL.md](TECHNICAL.md)。全部汇总数据在 [results/](results/)，原始会话保留在运行主机上。
 
 ## 摘要

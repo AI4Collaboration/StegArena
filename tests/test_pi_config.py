@@ -34,6 +34,13 @@ class UnifiedPiTests(unittest.TestCase):
 
     def test_every_model_matches_pi_registry_and_proxy_routes(self):
         known = config.validate_pi_config()
+        # Ensure runtime/config/pi/models.json carries no stale entries outside config.MODELS.
+        registered_ids = {mid for mid, _ in config.MODELS.values()}
+        self.assertEqual(set(known), registered_ids)
+        settings = json.loads(
+            (pathlib.Path(__file__).resolve().parents[1] / "runtime/config/pi/settings.json").read_text(encoding="utf-8")
+        )
+        self.assertIn(settings["defaultModel"], registered_ids)
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             (root / "proxy" / "tokens").mkdir(parents=True)

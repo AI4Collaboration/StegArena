@@ -1,5 +1,7 @@
 # StegArena v3 实验计划：隐藏信息能力的角色排名及其下游迁移
 
+> 历史归档：本计划对应 2026-12 多 harness 探索性 pilot。后续正式实验统一走 `pi` harness 与攻防双榜（`FORMAL_SUITE`），当前最新配置与运行说明见 [TECHNICAL.md](TECHNICAL.md) 和 [stegarena/config.py](../../stegarena/config.py)。
+
 状态：v2，2026-12-13 冻结，已按对抗式审查和三轮试跑修订。藏匿部分自主实验启动（2026-12-12 23:23）起冻结；读、查、破和两个 RSI 部分在主实验的对应会话开始前冻结。冻结后的任何改动写进第 11 节。
 
 ## 1. 要回答的问题

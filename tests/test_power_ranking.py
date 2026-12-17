@@ -21,6 +21,11 @@ class PowerRankingTests(unittest.TestCase):
         comp = P.empirical_variance(root)
         self.assertEqual(len(comp), 11)
         self.assertGreater(comp[("hide", "pad")]["snr"], comp[("read", "pad")]["snr"])
+        from tools.v3 import paper_pilot as PP
+        sub = PP.zero_evidence_subset(items)
+        self.assertEqual((sub["cases"], sub["unique_texts"]), (226, 60))
+        self.assertAlmostEqual(sub["detection_credit"], 0.7735, places=3)
+        self.assertAlmostEqual(sub["evidence_removed"], 0.7078, places=3)
 
 
 if __name__ == "__main__":
