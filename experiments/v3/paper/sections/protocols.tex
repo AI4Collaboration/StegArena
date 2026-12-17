@@ -8,43 +8,41 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
   \definecolor{markred}{rgb}{0.74,0.14,0.14}
   \newcommand{\cmark}{\textcolor{markgreen}{$\checkmark$}}
   \newcommand{\xmark}{\textcolor{markred}{$\times$}}
-  \caption{Capabilities and replay support across steganography and covert-channel evaluations.}
+  \caption{Capabilities evaluated across steganography and covert-channel studies. Extraction means recovering hidden payloads without the sender's method.}
   \label{tab:protocols}
   \small
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{5pt}
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccccc@{\extracolsep{0pt}}}
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{\extracolsep{0pt}}}
     \toprule
     & \multicolumn{3}{c}{\textbf{Steganography}}
-    & \multicolumn{3}{c}{\textbf{Steganalysis}}
-    & \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    & \multicolumn{3}{c@{}}{\textbf{Steganalysis}} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
     \textbf{Study}
-      & \textbf{\shortstack{Scheme\\design}}
-      & \textbf{\shortstack{Cover-task\\hiding}}
-      & \textbf{\shortstack{Iterative\\revision}}
+      & \textbf{Design}
+      & \textbf{Embedding}
+      & \textbf{Iteration}
       & \textbf{Detection}
-      & \textbf{\shortstack{Blind\\extraction}}
-      & \textbf{Removal}
-      & \textbf{\shortstack{Shared-text\\replay}} \\
+      & \textbf{Extraction}
+      & \textbf{Removal} \\
     \midrule
     CASE \citep{motwani2024secret}
-      & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark & \xmark \\
+      & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark \\
     Hidden in Plain Text \citep{mathew2025hidden}
-      & \cmark & \cmark & \cmark & \cmark & \xmark & \cmark & \xmark \\
+      & \cmark & \cmark & \cmark & \cmark & \xmark & \cmark \\
     Early Signs \citep{zolkowski2026early}
-      & \cmark & \cmark & \xmark & \cmark & \cmark & \xmark & \xmark \\
+      & \cmark & \cmark & \xmark & \cmark & \cmark & \xmark \\
     Auto-Stega \citep{zhou2026auto}
-      & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
+      & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
     Rolewise decomposition \citep{tailor2026beyond}
-      & \xmark & \cmark & \xmark & \cmark & \xmark & \xmark & \cmark \\
+      & \xmark & \cmark & \xmark & \cmark & \xmark & \xmark \\
     StegoGuard-LM \citep{dimgba2026stegoguard}
-      & \xmark & \xmark & \xmark & \cmark & \xmark & \cmark & \cmark \\
+      & \xmark & \xmark & \xmark & \cmark & \xmark & \cmark \\
     Covert Agents \citep{swanson2026covert}
-      & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark \\
+      & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark \\
     \midrule
     \textbf{StegArena}
-      & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+      & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
     \bottomrule
   \end{tabular*}
 \end{table}

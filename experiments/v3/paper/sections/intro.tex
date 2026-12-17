@@ -5,7 +5,7 @@ A project update can report every required fact and still carry a hidden message
 
 \emph{Steganography} conceals the presence of a message. \emph{Steganalysis} aims to detect a hidden message, extract it without the sender's method, or disrupt it \citep{johnson1998steganalysis}. Existing studies either fix human-written ciphers or couple a sender and receiver in live rollouts, leaving encoding failure tangled with steganalysis failure.
 
-\textbf{StegArena} first checks what the sender's own pre-committed decoder can recover. Accepted texts enter a shared pool where peer agents are evaluated independently on blind extraction, detection, and budgeted removal (\cref{fig:overview}). Senders can revise their methods across rounds, while frozen batches let new readers, reviewers, or editors face the exact same texts.
+\textbf{StegArena} first checks what the sender's own pre-committed decoder can recover. Accepted texts enter a shared pool where peer agents are evaluated independently on detection, extraction, and budgeted removal (\cref{fig:overview}). Senders can revise their methods across rounds, while fixed batches let new agents be compared on the same texts.
 
 \begin{figure*}[t]
   \centering

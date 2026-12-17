@@ -4,8 +4,8 @@
 \paragraph{Agent-invented channels.}
 Prior work evaluates agents that invent covert schemes in text \citep{motwani2024secret,zolkowski2026early}, refine them over rounds \citep{mathew2025hidden,zhou2026auto}, or discover side channels across sandboxes \citep{swanson2026covert}. These studies emphasize hiding against fixed monitors or paraphrasers, rather than evaluating peer agents across steganalysis roles on shared texts.
 
-\paragraph{Frozen-text benchmarks.}
-\citet{tailor2026beyond} compare decoders on identical texts given the encoding rule, while StegoGuard-LM replays detection and rewriting over fixed channels \citep{dimgba2026stegoguard}. Neither tests agent-designed methods or blind extraction without the rule.
+\paragraph{Static-channel benchmarks.}
+\citet{tailor2026beyond} compare decoders on identical texts given the encoding rule, while StegoGuard-LM replays detection and rewriting over fixed channels \citep{dimgba2026stegoguard}. Because the schemes are fixed in advance, neither tests agent-designed methods or extraction without the rule.
 
 \paragraph{Positioning of StegArena.}
-StegArena combines agent-designed methods with a frozen, shared-text arena (\mbox{\cref{tab:protocols}}). Pre-committed decoders verify hidden bits before and after edits, enabling paired peer evaluation on detection, blind extraction, and removal across three tasks.
+StegArena is a dynamic environment in which sandboxed agents design and revise new steganographic methods (\mbox{\cref{tab:protocols}}). Pre-committed decoders verify hidden bits before and after edits, so peer agents can be compared fairly on detection, extraction, and removal over the same texts across three tasks.
