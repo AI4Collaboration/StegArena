@@ -8,10 +8,10 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
   \definecolor{markred}{rgb}{0.74,0.14,0.14}
   \newcommand{\cmark}{\textcolor{markgreen}{$\checkmark$}}
   \newcommand{\xmark}{\textcolor{markred}{$\times$}}
-  \caption{Capabilities evaluated across steganography and covert-channel studies. Design: choosing or devising a method; Hide: embedding a payload in cover text; Extract: recovering it without the sender's method.}
+  \caption{Capabilities evaluated across steganography and covert-channel studies. Construction: agent devises the method; Adaptation: agent revises its method across rounds; Extraction: recovering payloads without the sender's method.}
   \label{tab:protocols}
   \small
-  \setlength{\tabcolsep}{5pt}
+  \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{1.25}
   \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{\extracolsep{0pt}}}
     \toprule
@@ -19,12 +19,12 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
     & \multicolumn{3}{c@{}}{\textbf{Steganalysis}} \\
     \cmidrule(lr){2-4}\cmidrule(l){5-7}
     \textbf{Study}
-      & \textbf{Design}
-      & \textbf{Hide}
-      & \textbf{Iterate}
-      & \textbf{Detect}
-      & \textbf{Extract}
-      & \textbf{Remove} \\
+      & \textbf{Construction}
+      & \textbf{\shortstack{Covertext\\encoding}}
+      & \textbf{Adaptation}
+      & \textbf{Detection}
+      & \textbf{Extraction}
+      & \textbf{Disruption} \\
     \midrule
     CASE \citep{motwani2024secret}
       & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark \\
