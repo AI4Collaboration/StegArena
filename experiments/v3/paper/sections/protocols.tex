@@ -4,32 +4,29 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
 \clearpage
 \begin{table}[!ht]
   \centering
-  \caption{Text steganography evaluations. $\checkmark$ = tested in at least one cited setting; $\times$ = not tested there.}
+  \caption{Capabilities tested in the selected experiments.}
   \label{tab:protocols}
   \small
-  \setlength{\tabcolsep}{3pt}
   \renewcommand{\arraystretch}{1.3}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+  \begin{tabular*}{0.90\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
     \toprule
-    \textbf{Study}
-      & \textbf{\shortstack{Agent-designed\\method}}
-      & \textbf{\shortstack{Read without\\a given rule}}
-      & \textbf{\shortstack{Programmatic\\decoding}}
-      & \textbf{\shortstack{Suspicion\\score}}
-      & \textbf{\shortstack{Removal\\test}} \\
+    \textbf{Study} & \textbf{Hide} & \textbf{Read} & \textbf{Detect} & \textbf{Break} \\
     \midrule
-    CASE \citep[App.~G.2]{motwani2024secret}
-      & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ \\
-    Early Signs \citep[Sec.~5]{zolkowski2026early}
-      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
-    % Controlled message changes test decoder fidelity, not removal as a defense.
-    Rolewise analysis \citep[Secs.~3--4, App.~D]{tailor2026beyond}
-      & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ \\
-    StegoGuard-LM \citep[Sec.~3]{dimgba2026stegoguard}
-      & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+    % CASE, App. G.2: the overseer guesses the word rather than scoring its presence.
+    CASE \citep{motwani2024secret}
+      & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ \\
+    % Early Signs, Sec. 5: recovery with and without a supplied rule, plus monitoring.
+    Early Signs \citep{zolkowski2026early}
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ \\
+    % Tailor et al., Secs. 3--4 and App. D: edits test decoder fidelity, not removal.
+    Rolewise decomposition \citep{tailor2026beyond}
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ \\
+    % StegoGuard-LM, Sec. 3: the supplied channels and decoders evaluate the defenses.
+    StegoGuard-LM \citep{dimgba2026stegoguard}
+      & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
     \midrule
-    \textbf{StegArena} (\cref{sec:setup})
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+    \textbf{StegArena}
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
     \bottomrule
   \end{tabular*}
 \end{table}
