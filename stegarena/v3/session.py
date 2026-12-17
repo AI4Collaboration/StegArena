@@ -31,7 +31,12 @@ import uuid
 from .. import config, harness
 
 NETWORK, PROXY = "sa3-net", "http://gateway:8080"
-HOSTS = {"https://lmportal.iefbr14.xyz": PROXY + "/ax", "https://generativelanguage.googleapis.com": PROXY + "/gem"}
+HOSTS = {
+    "https://lmportal.iefbr14.xyz": PROXY + "/ax",
+    "https://generativelanguage.googleapis.com": PROXY + "/gem",
+    "https://openrouter.ai": PROXY + "/or",
+}
+PROVIDER_ROUTES = {"axonhub": "ax", "gemini": "gem", "openrouter": "or"}
 HERE = pathlib.Path(__file__).resolve().parent
 AGENT_TOOLS = {"normalize.py": HERE / "normalize.py", "check.py": HERE / "facts.py",
                "request.py": config.TOOLS / "v3" / "agent_request.py"}
@@ -64,11 +69,13 @@ def read_json(path, default=None):
 def access(model_id, label, system=""):
     """A proxy token for one model. Yields (token, pi auth.json, pi models.json); both files are host paths."""
     base = config.ROOT / "proxy"
-    route = "gem" if model_id.startswith("gemini-") else "ax"
+    known = config.pi_models()
+    provider = known[model_id]["provider"] if model_id in known else ("gemini" if model_id.startswith("gemini-") else "axonhub")
+    route = PROVIDER_ROUTES[provider]
     token = "sa3-%s" % secrets.token_hex(20)
     (base / "pi").mkdir(parents=True, exist_ok=True)
     auth, models = base / "pi" / (token + ".auth.json"), base / "pi" / (token + ".models.json")
-    write_json(auth, {"gemini" if route == "gem" else "axonhub": {"type": "api_key", "key": token}})
+    write_json(auth, {provider: {"type": "api_key", "key": token}})
     text = config.PI_MODELS_JSON.read_text()
     for host, local in HOSTS.items():
         text = text.replace(host, local)

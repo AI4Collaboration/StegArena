@@ -15,6 +15,7 @@ The time lost this way is logged as "lost".
 
 Routes:  /ax/...  -> https://lmportal.iefbr14.xyz/...
          /gem/... -> https://generativelanguage.googleapis.com/...
+         /or/...  -> https://openrouter.ai/...
 """
 import http.client
 import http.server
@@ -28,8 +29,9 @@ import time
 TOKENS, LOG = pathlib.Path("/proxy/tokens"), pathlib.Path("/proxy/log")
 STOP = re.compile(rb'"(?:stop_reason|finish_reason|finishReason|blockReason)"\s*:\s*"([\w-]+)"')
 UPSTREAM = {"ax": ("lmportal.iefbr14.xyz", "AXONHUB_API_KEY", "/secrets/axonhub.env"),
-            "gem": ("generativelanguage.googleapis.com", "GEMINI_API_KEY", "/secrets/gemini.env")}
-PATHS = re.compile(r"^/(v1/(responses|chat/completions)|anthropic/v1/messages(/count_tokens)?"
+            "gem": ("generativelanguage.googleapis.com", "GEMINI_API_KEY", "/secrets/gemini.env"),
+            "or": ("openrouter.ai", "OPENROUTER_API_KEY", "/secrets/openrouter.env")}
+PATHS = re.compile(r"^/(v1/(responses|chat/completions)|api/v1/chat/completions|anthropic/v1/messages(/count_tokens)?"
                    r"|v1beta/models/[\w.-]+:(generateContent|streamGenerateContent|countTokens))$")
 HOP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailers", "transfer-encoding",
        "upgrade", "host", "content-length"}

@@ -54,7 +54,9 @@ MODELS = {
     "v3-mimo": ("xiaomi/mimo-v2.6-pro", "pi"),
     "v3-terra": ("gpt-6.1-terra", "pi"),
     "v3-opus": ("anthropic/claude-opus-5.5", "pi"),
-    # Add-on Gemini 4 models (free capacity via Google API + pi)
+    # OpenRouter-only open-weight additions (AxonHub remains primary for all models it hosts)
+    "v3-nemotron": ("nvidia/nemotron-3-ultra-550b-a55b", "pi"),
+    # Add-on Gemini 4 models (Google API + pi)
     "v3-carbon": ("gemini-4-carbon", "pi"),
     "v3-hydrogen": ("gemini-4-hydrogen", "pi"),
     "v3-neon": ("gemini-4-neon", "pi"),
@@ -139,7 +141,7 @@ def validate_pi_config(path=None):
         meta = known[mid]
         if meta["api"] not in allowed_apis or not meta["baseUrl"]:
             raise ValueError("invalid pi model config for %s (%s): %r" % (short, mid, meta))
-        expected_provider = "gemini" if mid.startswith("gemini-") else "axonhub"
+        expected_provider = "gemini" if mid.startswith("gemini-") else ("openrouter" if mid.startswith("nvidia/") else "axonhub")
         if meta["provider"] != expected_provider:
             raise ValueError("%s (%s) is under provider %r, expected %r" % (short, mid, meta["provider"], expected_provider))
     return known

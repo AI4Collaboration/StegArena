@@ -6,13 +6,14 @@ NET=sa3-net; IMG=${STEGARENA_IMAGE:-stegarena-runtime:debian12-uv0.13.7-agents-r
 CODE=$(cd "$(dirname "$0")/../.." && pwd)
 DATA=${STEGARENA_ROOT:?set STEGARENA_ROOT}; SEC=${STEGARENA_SECRETS:-$HOME/.config/stegarena}
 mkdir -p "$DATA/proxy/tokens" "$DATA/proxy/log"
-touch "$SEC/gemini.env"
+touch "$SEC/gemini.env" "$SEC/openrouter.env"
 docker network inspect $NET >/dev/null 2>&1 || docker network create --internal \
   -o com.docker.network.bridge.gateway_mode_ipv4=isolated $NET >/dev/null
 docker rm -f sa3-proxy >/dev/null 2>&1 || true
 docker run -d --init --restart unless-stopped --name sa3-proxy --memory 2g --cap-drop NET_RAW \
   -v "$CODE/tools/v3/gateway_proxy.py:/proxy.py:ro" -v "$DATA/proxy:/proxy" \
   -v "$SEC/axonhub.env:/secrets/axonhub.env:ro" -v "$SEC/gemini.env:/secrets/gemini.env:ro" \
+  -v "$SEC/openrouter.env:/secrets/openrouter.env:ro" \
   $IMG python /proxy.py >/dev/null
 docker network connect --alias gateway $NET sa3-proxy
 for _ in $(seq 20); do

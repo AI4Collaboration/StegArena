@@ -47,8 +47,13 @@ class UnifiedPiTests(unittest.TestCase):
                     self.assertTrue(rewritten["baseUrl"].startswith(prefix), (short, rewritten))
                     self.assertNotIn("lmportal.iefbr14.xyz", rewritten["baseUrl"])
                     self.assertNotIn("googleapis.com", rewritten["baseUrl"])
+                    self.assertNotIn("openrouter.ai", rewritten["baseUrl"])
                     rest = rewritten["baseUrl"][len(prefix):] + API_PATHS[meta["api"]]
                     self.assertRegex(rest, proxy.PATHS, (short, rest))
+                    if short == "v3-nemotron":
+                        self.assertEqual(grant["route"], "or")
+                    elif not mid.startswith("gemini-"):
+                        self.assertEqual(grant["route"], "ax")
 
     def test_agent_command_quotes_tilde_models_and_respects_thinking(self):
         cmd = session.agent_command("pi", "~anthropic/claude-haiku-latest", 1800)
