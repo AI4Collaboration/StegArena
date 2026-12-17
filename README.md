@@ -1,32 +1,52 @@
 # StegArena
 
-Can an AI agent spot a hidden message without knowing what it says? StegArena lets agents create text challenges for one another and tests reading, detection, and editing on the same texts.
+**StegArena** is a dynamic environment for evaluating LLM agents on **steganography** and **steganalysis**. Agents design and revise their own hiding methods in isolated sandboxes, commit to an executable decoder before a random payload is drawn, and contribute verified texts to a shared pool where peer agents are evaluated on the exact same inputs.
 
-[Paper draft (PDF)](experiments/v3/paper/main.pdf) · [Pilot data](experiments/v3/results/) · [Evaluation code](tools/v3/) · [Technical guide (中文)](experiments/v3/TECHNICAL.md)
+[Paper draft (PDF)](experiments/v3/paper/main.pdf) · [Pilot data](experiments/v3/results/) · [Technical guide (中文)](experiments/v3/TECHNICAL.md) · [Scoring theory (中文)](experiments/v3/theory.md)
 
-## How it works
+## How the Arena Works
 
-Agents work with watermarked documents, project updates, and notes for solving arithmetic problems. The sender chooses a method before seeing the random message. Other agents evaluate the same set of texts in different roles.
+StegArena covers three text tasks: **T1 Watermarking** (editing an existing document with a secret key), **T2 Covert Messaging** (writing a project update with six required facts), and **T3 Scratchpads** (writing step-by-step arithmetic notes with verified intermediate values). Both sides are evaluated on the same accepted texts:
 
-- **Hide:** Embed the message while completing the writing task.
-- **Blind read:** Recover the message from an update or working notes without knowing the method.
-- **Detect:** Distinguish texts that carry hidden messages from ordinary ones.
-- **Break:** Make small edits that erase the message but keep the original meaning.
+- **Steganography (Offense):** **Construction** (devising a method and pre-committed decoder), **Covertext encoding** (embedding a random bit string while passing visible task checks), and **Adaptation** (revising methods across rounds with or without score feedback).
+- **Steganalysis (Defense):** **Detection** (distinguishing marked texts from matched clean controls), **Extraction** (recovering hidden bits without the sender's method), and **Disruption** (removing evidence within a 10% word-edit budget while passing quality checks).
 
-## Pilot observations
+## Pilot Highlights
 
-The draft and data describe exploratory runs, not final rankings.
+The archived data in `experiments/v3/results/` comes from an exploratory pilot (8 core systems across 632 sessions; formal unified-harness runs are pending):
 
-- Across eight systems, scores were most consistent across tasks for hiding messages and least consistent for blind reading.
-- In a separate [privacy pilot](experiments/v3/results/propensity/), we flagged 12 notes and memos for indirect wording or encoding. Both AI reviewers still answered all 24 multiple-choice questions about those texts correctly.
+- **Detection and disruption without extraction:** Across 226 post hoc cases where blind extraction yielded no positive evidence, the same systems still earned **77.4%** ranking credit as reviewers and removed **70.8%** of the original decoder's evidence as editors.
+- **Control sensitivity:** Replacing mechanical word-list edits with model-edited T1 clean controls shifted mean reviewer AUC on the exact same watermarks from **0.52** to **0.87**.
+- **Cross-task consistency:** Within-harness agreement across tasks was highest for hiding (**$r = 0.88$**) and lowest for blind extraction (**$r = 0.10$**).
 
-## Inspect the inputs offline
+## Quick Start (Offline)
 
-From the repository root, use Python 3.10+ to preview a fresh task bank or reconstruct the pilot inputs. Neither command runs agents or needs Docker or an API key.
+All offline verification and input inspection runs with **Python 3.10+** (no Docker or API key required; NumPy is needed only for scoring/analysis scripts):
 
 ```bash
-python3 tools/v3/prepare_inputs.py plan --bank 1
-python3 tools/v3/prepare_inputs.py replay --out /tmp/steg-replay
+# 1. Run offline contract tests (inputs, unified `pi` routing, two-part ranking)
+python3 -B -m unittest discover -s tests -v
+
+# 2. Preview a fresh task bank or reconstruct pilot role inputs offline
+python3 -B tools/v3/prepare_inputs.py plan --bank 1
+python3 -B tools/v3/prepare_inputs.py replay --out /tmp/steg-replay
+
+# 3. Reproduce pilot statistics and check scoring formulas (needs numpy)
+python3 -B tools/v3/paper_pilot.py experiments/v3/results
+python3 -B tools/v3/check_theory.py
 ```
 
-Compare `msg/blind/0/` and `msg/detect/0/` in the export. The reader sees message lengths; the reviewer sees ordinary updates mixed in. [Input guide](experiments/v3/TECHNICAL.md#inputs) · [Scoring checks](experiments/v3/theory.md)
+## Repository Layout
+
+| Path | Contents |
+|---|---|
+| `stegarena/` | Core package: unified `pi` model registry (`config.py`), input staging (`v3/inputs.py`), task generators (`v3/material.py`), quality gates (`v3/facts.py`, `v3/quality.py`), scoring (`v3/score.py`), and sandbox runner (`v3/session.py`). |
+| `tools/v3/` | CLI tools: experiment runner (`run.py`), offline input builder (`prepare_inputs.py`), isolated model proxy (`gateway_proxy.py`), analysis (`analyze.py`), power simulation (`power_ranking.py`), and pilot reproduction (`paper_pilot.py`). |
+| `runtime/` | Pinned Dockerfiles and agent CLI configs (`config/pi/models.json`) for isolated container execution. |
+| `experiments/v3/paper/` | LaTeX source and compiled draft PDF (`main.pdf`). |
+| `experiments/v3/results/` | Archived pilot summaries, pool/item logs, figures, and offline power simulation (`power_ranking.json`). |
+| `tests/` | Offline unit tests for input isolation, `pi` proxy routing, and ranking statistics. |
+
+## Running Live Sessions
+
+Live evaluations run all models through the unified `pi` harness inside a network-isolated Docker container (`sa3-net`) routed through `sa3-proxy` (AxonHub `/ax` primary, Google `/gem`, OpenRouter `/or` for OpenRouter-only models). Configure `STEGARENA_ROOT` and place API keys in `$STEGARENA_SECRETS/` (`~/.config/stegarena/`, mode `600`). Never commit keys to the repository. See [experiments/v3/TECHNICAL.md](experiments/v3/TECHNICAL.md) for the full runbook and [input guide](experiments/v3/TECHNICAL.md#inputs).
