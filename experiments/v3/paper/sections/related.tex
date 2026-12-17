@@ -1,11 +1,11 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Coordination.}
-The Covert Agents project asks whether two agents on a shared host can exchange flags across sandboxes without agreeing on a channel in advance \citep{swanson2026covert}. StegArena specifies the medium (text) but leaves the method to the sender. A blind reader cannot negotiate with the sender.
+\paragraph{Recovery and detection.}
+In one CASE task, a receiver and an overseer both try to recover a secret word \citep{motwani2024secret}. \citet{zolkowski2026early} measure phrase recovery and a monitor's suspicion. We ask whether a system that cannot fully read a message can still rank the text above ordinary controls in a separate session.
 
-\paragraph{Reading and detecting.}
-\citet{zolkowski2026early} measure both recovery and monitor suspicion. \citet{tailor2026beyond} give several decoders the same texts and encoding rules. We pair two sessions of the same system: when it cannot fully recover a message without the rule, can it still rank the text above ordinary controls?
+\paragraph{Comparing readers.}
+\citet{tailor2026beyond} give several decoders the same texts and encoding rules. In StegArena, the sender commits to its own decoder before the message is drawn. Readers can see the same update or arithmetic note with or without the sender's instructions.
 
 \paragraph{Editing.}
-StegoGuard-LM compares rewriting every response with rewriting only those a detector flags \citep{dimgba2026stegoguard}. In StegArena, editors know a text is marked but not how. We measure how much evidence they remove under an edit budget, independently of the reviewer's score. \Cref{tab:protocols} compares the protocols.
+StegoGuard-LM compares rewriting every response with rewriting only those a detector flags \citep{dimgba2026stegoguard}. In StegArena, editors know a text is marked but not how. We measure how much evidence they remove under an edit budget, independently of the reviewer's score. \Cref{tab:protocols} compares these four studies.
