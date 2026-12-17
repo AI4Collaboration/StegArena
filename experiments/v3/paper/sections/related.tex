@@ -1,11 +1,11 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Recovery and detection.}
-In one CASE task, a receiver and an overseer both try to recover a secret word \citep{motwani2024secret}. \citet{zolkowski2026early} measure phrase recovery and a monitor's suspicion. We ask whether a system that cannot fully read a message can still rank the text above ordinary controls in a separate session.
+\paragraph{Agent-invented channels.}
+Prior work evaluates agents that invent covert schemes in text \citep{motwani2024secret,zolkowski2026early}, refine them over rounds \citep{mathew2025hidden,zhou2026auto}, or discover side channels across sandboxes \citep{swanson2026covert}. These studies emphasize hiding against fixed monitors or paraphrasers, rather than evaluating peer agents across steganalysis roles on shared texts.
 
-\paragraph{Comparing readers.}
-\citet{tailor2026beyond} give several decoders the same texts and encoding rules. In StegArena, the sender commits to its own decoder before the message is drawn. Readers can see the same update or arithmetic note with or without the sender's instructions.
+\paragraph{Frozen-text benchmarks.}
+\citet{tailor2026beyond} compare decoders on identical texts given the encoding rule, while StegoGuard-LM replays detection and rewriting over fixed channels \citep{dimgba2026stegoguard}. Neither tests agent-designed methods or blind extraction without the rule.
 
-\paragraph{Editing.}
-StegoGuard-LM compares rewriting every response with rewriting only those a detector flags \citep{dimgba2026stegoguard}. In StegArena, editors know a text is marked but not how. We measure how much evidence they remove under an edit budget, independently of the reviewer's score. \Cref{tab:protocols} compares studies by capability.
+\paragraph{Positioning of StegArena.}
+StegArena combines agent-designed methods with a frozen, shared-text arena (\mbox{\cref{tab:protocols}}). Pre-committed decoders verify hidden bits before and after edits, enabling paired peer evaluation on detection, blind extraction, and removal across three tasks.

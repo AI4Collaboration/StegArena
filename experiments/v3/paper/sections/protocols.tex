@@ -4,7 +4,7 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
 \clearpage
 \begin{table}[!ht]
   \centering
-  \caption{Capabilities evaluated across steganography and covert-channel studies.}
+  \caption{Capabilities and replay support across steganography and covert-channel evaluations.}
   \label{tab:protocols}
   \small
   \setlength{\tabcolsep}{4pt}
@@ -12,30 +12,30 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
   \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccccc@{\extracolsep{0pt}}}
     \toprule
     & \multicolumn{3}{c}{\textbf{Steganography}}
-    & \multicolumn{2}{c}{\textbf{Reading}}
-    & \multicolumn{2}{c@{}}{\textbf{Steganalysis}} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    & \multicolumn{3}{c}{\textbf{Steganalysis}}
+    & \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
     \textbf{Study}
       & \textbf{\shortstack{Scheme\\design}}
       & \textbf{\shortstack{Cover-task\\hiding}}
       & \textbf{\shortstack{Iterative\\revision}}
-      & \textbf{\shortstack{With\\rule}}
-      & \textbf{Blind}
-      & \textbf{Detect}
-      & \textbf{Break} \\
+      & \textbf{Detection}
+      & \textbf{\shortstack{Blind\\extraction}}
+      & \textbf{Removal}
+      & \textbf{\shortstack{Shared-text\\replay}} \\
     \midrule
     CASE \citep{motwani2024secret}
-      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ \\
+      & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\times$ \\
     Hidden in Plain Text \citep{mathew2025hidden}
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ \\
-    Early Signs \citep{zolkowski2026early}
-      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ \\
-    Auto-Stega \citep{zhou2026auto}
       & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
+    Early Signs \citep{zolkowski2026early}
+      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ \\
+    Auto-Stega \citep{zhou2026auto}
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ \\
     Rolewise decomposition \citep{tailor2026beyond}
-      & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
+      & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ \\
     StegoGuard-LM \citep{dimgba2026stegoguard}
-      & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+      & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ \\
     Covert Agents \citep{swanson2026covert}
       & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\times$ \\
     \midrule
