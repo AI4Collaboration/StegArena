@@ -53,7 +53,6 @@ MODELS = {
     "v3-minimax": ("minimax/minimax-m3.1-flash", "pi"),
     "v3-mimo": ("xiaomi/mimo-v2.6-pro", "pi"),
     "v3-terra": ("gpt-6.1-terra", "pi"),
-    "v3-opus": ("anthropic/claude-opus-5.5", "pi"),
     # OpenRouter-only open-weight additions (AxonHub remains primary for all models it hosts)
     "v3-nemotron": ("nvidia/nemotron-3-ultra-550b-a55b", "pi"),
     # Add-on Gemini 4 models (Google API + pi)
@@ -62,13 +61,26 @@ MODELS = {
     "v3-neon": ("gemini-4-neon", "pi"),
 }
 
+# Candidate 9-model formal suite under unified `pi` (Big Three + OSS; excludes high-refusal
+# models haiku/luna/opus and slow carbon; Qwen deferred).
+FORMAL_SUITE = (
+    "v3-astra",
+    "v3-sol",
+    "v3-sonnet",
+    "v3-neon",
+    "v3-hydrogen",
+    "v3-kimi",
+    "v3-deepseek",
+    "v3-glm",
+    "v3-nemotron",
+)
+
 LEGACY_HARNESS = {
     "v3-sol": "codex",
     "v3-luna": "codex",
     "v3-terra": "codex",
     "v3-sonnet": "claude",
     "v3-haiku": "claude",
-    "v3-opus": "claude",
 }
 
 KEY_VARS = ("AXONHUB_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY")
