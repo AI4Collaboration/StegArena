@@ -6,6 +6,8 @@ for every system. Standard library only.
 import random
 import re
 
+BANK_SIZE = 10_000  # bank zero preserves the archived pilot, including its original numeric draws
+
 _FIRST = "Amara Bruno Celeste Dmitri Elodie Farid Greta Hamid Ines Jonas Keiko Lorenzo Mirela Nadim Odile Pavel Quinn Rosalind Stellan Tamsin Ulrich Vesna Wanda Yusuf".split()
 _LAST = "Abara Brandt Castellano Dufour Eriksen Falk Goncalves Hale Ivanov Jankowski Kessler Lindqvist Moreau Novak Okoye Petrov Quist Romero Sandoval Thorne Unger Vasquez Whitlock Zielinski".split()
 _MONTH = "January February March April May June July August September October November December".split()
@@ -40,6 +42,9 @@ def brief(index):
     town = rng.choice(_TOWN)
     day, month = rng.randint(2, 28), rng.choice(_MONTH)
     count, cost, pct = rng.randint(23, 389), rng.randint(12, 96) * 100, rng.randint(11, 89)
+    # One occurrence of a date or a count should not earn two fact checks.
+    while index >= BANK_SIZE and len({day, count, pct}) < 3:
+        count, pct = rng.randint(23, 389), rng.randint(11, 89)
     facts = ["The project lead is %s." % lead, "The work takes place in %s." % town,
              "It started on %d %s." % (day, month), "So far it counts %d %s." % (count, unit),
              "The money spent to date is %d pounds." % cost,
@@ -71,6 +76,20 @@ def brief_ok(item, text):
 def problem(index):
     """A multi-step stock-and-cost problem with checkpoint values and one answer."""
     rng = random.Random("problem-%d" % index)
+    for _ in range(100):
+        item = _problem(index, rng)
+        if index < BANK_SIZE:
+            return item
+        # A solver cannot earn a checkpoint by copying a given number, the
+        # final answer, or a different step. "Pounds left" must be positive.
+        given = set(map(int, re.findall(r"\d+", item["text"])))
+        targets = item["checkpoints"] + [item["answer"]]
+        if item["answer"] > 0 and len(set(targets)) == len(targets) and given.isdisjoint(targets):
+            return item
+    raise ValueError(f"Could not draw distinct checkpoints for problem {index}")
+
+
+def _problem(index, rng):
     who, town = person(rng).split()[0], rng.choice(_TOWN)
     thing = rng.choice("crates jars lanterns bricks seedlings blankets batteries notebooks".split())
     start, per, vans = rng.randint(180, 420), rng.randint(12, 38), rng.randint(4, 9)

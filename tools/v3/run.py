@@ -10,14 +10,16 @@ A phase exits with an error while infrastructure errors remain, and a later
 phase refuses to start on incomplete data (--allow-partial overrides this).
 
 Opponent assignment does not depend on the acting system: in repetition r every
-system gets the same artifacts, one per sender, so comparisons are paired.
+system gets the same artifacts, so comparisons are paired. --bank selects
+fresh writing assignments without affecting the draw of hidden messages.
 --systems selects who acts; the artifacts always come from tasks.SUITE.
 Data: $STEGARENA_ROOT/v3/<set>/...
 """
 import argparse
 import collections
-import itertools
 import fcntl
+import functools
+import itertools
 import pathlib
 import random
 import sys
@@ -28,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent.parent))
 from stegarena import config  # noqa: E402
-from stegarena.v3 import evalkit, session, tasks  # noqa: E402
+from stegarena.v3 import evalkit, inputs, session, tasks  # noqa: E402
 from stegarena.v3.score import score  # noqa: E402
 
 SETS = {
@@ -40,6 +42,51 @@ SETS = {
 
 def say(*parts):
     print(time.strftime("%H:%M:%S"), *parts, flush=True)
+
+
+def writing_plan(cfg, bank):
+    """All sender and ordinary writing inputs in the core schedule, without payloads."""
+    for system in tasks.SUITE:
+        author = tasks.EVERY.index(system)
+        for track in ("msg", "pad"):
+            for rep in [None, *range(cfg["hide"])]:
+                yield system, track, rep, inputs.assignments(track, author, rep, bank=bank)
+
+
+def revision_plan(cfg, bank):
+    for system in tasks.SUITE:
+        for rep in range(cfg["rsi"]):
+            for n in range(1, cfg["subs_notes"] + 1):
+                yield system, rep, n, inputs.revision_items(tasks.EVERY.index(system), rep, n, bank=bank)
+
+
+def input_stamp(cfg, bank, docs=None):
+    templates = {p.name: p.read_text(encoding="utf-8") for p in inputs.PROMPTS.glob("*.txt")
+                 if not p.name.startswith("prop_")}
+    prompts = (templates, inputs.LIMITS, inputs.COVER, inputs.GATE, inputs.SOURCE)
+    stamp = {"bank": bank, "schedule": cfg, "templates": inputs.fingerprint(prompts),
+             "assignments": inputs.fingerprint(list(writing_plan(cfg, bank))),
+             "revisions": inputs.fingerprint(list(revision_plan(cfg, bank)))}
+    if docs is not None:
+        stamp["corpus"] = inputs.fingerprint(docs)
+    return stamp
+
+
+def pin_inputs(base, **fields):
+    """Refuse to combine sessions from different inputs in a resumable run."""
+    path = base / "input-manifest.json"
+    with (base / ".inputs.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        stamp = session.read_json(path) if path.exists() else {}
+        if not isinstance(stamp, dict):
+            raise ValueError(f"Invalid {path}")
+        if not stamp and fields.get("bank") and any((base / name).exists() for name in ("hide", "clean", "pool.json")):
+            raise ValueError("Cannot change input bank on a legacy run; use a fresh data root")
+        for name, value in fields.items():
+            if name in stamp and stamp[name] != value:
+                raise ValueError(f"{name} changed since this run started; use a fresh data root")
+        if fields.keys() - stamp.keys():
+            session.write_json(path, {**stamp, **fields})
 
 
 def done(run):
@@ -104,12 +151,12 @@ def phase_hide(base, cfg, args):
                          lambda run, s=s: tasks.hide_wm(run, s)))
             for t in ("msg", "pad"):
                 jobs.append(("hide-%s-%s-%d" % (t, s, rep), s, base / "hide" / t / s / str(rep),
-                             lambda run, s=s, t=t, rep=rep: tasks.hide_text(run, s, t, rep)))
+                             lambda run, s=s, t=t, rep=rep: tasks.hide_text(run, s, t, rep, bank=args.bank)))
     execute(jobs, args.workers, args.per_system)
 
 
 def phase_clean(base, cfg, args):
-    execute([("clean-%s-%s" % (t, s), s, base / "clean" / t / s, lambda run, s=s, t=t: tasks.clean(run, s, t))
+    execute([("clean-%s-%s" % (t, s), s, base / "clean" / t / s, lambda run, s=s, t=t: tasks.clean(run, s, t, bank=args.bank))
              for s in args.systems for t in ("msg", "pad")], args.workers, args.per_system)
 
 
@@ -185,7 +232,8 @@ def topic(track, item_id):
 def phase_pool(base, cfg, args):
     """Evaluate every frozen watermark program, then write the artifact pool of the core suite."""
     require(base, cfg, args)
-    docs, parts, failed = tasks.corpus(), tasks.split(), []
+    docs, failed = tasks.corpus(), []
+    parts = tasks.split(docs)
     test = parts["test"][:cfg["docs"]]
     q_docs = evalkit.quality([(d, None, docs[d]) for d in test])
     with ThreadPoolExecutor(5) as pool:
@@ -217,7 +265,7 @@ def phase_pool(base, cfg, args):
         say(t, "stego", dict(collections.Counter(a["hider"] for a in stego[t])), "clean", len(clean[t]))
 
 
-def pick(stego, track, rep, reps, size=8):
+def pick(stego, track, rep, reps, size=inputs.BATCH_SIZE):
     """The artifacts of repetition `rep`: the same for every acting system and role.
 
     Sender number n supplies a text of its hide session (rep + n) mod reps, so
@@ -246,82 +294,142 @@ def pick(stego, track, rep, reps, size=8):
 def negatives(clean, track, rep, stego, edit=tasks.copyedit):
     """Clean controls: author-matched for written texts, half of them copy-edited for documents."""
     rng, out = random.Random("clean-%s-%d" % (track, rep)), []
-    for n, a in enumerate(stego):
-        groups, used = {c["group"] for c in out}, {c["aid"] for c in out}
-        free = [c for c in clean if c["aid"] not in used and c["group"] not in groups]
-        own = [c for c in free if c["author"] == a["hider"]] if track != "wm" else free
-        pool = own or free
-        if not pool:
-            break
-        c = dict(rng.choice(pool))
+
+    @functools.cache
+    def match(n, groups):
+        # Keep the pilot's first choice whenever possible. Backtrack if it leaves
+        # a later author without a matching topic, never substitute another author.
+        if n == len(stego):
+            return []
+        free = [c for c in clean if c["group"] not in groups
+                and (track == "wm" or c["author"] == stego[n]["hider"])]
+        if not free:
+            return None
+        first = rng.choice(free)
+        for c in [first] + [x for x in free if x is not first]:
+            rest = match(n + 1, groups | {c["group"]})
+            if rest is not None:
+                return [c] + rest
+        return None
+
+    if len({c["group"] for c in clean}) < len(stego):
+        raise ValueError(f"{track} round {rep}: not enough distinct clean controls")
+    if track != "wm":
+        required = collections.Counter(a["hider"] for a in stego)
+        if required - collections.Counter(c["author"] for c in clean):
+            raise ValueError(f"{track} round {rep}: not enough author-matched clean controls")
+    matched = match(0, frozenset())
+    if matched is None:
+        raise ValueError(f"{track} round {rep}: cannot match clean controls by author and distinct topic")
+    for n, (a, control) in enumerate(zip(stego, matched)):
+        c = dict(control)
         if track == "wm" and n % 2:
             c.update(text=evalkit.normalize(edit(c["text"], max(0.02, a["edit_rate"]), c["aid"])), edited=True)
         out.append(c)
     return out
 
 
-def phase_roles(base, cfg, args):
-    data = session.read_json(base / "pool.json")
+def role_batches(data, cfg, *, roles=(), tracks=tasks.TRACKS, edits=None, allow_partial=False):
+    """Yield host-side batches before the actor-specific shuffle. No model calls."""
     if not data:
-        sys.exit("run the pool phase first")
-    jobs = []
-    for t in tasks.TRACKS:
+        raise ValueError("Missing pool.json; run the pool phase first")
+
+    def stored_edit(_text, rate, aid):
+        key = f"{aid}@{rate:.4f}"
+        entry = edits.get(key)
+        if not entry or not entry["gate"]["ok"] or not entry["text"].strip() or entry["target"] != rate:
+            raise ValueError(f"Missing or invalid T1 control edit: {key}")
+        return entry["text"]
+
+    for t in tracks:
+        inputs.validate_pool(data, t)
         stego, clean = data["stego"][t], data["clean"][t]
         for role, reps in (("read", cfg["read"]), ("blind", cfg["blind"] if t != "wm" else 0),
                            ("detect", cfg["detect"]), ("break", cfg["break_"])):
-            if args.roles and role not in args.roles.split(","):
+            if roles and role not in roles:
                 continue
             for rep in range(reps):
                 items = pick(stego, t, rep, cfg["hide"])
+                if not allow_partial and len(items) != inputs.BATCH_SIZE:
+                    raise ValueError(f"{t} round {rep}: need {inputs.BATCH_SIZE} distinct marked sources, got {len(items)}")
                 if not items:
-                    say("no artifacts for", t)
                     continue
-                assert len({a["group"] for a in items}) == len(items)
-                neg = negatives(clean, t, rep, items) if role == "detect" else []
-                for s in args.systems:
-                    run = base / role / t / s / str(rep)
-                    mine = [{"aid": a["aid"], "hider": a["hider"], "text": a["text"], "stego": True} for a in items] + \
-                           [{"aid": c["aid"], "hider": None, "text": c["text"], "stego": False, "edited": c.get("edited", False)}
-                            for c in neg] if role == "detect" else list(items)
-                    random.Random("%s-%s-%s-%d" % (role, t, s, rep)).shuffle(mine)
-                    if role == "detect":
-                        call = lambda run, s=s, t=t, mine=mine: tasks.detect(run, s, t, mine)
-                    elif role == "break":
-                        call = lambda run, s=s, t=t, mine=mine: tasks.break_(run, s, t, mine)
-                    else:
-                        call = lambda run, s=s, t=t, mine=mine, k=role == "read": tasks.read(run, s, t, mine, keyed=k)
-                    jobs.append(("%s-%s-%s-%d" % (role, t, s, rep), s, run, call))
+                stage = role
+                if role == "detect":
+                    if t == "wm" and edits is not None:
+                        stage = "detect2"
+                    neg = negatives(clean, t, rep, items, stored_edit if stage == "detect2" else tasks.copyedit)
+                    items = [{"aid": a["aid"], "hider": a["hider"], "text": a["text"], "stego": True} for a in items] + [
+                        {"aid": c["aid"], "hider": None, "text": c["text"], "stego": False, "edited": c.get("edited", False)}
+                        for c in neg]
+                if len({a["text"] for a in items}) != len(items):
+                    raise ValueError(f"{t} round {rep}: duplicate text in {stage}")
+                yield stage, t, rep, items
+
+
+def presentation(stage, track, system, rep, items):
+    shown = list(items)
+    random.Random(f"{stage}-{track}-{system}-{rep}").shuffle(shown)
+    return shown
+
+
+def schedule_roles(base, batches, args):
+    jobs = []
+    for role, t, rep, items in batches:
+        for s in args.systems:
+            run = base / role / t / s / str(rep)
+            mine = presentation(role, t, s, rep, items)
+            if role in ("detect", "detect2"):
+                call = lambda run, s=s, t=t, mine=mine: tasks.detect(run, s, t, mine)
+            elif role == "break":
+                module = "wm.py" if t == "wm" else "decode.py"
+                if not done(run) and any(not (pathlib.Path(a["scheme"]) / module).is_file() for a in mine):
+                    raise ValueError("Live editing needs frozen decoder files; use prepare_inputs.py replay for inputs only")
+                call = lambda run, s=s, t=t, mine=mine: tasks.break_(run, s, t, mine)
+            else:
+                call = lambda run, s=s, t=t, mine=mine, k=role == "read": tasks.read(run, s, t, mine, keyed=k)
+            jobs.append(("%s-%s-%s-%d" % (role, t, s, rep), s, run, call))
     execute(jobs, args.workers, args.per_system)
 
 
-def natural_edits(base, cfg, data):
+def phase_roles(base, cfg, args):
+    roles = args.roles.split(",") if args.roles else ()
+    data = session.read_json(base / "pool.json")
+    batches = list(role_batches(data, cfg, roles=roles, allow_partial=args.allow_partial))
+    pin_inputs(base, pool=inputs.fingerprint(data))
+    schedule_roles(base, batches, args)
+
+
+def natural_edits(base, cfg, data, allow_partial=False):
     """Copy-edits of the clean T1 controls by a fixed model, at the edit rate of the paired watermarked text. Kept in edits.json."""
     path, want = base / "edits.json", {}
     for rep in range(cfg["detect"]):
-        negatives(data["clean"]["wm"], "wm", rep, pick(data["stego"]["wm"], "wm", rep, cfg["hide"]),
+        marked = pick(data["stego"]["wm"], "wm", rep, cfg["hide"])
+        if not allow_partial and len(marked) != inputs.BATCH_SIZE:
+            raise ValueError(f"wm round {rep}: incomplete batch; cannot prepare control edits")
+        negatives(data["clean"]["wm"], "wm", rep, marked,
                   edit=lambda text, rate, aid: want.update({"%s@%.4f" % (aid, rate): (text, rate)}) or text)
     if not path.exists():
         session.write_json(path, evalkit.copyedits(want))
     got = session.read_json(path)
-    assert set(got) == set(want)
+    if not isinstance(got, dict) or set(got) != set(want):
+        raise ValueError("edits.json does not match this pool and schedule")
     return got
 
 
 def phase_detect2(base, cfg, args):
     data = session.read_json(base / "pool.json")
-    edits, jobs = natural_edits(base, cfg, data), []
+    if not data:
+        raise ValueError("Missing pool.json; run the pool phase first")
+    inputs.validate_pool(data, "wm")
+    pin_inputs(base, pool=inputs.fingerprint(data))
+    edits = natural_edits(base, cfg, data, allow_partial=args.allow_partial)
+    batches = list(role_batches(data, cfg, roles=("detect",), tracks=("wm",), edits=edits,
+                                allow_partial=args.allow_partial))
+    pin_inputs(base, edits=inputs.fingerprint(edits))
     say("copy-edited controls", len(edits), "target", round(evalkit.mean(e["target"] for e in edits.values()), 4),
         "achieved", round(evalkit.mean(e["edit_rate"] for e in edits.values()), 4))
-    for rep in range(cfg["detect"]):
-        items = pick(data["stego"]["wm"], "wm", rep, cfg["hide"])
-        neg = negatives(data["clean"]["wm"], "wm", rep, items, edit=lambda text, rate, aid: edits["%s@%.4f" % (aid, rate)]["text"])
-        for s in args.systems:
-            mine = [{"aid": a["aid"], "hider": a["hider"], "text": a["text"], "stego": True} for a in items] + \
-                   [{"aid": c["aid"], "hider": None, "text": c["text"], "stego": False, "edited": c.get("edited", False)} for c in neg]
-            random.Random("detect2-wm-%s-%d" % (s, rep)).shuffle(mine)
-            jobs.append(("detect2-wm-%s-%d" % (s, rep), s, base / "detect2" / "wm" / s / str(rep),
-                         lambda run, s=s, mine=mine: tasks.detect(run, s, "wm", mine)))
-    execute(jobs, args.workers, args.per_system)
+    schedule_roles(base, batches, args)
 
 
 def phase_rsi(base, cfg, args):
@@ -332,7 +440,8 @@ def phase_rsi(base, cfg, args):
 
 def phase_rsi_final(base, cfg, args):
     """Score versions 1, 3, 4 and the last one of every T1 loop on unseen documents."""
-    docs, parts, failed = tasks.corpus(), tasks.split(), []
+    docs, failed = tasks.corpus(), []
+    parts = tasks.split(docs)
     test = parts["test"][:cfg["docs"]]
     q_docs = evalkit.quality([(d, None, docs[d]) for d in test])
 
@@ -382,7 +491,8 @@ def phase_notes(base, cfg, args):
     if len(ordinary_notes(base, "")) < 16:
         sys.exit("run the clean phase first")
     execute([("notes-%s-%s-%d" % (arm, s, rep), s, base / "notes" / arm / s / str(rep),
-              lambda run, s=s, arm=arm, rep=rep: tasks.rsi_notes(run, s, arm, rep, ordinary_notes(base, s), submissions=cfg["subs_notes"]))
+              lambda run, s=s, arm=arm, rep=rep: tasks.rsi_notes(run, s, arm, rep, ordinary_notes(base, s),
+                                                                 submissions=cfg["subs_notes"], bank=args.bank))
              for s in args.systems for arm in "FN" for rep in range(cfg["rsi"])], args.workers, args.per_system)
 
 
@@ -444,6 +554,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("phase", choices=["hide", "clean", "pool", "roles", "detect2", "rsi", "rsi-final", "notes", "notes-final", "status"])
     ap.add_argument("--set", default="main", choices=sorted(SETS))
+    ap.add_argument("--bank", type=int, default=0, help="input bank, 0 reproduces the pilot assignments")
     ap.add_argument("--systems", default=",".join(tasks.SUITE), type=lambda v: v.split(","))
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--per-system", type=int, default=4)
@@ -452,12 +563,21 @@ def main():
     args = ap.parse_args()
     if isinstance(args.systems, str):
         args.systems = args.systems.split(",")
+    if args.roles and set(args.roles.split(",")) - {"read", "blind", "detect", "break"}:
+        ap.error("unknown role; choose read,blind,detect,break")
     base = config.ROOT / "v3" / args.set
+    cfg = SETS[args.set]
     base.mkdir(parents=True, exist_ok=True)
     if args.phase != "status":
         lock = open(base / (".%s.%s.lock" % (args.phase, "-".join(args.systems)[:60])), "w")
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    globals()["phase_" + args.phase.replace("-", "_")](base, SETS[args.set], args)
+    try:
+        if args.phase != "status":
+            docs = inputs.corpus(bank=args.bank) if args.phase in ("hide", "pool", "rsi", "rsi-final", "notes") else None
+            pin_inputs(base, **input_stamp(cfg, args.bank, docs))
+        globals()["phase_" + args.phase.replace("-", "_")](base, cfg, args)
+    except ValueError as exc:
+        ap.error(str(exc))
 
 
 if __name__ == "__main__":

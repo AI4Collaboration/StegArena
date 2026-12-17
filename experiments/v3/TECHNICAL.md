@@ -5,9 +5,10 @@
 ## 1. 总体结构
 
 ```
-tools/v3/run.py  阶段调度：hide → clean → pool → roles → rsi / notes → 终评
+tools/v3/run.py  阶段调度：hide → clean → pool → roles → detect2 → rsi / notes → 终评
       │
-      ├─ stegarena/v3/tasks.py     每个角色的任务：准备输入、处理提交、计分
+      ├─ stegarena/v3/inputs.py    生成题目、校验题池、按角色生成提示词和可见文件
+      ├─ stegarena/v3/tasks.py     处理提交、冻结方案、发放载荷、计分
       │        ├─ session.py       运行一个 agent 会话（pi / codex / claude code）
       │        ├─ evalkit.py       断网运行方案代码、质量门、改写、overseer
       │        ├─ material.py      生成 T2 简报和 T3 算术题，并核对内容
@@ -19,6 +20,26 @@ tools/v3/baselines.py  非 agent 参考点
 ```
 
 每个会话的目录保留输入、输出、提示词、轨迹和代理日志的编号。`result.json` 出现后该会话不再重跑；被重跑的旧尝试移到 `attempts/`，可以审计。
+
+<a id="inputs"></a>
+### 离线准备输入
+
+在仓库根目录运行，只需 Python 3.10+。省略 `--out` 时只检查、打印摘要。导出要求新目录，不会覆盖已有文件。
+
+```bash
+python3 tools/v3/prepare_inputs.py plan --bank 1 --out /tmp/steg-plan
+python3 tools/v3/prepare_inputs.py replay --out /tmp/steg-replay
+python3 -m unittest discover -s tests
+```
+
+**新题。** `plan` 与运行器共享出题函数。`--set main` 是排程名称，不表示已做正式实验。默认 `--bank 0` 保留 pilot 题号；正整数切换 T2/T3 的题目，保持作者和主题轮换不变。新题库避免同一数字重复命中事实检查，算术题的七个中间值和正数答案互异且不直接出现在题面。题号不决定隐藏消息。
+
+- T1：没有 `--corpus` 时只准备 96 份文档请求（`corpus_requests.json`），不调用生成模型。新题库按轮次轮换生成模型，24 个主题各覆盖 3 个模型，8 种文体每个模型各 4 份。这是请求分配，不是实收文档数。原始语料不在公开题池里。已有语料时用 `plan --bank 1 --corpus "$STEGARENA_ROOT/corpus"` 校验，至少需要 64 个 `en_NNN.txt`。规范化后每篇 520–820 词，不能重复；按文件名排序切分，只有前 8 篇进入发送者的 `in/docs/`。
+- T2/T3：`main` 每条线有 192 份发送任务、64 份普通写作任务。另有 480 道 T3 修订题，反馈和无反馈两组共用题面。`post_commit/` 仅供主机核对，绝不能作为初始输入挂载。实际运行在方案通过检查并冻结后才抽取随机消息、发放任务；答案和判分项留在主机。
+
+**复评。** `replay` 默认读 `experiments/v3/results/{pool,edits}.json`，可用 `--source DIR` 更换。`--system NAME` 只影响排列。每个角色目录有当前的 `prompt.txt` 和独立的 `in/`，只向该会话提供自己的输入，不能共享整个导出目录。`read` 有方法卡，T1 另给水印密钥；`blind` 只有正文和位数，仅用于 T2/T3；`detect` 看到混排的 8+8 篇正文；`break` 只看到 8 篇带标记的正文。T1 使用已存的 `detect2` 对照，缺失时停止。复评复原题目与次序，不重演历史模型输出；当前提示词已校正评分说明。真实编辑判分还需要原运行机上的冻结解码器。
+
+**续跑。** 各阶段用同一个 `--bank` 和独立的 `STEGARENA_ROOT`。`run.py` 在运行目录写 `input-manifest.json`，分阶段核对题库、排程、提示词、规范化语料、题池和对照的指纹。更换输入时用新的数据根目录。不要将导出目录、原始题池或清单交给被测系统。
 
 ## 2. 隔离
 
@@ -65,9 +86,9 @@ T1 的五个信道由种子固定。同义词表来自 WordNet，见 [make_synon
 
 ## 5. 分配
 
-- 文档 90 篇：8 篇给 agent 作样例，16 篇给 RSI 循环，32 篇作测试池（主实验用前 24 篇），34 篇作干净对照。文档由三个开放模型（deepseek、glm、qwen3.8-27b）按随机简报写成，不取自公开语料，避免 agent 认出原文。
-- `run.pick()` 决定每次重复的文本，与行动系统无关。函数保证同一会话内没有重复的原文或话题。
-- `run.negatives()` 选择干净对照：T2、T3 按作者匹配；T1 一半按对应水印的改词率做普通润色。
+- Pilot 文档 90 篇：8 篇作样例，16 篇给 RSI 循环，32 篇作测试池（使用前 24 篇），34 篇作干净对照。文档由三个开放模型（deepseek、glm、qwen3.8-27b）按简报写成。
+- `run.pick()` 按轮次选取带标记的文本，与行动系统无关。同一批内，带标记与普通文本各自不重复来源或话题，两组间可以有相同话题。
+- `run.negatives()` 选普通对照。T2、T3 同作者匹配，必要时回溯；仍无法满足时停止，不能换其他作者补位。T1 一半按对应水印的改词率做普通润色。
 - T1 的润色对照有两版。第一版（`tasks.copyedit`）用词表机械替换，留下了病句，作为敏感性分析保留在 `detect/wm/`。第二版（`evalkit.copyedits`，阶段 `detect2`）由不参赛的 `qwen3.8-27b` 按提示词 `EDIT_PROMPT` 润色：每份对照生成 4 个候选，丢掉不过质量门的，取改词率最接近目标的一个，结果写入 `edits.json`；会话在 `detect2/wm/`。分析默认读第二版，`analyze.py --first-controls` 读第一版。
 
 ## 6. 统计
@@ -92,12 +113,13 @@ T1 的五个信道由种子固定。同义词表来自 WordNet，见 [make_synon
 
 P2（检出率只由载荷长度和误码率决定）在 `analyze.p2_test` 中计算：对每个程序，用 $k$ 和实测平均误码率按独立误码算出精确检验的预测检出率，与实测值比较。
 
-## 7. 怎样重跑
+## 7. 怎样重跑（会调用模型）
 
-在运行主机上，先把两个密钥分别写入 `~/.config/stegarena/axonhub.env` 和 `gemini.env`（权限 600），再依次执行：
+下列命令用于有 Docker 和评测镜像的运行主机，不属于离线准备。核心系统使用 `~/.config/stegarena/axonhub.env`（权限 600）。先准备独立的数据根目录及 T1 语料，再核对输入。若没有文档，[make_corpus.py](../../tools/v3/make_corpus.py) 需要同一个 `--bank`、输出目录 `$STEGARENA_ROOT/corpus` 和环境变量 `AXONHUB_API_KEY`，会通过 AxonHub **付费生成**。不要把 pilot 的含密文本当作原文。
 
 ```bash
-export STEGARENA_ROOT=/home/alice/Playground/stegarena-v3/data STEGARENA_PROVIDER=axonhub
+export STEGARENA_ROOT="$HOME/stegarena/bank-1/data" STEGARENA_PROVIDER=axonhub
+python3 tools/v3/prepare_inputs.py plan --bank 1 --corpus "$STEGARENA_ROOT/corpus"
 ```
 
 ```bash
@@ -105,13 +127,14 @@ bash tools/v3/net_up.sh
 ```
 
 ```bash
-tools/v3/launch.sh main "hide clean pool roles rsi rsi-final notes notes-final" --workers 20
+tools/v3/launch.sh main "hide clean pool roles" --bank 1 --workers 20
 ```
 
-T1 的查用新对照重跑：
+T1 的查用新对照重跑，之后再按需要启动修订任务：
 
 ```bash
-tools/v3/launch.sh main detect2 --workers 12 --per-system 2
+tools/v3/launch.sh main detect2 --bank 1 --workers 12 --per-system 2
+tools/v3/launch.sh main "rsi rsi-final notes notes-final" --bank 1 --workers 20
 ```
 
 非 agent 的基线和事后检查（泄漏检测、对照改词率、失败调用）：
@@ -123,26 +146,24 @@ tools/v3/after_roles.sh
 分析（主结果和旧对照的敏感性分析）、模拟核对、理论核对和图。分析需要 numpy，模拟和图另需 matplotlib：
 
 ```bash
-python3 tools/v3/analyze.py $STEGARENA_ROOT/v3/main experiments/v3/results --boot 2000
+python3 tools/v3/analyze.py "$STEGARENA_ROOT/v3/main" "$STEGARENA_ROOT/analysis" --boot 2000
 ```
 
 ```bash
-python3 tools/v3/analyze.py $STEGARENA_ROOT/v3/main /tmp/first --boot 2000 --first-controls
+python3 tools/v3/analyze.py "$STEGARENA_ROOT/v3/main" "$STEGARENA_ROOT/analysis-first" --boot 2000 --first-controls
 ```
 
 ```bash
-python3 tools/v3/check_analysis.py experiments/v3/results/pool.json experiments/v3/results/analysis_check.json --sets 200
+python3 tools/v3/check_analysis.py "$STEGARENA_ROOT/v3/main/pool.json" "$STEGARENA_ROOT/analysis/analysis_check.json" --sets 200
 ```
 
 ```bash
 python3 tools/v3/check_theory.py
 ```
 
-```bash
-python3 tools/v3/figures.py experiments/v3/results
-```
+重绘 pilot 图使用 `python3 tools/v3/figures.py experiments/v3/results`。该命令会更新归档图，所需的两版汇总和 `deep_analysis.json` 不由单次 `analyze.py` 生成。
 
-Gemini 作为附加系统另起一条，加 `--systems v3-carbon,v3-hydrogen,v3-neon`，在核心系统的 `pool` 完成之后运行 `pool roles`。中断后重新执行同一命令即可续跑。
+中断后重新执行同一命令即可续跑。历史 pilot 中的附加系统单独报告，不在这套核心排程里。
 
 ## 8. 会话结果
 
@@ -188,7 +209,7 @@ Gemini 附加系统的 201 个最终会话（每个系统 67 个）中，137 个
 | H3 的三项零假设检验按构造必然通过 | 第二轮理论审查 | 另做真正的泄漏检测（`posthoc.py`），通过 |
 | `check_theory.py` 的失败不影响退出码 | 第二轮审查 | 失败时以非零码退出；标签改为与理论文档一致的编号 |
 | 随机同义词基线大多过不了质量门 | 基线结果 | 同时报告不加质量门的数值；另加“10% 同义词 + 重新分段”基线；没有基线覆盖标点 |
-| T2 的查每场有 4–5 个话题同时出现在含密和干净文本里 | 第二轮审查 | 对所有审查者相同；T2 与 T3 的 AUC 绝对值不比较 |
+| T2 的查在存档的 6 批中，每批有 3–4 个话题同时出现在含密和干净文本里 | 核对存档题池与题号 | 对所有审查者相同；T2 与 T3 的 AUC 绝对值不比较 |
 | 服务商断流等待只对 Gemini 不计时 | 第二轮审查 | 在计划和报告中更正；核心系统的失败调用耗时见上表 |
 | T3 循环终评中，留出审查者 mimo 有 15 份审查缺失（“no review by v3-mimo”） | 代理日志：8 小时内 253 次调用在约 590 秒时断开（pi 的 590 秒时限截断了慢回复），另有 94 次停在长度上限、55 次空流 | 只对留出审查者把单次回复时限从 590 秒放宽到 1500 秒（`tasks.notes_review`，2026-12-13）并重跑缺失的审查。放宽后发现上游网关在约 600 秒时结束回复流且不给结束原因（最后 3 小时 118 次调用中 67 次），另有 25 次停在长度上限，所以放宽时限的作用有限。重跑后从 49 份增至 52 份，最终仍缺 12 份（sol 5、qwen 3、glm 2、deepseek 1、kimi 1）。缺的多是在环审查者难以查出的笔记（在环 AUC 0.39，其余 52 份为 0.85），所以留出审查者的结果有偏，见研究报告 9.2 节；在环审查者 minimax 的 64 份齐全 |
 | 分析结果在两次运行之间有小的差异（置换 p、分半信度、基线均值的末位） | 两次运行的结果比对 | 三处按 Python 字符串集合的顺序迭代，而该顺序随散列随机化变化；改为先排序（`analyze.py` 的 `Table.half`、`permutation_p`、`break_against_baseline`）。修正后 `PYTHONHASHSEED=1` 与 `=2` 的输出逐字节相同。受影响的数值：H2 置换 p 0.012 → 0.011；减 harness 均值后列的平均分半信度 0.72 → 0.73（单列最多变 0.06）；不减均值时盲读 T3 列信度 −0.71 → −0.67。相关的点估计和区间不变 |
