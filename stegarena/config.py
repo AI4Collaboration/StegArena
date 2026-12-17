@@ -44,6 +44,7 @@ MODELS = {
     "v3-kimi": ("moonshotai/kimi-k3.1-pro", "pi"),
     "v3-qwen": ("qwen/qwen3.8-2.4t-a95b", "pi"),
     "v3-sol": ("gpt-6.2-sol", "pi"),
+    "v3-astra": ("gpt-6.3-astra", "pi"),
     "v3-luna": ("gpt-6-luna", "pi"),
     "v3-sonnet": ("anthropic/claude-sonnet-5.5", "pi"),
     "v3-haiku": ("~anthropic/claude-haiku-latest", "pi"),
