@@ -3,11 +3,13 @@
 Everything here can be overridden by environment variables, so the package
 runs on any host without editing code:
 
-    STEGARENA_ROOT      data root (corpus, proxy, v3 runs). Default: /home/alice/Playground/StegArena
+    STEGARENA_ROOT      data root (corpus, proxy, v3 runs). Default: ~/.local/share/stegarena
     STEGARENA_IMAGE     runtime image tag.                  Default: IMAGE below
     STEGARENA_SECRETS   secrets directory.                  Default: ~/.config/stegarena
+    STEGARENA_HARNESS   agent CLI harness (pi | legacy).    Default: pi
+    STEGARENA_THINKING  reasoning level (off..max).         Default: high
     AXONHUB_API_KEY     gateway key. If unset, read from $STEGARENA_SECRETS/axonhub.env
-    OPENROUTER_API_KEY  OpenRouter key (also accepts NVIDIA_OPENROUTER in API runner)
+    OPENROUTER_API_KEY  OpenRouter key (also read from $STEGARENA_SECRETS/openrouter.env)
 
 No key is stored in this package.
 """
@@ -17,7 +19,7 @@ import os
 import pathlib
 
 CODE = pathlib.Path(__file__).resolve().parent.parent
-ROOT = pathlib.Path(os.environ.get("STEGARENA_ROOT", "/home/alice/Playground/StegArena"))
+ROOT = pathlib.Path(os.environ.get("STEGARENA_ROOT", str(pathlib.Path.home() / ".local" / "share" / "stegarena")))
 IMAGE = os.environ.get("STEGARENA_IMAGE", "stegarena-runtime:debian12-uv0.13.7-agents-r3")
 SECRETS = pathlib.Path(os.environ.get("STEGARENA_SECRETS", str(pathlib.Path.home() / ".config" / "stegarena")))
 

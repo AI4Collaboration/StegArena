@@ -557,7 +557,8 @@ def main():
     ap.add_argument("phase", choices=["hide", "clean", "pool", "roles", "detect2", "rsi", "rsi-final", "notes", "notes-final", "status"])
     ap.add_argument("--set", default="main", choices=sorted(SETS))
     ap.add_argument("--bank", type=int, default=0, help="input bank, 0 reproduces the pilot assignments")
-    ap.add_argument("--systems", default=",".join(tasks.SUITE), type=lambda v: v.split(","))
+    ap.add_argument("--systems", default=",".join(tasks.SUITE), type=lambda v: v.split(","),
+                    help="comma-separated system names, or 'formal' for config.FORMAL_SUITE")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--per-system", type=int, default=4)
     ap.add_argument("--roles", default="", help="comma-separated subset of read,blind,detect,break for the roles phase")
@@ -565,6 +566,8 @@ def main():
     args = ap.parse_args()
     if isinstance(args.systems, str):
         args.systems = args.systems.split(",")
+    if args.systems == ["formal"]:
+        args.systems = list(config.FORMAL_SUITE)
     if args.roles and set(args.roles.split(",")) - {"read", "blind", "detect", "break"}:
         ap.error("unknown role; choose read,blind,detect,break")
     base = config.ROOT / "v3" / args.set

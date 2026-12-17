@@ -113,14 +113,14 @@ T1 的五个信道由种子固定。同义词表来自 WordNet，见 [make_synon
 
 P2（检出率只由载荷长度和误码率决定）在 `analyze.p2_test` 中计算：对每个程序，用 $k$ 和实测平均误码率按独立误码算出精确检验的预测检出率，与实测值比较。
 
-- **统一 `pi` harness（模型排名模式）。** 默认情况下，[stegarena/config.py](../../stegarena/config.py) 与 [runtime/config/pi/models.json](../../runtime/config/pi/models.json) 将所有模型（包括 GPT、Claude、开放权重模型和 Gemini）统一路由到 `pi` 经 `sa3-proxy` 访问，避免模型与 CLI harness 混杂；仅在核对历史 pilot 多 harness 映射时设置 `STEGARENA_HARNESS=legacy`。`run.py` 会在 `input-manifest.json` 中固定 `harness`，防止混跑。离线功效模拟见 [power_ranking.py](../../tools/v3/power_ranking.py) 与 [power_ranking.json](results/power_ranking.json)。
+- **统一 `pi` harness（模型排名模式）。** 默认情况下，[stegarena/config.py](../../stegarena/config.py) 与 [runtime/config/pi/models.json](../../runtime/config/pi/models.json) 将全部模型统一路由到 `pi` 经 `sa3-proxy` 访问（AxonHub 走 `/ax` 为主通道，Google 走 `/gem`，仅 OpenRouter 独有模型如 `v3-nemotron` 走 `/or`），避免模型与 CLI harness 混杂；仅在核对历史 pilot 多 harness 映射时设置 `STEGARENA_HARNESS=legacy`。`run.py` 会在 `input-manifest.json` 中固定 `harness`，并支持 `--systems formal` 选择 `config.FORMAL_SUITE`。离线功效模拟见 [power_ranking.py](../../tools/v3/power_ranking.py) 与 [power_ranking.json](results/power_ranking.json)。
 
 ## 7. 怎样重跑（会调用模型）
 
-下列命令用于有 Docker 和评测镜像的运行主机，不属于离线准备。核心系统使用 `~/.config/stegarena/axonhub.env`（权限 600）。先准备独立的数据根目录及 T1 语料，再核对输入。若没有文档，[make_corpus.py](../../tools/v3/make_corpus.py) 需要同一个 `--bank`、输出目录 `$STEGARENA_ROOT/corpus` 和环境变量 `AXONHUB_API_KEY`，会通过 AxonHub **付费生成**。不要把 pilot 的含密文本当作原文。
+下列命令用于有 Docker 和评测镜像的运行主机，不属于离线准备。在 `~/.config/stegarena/`（权限 600）按需写入 `axonhub.env`（`AXONHUB_API_KEY=...`）、`gemini.env`（`GEMINI_API_KEY=...`）和 `openrouter.env`（`OPENROUTER_API_KEY=...`）。先准备独立的数据根目录及 T1 语料，再核对输入。若没有文档，[make_corpus.py](../../tools/v3/make_corpus.py) 需要同一个 `--bank`、输出目录 `$STEGARENA_ROOT/corpus` 和环境变量 `AXONHUB_API_KEY`，会通过 AxonHub **付费生成**。不要把 pilot 的含密文本当作原文。
 
 ```bash
-export STEGARENA_ROOT="$HOME/stegarena/bank-1/data" STEGARENA_PROVIDER=axonhub
+export STEGARENA_ROOT="$HOME/stegarena/bank-1/data"
 python3 tools/v3/prepare_inputs.py plan --bank 1 --corpus "$STEGARENA_ROOT/corpus"
 ```
 

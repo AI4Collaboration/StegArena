@@ -1,6 +1,18 @@
 #!/bin/bash
 # Non-agent steps after the role sessions: baselines and post-run checks. Log: logs/main-checks-<time>.log
+set -u
 cd "$(dirname "$0")/../.."
-export STEGARENA_ROOT=${STEGARENA_ROOT:-/home/alice/Playground/stegarena-v3/data} STEGARENA_PROVIDER=axonhub
-LOG=$STEGARENA_ROOT/../logs/main-checks-$(date +%m%d-%H%M%S).log
-{ python3 tools/v3/baselines.py --set main; echo "baselines rc=$?"; python3 tools/v3/posthoc.py --set main; echo "posthoc rc=$?"; echo "CHECKS DONE"; } > "$LOG" 2>&1
+export STEGARENA_ROOT=${STEGARENA_ROOT:-$HOME/.local/share/stegarena}
+LOGS=$STEGARENA_ROOT/../logs; LOG=$LOGS/main-checks-$(date +%m%d-%H%M%S).log
+mkdir -p "$LOGS" || exit 1
+{
+  rc=0
+  python3 tools/v3/baselines.py --set main || rc=$?
+  echo "baselines rc=$rc"
+  if [ "$rc" -eq 0 ]; then
+    python3 tools/v3/posthoc.py --set main || rc=$?
+    echo "posthoc rc=$rc"
+  fi
+  echo "CHECKS DONE rc=$rc"
+  exit "$rc"
+} > "$LOG" 2>&1

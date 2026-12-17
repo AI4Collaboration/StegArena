@@ -576,7 +576,9 @@ def welch_holm(groups, level=0.95):
 def ranking(table, boot, rng):
     """Rank every role by the mean standardised score over its tracks, with simultaneous intervals."""
     m, out = table.means(), {}
-    mu, sd = quiet_mean(m, 0), np.nanstd(m, 0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        mu, sd = quiet_mean(m, 0), np.nanstd(m, 0)
     sd = np.where(sd > 1e-9, sd, np.nan)                   # one fixed scale: a scale per draw makes the intervals too narrow
     n = np.zeros(len(table.systems) * 12)
     np.add.at(n, table.hcell, np.isfinite(table.hy) * 1.0)
@@ -621,7 +623,9 @@ def two_part_ranking(table, boot, rng):
     reader variance in the pilot; `defense_all` shows the three-role sensitivity check.
     """
     m = table.means()
-    mu, sd = quiet_mean(m, 0), np.nanstd(m, 0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        mu, sd = quiet_mean(m, 0), np.nanstd(m, 0)
     sd = np.where(sd > 1e-9, sd, np.nan)
     n = np.zeros(len(table.systems) * 12)
     np.add.at(n, table.hcell, np.isfinite(table.hy) * 1.0)
