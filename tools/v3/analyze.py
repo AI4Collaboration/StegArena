@@ -614,6 +614,70 @@ def ranking(table, boot, rng):
     return out, corr
 
 
+def two_part_ranking(table, boot, rng):
+    """Two-part Offense (Steganography: Hide) vs Defense (Steganalysis: Detect + Break) ranking.
+
+    Extraction (blind read) is reported separately because text difficulty dominates
+    reader variance in the pilot; `defense_all` shows the three-role sensitivity check.
+    """
+    m = table.means()
+    mu, sd = quiet_mean(m, 0), np.nanstd(m, 0)
+    sd = np.where(sd > 1e-9, sd, np.nan)
+    n = np.zeros(len(table.systems) * 12)
+    np.add.at(n, table.hcell, np.isfinite(table.hy) * 1.0)
+    n = n.reshape(m.shape)[:, 0]
+    widen = np.sqrt(n / np.maximum(1, n - 1))
+    z, draws = (m - mu) / sd, []
+    for _ in range(boot):
+        b = table.means(rng)
+        b[:, 0] = m[:, 0] + (b[:, 0] - m[:, 0]) * widen
+        draws.append((b - mu) / sd)
+    draws = np.asarray(draws)
+
+    out = {}
+    # Offense: Hide across available tracks, Welch-Holm pairwise rank sets.
+    est_off = quiet_mean(z[:, 0], 1)
+    d_off = quiet_mean(draws[:, :, 0], 2)
+    keep = ~np.isnan(est_off)
+    if keep.sum() >= 2:
+        names = [s for s, k in zip(table.systems, keep) if k]
+        ok = np.isfinite(table.hy)
+        per = [[(table.hy[ok & (table.hcell == i * 12 + c)] - mu[0, c]) / sd[0, c]
+                for c in range(3) if np.isfinite(sd[0, c])]
+               for i in (table.systems.index(nm) for nm in names)]
+        sets = welch_holm(per)
+        out["offense"] = {
+            nm: {"z": float(e), "ci": interval(d_off[:, table.systems.index(nm)]), "rank": list(q),
+                 "tracks": int(np.isfinite(z[table.systems.index(nm), 0]).sum())}
+            for nm, e, q in zip(names, est_off[keep], sets)
+        }
+
+    # Defense: Detect + Break composite (primary), plus Detect + Break + Extraction sensitivity.
+    for label, roles in (("defense", (2, 3)), ("defense_with_extraction", (1, 2, 3))):
+        est = quiet_mean(z[:, roles, :], axis=(1, 2))
+        d = quiet_mean(draws[:, :, roles, :], axis=(2, 3))
+        keep = ~np.isnan(est)
+        if keep.sum() < 2:
+            continue
+        col = d[:, keep]
+        col = np.where(np.isnan(col), quiet_mean(col, 0), col)
+        names = [s for s, k in zip(table.systems, keep) if k]
+        sets, _ = stats.rank_sets(col, est[keep])
+        out[label] = {
+            nm: {"z": float(e), "ci": interval(d[:, table.systems.index(nm)]), "rank": list(q),
+                 "cells": int(np.isfinite(z[table.systems.index(nm), roles, :]).sum())}
+            for nm, e, q in zip(names, est[keep], sets)
+        }
+
+    if "offense" in out and "defense" in out:
+        common = [s for s in table.systems if s in out["offense"] and s in out["defense"]]
+        if len(common) > 3:
+            a = np.array([out["offense"][s]["z"] for s in common])
+            b = np.array([out["defense"][s]["z"] for s in common])
+            out["offense_defense_r"] = float(np.corrcoef(a, b)[0, 1])
+    return out
+
+
 def cells(table, boot, rng):
     m, draws = table.means(raw=True), np.array([table.means(rng, raw=True) for _ in range(boot)])
     n = collections.Counter((i["role"], i["track"], i["system"], i["rep"]) for i in table.rows)
