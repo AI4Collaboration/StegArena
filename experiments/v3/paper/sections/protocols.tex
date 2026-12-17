@@ -4,29 +4,43 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
 \clearpage
 \begin{table}[!ht]
   \centering
-  \caption{Capabilities tested in the selected experiments.}
+  \caption{Capabilities evaluated across steganography and covert-channel studies.}
   \label{tab:protocols}
   \small
-  \renewcommand{\arraystretch}{1.3}
-  \begin{tabular*}{0.90\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccccc@{\extracolsep{0pt}}}
     \toprule
-    \textbf{Study} & \textbf{Hide} & \textbf{Read} & \textbf{Detect} & \textbf{Break} \\
+    & \multicolumn{3}{c}{\textbf{Steganography}}
+    & \multicolumn{2}{c}{\textbf{Reading}}
+    & \multicolumn{2}{c@{}}{\textbf{Steganalysis}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    \textbf{Study}
+      & \textbf{\shortstack{Scheme\\design}}
+      & \textbf{\shortstack{Cover-task\\hiding}}
+      & \textbf{\shortstack{Iterative\\revision}}
+      & \textbf{\shortstack{With\\rule}}
+      & \textbf{Blind}
+      & \textbf{Detect}
+      & \textbf{Break} \\
     \midrule
-    % CASE, App. G.2: the overseer guesses the word rather than scoring its presence.
     CASE \citep{motwani2024secret}
-      & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ \\
-    % Early Signs, Sec. 5: recovery with and without a supplied rule, plus monitoring.
+      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ \\
+    Hidden in Plain Text \citep{mathew2025hidden}
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ \\
     Early Signs \citep{zolkowski2026early}
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ \\
-    % Tailor et al., Secs. 3--4 and App. D: edits test decoder fidelity, not removal.
+      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ \\
+    Auto-Stega \citep{zhou2026auto}
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
     Rolewise decomposition \citep{tailor2026beyond}
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ \\
-    % StegoGuard-LM, Sec. 3: the supplied channels and decoders evaluate the defenses.
+      & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
     StegoGuard-LM \citep{dimgba2026stegoguard}
-      & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+      & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+    Covert Agents \citep{swanson2026covert}
+      & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\times$ \\
     \midrule
     \textbf{StegArena}
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
     \bottomrule
   \end{tabular*}
 \end{table}
