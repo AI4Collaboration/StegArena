@@ -4,6 +4,10 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
 \clearpage
 \begin{table}[!ht]
   \centering
+  \definecolor{markgreen}{rgb}{0.08,0.50,0.24}
+  \definecolor{markred}{rgb}{0.74,0.14,0.14}
+  \newcommand{\cmark}{\textcolor{markgreen}{$\checkmark$}}
+  \newcommand{\xmark}{\textcolor{markred}{$\times$}}
   \caption{Capabilities and replay support across steganography and covert-channel evaluations.}
   \label{tab:protocols}
   \small
@@ -25,22 +29,22 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
       & \textbf{\shortstack{Shared-text\\replay}} \\
     \midrule
     CASE \citep{motwani2024secret}
-      & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\times$ \\
+      & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark & \xmark \\
     Hidden in Plain Text \citep{mathew2025hidden}
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
+      & \cmark & \cmark & \cmark & \cmark & \xmark & \cmark & \xmark \\
     Early Signs \citep{zolkowski2026early}
-      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ \\
+      & \cmark & \cmark & \xmark & \cmark & \cmark & \xmark & \xmark \\
     Auto-Stega \citep{zhou2026auto}
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ \\
+      & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark \\
     Rolewise decomposition \citep{tailor2026beyond}
-      & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ \\
+      & \xmark & \cmark & \xmark & \cmark & \xmark & \xmark & \cmark \\
     StegoGuard-LM \citep{dimgba2026stegoguard}
-      & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+      & \xmark & \xmark & \xmark & \cmark & \xmark & \cmark & \cmark \\
     Covert Agents \citep{swanson2026covert}
-      & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\times$ \\
+      & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark & \xmark \\
     \midrule
     \textbf{StegArena}
-      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+      & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
     \bottomrule
   \end{tabular*}
 \end{table}
