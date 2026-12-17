@@ -1,8 +1,11 @@
 \section{Related Work}
 \label{sec:related}
 
-Extended survey in \cref{sec:app-related}.
-Our scoring combines hypothesis-testing security \citep{cachin2004information}, rejection-sampling steganography \citep{hopper2002provably}, decision-theoretic steganography \citep{anwar2026decision}, the square-root law \citep{ker2008square}, hiding games \citep{moulin2003information}, e-values \citep{ramdas2023game}, and the Jeffreys mixture \citep{krichevsky1981performance}.
-Prior work elicits steganographic collusion and agent-invented channels \citep{motwani2024secret,mathew2025hidden,rippin2026tool,dineen2026despite,wei2026collusion,alnuhait2026covert,zhou2025auto} versus designed protocols \citep{pang2026codetta,guo2026feedback}; logit, autonomous, and in-context watermarking and attacks \citep{kirchenbauer2023watermark,gloaguen2026automark,liu2026learning,li2026marksec}; and AI-control scratchpads, encoded reasoning, monitoring, and memory channels \citep{greenblatt2024ai,stickland2025async,roger2023preventing,skaf2025large,zolkowski2025early,karpov2026nest,emmons2025chain,zolkowski2025reasoning,guan2025monitoring,salem2026stateless,mukhopadhyay2026stegomemory}.
-Methodologically, we build on role-decomposed evals \citep{tailor2026beyond,costa2025deceive}, scaffold variance \citep{hardy2026agent}, paired error bars \citep{miller2024adding}, attack-policy selection \citep{griffin2026attack}, strong simple baselines \citep{gideoni2026simple}, feedback friction \citep{jiang2025feedback}, and selection bias \citep{hu2026winner}.
-StegArena uniquely evaluates four roles across harnesses on one frozen pool, pairs LLM with leak-free non-LLM detectors, and contrasts instructed capability with benign privacy propensity.
+\paragraph{Evaluating individual roles.}
+\citet{tailor2026beyond} distinguish what an encoder represents, what a decoder recovers, and what a deterministic verifier can establish. \citet{costa2025deceive} estimate role-specific performance in a multi-agent game. StegArena adds a paired comparison: an independent reader, reviewer, and editor face the same sender outputs. The scoring program can evaluate an edit even when the editor cannot reconstruct the message.
+
+\paragraph{The choice of task and observer.}
+Work on agent communication studies tools, repeated interaction, and feedback \citep{rippin2026tool,dineen2026despite,zhou2025auto}. Watermark benchmarks study discovery, adherence to instructions, and removal \citep{gloaguen2026automark,liu2026learning,li2026marksec}. For working notes, prior research asks what an observer can infer from reasoning or memory \citep{guan2025monitoring,salem2026stateless}. These settings give observers different information. We specify that information separately for each role, so we can compare, for example, verification with a key and detection without one.
+
+\paragraph{What the score measures.}
+Classical steganography compares distributions of marked and ordinary texts \citep{cachin2004information,hopper2002provably}. A decision-theoretic alternative compares the information usable by different observers \citep{anwar2026decision}. We measure particular agents on both kinds of decision: ordering texts by the presence of a message and recovering a random target from the text. \Cref{sec:app-related} discusses further connections.

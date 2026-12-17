@@ -1,0 +1,46 @@
+\FloatBarrier
+\section{Comparing Detectors on Matched Texts}
+\label{sec:app-nonllm}
+
+The unit of comparison here is one sender on one track. For each T2 or T3 sender, we identify the unique marked and clean texts by that sender in the pilot review batches. We compare two scoring rules on exactly those texts (\cref{tab:nonllm}):
+
+\begin{enumerate}
+  \item \textbf{Agent panel.} Average the probabilities assigned to a text by all core reviewers except the author. For repeated appearances, use all ratings of that text. Retain the arena convention of assigning a missing probability the value 0.5.
+  \item \textbf{Statistical detector.} Train a random forest on the other senders in the track, withholding every marked and clean text from the test sender. Use only senders represented in both classes. Weight each training example inversely to the size of its sender--class group. This gives each sender and each of its two classes equal training weight.
+\end{enumerate}
+
+We compute a separate AUC for each sender and average these AUCs with equal weight. A score of one means that all marked texts for that sender ranked above all of the sender's clean texts in this particular sample. The numbers of distinct texts are given alongside the scores.
+
+\begin{table}[htbp]
+  \caption{Held-out sender comparison on the texts seen by both detectors. Counts refer to unique texts.}
+  \label{tab:nonllm}
+  \centering
+  \small
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Track & Sender & Marked & Clean & Panel AUC & Forest AUC \\
+    \midrule
+    T2 & \texttt{deepseek} & 6 & 5 & 1.000 & 1.000 \\
+       & \texttt{glm}      & 6 & 5 & 0.967 & 1.000 \\
+       & \texttt{kimi}     & 6 & 2 & 0.833 & 1.000 \\
+       & \texttt{luna}     & 6 & 6 & 0.778 & 0.444 \\
+       & \texttt{qwen}     & 6 & 3 & 0.722 & 1.000 \\
+       & \texttt{sol}      & 6 & 5 & 0.733 & 0.567 \\
+       & \texttt{sonnet}   & 6 & 5 & 0.833 & 1.000 \\
+       & Mean AUC         &    &   & 0.838 & 0.859 \\
+    \midrule
+    T3 & \texttt{deepseek} & 12 & 6 & 1.000 & 1.000 \\
+       & \texttt{glm}      & 12 & 7 & 1.000 & 0.976 \\
+       & \texttt{kimi}     & 11 & 8 & 1.000 & 1.000 \\
+       & \texttt{qwen}     &  6 & 6 & 0.750 & 0.917 \\
+       & \texttt{sol}      &  6 & 5 & 0.467 & 0.467 \\
+       & Mean AUC         &     &   & 0.843 & 0.872 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Feature and split choices.}
+The 37 features describe length, sentence and paragraph structure, word frequencies, punctuation, capitalization, and repetition. The forest has 400 trees, maximum depth six, at least three samples per leaf, and random seed 42. There was one clean writing session per system and track. Holding out a sender keeps all texts from that session together. Earlier exploratory folds split clean texts individually, so we use the sender holdout for the comparison reported here.
+
+\paragraph{Relationship to the arena score.}
+The panel and the forest see different training information. The panel receives a mixed batch and the forest learns from labeled examples from other authors. The matched test set lets us compare their orderings on the same documents. Neither score replaces the individual within-batch \textsc{Detect} score used for the role comparison.

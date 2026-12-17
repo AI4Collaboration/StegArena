@@ -1,10 +1,7 @@
 % references.bib -- bibliography of the draft.
 %
 % Key convention: first-author surname + year + first significant title word, lowercase.
-% Every entry was checked against one of: the arXiv listing of the paper (local copy of the arXiv
-% metadata or the public abstract page) or the registered DOI record. Fields that could not be
-% checked that way (for example proceedings volume and page numbers of ICML/NeurIPS papers, LNCS
-% volume numbers) are left out on purpose rather than filled in from memory.
+% Sources include arXiv metadata, registered DOI records, proceedings and the papers themselves.
 % The line above each entry says what the work is about and how this paper relates to it.
 % Titles: capitals that must survive the style's lower-casing are protected with braces.
 %
@@ -152,7 +149,7 @@
 
 % Implicit memory: a model encodes state in its own outputs and recovers it when they are fed back, giving a persistent hidden channel across otherwise independent requests. Published at IEEE SaTML 2026.
 @inproceedings{salem2026stateless,
-  title         = {Stateless Yet Not Forgetful: Implicit Memory as a Hidden Channel in {LLMs}},
+  title         = {Position: {Stateless} Yet Not Forgetful: Implicit Memory as a Hidden Channel in {LLMs}},
   author        = {Salem, Ahmed and Paverd, Andrew and Abdelnabi, Sahar},
   booktitle     = {IEEE Conference on Secure and Trustworthy Machine Learning ({SaTML})},
   pages         = {85--102},
@@ -281,6 +278,7 @@
   volume        = {37},
   pages         = {73439--73486},
   year          = {2024},
+  doi           = {10.52202/079017-2336},
 }
 
 % Two elicitation methods (gradient-based and in-context reinforcement learning) show that steganographic collusion can arise from misspecified rewards and that output oversight and paraphrasing do not fully prevent it. Published at IJCNLP-AACL 2025.
@@ -333,13 +331,16 @@
 }
 
 % Penalizing specific strings in load-bearing reasoning makes models learn a substitute encoding that generalizes, i.e. steganographic chain-of-thought. Published at NeurIPS 2025.
+% Author order follows the published PDF (28131b22fafebba500eb7bb02e3d5b59), not the index.
+% The pagination below is the one registered for the DOI.
 @inproceedings{skaf2025large,
   title         = {Large Language Models Can Learn and Generalize Steganographic Chain-of-Thought Under Process Supervision},
-  author        = {Skaf, Joey and Ibanez-Lissen, Luis and McCarthy, Robert and Watts, Connor and Georgiv, Vasil and Whittingham, Hannes and Gonzalez-Manzano, Lorena and Lindner, David and Tice, Cameron and Young, Edward James and Radmard, Puria},
+  author        = {Skaf, Joey and Ibanez-Lissen, Luis and McCarthy, Robert and Watts, Connor and Georgiev, Vasil and Whittingham, Hannes and Gonzalez-Manzano, Lorena and Lindner, David and Tice, Cameron and Young, Edward James and Radmard, Puria},
   booktitle     = {Advances in Neural Information Processing Systems ({NeurIPS})},
   volume        = {38},
   pages         = {31375--31410},
   year          = {2025},
+  doi           = {10.52202/085713-0930},
 }
 
 % Argues that monitorability, not faithfulness, matters for runtime monitoring; when reasoning is necessary for the task, models obscure it only with significant help such as human-written strategies or iterative optimization against the monitor. Related work for T3 and for the improvement track.
@@ -367,8 +368,10 @@
 % Proposes evaluation archetypes and a metric for chain-of-thought monitorability and a broad evaluation suite. Published at ICML 2026.
 @inproceedings{guan2025monitoring,
   title         = {Monitoring Monitorability},
-  author        = {Guan, Melody Y. and Wang, Miles and Carroll, Micah and Dou, Zehao and Wei, Annie Y. and Williams, Marcus and Arnav, Benjamin and Huizinga, Joost and Kivlichan, Ian and Glaese, Mia and Pachocki, Jakub and Baker, Bowen},
+  author        = {Guan, Melody Y. and Wang, Miles and Carroll, Micah and Dou, Zehao and Wei, Annie Y. and Williams, Marcus and Arnav, Benjamin and Huizinga, Joost and Kivlichan, Ian D. and Glaese, Amelia and Pachocki, Jakub and Baker, Bowen},
   booktitle     = {Proceedings of the 43rd International Conference on Machine Learning ({ICML})},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {306},
   pages         = {37538--37602},
   year          = {2026},
 }

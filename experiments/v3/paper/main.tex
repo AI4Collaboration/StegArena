@@ -9,7 +9,10 @@
 \usepackage{amssymb}
 \usepackage{mathtools}
 \usepackage{amsthm}
-\usepackage{hyperref}
+\usepackage{needspace}
+\usepackage{placeins}
+% The anonymous ICML notice is an unnumbered footnote with no link target.
+\usepackage[hyperfootnotes=false]{hyperref}
 
 % Anonymous submission mode for ICML 2027 review
 \usepackage{icml2027}
@@ -21,13 +24,12 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 
-\icmltitlerunning{StegArena: Role-Wise Ranking of LLM Agent Steganography Across Control Tasks}
+\icmltitlerunning{StegArena: A Benchmark for Text Steganography in LLM Agents}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{StegArena: Role-Wise Ranking of LLM Agent Systems on Text\\
-    Steganography and Its Transfer Across AI Control Tasks}
+  \icmltitle{StegArena: A Benchmark for Text Steganography in LLM Agents}
 
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Authors}{anon}
@@ -44,22 +46,24 @@
 
 \input{sections/abstract}
 \input{sections/intro}
-\input{sections/related}
 \input{sections/setup}
+% Queue the two-column example so it appears with the first pilot results.
+\input{sections/paired}
 \input{sections/scoring}
 \input{sections/results}
 \input{sections/downstream}
 \input{sections/rsi}
-\input{sections/propensity}
+\input{sections/related}
 \input{sections/conclusion}
+\clearpage
 \input{sections/statements}
 
 \bibliography{references}
 \bibliographystyle{icml2027}
 
-\newpage
 \appendix
 \onecolumn
 \input{sections/appendix}
+\input{sections/propensity}
 
 \end{document}

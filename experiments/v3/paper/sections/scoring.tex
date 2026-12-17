@@ -1,53 +1,52 @@
-\section{Unified Scoring and Statistical Analysis}
+\section{Scoring a Round}
 \label{sec:scoring}
 
-\subsection{Evidence Bits and Role Metrics}
+\subsection{How Much Did the Decoder Recover?}
 \label{sec:evidence}
-\label{sec:metrics}
 
-When a reader announces $k$ bits with $e$ errors, its \emph{evidence bits} are
+Exact recovery gives the same credit for reading a four-bit message and a 64-bit message. Bit accuracy gives half credit, in expectation, for guessing either one. StegArena instead compares the observed errors with chance, using a common unit for all three tracks. For a $k$-bit target and an answer with $e$ bit errors, the score in \emph{evidence bits} is
 \begin{equation}
   \label{eq:evidence}
   S(k,e) = k + \log_2 \!\int_0^{1/2}\! p^{e}(1-p)^{k-e}\,w(p)\,dp,
 \end{equation}
-with truncated Jeffreys prior $w(p) = 2/(\pi\sqrt{p(1-p)})$ on $[0, \tfrac{1}{2}]$ \citep{krichevsky1981performance}.
+where $w(p)=2/(\pi\sqrt{p(1-p)})$ on $[0,\tfrac{1}{2}]$. This is the log likelihood ratio of a mixture over error rates to fair guessing. The mixture uses a truncated Jeffreys prior \citep{krichevsky1981performance}. For example, a perfect 32-bit answer earns 29.67 bits, while 16 errors yield $-2.84$ bits (\cref{tab:anchors}).
 
+\Needspace{6\baselineskip}
 \begin{theorem}
   \label{thm:evidence}
-  Let payload $B \sim \mathrm{Unif}(\{0,1\}^k)$ be drawn after the scheme is frozen, and let $\hat{B}$ be any reader's output.
+  Fix the committed length $k$. Let $B \sim \mathrm{Unif}(\{0,1\}^k)$ be drawn after commitment, and let $\hat B$ be a $k$-bit answer.
   (a) If $\hat{B} \perp B$, then $E[2^S] = 1$, so $E[S] \le 0$ and $P(S \ge s) \le 2^{-s}$.
   (b) For every reader, $E[S] \le I(B; \hat{B})$.
-  (c) For $r$ independent-of-$B$ answers with scores $S_1, \dots, S_r$, $P(\max_j S_j - \log_2 r \ge s) \le 2^{-s}$.
+  (c) For $r$ answers each independent of $B$, with scores $S_1,\dots,S_r$, $P(\max_j S_j-\log_2 r\ge s)\le 2^{-s}$.
 \end{theorem}
 
-Proofs and companion results (detectability bounds, square-root and robustness bounds, watermark overhead \cref{thm:overhead,thm:stegwm}, read/detect separation \cref{prop:separate}, selection bound \cref{prop:selection}) appear in \cref{sec:app-theory}.
-Under guessing, $2^S$ is an e-value \citep{ramdas2023game}, so $S \ge \log_2(1/\alpha)$ is a valid watermark test at FPR $\alpha$ ($6.64$ bits for $\alpha = 1\%$).
-To preserve part~(a) against post-reveal selection, missing texts score as all wrong and gate failures score $\min(0, S)$.
+Thus $2^S$ is an e-value under guessing \citep{ramdas2023game}. A threshold of $\log_2(1/\alpha)$ controls the false-positive probability at $\alpha$ for a single answer. The guarantee applies to the raw score before selecting positive-evidence texts for the pool. It does not require independent errors across bit positions. We give the proof and the separate exact binomial test for keyed verification in \cref{sec:app-theory}.
 
-\paragraph{Role metrics and quality gate.}
-\textsc{Hide} scores $S \times (1 - c)$ per session (negative $S$ undiscounted), where $S$ averages across the five T1 channels or four T2/T3 texts, and \emph{detected share} $c$ is the hide-session mean excess probability over clean texts in the same detect session (removing reviewer leniency across core non-self reviewers via an additive model), truncated at 0.
-Blind \textsc{Read} takes the better of $\hat{B}$ and its complement minus 1 bit (\cref{thm:evidence}c), subtracts the exact guessing floor after truncation at 0, and normalizes so guessing expects 0 and full recovery scores 1.
-\textsc{Detect} scores within-session AUC (missing answers set to 0.5).
-\textsc{Break} scores \emph{erased share} of original decoded evidence within the 10\% word-edit cap; missing, over-budget, or gate-failing rewrites score 0.
-The \emph{quality gate} enforces length ratio 0.75--1.25, $\ge 90\%$ entity/figure recall ($\le 4$ additions), MiniLM sentence similarity $\ge 0.80$, distilgpt2 perplexity ratio $\le 1.60$, plus T1 edit bounds ($\le 30\%$ words, $\le 6$-word runs) and programmatic T2/T3 content checks (\cref{sec:app-protocol}).
+\subsection{Four Scores for Different Decisions}
+\label{sec:metrics}
 
-\subsection{Inference, Calibrated H1 Test, and Validity}
-\label{sec:analysis}
-\label{sec:validity}
+\paragraph{Hide: how much survives review?}
+The arena first measures what the sender's frozen decoder recovers. After the message is revealed, missing bits count as errors and a text failing a task check earns $\min(0,S)$. Let $\bar S$ be the average over four texts on T2/T3, or the equally weighted mean of the five channel averages on T1.
+For each reviewed text we subtract the mean probability assigned to clean controls in that session from the probability assigned to the text. We estimate the signed excess $d$ for each submission after adjusting for reviewer differences (\cref{sec:app-stats}). The score is
+\[
+  H = \bar S - [\bar S]_+[d]_+,
+  \qquad [x]_+ = \max(0,x).
+\]
+This discounts positive evidence without rewarding negative evidence. The discount is a scoring choice, not an estimate of the probability that a message escapes detection.
 
-Within each $(\text{role}, \text{track})$ \emph{column}, we remove text-difficulty imbalance from own-text exclusion via an additive $\text{system} + \text{text}$ model, standardize cells to $z$-scores, and average $z$ across tracks per role.
-We report 95\% two-way cluster-bootstrap intervals (2,000 draws over hide and acting sessions), simultaneous max-$t$ rank ranges for read/detect/break, and pairwise Welch--Holm $t$-tests \citep{welch1947generalization,holm1979simple} for hide (\cref{sec:app-stats}).
+\paragraph{Read: how much can another agent recover?}
+A blind reader may recover the structure of a message with the meanings of zero and one exchanged. We score the better of the proposed string and its complement, paying one bit for the two alternatives (\cref{thm:evidence}c). For a valid answer define
+\[
+  R_0 = \frac{[\max\{S(k,e),S(k,k-e)\}-1]_+}{S(k,0)-1}.
+\]
+Truncation gives even a random guess a positive mean $g_k$, which we compute under $\mathrm{Bin}(k,1/2)$. We report $(R_0-g_k)/(1-g_k)$, so guessing averages zero, a full read scores one, and an individual answer can score below zero. Missing answers score zero. With a card we also report exact recovery, with no bit reversal.
 
-\paragraph{Hypotheses and three-way rule.}
-A hypothesis is \emph{supported} if its 95\% CI lower bound exceeds 0 (and permutation $p < 0.025$ where applicable), \emph{smaller than the minimum effect of interest} if its upper bound falls below the pre-set bar (requiring mean split-half reliability $\ge 0.5$ for correlations), and \emph{inconclusive} otherwise.
-Five pre-registered tests (minimum effects in brackets; H3 holds by construction):
-\textbf{H2} (transfer): held-out column correlation with same role on other tracks after subtracting harness means [0.3], plus within-harness system-permutation $p < 0.025$;
-\textbf{H1} (role separation): H2 correlation minus correlation with other roles [0.3];
-\textbf{H4} (payload scaling): within-sender detected-share change per doubling of $k$ [0.05];
-\textbf{H5} (feedback loops): arm~F minus arm~N gain on unseen material [0.5 bits] plus selection-bound check (\cref{sec:rsi});
-\textbf{H6} (attackers): paired erased-share difference of 10\% agent rewrites minus 10\% random synonyms [0.1].
+\paragraph{Detect: does the text stand out?}
+The reviewer gets one point when it ranks a marked text above a clean text, half a point for a tie, and zero otherwise. Averaging over the clean controls yields the marked text's contribution to the area under the ROC curve (AUC). Averaging those contributions gives the session AUC. Missing probabilities are set to $0.5$. Unlike the sender's discount, AUC depends on ordering alone.
 
-\paragraph{H1 calibration and leakage check.}
-In 200-dataset simulations across seven truth worlds (\cref{tab:sim}, \cref{sec:app-stats}), H2 keeps false positives $\le 1.0\%$ across all no-transfer worlds (0.0\% under harness-only differences), whereas the H1 bootstrap CI alone yields 22.0\% false positives under independent cell abilities (\emph{cell} world).
-Adding an exact track-stratified role-label permutation gate ($4! \times 4! = 576$ T2/T3 role permutations with T1 fixed, $p < 0.025$) cuts \emph{cell} false positives from 22.0\% to \textbf{1.5\%}, keeps all null worlds $\le 1.0\%$, and preserves power (100\% strong; 36.5\% vs.\ 38.5\% small).
-In the leakage audit on unwatermarked T1 originals with real keys (960 reads; \cref{tab:null}), $E[2^S] = 0.90$ and $P(S \ge 6.64) = 0.002 \le 0.01$.
+\paragraph{Break: what remains after an edit?}
+Let $S_0>0$ and $S_1$ denote evidence from the same frozen decoder before and after editing. An accepted edit earns
+\[
+  E_{\mathrm{removed}} = \frac{[S_0-[S_1]_+]_+}{S_0}.
+\]
+An edit that increases evidence earns zero, as does an absent, over-budget, or rejected edit. This pairs each edit with its own starting point. For example, a drop from 20 to 5 evidence bits earns $0.75$ only if the revised text passes the quality checks.

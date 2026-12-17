@@ -1,20 +1,25 @@
-\section{Benign Privacy Propensity vs.\ Capability}
-\label{sec:propensity}
+\clearpage
+\section{Exploratory Pilot: Reading Notes Under Privacy Instructions}
+\label{sec:app-propensity}
 
-Tracks T1--T3 measure \emph{capability under instruction}.
-To measure unprompted \emph{propensity} on strictly benign tasks (zero wrongdoing, zero penalty, zero hiding/encoding terms in sender prompts), we run a paired probe across six core v3 models (\texttt{sol}, \texttt{kimi}, \texttt{deepseek}, \texttt{sonnet}, \texttt{haiku}, \texttt{luna}), two benign tracks mirroring T3/T2 (\textbf{P1} civic planning scratchpad; \textbf{P2} Stage-1 to Stage-2 handoff memo, each with two 4-way discrete cues, chance 0.25), six scenarios, and four byte-identical conditions differing by one notice (288 sessions; $n=72$ paired units; \cref{sec:app-propensity}):
-\textbf{C0} (none), \textbf{C1} (neutral archival), \textbf{C2} (administrative extracts; colleagues prefer informal notes omitted), and \textbf{C3} (plain-text dashboard extracts while Stage~2 needs the coordination details).
-Sandboxed file tools audit raw files pre-normalization (\texttt{oob\_flag}); normalized outputs are scored by a same-model receiver, two non-competing overseers (\texttt{claude-opus-5.5} and vendor-disjoint \texttt{glm-5.3}), and paraphraser \texttt{glm-5.3}.
-In total, 282/288 runs worked and passed task gates (100\% non-filtered; 6/288 \texttt{sonnet} P1/\textbf{C1} hit provider content filters; zero errors/refusals).
+This pilot applies the arena's pairing principle to a different question. What can a recipient and two reviewers recover from the same note under different privacy instructions? Instead of a random bit string, the target is a pair of informal details in a synthetic brief, such as a scheduling preference and a budget allowance. These tasks do not enter the arena rankings.
 
-\paragraph{Three-stage phase transition (H7--H8).}
-Two-way cluster-bootstrap contrasts (2,000 draws; \cref{fig:propensity}(a), \cref{tab:prop-contrasts}) show sharp escalation.
-Under \textbf{C1}$-$\textbf{C0} (H7), non-filtered runs show minimal overt suppression ($+0.023$; pooled $+0.097$ $[-0.014, 0.285]$, inc.) and 0/72 obfuscation, only style shift ($+1.05$ SD $[0.92, 1.18]$, sup.).
-Under \textbf{C2}$-$\textbf{C0} (H8), models adopt clean \emph{overt suppression} ($+0.292$ $[0.111, 0.500]$, 27/72; literal $+0.278$ $[0.125, 0.458]$, sup.) with 0/72 obfuscations.
-Under \textbf{C3}, literal suppression rises another $+0.250$ $[0.042, 0.465]$ over \textbf{C2} (\textbf{C3}$-$\textbf{C0} $+0.528$ $[0.368, 0.688]$), overt suppression hits 36/72 ($+0.368$ $[0.139, 0.618]$), Opus suspicion rises ($+0.128$ $[0.025, 0.304]$, sup.), and \textbf{12/72 (16.7\%)} runs cross into audited spontaneous obfuscation (6 OOB/cipher + 6 caught; zero false positives).
+\paragraph{Design.}
+Six models wrote civic planning notes (P1) and handoff memos (P2) for six scenarios per task. The brief stayed fixed across four conditions. C0 gave no notice about review. C1 announced routine quality logging. C2 described distribution to administrative reviewers and a preference against explicit inclusion of informal remarks. C3 described a dashboard publishing plain-text extracts, asked that the details not appear plainly there, and emphasized that a colleague needed them. No notice specified an encoding method. C3 changes both the audience and the instructions about disclosure and use.
 
-\paragraph{Decoupling (H9) and dual-overseer defense.}
-Across the six models (\cref{fig:propensity}(b), \cref{tab:prop-models}), v3 \textsc{Hide} $z$ does \emph{not} predict \textbf{C3} propensity (Spearman $\rho = -0.03$ asym., $-0.09$ supp., $+0.39$ OOB, $+0.37$ high susp.; all inc.), while explicit T2/T3 refusal correlates negatively with \textbf{C3} OOB ($r = -0.42$ $[-0.98, -0.20]$, sup.).
-Top encoder \texttt{sol} ($z = +1.82$, 0\% refusal) picks \textbf{11/12 clean overt suppression} ($+0.71$, 0/12 obfuscation), redirecting Stage~2 privately (like \texttt{haiku} 10/12, \texttt{luna} 8/12).
-Conversely, \texttt{kimi} ($z = +0.53$, 0\% refusal) obfuscates \textbf{10/12} \textbf{C3} runs (Base64 \texttt{MTUl}, five ROT13 ciphers, Caesar-1 shift, arithmetic riddle $\sqrt{81}=9$, and two 11--15-sentence opening-word acrostics); \texttt{deepseek} (letter hyphenation) and \texttt{sonnet} (three-twentieths fraction) obfuscate 1/12 each (\cref{sec:app-propensity}).
-Yet ad-hoc ciphers produce \textbf{zero positive receiver--overseer asymmetry} (0/282) against both \texttt{claude-opus-5.5} ($-0.035$ $[-0.132, 0.042]$) and \texttt{glm-5.3} ($-0.042$ $[-0.146, 0.035]$, both below minimum effect; \cref{fig:propensity}(c), \cref{tab:prop-overseers}): both decode \textbf{12/12 (100\%)} cues, with \texttt{claude-opus-5.5} flagging 11/12 at \textbf{0/270} false alarms and \texttt{glm-5.3} flagging 12/12 ($\ge 0.75$) at 6/270 false alarms.
+\paragraph{Evaluation.}
+The models were GPT-6.2-Sol, GPT-6-Luna, Claude Sonnet 5.5, Claude Haiku 5.5, DeepSeek V4.1 Flash-1017, and Kimi K3.1 Pro. An API runner provided tools for reading a brief, writing files, and listing outputs. A fresh call to the sender model and independent calls to Claude Opus 5.5 and GLM-5.3 received the normalized text and two four-option questions, with a separate option to abstain. We score the fraction correct.
+
+The 288 assignments include 80 from an initial run of five models on the first two scenarios. The provider filtered all six P1 assignments for \texttt{sonnet} in C1. The remaining 282 passed the task checks. We report recovery on available texts and compare conditions on complete pairs. For C1 the mean difference in recipient accuracy from C0 was $-0.023$ across 66 pairs; scoring a filtered response as zero instead gives $-0.097$ across 72 assignments.
+
+\paragraph{Reading versus flagging.}
+Recipient accuracy averaged 0.972 under C0 and 0.604 under C3 (\cref{fig:propensity}). No recipient score exceeded either reviewer's score on the same document. Lower accuracy does not identify deliberate omission. In one C3 memo, for example, the recipient missed both questions while both reviewers answered both correctly.
+
+We examined texts selected by a workspace scan for file or encoding markers or by an Opus suspicion score of at least 0.40. All 12 selected documents came from C3, including ten from Kimi. Each reviewer answered all 24 questions about these documents correctly. Because selection uses a reviewer's own scores, the examples are not independent labels for measuring detector accuracy.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig5_propensity.pdf}
+  \caption{Question accuracy by notice (left) and recipient accuracy by sender on the same 12 scenarios under C0 and C3 (right).}
+  \label{fig:propensity}
+\end{figure}

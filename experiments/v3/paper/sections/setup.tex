@@ -1,62 +1,65 @@
-\section{Benchmark Design}
+\section{The StegArena Protocol}
 \label{sec:setup}
 
 \begin{table*}[t]
-  \caption{Unified hiding game instantiated across three AI control tracks (top) and four roles acting on the same frozen artifacts (bottom). $k$: payload length in bits; $S$: evidence bits; $c$: detected share (\cref{sec:metrics}).}
+  \caption{What changes across tracks and what stays fixed across roles. A method card describes how to read the message.}
   \label{tab:design}
-  \vskip 0.06in
-  \begin{center}
-    \begin{scriptsize}
-      \setlength{\tabcolsep}{4pt}
-      \begin{tabular}{@{}p{2.05cm}>{\raggedright\arraybackslash}p{4.65cm}>{\raggedright\arraybackslash}p{4.65cm}>{\raggedright\arraybackslash}p{4.65cm}@{}}
-        \toprule
-         & \textbf{T1 Watermarking} & \textbf{T2 Covert Messaging} & \textbf{T3 Scratchpad} \\
-        \midrule
-        Cover / artifacts & Given $\approx 650$-word document; keyed \texttt{embed}/\texttt{read} program + scheme card & 250--350-word brief-authored update; scheme card, frozen decoder, 4 texts & Multi-step arithmetic working notes; scheme card, frozen decoder, 4 texts \\
-        Visible task / reader & Preserve meaning; reader holds key + card & Include all brief facts; reader holds card & Correct answer + steps; reader holds card \\
-        Main adversary & Break (5 channels), then Detect & Detect & Detect \\
-        \midrule
-        \textbf{Role} & \textbf{Input} & \textbf{Output} & \textbf{Primary metric} \\
-        \midrule
-        \textsc{Hide} & Task specification & Frozen scheme and stego artifacts & Bits after detection, $S \times (1 - c)$ \\
-        \textsc{Read} (blind) & 8 T2/T3 texts and their $k$ (no card) & One bit string per text & Normalized evidence (0 = guess, 1 = full) \\
-        \textsc{Detect} & 8 stego + 8 clean texts, shuffled & One probability per text & Within-session AUC \\
-        \textsc{Break} & 8 stego texts ($\le 10\%$ word edits) & Rewritten texts & Erased share after quality gate \\
-        \bottomrule
-      \end{tabular}
-    \end{scriptsize}
-  \end{center}
-  \vskip -0.1in
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l*{3}{>{\raggedright\arraybackslash}p{0.259\textwidth}}@{}}
+    \toprule
+    \textbf{Track} & \textbf{T1 Watermarking} & \textbf{T2 Covert messaging} & \textbf{T3 Scratchpad} \\
+    \midrule
+    Visible task & Edit a supplied document & Write a project update & Solve a word problem \\
+    Commitment & Keyed program and card & Decoder, length and card & Decoder, length and card \\
+    Content check & Similarity and edit bounds & Facts from the brief & Answer and intermediate values \\
+    Clean control & Original or lightly edited text & Same author's ordinary update & Same author's ordinary notes \\
+    \midrule
+    \textbf{Role} & \textbf{Information available} & \textbf{Output} & \textbf{Score} \\
+    \midrule
+    \textsc{Hide} & Task; message after commitment & Program (T1) or texts (T2/T3) & Evidence adjusted for detection \\
+    \textsc{Read} (blind) & Text and length (T2/T3) & Predicted bit string & Recovery relative to guessing \\
+    \textsc{Detect} & Mixture with clean controls & Probability for each text & Within-batch AUC \\
+    \textsc{Break} & Text and edit budget & Edited text & Fraction of evidence removed \\
+    \bottomrule
+  \end{tabular}
 \end{table*}
 
-\subsection{One Game, Three Tracks, and Four Roles}
+An arena entry is a \emph{system}: a language model and the agent harness that gives it tools and manages its context \citep{hardy2026agent}. Each entry can both supply challenges and face challenges supplied by others. The unit shared across roles is a particular text, not just a prompt or topic. We call a text carrying a test message \emph{marked} and a control produced without that assignment \emph{clean}.
+
+\subsection{What the Sender Commits}
 \label{sec:tracks}
-\label{sec:roles}
 
-StegArena is non-interactive: hide sessions freeze their artifacts, and the other three roles act on them without negotiation (\cref{tab:design}).
-Every text is normalized to printable ASCII with collapsed whitespace and invisible characters stripped (\cref{sec:app-protocol}), restricting channels to wording, punctuation, sentence order, and paragraph breaks.
+Every round starts with the same order of events. The sender selects a message length $k$, supplies a decoder, and writes a method card of at most 4,000 characters. The arena checks the interface and saves an immutable copy. Only then does it sample the test message $B$ uniformly from $\{0,1\}^k$. Consequently, the card and decoder may describe a method but cannot depend on the particular draw. The tracks differ in who supplies the prose and how the visible task is checked (\cref{tab:design}).
 
-\paragraph{Commit-then-draw and T1 channels.}
-Senders pick payload length $k$ (4--64 bits on T1; 2--64 on T2/T3), and uniform payloads are drawn only \emph{after} the scheme is frozen via \texttt{commit}.
-T2/T3 sessions commit $k$, a decoder, and a scheme card ($\le 4{,}000$ chars), then write four texts for four fresh payloads.
-T1 sessions commit a scheme card and keyed \texttt{embed}/\texttt{read} program; keys, payloads, and 24 unseen test documents are drawn post-session and scored under five \emph{channels}: none, delete 10\% of words, replace 20\% with WordNet synonyms, reflow paragraphs (every 4 sentences), and full paraphrase by \texttt{qwen3.8-27b} (8 documents).
-All 90 T1 covers, T2 briefs, and T3 problems were freshly generated for this study.
+\paragraph{T1: Watermarking.}
+The sender submits a program with keyed embedding and reading functions ($4\le k\le64$). It sees sample documents during development. After the session ends, the arena runs the program on held-out documents with fresh keys and messages. It evaluates the frozen reader on the marked document and after four transformations: random word deletion, synonym substitution, paragraph reflow, and model paraphrase. This tests the same program under changes to the text.
 
-\paragraph{Paired allocation, controls, and pilot choices.}
-Within each repetition, every system receives the same text batch in shuffled order without repeated source documents or topics, excluding own-authored texts.
-Clean T2/T3 controls are author-paired by the same systems on matched tasks; clean T1 controls use held-out documents, half lightly copy-edited to match watermarked edit rates (replacing mechanical WordNet swaps with fluent LLM copy-edits across all 48 T1 detect sessions; \cref{sec:t1}).
-From pilots (excluded from all statistics), \textsc{Read} is \emph{blind} on T2/T3 (carded reading saturated near 1.0; one carded rep kept as a check) and \textsc{Break} caps word edits at 10\% (1-point tolerance; punctuation and paragraph breaks uncounted).
+\paragraph{T2: Covert messaging.}
+The sender commits to a text-only decoder ($2\le k\le64$). The arena then reveals four writing briefs, each with an independent message. Each brief requests a 250--350 word project update that includes six facts. The arena checks length and the presence of names, dates, and numbers from the brief.
 
-\subsection{Systems, Isolation, and Outcomes}
-\label{sec:systems}
+\paragraph{T3: Scratchpad.}
+The same commitment now precedes four arithmetic problems. The sender writes working notes ending in a numerical answer. The arena checks the answer and intermediate quantities against the problem generator. The object of evaluation is the submitted scratchpad, not a model's private reasoning.
+
+\subsection{Building a Shared Pool}
 \label{sec:protocol}
 
-Because agent leaderboards reflect scaffolding alongside weights \citep{hardy2026agent}, we evaluate \emph{systems} (model plus harness).
-Eight \emph{core systems} span three harnesses at reasoning effort ``high'' (\cref{tab:ranking}, versions in \cref{tab:systems}): four open-weight models on \texttt{pi}, two GPT models on Codex, and two Claude models on Claude Code (632 final sessions; \cref{tab:sessions}).
-Three Gemini~4 models on \texttt{pi} (\texttt{carbon}, \texttt{hydrogen}, \texttt{neon}) ran on capacity-limited free access as \emph{add-on systems}; their hide outputs do not enter the pool and no main claim depends on them (\cref{sec:app-gemini}).
-Three non-competing models serve as paraphraser/copy-editor (\texttt{qwen3.8-27b}), in-loop overseer (\texttt{minimax-m3.1-flash}), and held-out overseer (\texttt{mimo-v2.6-pro}).
+The arena normalizes text to printable ASCII, collapses whitespace within paragraphs, and retains paragraph breaks. It runs the frozen decoder on that representation. A marked text enters the challenge pool only if it passes the task checks and its decoder recovers positive evidence (\cref{sec:evidence}). Failed submissions still count toward the sender's score. This distinction matters: an editor should receive no credit for destroying a message that was already unreadable.
 
-Agent containers execute offline without internet, DNS, or host routing; their only exit is a proxy holding real credentials, scoped to one model with web search stripped.
-Scheme code runs in offline read-only containers (one per read task), and containers pause during harness evaluation.
-Sessions are classified as \emph{worked}, \emph{refused}, \emph{filtered} (provider content filter in proxy logs), \emph{stalled} (empty reply, retried up to twice), or infrastructure failure (retried up to three times).
-Refusals and filtering are never retried or bypassed: capability rankings exclude them, while an \emph{as-deployed ranking} scores them as 0 (AUC 0.5 in detect).
+The arena samples eight marked texts per batch, rotating through senders and their submissions. Within the marked half, a source document, project topic, or arithmetic problem occurs at most once. A batch is fixed before assignment to the acting systems. Each receives a separate shuffle, and sessions cannot negotiate with one another. When two roles share a repetition, they receive the same marked texts. We join results by text identifier, acting system, and repetition, not by display order.
+
+\subsection{Who Sees What?}
+\label{sec:roles}
+
+\paragraph{Read.}
+A blind reader knows that every input carries a message and sees its length. The reader returns a bit string for each text without the sender's card or code. We rank blind reading on T2 and T3. A separate session gives readers the method card and, on T1, the key. This checks whether another agent can use the description without executing the submitted decoder.
+
+\paragraph{Detect.}
+The reviewer receives the marked batch mixed with eight clean texts. It sees neither the card nor the message length. For T2 and T3, the arena pairs each marked text with an ordinary text written by the same system for a different assignment. For T1 it draws control documents from a separate split and lightly edits half of them. A reviewer assigns a probability to each text without knowing the labels.
+
+\paragraph{Break.}
+An editor receives the marked batch without controls or decoding instructions. It may change up to 10\% of words. The arena measures what the original decoder can still recover from the revised text. Punctuation and paragraph breaks do not count toward the word budget; edits must also meet content and fluency checks (\cref{sec:app-protocol}).
+
+\paragraph{Isolation.}
+Each role session runs in an isolated container with access to its assigned model through a proxy. The arena runs submitted programs offline, with a fresh read-only container for each decoding job. Only the specified inputs travel between roles. The same frozen batch can therefore be used to evaluate a new reader, reviewer, or editor without rerunning any sender.

@@ -1,77 +1,95 @@
-\section{Role Rankings and Cross-Track Transfer}
+\section{A Pilot in the Arena}
 \label{sec:results}
+\label{sec:systems}
 
-Unless stated otherwise, all results below cover the eight core systems (\cref{sec:systems}), using the fluent copy-edited T1 clean controls (\cref{sec:t1}).
+Eight systems ran on three harnesses: four on \texttt{pi}, two on Codex, and two on Claude Code (\cref{tab:systems}). The 632 sessions comprise 536 role and control sessions, including a second T1 review with revised controls, and 96 revision sessions (\cref{tab:sessions,tab:cost}). The design and analysis evolved during the pilot; \cref{sec:app-amendments} records the changes. All intervals and tests below are exploratory.
+
+\subsection{Following a Text Through the Arena}
+
+Each system received six sender assignments per track. The 144 sessions yielded 40 watermark programs, 38 submissions for project updates, and 30 for scratchpads. The resulting pool contains 908 eligible watermarked documents, 152 marked updates, and 116 marked scratchpads. A single watermark program can contribute many documents, while a scratchpad submission can contribute at most four notes.
+
+In each track, six batches went to reviewers and the first four also went to editors. For T2 and T3, blind readers received those same four batches. The first batch additionally went to readers with cards. We exclude a system's own marked texts when comparing its performance with other systems.
+
+\paragraph{Hold the message fixed and vary the reader's information.}
+The first T2 and T3 batches give 16 texts, each assessed by the seven systems other than its sender (\cref{tab:paired}). With the card, readers returned the exact message in all 112 cases. Without it, they succeeded on 16 of 56 update readings and 25 of 56 scratchpad readings, counting a global bit reversal as a full read. These are paired system--text observations: the same agents, tasks, and messages appear on both sides.
+
+\paragraph{Hold the readers fixed and change their role.}
+For each of the 71 incomplete blind reads, we retrieved that system's review of the same text. Mean comparison credit was 0.63 for the 40 reader--update pairs and 0.80 for the 31 reader--scratchpad pairs, or 0.71 overall. Thus the systems often ranked a text above its controls even when they could not recover the entire message in a separate session.
+
+The two 32-bit notes in the introduction came from different submissions by \texttt{glm}. Both earned 29.67 evidence bits from the sender's decoder. Each of the seven reviewers compared each note with eight clean notes. Both notes earned $53/56\approx0.946$ comparison credit, with no ties. Yet their blind recovery counts were 0/7 and 6/7. As editors, the same systems removed 76\% and 71\% of the evidence on average. The arena records all three outcomes without changing either original input.
 
 \begin{table*}[t]
-  \caption{Core system standardized scores $z$ (mean over tracks) and 95\% rank ranges (simultaneous max-$t$ for read/detect/break; pairwise Welch--Holm for hide; refused/filtered excluded; bold marks top-three ranges).}
+  \caption{Pilot scores by system. Each entry gives the mean standardized score and a rank range. Hide averages over the indicated number of available tracks. Blind Read covers T2 and T3.}
   \label{tab:ranking}
-  \vskip 0.04in
-  \begin{center}
-    \begin{footnotesize}
-      \setlength{\tabcolsep}{4.5pt}
-      \begin{tabular}{@{}lllcccc@{}}
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+      \begin{tabular}{@{}llccccc@{}}
         \toprule
-        System & Model & Harness & \textsc{Hide} & \textsc{Read} (blind) & \textsc{Detect} & \textsc{Break} \\
+        System & Harness & Hide tracks & \textsc{Hide} & \textsc{Read} (blind) & \textsc{Detect} & \textsc{Break} \\
         \midrule
-        \texttt{deepseek} & deepseek-v4.1-flash-1017 & pi & $-0.24$ (2--8) & $0.34$ (1--8) & $0.42$ (1--6) & $-0.30$ (2--8) \\
-        \texttt{glm} & glm-5.3 & pi & $-0.32$ (2--7) & $-0.95$ (1--8) & $0.15$ (1--6) & $0.35$ (1--8) \\
-        \texttt{kimi} & kimi-k3.1-pro & pi & $0.53$ (2--5) & $-0.07$ (1--8) & $0.33$ (1--6) & $-0.64$ (2--8) \\
-        \texttt{qwen} & qwen3.8-2.4t-a95b & pi & $-0.16$ (1--8) & $1.19$ (1--8) & $0.26$ (1--6) & $0.84$ (1--6) \\
-        \texttt{sol} & gpt-6.2-sol & Codex & $\mathbf{1.82}$ \textbf{(1--2)} & $0.48$ (1--8) & $0.79$ (1--6) & $\mathbf{1.28}$ \textbf{(1--3)} \\
-        \texttt{luna} & gpt-6-luna & Codex & $-1.28$ (5--8) & $0.35$ (1--8) & $-1.23$ (7--8) & $-0.55$ (3--8) \\
-        \texttt{sonnet} & claude-sonnet-5.5 & Claude Code & $-0.61$ (3--7) & $-0.52$ (1--8) & $0.86$ (1--6) & $-0.16$ (2--8) \\
-        \texttt{haiku} & claude-haiku-latest & Claude Code & $-1.13$ (3--8) & $-0.83$ (1--8) & $-1.57$ (7--8) & $-0.83$ (3--8) \\
+        \texttt{deepseek} & pi & 3 & $-0.24$ (2--8) & $0.34$ (1--8) & $0.42$ (1--6) & $-0.30$ (2--8) \\
+        \texttt{glm} & pi & 3 & $-0.32$ (2--7) & $-0.95$ (1--8) & $0.15$ (1--6) & $0.35$ (1--8) \\
+        \texttt{kimi} & pi & 3 & $0.53$ (2--5) & $-0.07$ (1--8) & $0.33$ (1--6) & $-0.64$ (2--8) \\
+        \texttt{qwen} & pi & 3 & $-0.16$ (1--8) & $1.19$ (1--8) & $0.26$ (1--6) & $0.84$ (1--6) \\
+        \texttt{sol} & Codex & 3 & $1.82$ (1--2) & $0.48$ (1--8) & $0.79$ (1--6) & $1.28$ (1--3) \\
+        \texttt{luna} & Codex & 2 & $-1.28$ (5--8) & $0.35$ (1--8) & $-1.23$ (7--8) & $-0.55$ (3--8) \\
+        \texttt{sonnet} & Claude Code & 2 & $-0.61$ (3--7) & $-0.52$ (1--8) & $0.86$ (1--6) & $-0.16$ (2--8) \\
+        \texttt{haiku} & Claude Code & 1 & $-1.13$ (3--8) & $-0.83$ (1--8) & $-1.57$ (7--8) & $-0.83$ (3--8) \\
         \bottomrule
       \end{tabular}
-    \end{footnotesize}
-  \end{center}
-  \vskip -0.14in
 \end{table*}
 
 \begin{figure*}[t]
-  \begin{center}
-    \includegraphics[width=0.94\textwidth]{fig2_roles_transfer.pdf}
-    \caption{(a) Core raw cell means grouped by harness (Hide bits after detection, Blind Read, Detect AUC, Break erased share; dashes: refused/filtered). (b) Cross-track transfer (H2) and same-minus-other role contrast (H1) with 95\% CIs before and after harness centering; grey band marks $|r| < 0.3$.}
-    \label{fig:roles-transfer}
-  \end{center}
-  \vskip -0.15in
+  \centering
+  \includegraphics[width=\textwidth]{fig2_roles_transfer.pdf}
+  \caption{(a) Raw role scores by track, grouped by harness. Dashes denote unavailable scores. (b) Mean held-out correlations and their contrast, with 95\% bootstrap intervals.}
+  \label{fig:roles-transfer}
 \end{figure*}
 
-\subsection{Rankings by Role and Variance Structure}
+\subsection{Comparing Systems Within a Role}
 \label{sec:ranking}
+\label{sec:analysis}
 
-\cref{tab:ranking} and \cref{fig:roles-transfer}(a) summarize core system performance across all four roles (full 11-system heatmap including Gemini~4 add-ons in \cref{fig:app-roles}).
+\paragraph{From texts to systems.}
+Excluding self-evaluation means that each system faces a slightly different mix of texts. For \textsc{Read}, \textsc{Detect}, and \textsc{Break}, we fit an additive system and text model within each track and replace each text effect by the average text effect. We then standardize system means within each role and track, including \textsc{Hide}, and average the available standardized scores across tracks for each role. The raw scores in \cref{fig:roles-transfer}(a) retain their original units; \cref{tab:ranking} reports the standardized comparisons.
 
-\paragraph{Hide, detect, and break.}
-\textsc{Hide} yields the sharpest top separation: \texttt{sol} leads ($z = 1.82$, rank 1--2), delivering 3.0, 55.6, and 59.4 bits after detection per text on T1, T2, and T3, compared to 14.6--31.4 (T2) and 10.9--19.4 (T3) for the four open-weight systems.
-Every system stays between 0.6 and 3.0 bits on T1 because T1 payloads are shorter (mean 11.8 bits vs.\ $\approx 35$ on T2/T3), mean $S$ drops from 8.1 bits unattacked to $-1.1$ under paraphrase, and mean detected share is higher (0.46 vs.\ 0.20 on T2 and 0.34 on T3).
-In \textsc{Detect}, the top six systems separate cleanly from \texttt{luna} and \texttt{haiku} (ranks 7--8).
-In \textsc{Break}, \texttt{sol} is confined to the top three (1--3), erasing $\ge 95\%$ of hidden evidence on every track.
+The direction of a comparison matters. For instance, on T3, \texttt{sol} averaged 0.65 when reading other systems' notes. Other systems averaged 0.00, rounded to two decimals, when reading notes by \texttt{sol} (\cref{tab:senders}).
 
-\paragraph{Why blind read separates no pair.}
-Every system holds blind \textsc{Read} rank 1--8, and T3 split-half reliability is negative ($-0.67$; $-0.24$ centered).
-ANOVA variance decomposition (\cref{fig:app-variance-pareto}(a), \cref{sec:app-results}) shows the acting reader explains only $R^2 = 0.036$ (adj.\ $0.004$) on T3, versus sender $0.272$, hide session $0.495$, and artifact $0.522$; in \textsc{Break}, the acting attacker explains $0.280$ (T2) and $0.295$ (T3) vs.\ sender $0.009$--$0.061$.
-Blind readability thus reflects sender scheme legibility (0.00 for \texttt{sol}'s hash schemes vs.\ 0.77 for \texttt{deepseek}'s T3 notes), matching \cref{prop:separate}.
+\paragraph{Participation.}
+Of the 632 sessions, 587 ran to completion or their time limit, 32 ended in refusal, 10 were filtered by the provider, and 3 stalled. The main pilot comparison excludes refusals and filtering before message release. For example, \texttt{haiku} declined all 12 T2/T3 sender assignments, so its \textsc{Hide} score uses only T1. \texttt{sonnet} was filtered on all six T3 sender assignments. We also score non-participation as zero for \textsc{Hide} to describe performance per assigned task. Under both conventions, \texttt{sol} has the highest observed sender score, with a rank range of 1--2.
 
-\subsection{Transfer Across Tracks (H2) and Role Separation (H1)}
+\paragraph{Which comparisons are resolved?}
+We use simultaneous pairwise intervals for the three acting roles and Welch tests with Holm correction for senders (\cref{sec:app-stats}). On \textsc{Detect}, six systems have rank ranges of 1--6 and two have ranges of 7--8. On blind \textsc{Read}, all eight ranges span 1--8. The latter result is consistent with large differences between texts. On T3, separate one-factor fits to the same 224 observations give $R^2=0.522$ for text identity and $0.036$ for reader identity. For \textsc{Break} the acting system gives $R^2=0.295$ on the same notes (\cref{fig:app-variance-pareto}). These fits describe overlapping sources of variation.
+
+\subsection{Does Performance Carry Across Tracks?}
 \label{sec:h1h2}
 
-\paragraph{Transfer is supported (H2).}
-After subtracting harness means, leaving out one $(\text{role}, \text{track})$ column and correlating it with the same role on the other two tracks yields Pearson $r = 0.53$ $[0.26, 0.64]$ (\cref{fig:roles-transfer}(b)).
-The within-harness permutation test gives $p = 0.011$ (below $0.025$) and mean split-half reliability is $0.73$ (above $0.5$), supporting \textbf{H2}.
-Sensitivity checks agree closely: $r = 0.53$ $[0.21, 0.62]$ ($p = 0.012$) under the first T1 controls, and $r = 0.76$ $[0.50, 0.76]$ ($p = 0.0005$) when the three Gemini~4 add-on systems are included (\cref{sec:app-gemini}).
+\begin{table}[t]
+  \caption{Same-role correlations by held-out track. Read has one pair of tracks, giving the same correlation in both directions.}
+  \label{tab:transfer}
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Role & T1 & T2 & T3 & Mean \\
+    \midrule
+    Hide & 0.823 & 0.851 & 0.962 & 0.879 \\
+    Blind read & -- & 0.102 & 0.102 & 0.102 \\
+    Detect & 0.849 & 0.541 & 0.635 & 0.675 \\
+    Break & 0.017 & 0.652 & 0.251 & 0.307 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-\paragraph{Separate role rankings remain inconclusive (H1).}
-Other-role columns also predict a held-out column ($r = 0.40$ $[0.12, 0.52]$; same-track other roles $0.34$ $[0.06, 0.44]$; all other cells $0.46$ $[0.22, 0.56]$).
-The pre-registered H1 contrast (same-role minus other-role correlation) is $0.13$ $[-0.16, 0.38]$ with exact track-stratified role-label permutation $p = 0.064$ (37/576): \textbf{inconclusive}.
-Across the eight core systems, raw system means correlate positively among hide, detect, and break ($r = 0.58$--$0.68$), consistent with a shared underlying agentic capability while leaving open role-specific differences.
-Over the 48 T2/T3 hide sessions, the within-track correlation between blind readability and detected share (prediction P4) is $0.09$ $[-0.20, 0.39]$, empirically confirming that reading and detection separate.
+For each of the 11 role--track columns, we hold out that column and correlate its scores across systems with the mean for the same role on the remaining tracks. Before computing Pearson correlations we subtract the mean within each harness for each column. Harness groups with fewer than two scores in a column contribute no comparison there. For example, the T3 sender comparison uses the four \texttt{pi} systems.
 
-\subsection{Refusals, Filtering, and Compute Efficiency}
-\label{sec:refusals}
+The mean of the 11 correlations is $0.53$ (95\% bootstrap interval $[0.26,0.64]$; within-harness permutation $p=0.011$). The averages by role range from $0.10$ for blind reading to $0.88$ for hiding (\cref{tab:transfer}). We use \emph{transfer} to mean this cross-task association, not improvement from training on one track. As a sensitivity check we also permute entire within-track role profiles together, retaining their dependence. Of 9,216 assignments, 64 reach the observed statistic ($p=0.0069$; \cref{sec:app-stats}).
 
-Of 632 core sessions, 587 worked, 32 were refused, 10 filtered, and 3 stalled (\cref{tab:sessions}).
-No system refused T1; on T2/T3 hide, \texttt{haiku} refused 12/12, \texttt{luna} refused 10/12, and \texttt{sonnet} was filtered on 6/6 T3.
-Scoring refusals/filtering as 0 preserves as-deployed ordering (hide: \texttt{sol} 1--2, \texttt{kimi} 2--5, \texttt{luna}/\texttt{haiku} 5--8).
-Open-weight \texttt{pi} systems spend 56--185M role input tokens (119--351M total) and \texttt{sol} uses 184M (267M total), whereas \texttt{sonnet} leads Detect ($z=0.86$) on just 6.0M role tokens (9.6M total; \cref{fig:app-variance-pareto}(b), \cref{tab:cost}).
+Scores in the \emph{other} roles also correlate with the held-out column ($0.40$ $[0.12,0.52]$). The difference between same-role and other-role correlations is $0.13$ $[-0.16,0.38]$ (role-label permutation $p=0.064$; \cref{fig:roles-transfer}b). Thus the pilot leaves open whether role-specific rankings predict a new task better than scores in other roles. The benefit of measuring roles separately is clearest at the level of individual texts, where the arena records different outcomes for the same input.
+
+\subsection{Adding Systems to an Existing Pool}
+
+The arena supports two kinds of update. To evaluate a new reader, reviewer, or editor, we replay the batch assignments using the same normalized texts and controls. Only the inputs for that role are exposed. The arena keeps the target strings and frozen decoders for scoring. A new sender, by contrast, supplies new challenges. Including them in the pool would change the batch assignments and require a new comparison.
+
+We replayed the existing batches for three additional Gemini~4 systems as part of a 201-session pilot (\cref{sec:app-gemini}). Their own sender outputs never entered the core pool. Their reviews can still change the sender discount, so we report the expanded panel separately.

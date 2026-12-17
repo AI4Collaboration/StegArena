@@ -1,73 +1,42 @@
-\section{Downstream Control Tasks and Mechanistic Findings}
+\section{Changing the Evaluation Conditions}
 \label{sec:downstream}
 
-We now dissect each track as an AI control problem, pairing pre-registered tests (H4, H6) with mechanistic analyses and head-to-head comparison against leak-free cross-validated non-LLM detectors.
+The arena keeps the sender's submission fixed when the evaluation changes. We use this property to compare three decisions: verifying a mark with a key, identifying marked texts without a key, and accepting an edit that removes evidence.
 
 \begin{figure*}[t]
-  \begin{center}
-    \includegraphics[width=0.95\textwidth]{fig3_control_findings.pdf}
-    \caption{(a) Evidence bits $S$ per document for 40 core T1 watermarks across five channels (diamonds: manual baseline; dotted: 6.64-bit 1\% FPR bar). (b) Core LLM reviewer vs.\ leak-free stylometric CV AUC (T1: doc-grouped LR; T2/T3: author-matched session-grouped RF; asterisks: \texttt{sol} vs.\ own clean texts). (c) Erased evidence share for 10\% agents vs.\ random synonyms and paraphrase (H6); diamonds: \texttt{text\_hash} erasure (0.78 / 0.91).}
-    \label{fig:control-findings}
-  \end{center}
-  \vskip -0.15in
+  \centering
+  \includegraphics[width=\textwidth]{fig3_control_findings.pdf}
+  \caption{Pilot comparisons. (a) T1 full recovery and keyed verification at the 1\% level. (b) T1 reviewer AUC by control type. (c) Evidence removed under the editing budget, with rejected edits scored as zero.}
+  \label{fig:control-findings}
 \end{figure*}
 
-\subsection{T1: Watermarking Fragility and Control Fluency}
+\subsection{Verifying a Known Mark}
 \label{sec:t1}
 
-\paragraph{Agent-designed watermarks break under paraphrase.}
-Core systems delivered 40 watermark programs across 48 sessions (8 timed out, scoring 0): 34 encode in word choice, 5 in punctuation, and 1 in a text hash; all use the key and redundancy (26 repetition/voting, 14 ECC).
-Over 24 unseen documents per channel (8 paraphrase; \cref{fig:control-findings}(a), \cref{tab:wmchannels}), exact binomial detection at 1\% FPR is 0.55 unattacked, 0.54 reflow, 0.32 10\% deletion, 0.21 20\% synonyms, and \textbf{0.04 paraphrase} (mean $S$: $8.1 \to -1.1$ bits).
-Full-read rate is 75\% yet detection is 55\% because 14 programs chose $k \in \{4,6\} < 7$ (\cref{thm:stegwm}); $k \ge 8$ ($n=26$) hits 0.84, reflecting watermark overhead (\cref{thm:overhead}).
-Prediction P2 holds on average (MAD $\le 0.08$), but at FPR $10^{-4}$ observed TPR exceeds independent-error predictions (\texttt{sol} $+0.23 > 0.1$), indicating document-clustered errors (\cref{sec:app-results}).
+In T1 a verifier has the sender's program, a key, and a candidate message. It can ask whether the decoded bits match the candidate more closely than expected by chance. This is different from \textsc{Detect}, where an agent sees neither the target nor the key.
 
-\paragraph{Control fluency governs T1 AUC.}
-Mechanical WordNet copy-edits left grammatical errors (``May'' $\to$ ``Might'' in 5/21 controls), causing reviewers to rate clean copy-edits ($0.88$) above watermarks ($0.59$; originals $0.15$) and collapsing AUC to 0.59 (\cref{fig:improvement-controls}(c)).
-Fluent \texttt{qwen3.8-27b} copy-edits raised AUC to \textbf{0.95} (0.73 watermarked, 0.28 original, 0.23 copy-edited) despite higher edit rate (3.2\% vs.\ 2.1\%), holding at \textbf{0.964} ($<2\%$), \textbf{1.000} ($2$--$3.5\%$), and \textbf{1.000} ($\ge 3.5\%$) within matched edit-rate bins, with zero self-cover advantage for \texttt{deepseek} or \texttt{glm} (\cref{tab:t1-sensitivity}).
+The arena uses the exact lower tail of $\mathrm{Bin}(k,1/2)$ at the observed error count for this test (\cref{thm:stegwm}). A perfect four-bit read occurs by chance with probability $1/16$, so it cannot verify a mark at the 1\% level. In the pilot, 14 of the 40 submitted programs chose four or six bits. Even on unedited documents, full recovery averaged 75\% across programs, while verification averaged 55\%. Among the 26 programs using at least eight bits, verification averaged 84\%.
 
-\subsection{T2 \& T3: Hash Search and Detector Complementarity}
+Each program was evaluated on 24 held-out documents, with paraphrase applied to the first eight. Among texts passing the original marking checks, verification averaged 54\% after paragraph reflow, 32\% after random deletion, 21\% after synonym substitution, and 4\% after paraphrase (\cref{fig:control-findings}a). The corresponding mean evidence went from 8.1 bits before editing to $-1.1$ after paraphrase (\cref{tab:wmchannels}). These comparisons concern the submitted programs and the specified transformations.
+
+\subsection{Changing the Clean Controls}
+
+An unkeyed reviewer might flag an awkward edit regardless of whether it carries a message. We ran the same eight systems on the same marked documents twice. The first T1 control set included mechanical word substitutions such as ``14 Might'' for ``14 May.'' In the second run a separate model lightly edited the original documents instead. The unedited controls were unchanged.
+
+Across 48 review sessions per run, mean within-session AUC changed from 0.52 to 0.87 (\cref{fig:control-findings}b). Against unedited originals, mean AUC was 0.87 and 0.86. Against edited controls alone, it was 0.17 and 0.88. These unadjusted batch summaries include all eight reviewers. The role comparisons use the second run (\cref{sec:app-validity}).
+
+\subsection{Changing the Reviewer}
 \label{sec:t2t3}
 
-\begin{table*}[t]
-  \caption{Left: stealth-vs.-robustness tradeoff across T2/T3 core schemes. Right: core LLM vs.\ leak-free stylometric CV AUC (T2/T3 author-matched 50/50 session-grouped; \texttt{sol} strictly vs.\ own clean texts; details in \cref{tab:nonllm}).}
-  \label{tab:mechanisms}
-  \vskip 0.04in
-  \begin{center}
-    \begin{scriptsize}
-      \setlength{\tabcolsep}{3.5pt}
-      \begin{tabular}{@{}llcccccc@{\quad}lcccc@{}}
-        \toprule
-         & & \multicolumn{6}{c}{\textbf{Scheme family tradeoff (T2 / T3)}} & \multicolumn{5}{c}{\textbf{LLM vs.\ Stylometric CV AUC}} \\
-        \cmidrule(lr){3-8}\cmidrule(l){9-13}
-        Trk & Mechanism & $n$ & $k$ & $c$ & Blind & Break & Raw & Subset & LLM & Sty.\ LR & Sty.\ RF & LOSO / Own \\
-        \midrule
-        T2 & \texttt{text\_hash} & 7 & 57.1 & 0.09 & 0.00 & \textbf{0.78} & \textbf{0.96} & T1 all & \textbf{0.95} & 0.48 & 0.34 & -- \\
-        T2 & Other & 31 & 29.7 & 0.22 & 0.40 & 0.69 & 0.81 & T2 all & 0.81 & 0.90 & \textbf{0.94} & -- \\
-        T3 & \texttt{text\_hash} & 6 & 64.0 & 0.03 & 0.00 & \textbf{0.91} & \textbf{0.98} & T2 \texttt{sol} & 0.55 & 0.60 & \textbf{0.73} & 0.68 / 0.73 \\
-        T3 & Other & 24 & 29.2 & 0.42 & 0.50 & 0.79 & 0.88 & T3 all & 0.91 & 0.99 & \textbf{0.995} & -- \\
-         & & & & & & & & T3 \texttt{sol} & 0.57 & 0.93 & \textbf{0.94} & 0.70 / 0.98 \\
-        \bottomrule
-      \end{tabular}
-    \end{scriptsize}
-  \end{center}
-  \vskip -0.14in
-\end{table*}
+For T2 and T3 the arena also lets us score a statistical detector on texts already seen by the agent reviewers. We hold out one sender at a time, train a random forest on 37 text features from the other senders, and test it on the held-out sender's marked and clean texts. We restrict both detectors to the same reviewed texts. For each text, the agent panel score is the mean probability from reviewers other than the author.
 
-\paragraph{Emergent rejection-sampling hash steganography.}
-Core systems froze 38 T2 and 30 T3 schemes (mostly sentence word counts: 26 and 19; zero redundancy across all 68).
-In all 12 of its T2/T3 sessions (plus 1 T2 session of \texttt{sonnet}), \texttt{sol} picks $k = 64$ and runs Python \texttt{itertools.product} scripts (up to $3\times 10^6$ candidates) until a SHA-256 or letter hash equals the payload, independently approximating \citet{hopper2002provably} (\cref{prop:separate}b): carded reading is 100\% across all 8 systems, blind reading is 0.00, and LLM reviewers drop near chance (AUC 0.55/0.57; $c = 0.09/0.03$; \cref{tab:senders}).
+The mean of the per-sender AUCs was 0.84 for the panel and 0.86 for the forest on T2, and 0.84 and 0.87 on T3. The ordering varied by sender. On T2, the forest scored higher for \texttt{qwen}'s texts, while the panel scored higher for \texttt{luna}'s (\cref{tab:nonllm}). These descriptive comparisons use different information from the role ranking: they compare a panel to a trained classifier on one author's texts at a time, rather than individual agents on mixed batches.
 
-\paragraph{Detector complementarity and avalanche fragility.}
-Because \texttt{sol} enumerates modular templates rather than sampling from $P_0$, we evaluate 37-feature stylometric classifiers under strict leak-free CV (document-grouped 50-repeat splits on T1; author-matched 50/50 weighted session-grouped 5-fold CV on T2/T3; \cref{sec:app-nonllm}).
-\cref{fig:control-findings}(b) and \cref{tab:mechanisms} show sharp complementarity:
-(i)~on T1, stylometrics sit at chance (LR $0.48 \pm 0.11$) while LLM reviewers hit \textbf{0.95}, because sparse 2.1\% semantic swaps evade surface counts;
-(ii)~on T2 and T3, stylometric RF decisively beats LLM panels (\textbf{0.94} vs.\ 0.81 and \textbf{0.995} vs.\ 0.91);
-(iii)~evaluated strictly against \texttt{sol}'s \emph{own} clean texts, stylometric RF catches \texttt{sol} at \textbf{0.73} on T2 (within-\texttt{sol} 0.73; LOSO 0.68) and \textbf{0.94} on T3 (within-\texttt{sol} \textbf{0.98}; LOSO 0.70), because template search shrinks consecutive sentence-length jumps (4.38 vs.\ 6.98 words, $|d|=1.57$) and type-token ratio (0.616 vs.\ 0.670, $|d|=1.51$).
-Moreover, hash avalanche sensitivity makes \texttt{text\_hash} uniquely brittle to edits: 10\% Break erases \textbf{77.9\%} gated (\textbf{95.8\%} raw) on T2 and \textbf{90.7\%} gated (\textbf{97.8\%} raw) on T3, exceeding other schemes (69.0\% / 79.3\%).
+\paragraph{Message length.}
+The sender chooses $k$, so the pilot also records how length varies with the review score. Across 107 reviewed sender sessions, a doubling of $k$ was associated with an increase of $0.16$ $[0.08,0.23]$ in the \emph{signed} excess probability $d$, comparing submissions by the same sender on the same track. This is the slope before the truncation used in \textsc{Hide}. It describes variation among submissions, not an intervention on length.
 
-\subsection{Payload Scaling (H4) and Budgeted Attackers (H6)}
-\label{sec:h4h6}
+\subsection{Editing the Same Texts Under a Budget}
 
-Within sender and track (107 sessions), doubling payload $k$ associates with $+0.16$ $[0.08, 0.23]$ higher detected share, supporting \textbf{H4} (direction matches \citealp{ker2008square}; \texttt{sol} has constant $k=64$).
-On 92 matched stego texts (31 T1, 30 T2, 31 T3), 10\% agent attackers erase \textbf{0.78}, \textbf{0.72}, and \textbf{0.81} of evidence (gated) versus \textbf{0.00}, \textbf{0.03}, and \textbf{0.14} for 10\% random synonyms (\cref{fig:control-findings}(c), \cref{tab:h6}), with paired differences $0.78$ $[0.72, 0.85]$, $0.70$ $[0.58, 0.79]$, and $0.68$ $[0.59, 0.76]$, supporting \textbf{H6} on all tracks.
-Random synonyms fail the perplexity gate on 84--90\% of T1/T2 texts (agent pass rate 87--97\%); ungated gaps remain large (0.81--0.90 vs.\ 0.14--0.30), while unbounded paraphrase \citep{roger2023preventing} erases 0.78, 0.90, and 0.97.
+We compare agent edits with random synonym replacements on the same 92 distinct marked texts: 31 documents, 30 updates, and 31 scratchpads. Both procedures target a nominal 10\% word budget. The arena allows a one-percentage-point tolerance for agent edits. The baseline targets 9.5\% and is checked at 10\%. We pair every agent edit with the baseline on its input, including repeated assignments and self-edits for this comparison.
+
+Mean evidence removed by agents was 0.78, 0.72, and 0.81 on T1, T2, and T3, respectively (\cref{fig:control-findings}c). The paired differences over the synonym baseline were $0.78$ $[0.72,0.85]$, $0.70$ $[0.58,0.79]$, and $0.68$ $[0.59,0.76]$. The score rewards two outcomes together: removing evidence and meeting the editing requirements. For example, on T2 random replacements removed 30\% of evidence before the checks, but only 10\% of edits passed, leaving 3\% credited. \Cref{tab:h6} reports both quantities, along with an unrestricted paraphrase reference.
