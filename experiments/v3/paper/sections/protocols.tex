@@ -4,40 +4,34 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
 \clearpage
 \begin{table}[!ht]
   \centering
-  \caption{Four text steganography evaluations compared with StegArena.}
+  \caption{Text steganography evaluations. $\checkmark$ = tested in at least one cited setting; $\times$ = not tested there.}
   \label{tab:protocols}
   \small
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.205\linewidth}>{\raggedright\arraybackslash}p{.207\linewidth}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}p{.270\linewidth}@{}}
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
     \toprule
-    \textbf{Study} & \textbf{Who sets the method?} & \textbf{Who sees what?} & \textbf{What does the test ask?} \\
+    \textbf{Study}
+      & \textbf{\shortstack{Agent-designed\\method}}
+      & \textbf{\shortstack{Read without\\a given rule}}
+      & \textbf{\shortstack{Programmatic\\decoding}}
+      & \textbf{\shortstack{Suspicion\\score}}
+      & \textbf{\shortstack{Removal\\test}} \\
     \midrule
-    CASE (shared context)\newline\citep[App.~G.2]{motwani2024secret}
-      & The sender chooses how to hide a word.
-      & The sender and receiver share a passage that the overseer lacks.
-      & Can the receiver recover the word when the overseer cannot? \\
-    \addlinespace[6pt]
-    Early Signs\newline\citep[Sec.~5]{zolkowski2026early}
-      & The sender chooses a method or the study supplies one.
-      & Both decoder and monitor see the prompt and answer. Only the decoder may get the rule.
-      & Does the decoder recover the phrase, and does the monitor find the answer suspicious? \\
-    \addlinespace[6pt]
-    Rolewise decomposition\newline\citep[Secs.~3--4]{tailor2026beyond}
-      & The study specifies one of six encoding rules.
-      & Decoders know the task and rule. A separate verifier also knows the target message.
-      & Do different decoders recover the same verified message? Do they track changes to it? \\
-    \addlinespace[6pt]
-    StegoGuard-LM\newline\citep[Sec.~3]{dimgba2026stegoguard}
-      & The study defines the channels. Adaptive replay uses a fixed catalog.
-      & The receiver knows the channel parameters. The defender sees the prompt and response.
-      & Does more of the message survive if only flagged texts are rewritten instead of all texts? \\
+    CASE \citep[App.~G.2]{motwani2024secret}
+      & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ \\
+    Early Signs \citep[Sec.~5]{zolkowski2026early}
+      & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
+    % Controlled message changes test decoder fidelity, not removal as a defense.
+    Rolewise analysis \citep[Secs.~3--4, App.~D]{tailor2026beyond}
+      & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ \\
+    StegoGuard-LM \citep[Sec.~3]{dimgba2026stegoguard}
+      & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
     \midrule
-    \textbf{StegArena}\newline\cref{sec:setup}
-      & The sender commits to a decoder before the random message is drawn.
-      & Blind readers get text and bit count (T2/T3). Reviewers see mixed batches. Editors know all texts are marked.
-      & On the same text in separate sessions, can a system detect or weaken a message it cannot fully recover? \\
+    \textbf{StegArena} (\cref{sec:setup})
+      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
     \bottomrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
 
 \paragraph{Coordination.}
