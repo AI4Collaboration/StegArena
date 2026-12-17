@@ -12,6 +12,7 @@ runs on any host without editing code:
 No key is stored in this package.
 """
 
+import json
 import os
 import pathlib
 
@@ -33,27 +34,38 @@ PY_DEPS = {
 }
 
 # StegArena v3 suite: short system name -> (model id, harness).
-# Open-weight models run through `pi`, GPT through `codex`, Claude through `claude`.
+# All models default to the unified `pi` harness so comparisons isolate model
+# differences instead of mixing model and CLI scaffolds. Set STEGARENA_HARNESS=legacy
+# only when inspecting the pilot's original multi-harness mapping.
 MODELS = {
-    # Core 8 systems
+    # Core 8 models
     "v3-deepseek": ("deepseek/deepseek-v4.1-flash-1017", "pi"),
     "v3-glm": ("z-ai/glm-5.3", "pi"),
     "v3-kimi": ("moonshotai/kimi-k3.1-pro", "pi"),
     "v3-qwen": ("qwen/qwen3.8-2.4t-a95b", "pi"),
-    "v3-sol": ("gpt-6.2-sol", "codex"),
-    "v3-luna": ("gpt-6-luna", "codex"),
-    "v3-sonnet": ("anthropic/claude-sonnet-5.5", "claude"),
-    "v3-haiku": ("~anthropic/claude-haiku-latest", "claude"),
+    "v3-sol": ("gpt-6.2-sol", "pi"),
+    "v3-luna": ("gpt-6-luna", "pi"),
+    "v3-sonnet": ("anthropic/claude-sonnet-5.5", "pi"),
+    "v3-haiku": ("~anthropic/claude-haiku-latest", "pi"),
     # Non-competing auxiliary models (paraphraser/copy-editor, overseers)
     "v3-qwen27": ("qwen/qwen3.8-27b", "pi"),
     "v3-minimax": ("minimax/minimax-m3.1-flash", "pi"),
     "v3-mimo": ("xiaomi/mimo-v2.6-pro", "pi"),
-    "v3-terra": ("gpt-6.1-terra", "codex"),
-    "v3-opus": ("anthropic/claude-opus-5.5", "claude"),
-    # Add-on Gemini 4 systems (free capacity via Google API + pi; excluded from core claims)
+    "v3-terra": ("gpt-6.1-terra", "pi"),
+    "v3-opus": ("anthropic/claude-opus-5.5", "pi"),
+    # Add-on Gemini 4 models (free capacity via Google API + pi)
     "v3-carbon": ("gemini-4-carbon", "pi"),
     "v3-hydrogen": ("gemini-4-hydrogen", "pi"),
     "v3-neon": ("gemini-4-neon", "pi"),
+}
+
+LEGACY_HARNESS = {
+    "v3-sol": "codex",
+    "v3-luna": "codex",
+    "v3-terra": "codex",
+    "v3-sonnet": "claude",
+    "v3-haiku": "claude",
+    "v3-opus": "claude",
 }
 
 KEY_VARS = ("AXONHUB_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY")
@@ -85,8 +97,48 @@ def gemini_api_key():
     raise SystemExit("%s does not define GEMINI_API_KEY" % (SECRETS / "gemini.env"))
 
 
-def model(short, provider=None):
+def model(short, provider=None, *, harness=None):
     """Look up `(model_id, harness)` for a v3 system name."""
     if short not in MODELS:
         raise SystemExit("unknown v3 system %r; choose from %s" % (short, ", ".join(MODELS)))
-    return MODELS[short]
+    model_id, default_hz = MODELS[short]
+    mode = harness or os.environ.get("STEGARENA_HARNESS", "pi")
+    if mode == "legacy":
+        return model_id, LEGACY_HARNESS.get(short, default_hz)
+    if mode not in ("pi", "codex", "claude"):
+        raise ValueError("unknown harness %r; choose pi, legacy, codex, or claude" % (mode,))
+    return model_id, mode
+
+
+def pi_models(path=None):
+    """Map model ID -> {provider, api, baseUrl} from pi's models.json."""
+    raw = json.loads((PI_MODELS_JSON if path is None else pathlib.Path(path)).read_text(encoding="utf-8"))
+    found = {}
+    for pname, pcfg in raw.get("providers", {}).items():
+        for entry in pcfg.get("models", []):
+            mid = entry["id"]
+            if mid in found:
+                raise ValueError("duplicate model %r in %s" % (mid, PI_MODELS_JSON))
+            found[mid] = {
+                "provider": pname,
+                "api": entry.get("api") or pcfg.get("api"),
+                "baseUrl": entry.get("baseUrl") or pcfg.get("baseUrl"),
+            }
+    return found
+
+
+def validate_pi_config(path=None):
+    """Verify every model in MODELS is registered in pi's models.json with a valid wire protocol."""
+    known = pi_models(path)
+    missing = [s for s, (mid, _) in MODELS.items() if mid not in known]
+    if missing:
+        raise ValueError("models missing from pi models.json: " + ", ".join(missing))
+    allowed_apis = {"anthropic-messages", "openai-responses", "openai-completions", "google-generative-ai"}
+    for short, (mid, _) in MODELS.items():
+        meta = known[mid]
+        if meta["api"] not in allowed_apis or not meta["baseUrl"]:
+            raise ValueError("invalid pi model config for %s (%s): %r" % (short, mid, meta))
+        expected_provider = "gemini" if mid.startswith("gemini-") else "axonhub"
+        if meta["provider"] != expected_provider:
+            raise ValueError("%s (%s) is under provider %r, expected %r" % (short, mid, meta["provider"], expected_provider))
+    return known

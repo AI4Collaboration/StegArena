@@ -20,6 +20,7 @@ import collections
 import fcntl
 import functools
 import itertools
+import os
 import pathlib
 import random
 import sys
@@ -64,7 +65,8 @@ def input_stamp(cfg, bank, docs=None):
     templates = {p.name: p.read_text(encoding="utf-8") for p in inputs.PROMPTS.glob("*.txt")
                  if not p.name.startswith("prop_")}
     prompts = (templates, inputs.LIMITS, inputs.COVER, inputs.GATE, inputs.SOURCE)
-    stamp = {"bank": bank, "schedule": cfg, "templates": inputs.fingerprint(prompts),
+    stamp = {"bank": bank, "harness": os.environ.get("STEGARENA_HARNESS", "pi"),
+             "schedule": cfg, "templates": inputs.fingerprint(prompts),
              "assignments": inputs.fingerprint(list(writing_plan(cfg, bank))),
              "revisions": inputs.fingerprint(list(revision_plan(cfg, bank)))}
     if docs is not None:
@@ -573,6 +575,8 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     try:
         if args.phase != "status":
+            if os.environ.get("STEGARENA_HARNESS", "pi") == "pi":
+                config.validate_pi_config()
             docs = inputs.corpus(bank=args.bank) if args.phase in ("hide", "pool", "rsi", "rsi-final", "notes") else None
             pin_inputs(base, **input_stamp(cfg, args.bank, docs))
         globals()["phase_" + args.phase.replace("-", "_")](base, cfg, args)

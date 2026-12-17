@@ -142,6 +142,90 @@
           ],
           "contextWindow": 1000000,
           "maxTokens": 65536
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "name": "GPT 6.2 Sol",
+          "api": "openai-responses",
+          "baseUrl": "https://lmportal.iefbr14.xyz/v1",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max"
+          },
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "GPT 6 Luna",
+          "api": "openai-responses",
+          "baseUrl": "https://lmportal.iefbr14.xyz/v1",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max"
+          },
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "name": "GPT 6.1 Terra",
+          "api": "openai-responses",
+          "baseUrl": "https://lmportal.iefbr14.xyz/v1",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max"
+          },
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max"
+          },
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        },
+        {
+          "id": "~anthropic/claude-haiku-latest",
+          "name": "Claude Haiku Latest",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max"
+          },
+          "input": [
+            "text"
+          ],
+          "contextWindow": 200000,
+          "maxTokens": 65536
+        },
+        {
+          "id": "anthropic/claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "max": "max"
+          },
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65536
         }
       ]
     },

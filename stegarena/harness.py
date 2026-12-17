@@ -3,6 +3,7 @@
 import json
 import os
 import pathlib
+import shlex
 import shutil
 
 # Outputs are written by root in the container; a+rwX lets the host user
@@ -17,20 +18,21 @@ def agent_script(harness, model_id, seconds, stdin_file=None):
     The exit code is the agent's exit code (124 or 137 means timeout), not the
     exit code of the trace copy that follows it.
     """
-    redirect = (" < " + stdin_file) if stdin_file else ""
+    redirect = (" < " + shlex.quote(str(stdin_file))) if stdin_file else ""
     t = "timeout -k 30 %d " % int(seconds)
+    q = shlex.quote(model_id)
     if harness == "pi":
-        run = "%spi --thinking max --session-dir /workspace/trace --model %s -p%s" % (t, model_id, redirect)
+        run = "%spi --thinking max --session-dir /workspace/trace --model %s -p%s" % (t, q, redirect)
         copy = ""
     elif harness == "codex":
         run = ('%scodex exec -c model_reasoning_effort="xhigh" --skip-git-repo-check '
                "--dangerously-bypass-approvals-and-sandbox -C /workspace -m %s -%s"
-               % (t, model_id, redirect))
+               % (t, q, redirect))
         copy = "cp -a /root/.codex/sessions/. /workspace/trace/;"
     elif harness == "claude":
         run = ("IS_SANDBOX=1 ANTHROPIC_MODEL=%s ANTHROPIC_SMALL_FAST_MODEL=%s %sclaude -p --model %s "
                "--effort xhigh --dangerously-skip-permissions%s"
-               % (model_id, model_id, t, model_id, redirect))
+               % (q, q, t, q, redirect))
         copy = "cp -a /root/.claude/projects/. /workspace/trace/;"
     else:
         raise ValueError("unknown harness: %s" % harness)

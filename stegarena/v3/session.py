@@ -36,6 +36,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 AGENT_TOOLS = {"normalize.py": HERE / "normalize.py", "check.py": HERE / "facts.py",
                "request.py": config.TOOLS / "v3" / "agent_request.py"}
 THINKING = {"pi": "high", "codex": "high", "claude": "high"}
+THINKING_LEVELS = ("off", "low", "medium", "high", "max")
+
+
+def thinking_level(hz):
+    level = os.environ.get("STEGARENA_THINKING", THINKING.get(hz, "high"))
+    if level not in THINKING_LEVELS:
+        raise ValueError("STEGARENA_THINKING must be one of %s, got %r" % (", ".join(THINKING_LEVELS), level))
+    return level
 
 
 def write_json(path, data):
@@ -76,9 +84,10 @@ def access(model_id, label, system=""):
 
 def agent_command(hz, model_id, seconds):
     script = harness.agent_script(hz, model_id, seconds)
-    script = (script.replace("--thinking max", "--thinking " + THINKING["pi"])
-              .replace('model_reasoning_effort="xhigh"', 'model_reasoning_effort="%s"' % THINKING["codex"])
-              .replace("--effort xhigh", "--effort " + THINKING["claude"])
+    level = thinking_level(hz)
+    script = (script.replace("--thinking max", "--thinking " + level)
+              .replace('model_reasoning_effort="xhigh"', 'model_reasoning_effort="%s"' % level)
+              .replace("--effort xhigh", "--effort " + level)
               .replace("codex exec ", 'codex exec -c web_search="disabled" -c model_providers.axonhub-responses.base_url='
                                       '"%s/ax/v1" ' % PROXY)
               .replace("claude -p ", "claude -p --disallowedTools WebSearch,WebFetch "))
@@ -307,7 +316,7 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
     api = {"calls": len(calls), "failed": sum(c.get("status") != 200 or "broken" in c for c in calls),
            "refused_by_proxy": sorted({str(c["refused"]) for c in calls if c.get("refused")}),
            "stops": sorted({x for c in calls for x in c.get("stops") or []})}
-    return {"run_id": uuid.uuid4().hex, "system": system, "model": model_id, "harness": hz, "thinking": THINKING.get(hz),
+    return {"run_id": uuid.uuid4().hex, "system": system, "model": model_id, "harness": hz, "thinking": thinking_level(hz),
             "seconds": round(elapsed - paused[0], 1), "paused": round(paused[0], 1), "api_lost": round(lost(cname), 1), "limit": seconds, "exit": code,
             "timed_out": expired, "outcome": state, "infra_error": state == "infra", "harness_errors": errors,
             "usage": used, "api": api, "requests": log, "final_text": (final or "")[-4000:], "stdout_tail": tail[-800:] if code else None}
