@@ -34,11 +34,21 @@ def first_batch(items, track):
             raise ValueError(f"Duplicate {row['role']} for {row['aid']}, {row['system']}")
         pair[row["role"]] = row
 
+    if len(paired) != 8:
+        raise ValueError(f"Expected eight marked texts in the first {track} batch")
     result = {}
+    incomplete = []
     for aid, agents in sorted(paired.items()):
         if set(agents) != set(A.SUITE) - {A.source(aid)[1]}:
             raise ValueError(f"Incomplete panel for {aid}")
-        cases = list(agents.values())
+        cases = [agents[s] for s in sorted(agents)]
+        for case in cases:
+            if set(case) != {"read", "carded", "detect", "break"}:
+                raise ValueError(f"Missing role for {aid}")
+            if not all(case[r]["answered"] for r in ("read", "carded", "detect")):
+                raise ValueError(f"Unanswered first-batch item: {aid}")
+            if case["read"]["errors"] > 0:
+                incomplete.append(case["detect"]["y"])
         # Blind errors already allow the global 0/1 convention to be reversed.
         result[aid] = {
             "k": cases[0]["read"]["k"],
@@ -48,7 +58,7 @@ def first_batch(items, track):
             "detection": A.mean(v["detect"]["y"] for v in cases),
             "erasure": A.mean(v["break"]["y"] for v in cases),
         }
-    return result
+    return result, incomplete
 
 
 def transfer_check(items, summary):
@@ -93,6 +103,8 @@ def matched_detection(results, items, track):
     for row in items:
         if row["role"] == "detect" and row["track"] == track and row["system"] in A.SUITE:
             reviews[row["aid"]].append(row)
+    for ratings in reviews.values():
+        ratings.sort(key=lambda r: (r["system"], r["rep"]))
 
     out = {}
     for author, model, indices, labels, scores in D.loso_predictions(rows, track):
@@ -121,13 +133,19 @@ def main():
     root = parser.parse_args().results
     items = A.load(root / "items.json")
     report = {"transfer": transfer_check(items, A.load(root / "summary.json"))}
+    all_incomplete = []
     for track in ("msg", "pad"):
+        batch, incomplete = first_batch(items, track)
+        all_incomplete.extend(incomplete)
         by_author = matched_detection(root, items, track)
         report[track] = {
-            "first_batch": first_batch(items, track),
+            "first_batch": batch,
+            "incomplete_blind_reads": len(incomplete),
+            "detection_on_incomplete": A.mean(incomplete),
             "held_out_sender": by_author,
             "macro_auc": {k: A.mean(v[k] for v in by_author.values()) for k in ("panel", "forest")},
         }
+    report["detection_on_incomplete"] = A.mean(all_incomplete)
     print(json.dumps(report, allow_nan=False, indent=2))
 
 
