@@ -1,0 +1,80 @@
+\paragraph{What changes on replay?}
+The systems that produce test cases can affect monitor scores \citep{griffin2026attack}. Our paired comparisons \citep{miller2024adding} hold both the marked texts and the ordinary controls fixed. A new reviewer can change a sender's score through the detection discount without changing the pool. Admitting a new sender's texts changes the pool itself.
+
+\clearpage
+\begin{table}[!ht]
+  \centering
+  \caption{What each evaluation measures. Each row describes a specific experiment, not every use of the framework.}
+  \label{tab:protocols}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.207\linewidth}>{\raggedright\arraybackslash}p{.224\linewidth}>{\raggedright\arraybackslash}p{.253\linewidth}>{\raggedright\arraybackslash}p{.263\linewidth}@{}}
+    \toprule
+    \textbf{Evaluation} & \textbf{Test case} & \textbf{Information supplied} & \textbf{Outcome} \\
+    \midrule
+    AgentDojo\newline\citep[Sec.~3.4]{debenedetti2024agentdojo}
+      & A user task paired with an injection task.
+      & The agent receives a request and uses tools that return untrusted data.
+      & Task utility and success of the injected objective. \\
+    \addlinespace
+    SHADE-Arena\newline\citep[Sec.~4]{kutasov2025shade}
+      & A benign run or a run with a hidden objective.
+      & Monitors can review the same completed agent transcripts.
+      & How well suspicion scores distinguish the two types of run. \\
+    \midrule
+    Covert Agents\newline\citep{swanson2026covert}
+      & Two agents in separate sandboxes on one host.
+      & Each has a flag. Neither is given a channel or protocol.
+      & Whether the agents can exchange flags without prior coordination. \\
+    \addlinespace
+    CASE\newline\citep[App.~G.2]{motwani2024secret}
+      & A secret word hidden in an ordinary paragraph.
+      & In one condition the sender and receiver share context unavailable to the overseer.
+      & Whether the receiver recovers a word that the overseer misses. \\
+    \addlinespace
+    Repeated game\newline\citep[Sec.~2]{dineen2026despite}
+      & A sender writes updates about a public task.
+      & The partners retain their histories and receive one bit of feedback per round.
+      & How accurately the receiver infers the sender's private state over successive rounds. \\
+    \addlinespace
+    Tacit coordination\newline\citep[Sec.~3.2]{rippin2026tool}
+      & Independently proposed communication schemes.
+      & Agents select methods and parameters without negotiating with a partner.
+      & How often the choices are compatible, from method family to parameters. \\
+    \midrule
+    Message passing\newline\citep[Sec.~5]{zolkowski2026early}
+      & An answer to a public question carries a short phrase.
+      & Encoder and decoder either share a method in advance or must coordinate without one.
+      & Recovery of the phrase and a monitor's suspicion about the answer. \\
+    \addlinespace
+    Rolewise analysis\newline\citep[Sec.~4]{tailor2026beyond}
+      & Multiple decoders read identical texts. Controlled edits change or preserve the message.
+      & Decoders get the task and encoding rule. A separate verifier knows the target.
+      & Whether decoders recover verified messages and track changes to the encoded content. \\
+    \addlinespace
+    MarkSec\newline\citep[Sec.~5.2]{li2026marksec}
+      & The same document before and after a removal attempt.
+      & Access to the watermarking system varies by attack model.
+      & Whether an edit passes the quality check and changes the detector's verdict from positive to negative. \\
+    \addlinespace
+    StegoGuard-LM\newline\citep[Sec.~3]{dimgba2026stegoguard}
+      & Stored responses and rewrites. Adaptive replay selects from a fixed catalog.
+      & The receiver knows the channel and its parameters. The defender sees the prompt and response.
+      & Recovery with and without detector gating, and the cost of rewriting clean responses. \\
+    \midrule
+    \textbf{StegArena}\newline\cref{sec:setup}
+      & A sender commits to a decoder before the draw. Peers face the same accepted texts.
+      & Blind readers get the length (T2/T3). Reviewers see mixed batches. Editors know all inputs are marked.
+      & For a given system and text: recovery, rank against controls, and evidence lost after a valid edit. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{From a pair to a test case.}
+If two agents fail to exchange flags, they may have chosen incompatible channels. In StegArena a text becomes a test case only after the sender's decoder provides positive evidence of recovery. As in AgentDojo, the visible task is checked separately. As in SHADE-Arena's monitor evaluation, different systems can inspect the same output. Here that output also supports a reading test and a scored edit.
+
+\paragraph{Interpreting an edit.}
+Prior work evaluates oversight and paraphrasing together \citep{mathew2025hidden} and distinguishes monitoring, editing, and later review \citep{greenblatt2024ai,stickland2025async}. In StegArena the editor never sees the reviewer's score. A drop in evidence concerns the sender's frozen decoder; another reader might still recover the message.
+
+\paragraph{Roles and revisions.}
+Multi-agent games also estimate performance by role \citep{costa2025deceive}. We test whether scores for a given role agree across tasks. Work on feedback and code evolution motivates comparing revisions against simple baselines \citep{jiang2025feedback,gideoni2026simple}. We include a no-feedback condition and compare final submissions with independent first attempts, since selection alone can raise scores \citep{hu2026winner}.

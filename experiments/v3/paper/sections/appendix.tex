@@ -631,25 +631,26 @@ After reviewing interim results, we replaced the mechanical T1 control edits and
 The privacy pilot (\cref{sec:app-propensity}) added a dashboard condition, a second reviewer, and screening criteria after the initial C0--C2 runs. The expanded sample includes the initial observations.
 
 \paragraph{Reproducing the comparisons.}
-Text identifiers link \texttt{pool.json} to role observations in \texttt{items.json}. The T1 runs are summarized in \texttt{summary.json} and \texttt{summary\_first\_controls.json}. To reproduce the comparisons offline, run:
-\begin{center}
-  \texttt{python3 tools/v3/paper\_pilot.py experiments/v3/results}
-\end{center}
-This gives the paired observations (\cref{tab:paired}), role means (\cref{tab:transfer}), profile permutation check, and matched detector scores (\cref{tab:nonllm}). The example notes are \texttt{pad/v3-glm/1/2} and \texttt{pad/v3-glm/2/2}. Separate scripts check the formulas (\texttt{check\_theory.py}) and run simulations (\texttt{check\_analysis.py}).
+Text IDs link \texttt{pool.json} to observations in \texttt{items.json}. The two T1 runs are in \texttt{summary.json} and \texttt{summary\_first\_controls.json}. Run \texttt{python3 tools/v3/paper\_pilot.py experiments/v3/results} for the first-batch pairs (\cref{tab:paired}), role correlations (\cref{tab:transfer}), profile permutation check, and matched detector scores (\cref{tab:nonllm}). The example notes are \texttt{pad/v3-glm/1/2} and \texttt{pad/v3-glm/2/2}. Separate scripts check formulas (\texttt{check\_theory.py}) and simulations (\texttt{check\_analysis.py}).
+
+\paragraph{Inspecting inputs.}
+\texttt{python3 tools/v3/prepare\_inputs.py replay --out DIR} reconstructs one system's input files in the archived order with current prompts, without calling models or running submitted code.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
 \section{Extended Related Work}
 \label{sec:app-related}
 
-\paragraph{What does each task test?}
-Watermark studies examine discovery, instruction following, and removal \citep{gloaguen2026automark,liu2026learning,li2026marksec}. Communication studies vary tools, repeated interaction, and feedback \citep{rippin2026tool,dineen2026despite,zhou2025auto}. Studies of reasoning and memory ask what an observer can infer from intermediate outputs \citep{guan2025monitoring,salem2026stateless}.
+\paragraph{What does detection establish?}
+Classical steganographic security concerns whether an observer can distinguish marked from ordinary messages \citep{cachin2004information,hopper2002provably}. \citet{anwar2026decision} instead compare the information different agents can use. Our reviewer ranks texts against controls; our reader predicts bits. Neither score determines the other.
 
-\paragraph{What is supplied to the sender?}
-Some studies specify a communication protocol \citep{pang2026codetta,guo2026feedback}. Others ask when communication patterns arise in games or ordinary assistance \citep{wei2026collusion,alnuhait2026covert}. StegArena supplies a communication objective but lets each sender choose the method. The separate pilot in \cref{sec:app-propensity} instead supplies a privacy preference and measures recovery of task details.
+\paragraph{Who specifies the method?}
+\citet{kirchenbauer2023watermark} pair a watermark with a statistical test. ICWBench supplies watermark instructions \citep{liu2026learning}; AutoMark asks agents to discover watermarks \citep{gloaguen2026automark}. T1 separates verification with a key from review without it. Some communication studies prescribe a protocol \citep{pang2026codetta,guo2026feedback}. StegoBench tests which schemes models can learn through supervision \citep{meyer2026stegobench}. Auto-Stega develops strategies shared with its decoder \citep{zhou2026auto}. On T2 and T3 we can withhold the sender's method card while keeping the text fixed.
 
-\paragraph{What can a reviewer inspect?}
-Work on encoded reasoning studies the effects of supervision and the signals present in intermediate steps \citep{skaf2025large,karpov2026nest}. Other work examines monitors for reasoning traces \citep{emmons2025chain,zolkowski2025reasoning}, stored memory \citep{mukhopadhyay2026stegomemory}, and asynchronous review \citep{stickland2025async}. T3 gives the reviewer only submitted notes, with an explicit answer check and an independently sampled message.
+\paragraph{Capability versus behavior.}
+ColludeBench-v0 tests audits under configured communication schemes \citep{tailor2025audit}. Colosseum supplies a private channel and compares what agents say with what they do \citep{nakamura2026colosseum}. Games and ordinary assistance can also elicit covert communication \citep{wei2026collusion,alnuhait2026covert}. Our senders are explicitly asked to hide messages. The privacy pilot in \cref{sec:app-propensity} asks a separate question about the recovery of task details.
 
-\paragraph{What is held fixed?}
-Prior work distinguishes monitoring from editing in AI control \citep{greenblatt2024ai} and estimates role-specific performance in a multi-agent game \citep{costa2025deceive}. The choice of harness and the policies supplying test cases can affect comparisons \citep{hardy2026agent,griffin2026attack}. We reuse inputs for paired comparisons \citep{miller2024adding}, report simple editing baselines \citep{gideoni2026simple}, and compare revision with and without feedback \citep{jiang2025feedback,hu2026winner}.
+\paragraph{What do the notes reveal?}
+Prior work studies encoded reasoning \citep{roger2023preventing,skaf2025large,karpov2026nest}, monitoring of reasoning traces \citep{guan2025monitoring,emmons2025chain,zolkowski2025reasoning}, and information retained across requests or in memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}. T3 checks the arithmetic, but the hidden target is a random message, not a step in the calculation.
+
+\input{sections/protocols}

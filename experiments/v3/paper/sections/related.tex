@@ -1,11 +1,11 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Steganography and steganalysis.}
-Classical definitions ask whether an observer can distinguish marked texts from ordinary ones \citep{cachin2004information,hopper2002provably}. A complementary question is what information different observers can recover \citep{anwar2026decision}. StegArena measures both on the same texts.
+\paragraph{Coordination.}
+The Covert Agents project asks whether two agents on a shared host can exchange flags across sandboxes without agreeing on a channel in advance \citep{swanson2026covert}. StegArena specifies the medium (text) but leaves the method to the sender. A blind reader cannot negotiate with the sender.
 
-\paragraph{Language agents.}
-Prior work studies watermarks \citep{kirchenbauer2023watermark}, covert communication \citep{motwani2024secret,mathew2025hidden}, and hidden information in working notes \citep{roger2023preventing,zolkowski2025early}. \citet{tailor2026beyond} distinguish encoding, decoding, and verification. We also test whether an independent agent can identify a marked text or weaken the message through editing.
+\paragraph{Reading and detecting.}
+\citet{zolkowski2026early} measure both recovery and monitor suspicion. \citet{tailor2026beyond} give several decoders the same texts and encoding rules. We pair two sessions of the same system: when it cannot fully recover a message without the rule, can it still rank the text above ordinary controls?
 
-\paragraph{Evaluation environments.}
-AgentDojo measures both task completion and security in a tool-use environment \citep{debenedetti2024agentdojo}. In StegArena, the corresponding checks concern the visible task and the hidden message. An editor that destroys the message by corrupting the text earns no credit. \Cref{sec:app-related} discusses related evaluation methods.
+\paragraph{Editing.}
+StegoGuard-LM compares rewriting every response with rewriting only those a detector flags \citep{dimgba2026stegoguard}. In StegArena, editors know a text is marked but not how. We measure how much evidence they remove under an edit budget, independently of the reviewer's score. \Cref{tab:protocols} compares the protocols.

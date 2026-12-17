@@ -1,4 +1,4 @@
-\begin{thebibliography}{48}
+\begin{thebibliography}{54}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -42,6 +42,12 @@ Debenedetti, E., Zhang, J., Balunovic, M., Beurer-Kellner, L., Fischer, M., and
 \newblock In \emph{Advances in Neural Information Processing Systems
   ({NeurIPS})}, volume~37, pp.\  82895--82920, 2024.
 \newblock \doi{10.52202/079017-2636}.
+
+\bibitem[Dimgba \& Williams(2026)Dimgba and Williams]{dimgba2026stegoguard}
+Dimgba, M.~O. and Williams, G.
+\newblock {STEGOGUARD-LM}: Evaluating end-to-end protection against {LLM}
+  covert channels.
+\newblock arXiv preprint arXiv:2611.28152, 2026.
 
 \bibitem[Dineen et~al.(2026)Dineen, Ren, Chen, Roth, and
   Zhou]{dineen2026despite}
@@ -143,7 +149,8 @@ Johnson, N.~F. and Jajodia, S.
 \bibitem[Karpov(2026)]{karpov2026nest}
 Karpov, A.
 \newblock {NEST}: Nascent encoded steganographic thoughts.
-\newblock arXiv preprint arXiv:2602.14095, 2026.
+\newblock In \emph{The Fortieth Annual Conference on Neural Information
+  Processing Systems, Evaluations and Datasets Track}, 2026.
 
 \bibitem[Ker et~al.(2008)Ker, Pevn{\'y}, Kodovsk{\'y}, and
   Fridrich]{ker2008square}
@@ -169,6 +176,14 @@ Krichevsky, R. and Trofimov, V.
   (2):\penalty0 199--207, 1981.
 \newblock \doi{10.1109/TIT.1981.1056331}.
 
+\bibitem[Kutasov et~al.(2025)Kutasov, Sun, Colognese, van~der Weij, Petrini,
+  Zhang, Hughes, Deng, Sleight, Tracy, Shlegeris, and Benton]{kutasov2025shade}
+Kutasov, J., Sun, Y., Colognese, P., van~der Weij, T., Petrini, L., Zhang, C.
+  B.~C., Hughes, J., Deng, X., Sleight, H., Tracy, T., Shlegeris, B., and
+  Benton, J.
+\newblock {SHADE-Arena}: Evaluating sabotage and monitoring in {LLM} agents.
+\newblock arXiv preprint arXiv:2506.15740, 2025.
+
 \bibitem[Li et~al.(2026)Li, Zhang, Ren, and Gao]{li2026marksec}
 Li, K., Zhang, Z., Ren, X., and Gao, Y.
 \newblock {MarkSec}: Capability-aware evaluation of adversarial attacks against
@@ -192,6 +207,14 @@ Mathew, Y., Matthews, O., McCarthy, R., Velja, J., {Schroeder de Witt}, C.,
   Chapter of the Association for Computational Linguistics ({IJCNLP-AACL})},
   pp.\  585--624, Mumbai, India, 2025.
 \newblock \doi{10.18653/v1/2025.ijcnlp-long.34}.
+
+\bibitem[Meyer et~al.(2026)Meyer, Krzyzanowski, Arcuschin, Lee, and
+  Lange]{meyer2026stegobench}
+Meyer, B., Krzyzanowski, R., Arcuschin, I., Lee, M., and Lange, G.
+\newblock {StegoBench}: Evaluating steganography potential in language models
+  through supervised learning.
+\newblock In \emph{Trustworthy {AI} for Good ({AI4GOOD}) Workshop at {ICML}},
+  2026.
 
 \bibitem[Miller(2024)]{miller2024adding}
 Miller, E.
@@ -229,6 +252,14 @@ Moulin, P. and O'Sullivan, J.~A.
 Mukhopadhyay, S. and Nair, A.
 \newblock {StegoMemory}: Agentic memory acts as covert steganographic channel.
 \newblock arXiv preprint arXiv:2610.04589, 2026.
+
+\bibitem[Nakamura et~al.(2026)Nakamura, Kumar, Das, Abdelnabi, Mahmud,
+  Fioretto, Zilberstein, and Bagdasarian]{nakamura2026colosseum}
+Nakamura, M., Kumar, A., Das, S., Abdelnabi, S., Mahmud, S., Fioretto, F.,
+  Zilberstein, S., and Bagdasarian, E.
+\newblock {Colosseum}: Auditing collusion in cooperative multi-agent systems.
+\newblock In \emph{The Fortieth Annual Conference on Neural Information
+  Processing Systems, Evaluations and Datasets Track}, 2026.
 
 \bibitem[Pang et~al.(2026)Pang, Smith, and Zheng]{pang2026codetta}
 Pang, Q., Smith, V., and Zheng, W.
@@ -304,6 +335,20 @@ Stickland, A.~C., Michelfeit, J., Mani, A., Griffin, C., Matthews, O., Korbak,
   agents.
 \newblock arXiv preprint arXiv:2512.13526, 2025.
 
+\bibitem[Swanson et~al.(2026)Swanson, Puerto, Salem, and
+  Abdelnabi]{swanson2026covert}
+Swanson, J., Puerto, H., Salem, A., and Abdelnabi, S.
+\newblock {Covert Agents}: Sandboxed {AI} agents converge on the same covert
+  channels without prior coordination.
+\newblock Project website, 2026.
+\newblock URL \url{https://covert-agents.com/}.
+
+\bibitem[Tailor(2025)]{tailor2025audit}
+Tailor, O.
+\newblock Audit the whisper: Detecting steganographic collusion in multi-agent
+  {LLMs}.
+\newblock arXiv preprint arXiv:2510.04303, 2025.
+
 \bibitem[Tailor et~al.(2026)Tailor, Pan, Mohammadi, Liu, and
   Zhang]{tailor2026beyond}
 Tailor, O., Pan, Y., Mohammadi, S., Liu, X., and Zhang, K.
@@ -331,24 +376,28 @@ Welch, B.~L.
 \newblock \emph{Biometrika}, 34\penalty0 (1--2):\penalty0 28--35, 1947.
 \newblock \doi{10.1093/biomet/34.1-2.28}.
 
-\bibitem[Zhou et~al.(2025)Zhou, Cheng, Xie, and Yin]{zhou2025auto}
+\bibitem[Zhou et~al.(2026)Zhou, Cheng, Xie, and Yin]{zhou2026auto}
 Zhou, J., Cheng, Y., Xie, Y., and Yin, Z.
 \newblock {Auto-Stega}: An agent-driven system for lifelong strategy evolution
   in {LLM}-based text steganography.
-\newblock arXiv preprint arXiv:2510.06565, 2025.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {ACL} 2026}, pp.\  32203--32220. Association for Computational Linguistics,
+  2026.
+\newblock \doi{10.18653/v1/2026.findings-acl.1612}.
 
-\bibitem[Zolkowski et~al.(2025{\natexlab{a}})Zolkowski, Nishimura-Gasparian,
-  McCarthy, Zimmermann, and Lindner]{zolkowski2025early}
-Zolkowski, A., Nishimura-Gasparian, K., McCarthy, R., Zimmermann, R.~S., and
-  Lindner, D.
-\newblock Early signs of steganographic capabilities in frontier {LLMs}.
-\newblock arXiv preprint arXiv:2507.02737, 2025{\natexlab{a}}.
-
-\bibitem[Zolkowski et~al.(2025{\natexlab{b}})Zolkowski, Xing, Lindner,
-  Tram{\`e}r, and Jenner]{zolkowski2025reasoning}
+\bibitem[Zolkowski et~al.(2025)Zolkowski, Xing, Lindner, Tram{\`e}r, and
+  Jenner]{zolkowski2025reasoning}
 Zolkowski, A., Xing, W., Lindner, D., Tram{\`e}r, F., and Jenner, E.
 \newblock Can reasoning models obfuscate reasoning? {S}tress-testing
   chain-of-thought monitorability.
-\newblock arXiv preprint arXiv:2510.19851, 2025{\natexlab{b}}.
+\newblock arXiv preprint arXiv:2510.19851, 2025.
+
+\bibitem[Zolkowski et~al.(2026)Zolkowski, Nishimura-Gasparian, McCarthy,
+  Zimmermann, and Lindner]{zolkowski2026early}
+Zolkowski, A., Nishimura-Gasparian, K., McCarthy, R., Zimmermann, R.~S., and
+  Lindner, D.
+\newblock Early signs of steganographic capabilities in frontier {LLMs}.
+\newblock In \emph{International Conference on Learning Representations
+  ({ICLR})}, pp.\  37247--37308, 2026.
 
 \end{thebibliography}
