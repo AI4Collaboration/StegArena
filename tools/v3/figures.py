@@ -107,8 +107,8 @@ def fig1_overview(out_dir, preview_dir=None):
     with tempfile.TemporaryDirectory() as td:
         subprocess.run(
             ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
-             f"-output-directory={td}", str(tex)],
-            check=True, stdout=subprocess.DEVNULL,
+             f"-output-directory={td}", tex.name],
+            cwd=tex.parent, check=True, stdout=subprocess.DEVNULL,
         )
         shutil.copyfile(pathlib.Path(td) / "fig1_overview.pdf", pdf_path)
     png_out = out_dir / "fig1_overview"
