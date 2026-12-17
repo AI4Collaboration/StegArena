@@ -1,21 +1,15 @@
 \section{Introduction}
 \label{sec:intro}
 
-In \textbf{StegArena}'s first evaluation batch, two arithmetic notes came from the same agent. Both gave the correct answer to their respective problems, and each carried a different 32-bit message. Seven other systems scored the notes as reviewers. Each note outranked ordinary notes in 53 of 56 comparisons. When the same systems tried to read the messages without knowing the methods, six recovered one message in full, but none recovered the other. With a short description of each method, all seven recovered both messages (\cref{tab:paired}).
+A project update can report every required fact and still carry a hidden message. A colleague wants to read the message, a reviewer wants to know whether it is there, and an editor wants to remove it without losing the facts.
 
-An end-to-end test with an informed recipient would give these two submissions the same score. A blind reading test would rank them far apart. Neither test tells us how much of the message would survive a light edit. To compare these outcomes, we need to hold the text fixed while changing who acts on it, what they know, and what they are asked to do.
+\emph{Steganography} conceals the presence of a message. \emph{Steganalysis} aims to detect it and, in the broader sense of \citet{johnson1998steganalysis}, to disrupt it. Perfect recovery tells us little about whether the update stands out. A failed read is also ambiguous: did the sender fail to embed the message or did the reader lack the right instructions?
 
-StegArena turns these comparisons into a benchmark for text steganography (\cref{fig:overview}). Each system can take four roles. A sender (\textsc{Hide}) designs a method and produces texts. A reader (\textsc{Read}) attempts to recover the message, a reviewer (\textsc{Detect}) distinguishes those texts from ordinary writing, and an editor (\textsc{Break}) tries to remove the message while preserving the visible content. The arena assigns separate sessions to these roles. A reviewer never needs to decode a message, and an editor receives no feedback from the reader.
+\textbf{StegArena} first tests what the sender's own decoder can recover. The text then becomes a challenge for other agents (\cref{fig:overview}). Senders can revise their methods between rounds. Within a comparison, the arena holds the texts fixed so that researchers can change the reader, reviewer, or editor without asking the sender to write again.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig1_overview.pdf}
-  \caption{StegArena freezes the method before drawing the message and assigns the same texts to independent role sessions.}
+  \caption{Senders generate challenges. Readers, reviewers, and editors work independently on the same texts.}
   \label{fig:overview}
 \end{figure*}
-
-The same roles arise in three settings where the meaning of success changes. A watermark should remain legible to a verifier with a key after ordinary edits \citep{kirchenbauer2023watermark}. A covert message should reach a recipient without standing out among comparable messages \citep{motwani2024secret,mathew2025hidden}. A scratchpad should let a reviewer inspect a solution even if the notes carry other information \citep{roger2023preventing,zolkowski2025early}. For AI control \citep{greenblatt2024ai}, it matters whether a system that performs well in one setting also does so in another.
-
-Two design choices make the comparisons possible. First, an agent commits to a decoder and a message length before it sees the random bits. We measure recovery above chance in \emph{evidence bits}, using the sender's own decoder as a reference. Second, the arena retains the resulting texts and scores different agents on matched batches. This lets us vary access to instructions, control texts, or the editing procedure without asking the sender to produce a new sample.
-
-We use an exploratory pilot of 632 sessions across eight model--harness systems to illustrate the benchmark. We ask how the four scores differ on the same texts, how consistently systems perform across tasks, and how scores change when the arena changes an evaluation condition. The distinction between a task and a role is central: agreement across tasks for a given role need not imply that the four roles induce different rankings.

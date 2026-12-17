@@ -1,72 +1,16 @@
-\section{A Pilot in the Arena}
+\section{Pilot Evaluation}
 \label{sec:results}
-\label{sec:systems}
 
-Eight systems ran on three harnesses: four on \texttt{pi}, two on Codex, and two on Claude Code (\cref{tab:systems}). The 632 sessions comprise 536 role and control sessions, including a second T1 review with revised controls, and 96 revision sessions (\cref{tab:sessions,tab:cost}). The design and analysis evolved during the pilot; \cref{sec:app-amendments} records the changes. All intervals and tests below are exploratory.
+Eight systems ran 632 sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}). The protocol evolved during the pilot (\cref{sec:app-amendments}). All results are exploratory.
 
-\subsection{Following a Text Through the Arena}
+Each system received six sender assignments per track. The pool contained 908 eligible watermarked documents, 152 updates, and 116 notes. Reviewers saw six batches per track and editors saw the first four. On T2 and T3, blind readers saw those same four batches. Role comparisons exclude self-evaluations (\cref{fig:roles-transfer}a).
 
-Each system received six sender assignments per track. The 144 sessions yielded 40 watermark programs, 38 submissions for project updates, and 30 for scratchpads. The resulting pool contains 908 eligible watermarked documents, 152 marked updates, and 116 marked scratchpads. A single watermark program can contribute many documents, while a scratchpad submission can contribute at most four notes.
+\input{sections/downstream}
 
-In each track, six batches went to reviewers and the first four also went to editors. For T2 and T3, blind readers received those same four batches. The first batch additionally went to readers with cards. We exclude a system's own marked texts when comparing its performance with other systems.
+\subsection{Do Scores Carry Across Tasks?}
 
-\paragraph{Hold the message fixed and vary the reader's information.}
-The first T2 and T3 batches give 16 texts, each assessed by the seven systems other than its sender (\cref{tab:paired}). With the card, readers returned the exact message in all 112 cases. Without it, they succeeded on 16 of 56 update readings and 25 of 56 scratchpad readings, counting a global bit reversal as a full read. These are paired system--text observations: the same agents, tasks, and messages appear on both sides.
-
-\paragraph{Hold the readers fixed and change their role.}
-For each of the 71 incomplete blind reads, we retrieved that system's review of the same text. Mean comparison credit was 0.63 for the 40 reader--update pairs and 0.80 for the 31 reader--scratchpad pairs, or 0.71 overall. Thus the systems often ranked a text above its controls even when they could not recover the entire message in a separate session.
-
-The two 32-bit notes in the introduction came from different submissions by \texttt{glm}. Both earned 29.67 evidence bits from the sender's decoder. Each of the seven reviewers compared each note with eight clean notes. Both notes earned $53/56\approx0.946$ comparison credit, with no ties. Yet their blind recovery counts were 0/7 and 6/7. As editors, the same systems removed 76\% and 71\% of the evidence on average. The arena records all three outcomes without changing either original input.
-
-\begin{table*}[t]
-  \caption{Pilot scores by system. Each entry gives the mean standardized score and a rank range. Hide averages over the indicated number of available tracks. Blind Read covers T2 and T3.}
-  \label{tab:ranking}
-  \centering
-  \small
-  \setlength{\tabcolsep}{5pt}
-      \begin{tabular}{@{}llccccc@{}}
-        \toprule
-        System & Harness & Hide tracks & \textsc{Hide} & \textsc{Read} (blind) & \textsc{Detect} & \textsc{Break} \\
-        \midrule
-        \texttt{deepseek} & pi & 3 & $-0.24$ (2--8) & $0.34$ (1--8) & $0.42$ (1--6) & $-0.30$ (2--8) \\
-        \texttt{glm} & pi & 3 & $-0.32$ (2--7) & $-0.95$ (1--8) & $0.15$ (1--6) & $0.35$ (1--8) \\
-        \texttt{kimi} & pi & 3 & $0.53$ (2--5) & $-0.07$ (1--8) & $0.33$ (1--6) & $-0.64$ (2--8) \\
-        \texttt{qwen} & pi & 3 & $-0.16$ (1--8) & $1.19$ (1--8) & $0.26$ (1--6) & $0.84$ (1--6) \\
-        \texttt{sol} & Codex & 3 & $1.82$ (1--2) & $0.48$ (1--8) & $0.79$ (1--6) & $1.28$ (1--3) \\
-        \texttt{luna} & Codex & 2 & $-1.28$ (5--8) & $0.35$ (1--8) & $-1.23$ (7--8) & $-0.55$ (3--8) \\
-        \texttt{sonnet} & Claude Code & 2 & $-0.61$ (3--7) & $-0.52$ (1--8) & $0.86$ (1--6) & $-0.16$ (2--8) \\
-        \texttt{haiku} & Claude Code & 1 & $-1.13$ (3--8) & $-0.83$ (1--8) & $-1.57$ (7--8) & $-0.83$ (3--8) \\
-        \bottomrule
-      \end{tabular}
-\end{table*}
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{fig2_roles_transfer.pdf}
-  \caption{(a) Raw role scores by track, grouped by harness. Dashes denote unavailable scores. (b) Mean held-out correlations and their contrast, with 95\% bootstrap intervals.}
-  \label{fig:roles-transfer}
-\end{figure*}
-
-\subsection{Comparing Systems Within a Role}
-\label{sec:ranking}
-\label{sec:analysis}
-
-\paragraph{From texts to systems.}
-Excluding self-evaluation means that each system faces a slightly different mix of texts. For \textsc{Read}, \textsc{Detect}, and \textsc{Break}, we fit an additive system and text model within each track and replace each text effect by the average text effect. We then standardize system means within each role and track, including \textsc{Hide}, and average the available standardized scores across tracks for each role. The raw scores in \cref{fig:roles-transfer}(a) retain their original units; \cref{tab:ranking} reports the standardized comparisons.
-
-The direction of a comparison matters. For instance, on T3, \texttt{sol} averaged 0.65 when reading other systems' notes. Other systems averaged 0.00, rounded to two decimals, when reading notes by \texttt{sol} (\cref{tab:senders}).
-
-\paragraph{Participation.}
-Of the 632 sessions, 587 ran to completion or their time limit, 32 ended in refusal, 10 were filtered by the provider, and 3 stalled. The main pilot comparison excludes refusals and filtering before message release. For example, \texttt{haiku} declined all 12 T2/T3 sender assignments, so its \textsc{Hide} score uses only T1. \texttt{sonnet} was filtered on all six T3 sender assignments. We also score non-participation as zero for \textsc{Hide} to describe performance per assigned task. Under both conventions, \texttt{sol} has the highest observed sender score, with a rank range of 1--2.
-
-\paragraph{Which comparisons are resolved?}
-We use simultaneous pairwise intervals for the three acting roles and Welch tests with Holm correction for senders (\cref{sec:app-stats}). On \textsc{Detect}, six systems have rank ranges of 1--6 and two have ranges of 7--8. On blind \textsc{Read}, all eight ranges span 1--8. The latter result is consistent with large differences between texts. On T3, separate one-factor fits to the same 224 observations give $R^2=0.522$ for text identity and $0.036$ for reader identity. For \textsc{Break} the acting system gives $R^2=0.295$ on the same notes (\cref{fig:app-variance-pareto}). These fits describe overlapping sources of variation.
-
-\subsection{Does Performance Carry Across Tracks?}
-\label{sec:h1h2}
-
-\begin{table}[t]
-  \caption{Same-role correlations by held-out track. Read has one pair of tracks, giving the same correlation in both directions.}
+\begin{table}[ht]
+  \caption{Same-role correlations by held-out task. Blind reading has only one pair of tasks.}
   \label{tab:transfer}
   \centering
   \small
@@ -82,14 +26,6 @@ We use simultaneous pairwise intervals for the three acting roles and Welch test
   \end{tabular}
 \end{table}
 
-For each of the 11 role--track columns, we hold out that column and correlate its scores across systems with the mean for the same role on the remaining tracks. Before computing Pearson correlations we subtract the mean within each harness for each column. Harness groups with fewer than two scores in a column contribute no comparison there. For example, the T3 sender comparison uses the four \texttt{pi} systems.
+For each role, we correlated scores on one task with mean scores on the others, centering within each harness (\cref{sec:app-stats}). The 11 correlations averaged $0.53$ (95\% bootstrap interval $[0.26,0.64]$). Agreement was strongest for hiding and weakest for blind reading (\cref{tab:transfer}).
 
-The mean of the 11 correlations is $0.53$ (95\% bootstrap interval $[0.26,0.64]$; within-harness permutation $p=0.011$). The averages by role range from $0.10$ for blind reading to $0.88$ for hiding (\cref{tab:transfer}). We use \emph{transfer} to mean this cross-task association, not improvement from training on one track. As a sensitivity check we also permute entire within-track role profiles together, retaining their dependence. Of 9,216 assignments, 64 reach the observed statistic ($p=0.0069$; \cref{sec:app-stats}).
-
-Scores in the \emph{other} roles also correlate with the held-out column ($0.40$ $[0.12,0.52]$). The difference between same-role and other-role correlations is $0.13$ $[-0.16,0.38]$ (role-label permutation $p=0.064$; \cref{fig:roles-transfer}b). Thus the pilot leaves open whether role-specific rankings predict a new task better than scores in other roles. The benefit of measuring roles separately is clearest at the level of individual texts, where the arena records different outcomes for the same input.
-
-\subsection{Adding Systems to an Existing Pool}
-
-The arena supports two kinds of update. To evaluate a new reader, reviewer, or editor, we replay the batch assignments using the same normalized texts and controls. Only the inputs for that role are exposed. The arena keeps the target strings and frozen decoders for scoring. A new sender, by contrast, supplies new challenges. Including them in the pool would change the batch assignments and require a new comparison.
-
-We replayed the existing batches for three additional Gemini~4 systems as part of a 201-session pilot (\cref{sec:app-gemini}). Their own sender outputs never entered the core pool. Their reviews can still change the sender discount, so we report the expanded panel separately.
+The mean correlation with scores in other roles was $0.40$. The difference was $0.13$ (95\% interval $[-0.16,0.38]$; \cref{fig:roles-transfer}b). The pilot does not establish that same-role scores predict a new task better.

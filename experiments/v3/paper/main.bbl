@@ -1,4 +1,4 @@
-\begin{thebibliography}{46}
+\begin{thebibliography}{48}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -32,6 +32,16 @@ Costa, D.~B. and Vicente, R.
 \newblock Deceive, detect, and disclose: Large language models play
   {Mini-Mafia}.
 \newblock arXiv preprint arXiv:2509.23023, 2025.
+
+\bibitem[Debenedetti et~al.(2024)Debenedetti, Zhang, Balunovic, Beurer-Kellner,
+  Fischer, and Tram{\`e}r]{debenedetti2024agentdojo}
+Debenedetti, E., Zhang, J., Balunovic, M., Beurer-Kellner, L., Fischer, M., and
+  Tram{\`e}r, F.
+\newblock {AgentDojo}: A dynamic environment to evaluate prompt injection
+  attacks and defenses for {LLM} agents.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  ({NeurIPS})}, volume~37, pp.\  82895--82920, 2024.
+\newblock \doi{10.52202/079017-2636}.
 
 \bibitem[Dineen et~al.(2026)Dineen, Ren, Chen, Roth, and
   Zhou]{dineen2026despite}
@@ -122,6 +132,13 @@ Jiang, D., Zhang, A., Wang, A., Andrews, N., and Khashabi, D.
 \newblock Feedback friction: {LLMs} struggle to fully incorporate external
   feedback.
 \newblock arXiv preprint arXiv:2506.11930, 2025.
+
+\bibitem[Johnson \& Jajodia(1998)Johnson and Jajodia]{johnson1998steganalysis}
+Johnson, N.~F. and Jajodia, S.
+\newblock Steganalysis of images created using current steganography software.
+\newblock In \emph{Information Hiding}, volume 1525 of \emph{Lecture Notes in
+  Computer Science}, pp.\  273--289. Springer Berlin Heidelberg, 1998.
+\newblock \doi{10.1007/3-540-49380-8_19}.
 
 \bibitem[Karpov(2026)]{karpov2026nest}
 Karpov, A.

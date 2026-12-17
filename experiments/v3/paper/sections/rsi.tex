@@ -1,19 +1,15 @@
-\section{Revising a Submission}
-\label{sec:rsi}
-
-\begin{figure*}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.97\textwidth]{fig4_improvement_controls.pdf}
-  \caption{Gains from first to last submission and the difference between arms. Lines show 95\% bootstrap intervals.}
+  \caption{Gains from first to last submission and the difference between arms, with 95\% bootstrap intervals.}
   \label{fig:improvement-controls}
-\end{figure*}
-
-An arena can also evaluate a sequence of submissions. The sender may revise its method between rounds, but every version is frozen before its test messages are drawn. This allows us to distinguish two questions: does the last version score higher than the first, and does seeing scores help relative to having the same opportunity to revise without them?
+\end{figure}
 
 \paragraph{Feedback comparison.}
-We allocated three sessions per system and arm on each of T1 and T3. Arm~F received scores after every accepted submission. Arm~N received an acknowledgement. T1 allowed up to six versions, scored by mean evidence on the four channels other than paraphrase. T3 allowed up to five versions, each with four fresh notes. Its objective $J$ discounts positive mean evidence by the positive part of a fixed reviewer's excess probability, as in \textsc{Hide}. Final evaluation used unseen T1 documents and new T3 mixtures of marked and clean notes.
+We allocated three sessions per system and arm on each of T1 and T3. After each accepted submission, arm~F received scores and arm~N received an acknowledgement. T1 allowed six versions, scored by mean evidence on the four channels other than paraphrase. T3 allowed five versions, each with four fresh notes, scored by evidence discounted for review ($J$). Final evaluation used unseen T1 documents and new mixtures of marked and clean T3 notes.
 
-\paragraph{What changed between versions?}
-Among systems with multiple versions in both arms, T1 gains averaged 6.6 bits with scores and 3.9 without (\cref{fig:improvement-controls}). On T3, mean $J$ rose by 11.5 and 9.9 bits, respectively. The differences in gains were inconclusive: $+2.7$ $[-1.3,7.0]$ on T1 and $+1.6$ $[-9.6,11.8]$ on T3. A higher $J$ need not mean that notes became harder to detect. In the T3 feedback arm, mean message length rose from 30.8 to 51.7 bits while the reviewer's mean signed excess probability also rose, from 0.17 to 0.34.
+\paragraph{Gains and selection.}
+Mean scores rose in both arms. The intervals for differences in gains included zero (\cref{fig:improvement-controls,tab:loops}). In the T3 feedback arm, mean message length rose from 30.8 to 51.7 bits and mean signed excess probability from 0.17 to 0.34. Higher scores need not mean harder detection.
 
-Selection alone can raise the last score \citep{hu2026winner}. We therefore compare each final entry to first entries from other sessions of the same system. In the feedback arm the final entry won 74\% of these comparisons on T1 and 77\% on T3, both below the 83\% reference for choosing the best of exchangeable attempts (\cref{prop:selection,tab:loops}). The pilot does not resolve an improvement beyond selection. \Cref{sec:app-rsi} gives the trajectories and a check with a second T3 reviewer.
+\Needspace{4\baselineskip}
+Selection alone can raise the last score \citep{hu2026winner}. In the feedback arm, final entries beat first entries from other sessions of the same system in 74\% of comparisons on T1 and 77\% on T3. Both fall below the 83\% reference for selecting the best of exchangeable attempts (\cref{prop:selection}).

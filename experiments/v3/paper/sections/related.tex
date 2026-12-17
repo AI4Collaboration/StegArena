@@ -1,11 +1,11 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Evaluating individual roles.}
-\citet{tailor2026beyond} distinguish what an encoder represents, what a decoder recovers, and what a deterministic verifier can establish. \citet{costa2025deceive} estimate role-specific performance in a multi-agent game. StegArena adds a paired comparison: an independent reader, reviewer, and editor face the same sender outputs. The scoring program can evaluate an edit even when the editor cannot reconstruct the message.
+\paragraph{Steganography and steganalysis.}
+Classical definitions ask whether an observer can distinguish marked texts from ordinary ones \citep{cachin2004information,hopper2002provably}. A complementary question is what information different observers can recover \citep{anwar2026decision}. StegArena measures both on the same texts.
 
-\paragraph{The choice of task and observer.}
-Work on agent communication studies tools, repeated interaction, and feedback \citep{rippin2026tool,dineen2026despite,zhou2025auto}. Watermark benchmarks study discovery, adherence to instructions, and removal \citep{gloaguen2026automark,liu2026learning,li2026marksec}. For working notes, prior research asks what an observer can infer from reasoning or memory \citep{guan2025monitoring,salem2026stateless}. These settings give observers different information. We specify that information separately for each role, so we can compare, for example, verification with a key and detection without one.
+\paragraph{Language agents.}
+Prior work studies watermarks \citep{kirchenbauer2023watermark}, covert communication \citep{motwani2024secret,mathew2025hidden}, and hidden information in working notes \citep{roger2023preventing,zolkowski2025early}. \citet{tailor2026beyond} distinguish encoding, decoding, and verification. We also test whether an independent agent can identify a marked text or weaken the message through editing.
 
-\paragraph{What the score measures.}
-Classical steganography compares distributions of marked and ordinary texts \citep{cachin2004information,hopper2002provably}. A decision-theoretic alternative compares the information usable by different observers \citep{anwar2026decision}. We measure particular agents on both kinds of decision: ordering texts by the presence of a message and recovering a random target from the text. \Cref{sec:app-related} discusses further connections.
+\paragraph{Evaluation environments.}
+AgentDojo measures both task completion and security in a tool-use environment \citep{debenedetti2024agentdojo}. In StegArena, the corresponding checks concern the visible task and the hidden message. An editor that destroys the message by corrupting the text earns no credit. \Cref{sec:app-related} discusses related evaluation methods.

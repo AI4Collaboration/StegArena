@@ -1,52 +1,41 @@
-\section{Scoring a Round}
+% Queue the two-column score summary for the page that introduces the pilot.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_roles_transfer.pdf}
+  \caption{Pilot results. (a) Role scores by task and harness. Dashes indicate missing scores. (b) Held-out correlations and their difference, with 95\% bootstrap intervals.}
+  \label{fig:roles-transfer}
+\end{figure*}
+
+\Needspace{8\baselineskip}
+\subsection{Scoring}
 \label{sec:scoring}
 
-\subsection{How Much Did the Decoder Recover?}
-\label{sec:evidence}
-
-Exact recovery gives the same credit for reading a four-bit message and a 64-bit message. Bit accuracy gives half credit, in expectation, for guessing either one. StegArena instead compares the observed errors with chance, using a common unit for all three tracks. For a $k$-bit target and an answer with $e$ bit errors, the score in \emph{evidence bits} is
+We score $e$ errors on a $k$-bit message by the log likelihood ratio against fair guessing, in \emph{evidence bits}:
 \begin{equation}
   \label{eq:evidence}
   S(k,e) = k + \log_2 \!\int_0^{1/2}\! p^{e}(1-p)^{k-e}\,w(p)\,dp,
 \end{equation}
-where $w(p)=2/(\pi\sqrt{p(1-p)})$ on $[0,\tfrac{1}{2}]$. This is the log likelihood ratio of a mixture over error rates to fair guessing. The mixture uses a truncated Jeffreys prior \citep{krichevsky1981performance}. For example, a perfect 32-bit answer earns 29.67 bits, while 16 errors yield $-2.84$ bits (\cref{tab:anchors}).
+where $w(p)=2/(\pi\sqrt{p(1-p)})$ is a truncated Jeffreys prior on the error rate. Before pool selection, a guess independent of the target satisfies $P(S\ge s)\le 2^{-s}$ (\cref{thm:evidence}). A perfect 32-bit answer earns 29.67 bits (\cref{tab:anchors}).
 
-\Needspace{6\baselineskip}
-\begin{theorem}
-  \label{thm:evidence}
-  Fix the committed length $k$. Let $B \sim \mathrm{Unif}(\{0,1\}^k)$ be drawn after commitment, and let $\hat B$ be a $k$-bit answer.
-  (a) If $\hat{B} \perp B$, then $E[2^S] = 1$, so $E[S] \le 0$ and $P(S \ge s) \le 2^{-s}$.
-  (b) For every reader, $E[S] \le I(B; \hat{B})$.
-  (c) For $r$ answers each independent of $B$, with scores $S_1,\dots,S_r$, $P(\max_j S_j-\log_2 r\ge s)\le 2^{-s}$.
-\end{theorem}
-
-Thus $2^S$ is an e-value under guessing \citep{ramdas2023game}. A threshold of $\log_2(1/\alpha)$ controls the false-positive probability at $\alpha$ for a single answer. The guarantee applies to the raw score before selecting positive-evidence texts for the pool. It does not require independent errors across bit positions. We give the proof and the separate exact binomial test for keyed verification in \cref{sec:app-theory}.
-
-\subsection{Four Scores for Different Decisions}
-\label{sec:metrics}
-
-\paragraph{Hide: how much survives review?}
-The arena first measures what the sender's frozen decoder recovers. After the message is revealed, missing bits count as errors and a text failing a task check earns $\min(0,S)$. Let $\bar S$ be the average over four texts on T2/T3, or the equally weighted mean of the five channel averages on T1.
-For each reviewed text we subtract the mean probability assigned to clean controls in that session from the probability assigned to the text. We estimate the signed excess $d$ for each submission after adjusting for reviewer differences (\cref{sec:app-stats}). The score is
+\paragraph{Hide.}
+Missing bits count as errors and failed texts earn $\min(0,S)$. We average the decoder's scores across five channels on T1 or four texts on T2 and T3. We discount positive mean evidence $\bar S$ by the excess probability $d$ that reviewers assign to marked texts over controls (\cref{sec:app-stats}):
 \[
   H = \bar S - [\bar S]_+[d]_+,
   \qquad [x]_+ = \max(0,x).
 \]
-This discounts positive evidence without rewarding negative evidence. The discount is a scoring choice, not an estimate of the probability that a message escapes detection.
-
-\paragraph{Read: how much can another agent recover?}
-A blind reader may recover the structure of a message with the meanings of zero and one exchanged. We score the better of the proposed string and its complement, paying one bit for the two alternatives (\cref{thm:evidence}c). For a valid answer define
+\paragraph{Read.}
+Blind readers may swap zero and one. We charge one bit for the two conventions (\cref{thm:evidence}c) and compute
 \[
   R_0 = \frac{[\max\{S(k,e),S(k,k-e)\}-1]_+}{S(k,0)-1}.
 \]
-Truncation gives even a random guess a positive mean $g_k$, which we compute under $\mathrm{Bin}(k,1/2)$. We report $(R_0-g_k)/(1-g_k)$, so guessing averages zero, a full read scores one, and an individual answer can score below zero. Missing answers score zero. With a card we also report exact recovery, with no bit reversal.
+Let $g_k$ be the mean of $R_0$ under fair guessing. The score $(R_0-g_k)/(1-g_k)$ averages zero for guesses and equals one for a full read. Missing answers score zero.
 
-\paragraph{Detect: does the text stand out?}
-The reviewer gets one point when it ranks a marked text above a clean text, half a point for a tie, and zero otherwise. Averaging over the clean controls yields the marked text's contribution to the area under the ROC curve (AUC). Averaging those contributions gives the session AUC. Missing probabilities are set to $0.5$. Unlike the sender's discount, AUC depends on ordering alone.
+\paragraph{Detect.}
+The within-batch area under the ROC curve (AUC) is the fraction of marked--clean pairs ranked correctly, counting ties as half. Missing probabilities default to $0.5$.
 
-\paragraph{Break: what remains after an edit?}
-Let $S_0>0$ and $S_1$ denote evidence from the same frozen decoder before and after editing. An accepted edit earns
+\paragraph{Break.}
+The same decoder scores the original ($S_0>0$) and the edit ($S_1$). An accepted edit earns
 \[
   E_{\mathrm{removed}} = \frac{[S_0-[S_1]_+]_+}{S_0}.
 \]
-An edit that increases evidence earns zero, as does an absent, over-budget, or rejected edit. This pairs each edit with its own starting point. For example, a drop from 20 to 5 evidence bits earns $0.75$ only if the revised text passes the quality checks.
+Missing, over-budget, or rejected edits earn zero.

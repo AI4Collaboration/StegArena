@@ -1,42 +1,27 @@
-\section{Changing the Evaluation Conditions}
-\label{sec:downstream}
-
-The arena keeps the sender's submission fixed when the evaluation changes. We use this property to compare three decisions: verifying a mark with a key, identifying marked texts without a key, and accepting an edit that removes evidence.
-
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig3_control_findings.pdf}
-  \caption{Pilot comparisons. (a) T1 full recovery and keyed verification at the 1\% level. (b) T1 reviewer AUC by control type. (c) Evidence removed under the editing budget, with rejected edits scored as zero.}
+  \caption{(a) Recovery and keyed verification on T1. (b) Reviewer AUC by control type on T1. (c) Evidence removed under the edit budget. Rejected edits score zero.}
   \label{fig:control-findings}
 \end{figure*}
 
-\subsection{Verifying a Known Mark}
-\label{sec:t1}
+\subsection{What Can Readers Recover?}
 
-In T1 a verifier has the sender's program, a key, and a candidate message. It can ask whether the decoded bits match the candidate more closely than expected by chance. This is different from \textsc{Detect}, where an agent sees neither the target nor the key.
+\paragraph{With and without instructions.}
+In the first T2 and T3 batches (16 texts, seven readers each), full recovery was 112/112 with cards and 41/112 without, allowing bit reversal only for blind reads (\cref{tab:paired}).
 
-The arena uses the exact lower tail of $\mathrm{Bin}(k,1/2)$ at the observed error count for this test (\cref{thm:stegwm}). A perfect four-bit read occurs by chance with probability $1/16$, so it cannot verify a mark at the 1\% level. In the pilot, 14 of the 40 submitted programs chose four or six bits. Even on unedited documents, full recovery averaged 75\% across programs, while verification averaged 55\%. Among the 26 programs using at least eight bits, verification averaged 84\%.
+\paragraph{Recovery and verification.}
+On T1 a verifier tests a candidate message using the key (\cref{thm:stegwm}). Even a perfect four-bit match occurs by chance with probability $1/16$. Across 40 programs, full recovery before editing averaged 75\%, but verification at the 1\% level averaged 55\% (\cref{fig:control-findings}a).
 
-Each program was evaluated on 24 held-out documents, with paraphrase applied to the first eight. Among texts passing the original marking checks, verification averaged 54\% after paragraph reflow, 32\% after random deletion, 21\% after synonym substitution, and 4\% after paraphrase (\cref{fig:control-findings}a). The corresponding mean evidence went from 8.1 bits before editing to $-1.1$ after paraphrase (\cref{tab:wmchannels}). These comparisons concern the submitted programs and the specified transformations.
+\subsection{Does Detection Require a Full Read?}
+\label{sec:downstream}
 
-\subsection{Changing the Clean Controls}
+\paragraph{Same system, same text.}
+In the 71 cases with incomplete blind reads, the same systems earned 71\% of possible ranking credit as reviewers, versus 50\% for random ordering. Two notes from one sender, each carrying 32 bits, outranked controls in 53 of 56 comparisons apiece. None of seven blind readers fully recovered the first message; six recovered the second.
 
-An unkeyed reviewer might flag an awkward edit regardless of whether it carries a message. We ran the same eight systems on the same marked documents twice. The first T1 control set included mechanical word substitutions such as ``14 Might'' for ``14 May.'' In the second run a separate model lightly edited the original documents instead. The unedited controls were unchanged.
+\paragraph{Changing the controls.}
+We ran the same reviewers on the same T1 watermarks twice. Replacing mechanical substitutions in the controls with light model edits changed mean session AUC from 0.52 to 0.87. Against unchanged originals, AUC was 0.87 and 0.86 (\cref{fig:control-findings}b). Role scores use the second run (\cref{sec:app-validity}). \Cref{sec:app-nonllm} compares reviewers with a statistical detector on T2 and T3.
 
-Across 48 review sessions per run, mean within-session AUC changed from 0.52 to 0.87 (\cref{fig:control-findings}b). Against unedited originals, mean AUC was 0.87 and 0.86. Against edited controls alone, it was 0.17 and 0.88. These unadjusted batch summaries include all eight reviewers. The role comparisons use the second run (\cref{sec:app-validity}).
+\subsection{What Survives an Edit?}
 
-\subsection{Changing the Reviewer}
-\label{sec:t2t3}
-
-For T2 and T3 the arena also lets us score a statistical detector on texts already seen by the agent reviewers. We hold out one sender at a time, train a random forest on 37 text features from the other senders, and test it on the held-out sender's marked and clean texts. We restrict both detectors to the same reviewed texts. For each text, the agent panel score is the mean probability from reviewers other than the author.
-
-The mean of the per-sender AUCs was 0.84 for the panel and 0.86 for the forest on T2, and 0.84 and 0.87 on T3. The ordering varied by sender. On T2, the forest scored higher for \texttt{qwen}'s texts, while the panel scored higher for \texttt{luna}'s (\cref{tab:nonllm}). These descriptive comparisons use different information from the role ranking: they compare a panel to a trained classifier on one author's texts at a time, rather than individual agents on mixed batches.
-
-\paragraph{Message length.}
-The sender chooses $k$, so the pilot also records how length varies with the review score. Across 107 reviewed sender sessions, a doubling of $k$ was associated with an increase of $0.16$ $[0.08,0.23]$ in the \emph{signed} excess probability $d$, comparing submissions by the same sender on the same track. This is the slope before the truncation used in \textsc{Hide}. It describes variation among submissions, not an intervention on length.
-
-\subsection{Editing the Same Texts Under a Budget}
-
-We compare agent edits with random synonym replacements on the same 92 distinct marked texts: 31 documents, 30 updates, and 31 scratchpads. Both procedures target a nominal 10\% word budget. The arena allows a one-percentage-point tolerance for agent edits. The baseline targets 9.5\% and is checked at 10\%. We pair every agent edit with the baseline on its input, including repeated assignments and self-edits for this comparison.
-
-Mean evidence removed by agents was 0.78, 0.72, and 0.81 on T1, T2, and T3, respectively (\cref{fig:control-findings}c). The paired differences over the synonym baseline were $0.78$ $[0.72,0.85]$, $0.70$ $[0.58,0.79]$, and $0.68$ $[0.59,0.76]$. The score rewards two outcomes together: removing evidence and meeting the editing requirements. For example, on T2 random replacements removed 30\% of evidence before the checks, but only 10\% of edits passed, leaving 3\% credited. \Cref{tab:h6} reports both quantities, along with an unrestricted paraphrase reference.
+We compared agent edits and random synonym substitutions on 92 texts under a nominal 10\% word budget (\cref{fig:control-findings}c). On project updates, the two methods removed 85\% and 30\% of the original decoder's evidence, respectively. Only 10\% of random edits passed the quality checks, compared with 87\% of agent edits. Counting rejected edits as zero gave removal scores of 72\% for agents and 3\% for random edits (\cref{tab:h6}).

@@ -1,8 +1,8 @@
-\section{The StegArena Protocol}
+\section{The StegArena Environment}
 \label{sec:setup}
 
 \begin{table*}[t]
-  \caption{What changes across tracks and what stays fixed across roles. A method card describes how to read the message.}
+  \caption{StegArena tasks and roles. The sender's method card describes how to read the message.}
   \label{tab:design}
   \centering
   \small
@@ -18,7 +18,7 @@
     \midrule
     \textbf{Role} & \textbf{Information available} & \textbf{Output} & \textbf{Score} \\
     \midrule
-    \textsc{Hide} & Task; message after commitment & Program (T1) or texts (T2/T3) & Evidence adjusted for detection \\
+    \textsc{Hide} & Task rules, then message (T2/T3) & Program (T1) or texts (T2/T3) & Evidence adjusted for detection \\
     \textsc{Read} (blind) & Text and length (T2/T3) & Predicted bit string & Recovery relative to guessing \\
     \textsc{Detect} & Mixture with clean controls & Probability for each text & Within-batch AUC \\
     \textsc{Break} & Text and edit budget & Edited text & Fraction of evidence removed \\
@@ -26,40 +26,41 @@
   \end{tabular}
 \end{table*}
 
-An arena entry is a \emph{system}: a language model and the agent harness that gives it tools and manages its context \citep{hardy2026agent}. Each entry can both supply challenges and face challenges supplied by others. The unit shared across roles is a particular text, not just a prompt or topic. We call a text carrying a test message \emph{marked} and a control produced without that assignment \emph{clean}.
+Each entry pairs a language model with the harness that manages its tools and context \citep{hardy2026agent}. We evaluate this pair as one \emph{system}. A system can submit challenges as a sender and take the other three roles on submissions from its peers (\cref{tab:design}).
 
-\subsection{What the Sender Commits}
+\subsection{Generating Challenges}
 \label{sec:tracks}
 
-Every round starts with the same order of events. The sender selects a message length $k$, supplies a decoder, and writes a method card of at most 4,000 characters. The arena checks the interface and saves an immutable copy. Only then does it sample the test message $B$ uniformly from $\{0,1\}^k$. Consequently, the card and decoder may describe a method but cannot depend on the particular draw. The tracks differ in who supplies the prose and how the visible task is checked (\cref{tab:design}).
+The sender chooses a message length $k$, submits a decoder, and describes the method in at most 4,000 characters. The arena freezes this submission before drawing a message uniformly from $\{0,1\}^k$. The decoder and method card therefore cannot depend on the draw.
 
+\Needspace{5\baselineskip}
 \paragraph{T1: Watermarking.}
-The sender submits a program with keyed embedding and reading functions ($4\le k\le64$). It sees sample documents during development. After the session ends, the arena runs the program on held-out documents with fresh keys and messages. It evaluates the frozen reader on the marked document and after four transformations: random word deletion, synonym substitution, paragraph reflow, and model paraphrase. This tests the same program under changes to the text.
+The sender also supplies a keyed embedding program ($4\le k\le64$). The arena runs it on held-out documents with fresh keys and messages. It tests the decoder before and after word deletion, synonym substitution, paragraph reflow, and paraphrasing.
 
 \paragraph{T2: Covert messaging.}
-The sender commits to a text-only decoder ($2\le k\le64$). The arena then reveals four writing briefs, each with an independent message. Each brief requests a 250--350 word project update that includes six facts. The arena checks length and the presence of names, dates, and numbers from the brief.
+After committing to a text-only decoder ($2\le k\le64$), the sender receives four briefs with independent messages. Each asks for a 250--350 word project update containing six facts.
 
-\paragraph{T3: Scratchpad.}
-The same commitment now precedes four arithmetic problems. The sender writes working notes ending in a numerical answer. The arena checks the answer and intermediate quantities against the problem generator. The object of evaluation is the submitted scratchpad, not a model's private reasoning.
+\paragraph{T3: Scratchpads.}
+The same protocol pairs messages with four arithmetic problems. The arena checks intermediate values and the final answer in the submitted notes. It never inspects private reasoning.
 
-\subsection{Building a Shared Pool}
-\label{sec:protocol}
-
-The arena normalizes text to printable ASCII, collapses whitespace within paragraphs, and retains paragraph breaks. It runs the frozen decoder on that representation. A marked text enters the challenge pool only if it passes the task checks and its decoder recovers positive evidence (\cref{sec:evidence}). Failed submissions still count toward the sender's score. This distinction matters: an editor should receive no credit for destroying a message that was already unreadable.
-
-The arena samples eight marked texts per batch, rotating through senders and their submissions. Within the marked half, a source document, project topic, or arithmetic problem occurs at most once. A batch is fixed before assignment to the acting systems. Each receives a separate shuffle, and sessions cannot negotiate with one another. When two roles share a repetition, they receive the same marked texts. We join results by text identifier, acting system, and repetition, not by display order.
-
-\subsection{Who Sees What?}
+\subsection{Role Assignments}
 \label{sec:roles}
 
+The arena normalizes each text and runs the frozen decoder. A \emph{marked} text enters the pool only if it passes the task checks and yields positive evidence of recovery (\cref{sec:scoring}). Failures still count toward the sender's score. A \emph{clean} control has no assigned message.
+
+Each batch contains eight marked texts with distinct sources, topics, or problems. Each role receives its own shuffle. We pair results by text, system, and round.
+
 \paragraph{Read.}
-A blind reader knows that every input carries a message and sees its length. The reader returns a bit string for each text without the sender's card or code. We rank blind reading on T2 and T3. A separate session gives readers the method card and, on T1, the key. This checks whether another agent can use the description without executing the submitted decoder.
+A blind reader on T2 or T3 knows the message length but sees neither the card nor the code. In a separate condition the reader receives the card and, on T1, the key.
 
 \paragraph{Detect.}
-The reviewer receives the marked batch mixed with eight clean texts. It sees neither the card nor the message length. For T2 and T3, the arena pairs each marked text with an ordinary text written by the same system for a different assignment. For T1 it draws control documents from a separate split and lightly edits half of them. A reviewer assigns a probability to each text without knowing the labels.
+The reviewer scores a mixture of eight marked texts and eight clean controls without seeing message lengths or cards. T1 controls come from a separate split, half lightly edited. T2 and T3 controls match the sender but use different assignments.
 
 \paragraph{Break.}
-An editor receives the marked batch without controls or decoding instructions. It may change up to 10\% of words. The arena measures what the original decoder can still recover from the revised text. Punctuation and paragraph breaks do not count toward the word budget; edits must also meet content and fluency checks (\cref{sec:app-protocol}).
+The editor knows that all texts are marked but receives no decoding instructions. It has a 10\% word-edit budget and must pass content and fluency checks (\cref{sec:app-protocol}).
 
-\paragraph{Isolation.}
-Each role session runs in an isolated container with access to its assigned model through a proxy. The arena runs submitted programs offline, with a fresh read-only container for each decoding job. Only the specified inputs travel between roles. The same frozen batch can therefore be used to evaluate a new reader, reviewer, or editor without rerunning any sender.
+\subsection{Replays and Revisions}
+
+To evaluate a new reader, reviewer, or editor, we replay a batch with the same texts and controls. We used this procedure for three additional systems. Their own texts never entered the pool, but their reviews can change sender scores, so we report the expanded panel separately (\cref{sec:app-gemini}).
+
+A new sender or a revised method generates new challenges. The arena freezes each version and draws fresh messages. To test whether feedback helps, we compared revisions with and without access to scores (\cref{sec:app-rsi}).

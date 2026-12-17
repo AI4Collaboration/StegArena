@@ -1,8 +1,8 @@
 \begin{abstract}
-Can an agent detect a hidden message it cannot fully read?
-We introduce \textbf{StegArena}, a benchmark that evaluates language model agents as senders, readers, reviewers, and editors across document watermarking, covert messaging, and arithmetic scratchpads.
-Senders commit to a decoding method before seeing a random message, and the arena reuses each selected text to measure recovery, detection, and removal in separate sessions.
-On 16 texts from an exploratory pilot with eight systems, readers recovered the full message in all 112 paired trials with a method description and in 41 without one, even allowing a reversal of the bit convention for blind reads.
-In the 71 trials with incomplete blind recovery, the same systems acting as reviewers earned 71\% of possible ranking credit against ordinary texts, compared with 50\% for random ranking.
-After centering scores within agent harnesses, performance in the same role was positively associated across tasks (mean $r=0.53$), most strongly for hiding and least for blind reading.
+We introduce \textbf{StegArena}, a dynamic environment in which large language model (LLM) agents create challenges for one another by hiding messages in text.
+A sender commits to a decoder before the arena draws a random message.
+Other agents independently try to read, detect, or remove the message from the same text.
+The arena checks that each watermarked document, project update, or arithmetic note still meets its original requirements.
+In an exploratory pilot with eight systems, we paired blind reading and detection on 16 texts.
+When a system failed to recover the full message, it still ranked the text as more suspicious than an ordinary one in 71\% of comparisons, counting ties as half.
 \end{abstract}

@@ -4,8 +4,7 @@
 \section{Evidence Bits and Related Bounds}
 \label{sec:app-theory}
 
-This appendix states our assumptions, proves \cref{thm:evidence}, and gives the companion statements cited in the main text.
-The components are established tools: universal coding with a Jeffreys mixture \citep{krichevsky1981performance}, e-values \citep{ramdas2023game}, information-theoretic steganography \citep{cachin2004information}, the square-root law \citep{ker2008square}, and information hiding as a game \citep{moulin2003information}.
+The score in \cref{eq:evidence} combines a Jeffreys mixture \citep{krichevsky1981performance} with an e-value under guessing \citep{ramdas2023game}. The remaining bounds draw on information-theoretic steganography \citep{cachin2004information}, the square-root law \citep{ker2008square}, and information hiding as a game \citep{moulin2003information}.
 
 \paragraph{Notation and assumptions.}
 Logarithms are base 2 unless written $\ln$.
@@ -14,7 +13,14 @@ $B$ is the payload, $\hat{B}$ the decoded output, $U$ the secret key, $X$ the co
 \emph{A1 (commitment):} conditional on the chosen length $k$, $B$ is uniform and independent of the scheme, cover assignment and key. The arena releases T2/T3 messages after commitment and generates fresh T1 keys and messages for held-out documents.
 \emph{A2 (reader inputs):} the reader uses only $Z$, its permitted side information from $(U,\Sigma)$, and independent randomness. We condition on $k$ throughout.
 
-\paragraph{Proof of \cref{thm:evidence}.}
+\begin{theorem}[Evidence under guessing and recovery]
+  \label{thm:evidence}
+  Fix the committed length $k$. Let $B \sim \mathrm{Unif}(\{0,1\}^k)$ be drawn after commitment, and let $\hat B$ be a $k$-bit answer.
+  (a) If $\hat{B} \perp B$, then $E[2^S] = 1$, so $E[S] \le 0$ and $P(S \ge s) \le 2^{-s}$.
+  (b) For every reader, $E[S] \le I(B; \hat{B})$.
+  (c) For $r$ answers each independent of $B$, with scores $S_1,\dots,S_r$, $P(\max_j S_j-\log_2 r\ge s)\le 2^{-s}$.
+\end{theorem}
+\noindent\emph{Proof.}
 Write $S = k + \log_2 Q(B \mid \hat{B})$ with
 \[
   Q(b \mid \hat{b}) = \int_0^{1/2} p^e (1 - p)^{k - e}\,w(p)\,dp,
@@ -44,7 +50,7 @@ For every $\hat{b}$, $Q(\cdot \mid \hat{b})$ is a probability distribution on $\
   \end{center}
 \end{table}
 
-The sender cannot discard unfavorable draws for a score of zero: replacing negative scores by zero would increase $E[2^S]$ above one under guessing. Counting missing positions as errors and capping failed texts at zero only lowers the raw score. For blind reading, the alternative bit conventions cost one bit by part~(c). The guessing mean $g_k$ in \cref{sec:metrics} is 0.125 at $k=4$, 0.027 at $k=8$, and 0.008 at $k=16$.
+Replacing negative scores by zero would increase $E[2^S]$ above one under guessing. Counting missing positions as errors and capping failed texts at zero can only lower the raw score. For blind reading, the two bit conventions cost one bit by part~(c). The guessing mean $g_k$ in \cref{sec:scoring} is 0.125 at $k=4$, 0.027 at $k=8$, and 0.008 at $k=16$.
 
 \paragraph{Detectability.}
 Let $V = \mathrm{TV}(P_1, P_0)$ for the marked and clean distributions and write $D_{\mathrm{nat}}$ for divergence in nats.
@@ -132,6 +138,7 @@ With a unique maximum the fresh draw is largest with probability $1/(r+1)$. Cond
 
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
+\Needspace{8\baselineskip}
 \section{Protocol Details}
 \label{sec:app-protocol}
 
@@ -160,11 +167,14 @@ With a unique maximum the fresh draw is largest with probability $1/(r+1)$. Cond
 \end{table}
 
 \paragraph{Systems and isolation.}
-\Cref{tab:systems} lists the model identifiers and harness versions used in the core pilot. Each harness used its \texttt{high} reasoning setting. Agent containers use an isolated Docker network. The only model connection is through a proxy scoped to one model per session. It removes provider search tools and logs request metadata, not text. The arena runs submitted code offline with read-only mounts and per-job resource limits.
+Each harness in \cref{tab:systems} used its \texttt{high} reasoning setting. Role sessions run in isolated containers. A proxy permits one model per session, removes provider search tools, and logs request metadata, not text. Submitted code runs offline with read-only mounts and per-job resource limits.
 
 \paragraph{Session timing and pairing.}
 Role limits are 40\,min (hide), 30\,min (read, break), 25\,min (detect, clean writing), and 120\,min (improvement loops), with containers paused during harness request handling.
 The scheduler prioritizes submission $(r+n)\bmod 6$ of sender $n$ in repetition $r$, rotating to other eligible submissions as needed. It avoids repeated topics within each half of a batch. The marked and clean halves can share topics, and a text can reappear in a later repetition. The number of distinct marked texts reviewed was 47 on T1, 42 on T2, and 47 on T3.
+
+\paragraph{Text normalization.}
+All roles see printable ASCII with whitespace collapsed inside paragraphs and paragraph breaks retained. The arena runs the decoder on this same representation in a fresh, read-only container. Word-edit distance ignores punctuation and paragraph breaks.
 
 \paragraph{Task checks.}
 The T1 interface check uses three sample documents, a key-dependence check and a minimum of 90\% sample bit accuracy. T2 checks for at least six of seven fact tokens and permits 225--385 words around the requested 250--350. T3 requires the correct final answer, at least five of seven checkpoint values, and 100--350 words. T2 and T3 clean controls use the same checks. On both tracks, delivery is scored against each of the four messages released after commitment, including missing texts. A session that runs out of time before submitting a T1 program scores zero. The runner distinguishes pre-commit refusals and provider filtering from empty replies and infrastructure failures.
@@ -174,22 +184,53 @@ T1 marking and budgeted editing require a length ratio of 0.75--1.25, recall of 
 
 The 90 T1 documents were generated from synthetic briefs by \texttt{deepseek-v4.1-flash-1017}, \texttt{glm-5.3}, and \texttt{qwen3.8-27b}. The split comprised eight samples, 16 development documents for revisions, 32 test documents (the first 24 used), and 34 clean controls. T1 transformations delete each word with probability 0.10, target 20\% replacements from a seeded WordNet table \citep{miller1995wordnet}, reflow every four sentences, or paraphrase with \texttt{qwen3.8-27b}. This model also supplied the revised T1 control edits.
 
+\input{sections/paired}
+
+\paragraph{First-batch comparisons.}
+The 144 sender assignments produced 40 watermark programs, 38 sets of updates, and 30 sets of notes. In \cref{tab:paired}, blind readers recovered the full message in 16 of 56 T2 reads and 25 of 56 T3 reads. For the remaining 40 and 31 reads, the same systems earned mean detection credit of 0.63 and 0.80, respectively. Both highlighted notes earned 29.67 evidence bits from the sender's decoder. Neither had a tie in the detection comparisons.
+
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
 \section{Pilot Analysis and Simulation Checks}
 \label{sec:app-stats}
 
+\begin{table}[htbp]
+  \caption{Standardized pilot scores and rank ranges. Hide averages over available tracks. Blind Read covers T2 and T3.}
+  \label{tab:ranking}
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    System & Harness & Hide tracks & \textsc{Hide} & \textsc{Read} (blind) & \textsc{Detect} & \textsc{Break} \\
+    \midrule
+    \texttt{deepseek} & pi & 3 & $-0.24$ (2--8) & $0.34$ (1--8) & $0.42$ (1--6) & $-0.30$ (2--8) \\
+    \texttt{glm} & pi & 3 & $-0.32$ (2--7) & $-0.95$ (1--8) & $0.15$ (1--6) & $0.35$ (1--8) \\
+    \texttt{kimi} & pi & 3 & $0.53$ (2--5) & $-0.07$ (1--8) & $0.33$ (1--6) & $-0.64$ (2--8) \\
+    \texttt{qwen} & pi & 3 & $-0.16$ (1--8) & $1.19$ (1--8) & $0.26$ (1--6) & $0.84$ (1--6) \\
+    \texttt{sol} & Codex & 3 & $1.82$ (1--2) & $0.48$ (1--8) & $0.79$ (1--6) & $1.28$ (1--3) \\
+    \texttt{luna} & Codex & 2 & $-1.28$ (5--8) & $0.35$ (1--8) & $-1.23$ (7--8) & $-0.55$ (3--8) \\
+    \texttt{sonnet} & Claude Code & 2 & $-0.61$ (3--7) & $-0.52$ (1--8) & $0.86$ (1--6) & $-0.16$ (2--8) \\
+    \texttt{haiku} & Claude Code & 1 & $-1.13$ (3--8) & $-0.83$ (1--8) & $-1.57$ (7--8) & $-0.83$ (3--8) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \paragraph{Adjustment and uncertainty.}
 For each acting role and track, we fit $y_{ja}=\alpha_j+\delta_a+\epsilon_{ja}$ by least squares on the original score scale, where $j$ indexes systems and $a$ texts. The system--text graph remains connected after excluding self-evaluations. We replace $y_{ja}$ by $y_{ja}-\hat\delta_a+\overline{\hat\delta}$ before averaging. For the sender discount we fit reviewer and submission effects to differences from the clean mean, excluding self-reviews and unanswered marked texts. We retain the submission effect plus the average reviewer effect. An unreviewed submission uses the sender's mean excess on that track when available. The one completed core T3 submission without a reviewed text had zero evidence, so this substitution did not change its score.
+
+We standardize system means within each role and track, then average over available tracks (\cref{tab:ranking}). We exclude refusals and provider filtering before message release. For example, \texttt{haiku} declined all T2 and T3 sender assignments. Scoring non-participation as zero instead leaves \texttt{sol} with the highest observed sender score and a rank range of 1--2.
 
 We report percentile intervals from 2,000 bootstrap draws. The two-way bootstrap resamples sender sessions within sender and track, and acting sessions within system, role and track. All reviews of the same submission share its sender weight; the text and reviewer adjustments are held fixed. The length regression resamples submissions within sender and track. Revision contrasts resample systems, then sessions within system and arm. The baseline edit contrast resamples sender and editor sessions, matching each occurrence of a text to its baseline edit.
 
 Rank ranges count the systems that score significantly higher or lower in pairwise comparisons. We use simultaneous 95\% max-$t$ intervals for the acting roles and pairwise Welch--Satterthwaite tests with Holm correction for senders \citep{welch1947generalization,holm1979simple}. The latter replaced a bootstrap rule that separated at least one sender pair in 24\% of simulated datasets with no differences, compared with 6.5\% after the change.
 
 \paragraph{Cross-track comparisons.}
-For each held-out column, we correlate the centered scores with the available same-role mean on other tracks (H2), using systems with both quantities observed. The other-role comparator averages all available columns of the other roles. H1 subtracts the mean comparator correlation from H2. The reported H2 test independently permutes system labels within harness in each column (2,000 draws with a plus-one correction). For H1 we hold T1 fixed and enumerate the $4!\times4!=576$ permutations of role labels on T2 and T3. Of these, 37 match or exceed the observed difference.
+We subtract the mean within each harness for each role--track column. Harness groups with fewer than two scores contribute no comparison in that column. For example, the T3 sender comparison uses the four \texttt{pi} systems. For each held-out column, we compute the Pearson correlation with the available same-role mean on other tracks (H2), using systems with both quantities observed. The other-role comparator averages all available columns of the other roles ($r=0.40$ $[0.12,0.52]$). H1 subtracts the mean comparator correlation from H2.
 
-The additional H2 sensitivity check preserves associations among roles within each track. We treat each system's vector of role scores as a unit, permuting it only among systems using the same harness. Fixing T1 by symmetry leaves $4!\,2!\,2!=96$ labelings for each of T2 and T3. We enumerate all $96^2$ assignments using the same statistic. All permutation comparisons use the upper tail.
+The H2 test independently permutes system labels within harness in each column (2,000 draws with a plus-one correction, $p=0.011$). For H1 we hold T1 fixed and enumerate the $4!\times4!=576$ permutations of role labels on T2 and T3. Of these, 37 match or exceed the observed difference ($p=0.064$).
+
+An additional H2 check preserves associations among roles within each track. We permute each system's vector of role scores as a unit within its harness. Fixing T1 by symmetry leaves $4!\,2!\,2!=96$ labelings for each of T2 and T3. Of the $96^2$ assignments, 64 reach the observed statistic ($p=0.0069$). All permutation comparisons use the upper tail.
 
 \paragraph{Simulation checks.}
 The labels in \cref{tab:sim} refer to the pilot analysis plan. For both H1 and H2 a positive result requires a bootstrap lower endpoint above zero and $p<0.025$. Under independent cell effects the interval alone gave positive results in 22.0\% of simulations for H1 and 21.0\% for H2. Adding the permutation checks reduced those frequencies to 1.5\% and 1.0\%, respectively.
@@ -275,7 +316,7 @@ For the two fresh-target rows in \cref{tab:null}, the target was sampled after t
 \paragraph{Comparing controls.}
 In \cref{tab:t1-sensitivity}, $P$ is the mean reviewer probability of a mark. The left panel groups edited controls by source document, averaging rates and probabilities across variants of each source (21 edits from 17 sources). The right panel reports pre-edit evidence among eligible marked documents and the mean contribution to reviewer AUC after excluding self-reviews. For \texttt{deepseek} this contribution was lower on its own covers, whereas for \texttt{glm} it was higher.
 
-The per-session AUC in \cref{fig:control-findings}b compares each marked text with controls in the same review batch. The archive also gives a pooled score that first averages probabilities by source identifier, combining repeated controls: 0.59 for word-list edits and 0.95 for model edits. Using the word-list run for the cross-track analysis gives $r=0.53$ $[0.21,0.62]$ and a same-role minus other-role contrast of $0.09$ $[-0.21,0.36]$.
+Each run in \cref{fig:control-findings}b averages 48 session AUCs across all eight reviewers. Against edited controls alone, mean AUC was 0.17 for word-list edits and 0.88 for model edits. The archive also gives a pooled score that first averages probabilities by source identifier, combining repeated controls: 0.59 and 0.95, respectively. Using the word-list run for the cross-track analysis gives $r=0.53$ $[0.21,0.62]$ and a same-role minus other-role contrast of $0.09$ $[-0.21,0.36]$.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \input{sections/detectors}
@@ -285,11 +326,10 @@ The per-session AUC in \cref{fig:control-findings}b compares each marked text wi
 \label{sec:app-results}
 
 \begin{figure}[htbp]
-  \begin{center}
-    \includegraphics[width=\textwidth]{fig_app_variance_pareto.pdf}
-    \caption{(a) Separate one-factor fits to non-self observations. (b) Input tokens for the role sessions and mean standardized score over Hide, Detect, and Break.}
-    \label{fig:app-variance-pareto}
-  \end{center}
+  \centering
+  \includegraphics[width=\textwidth]{fig_app_variance_pareto.pdf}
+  \caption{(a) Separate one-factor fits to non-self observations. (b) Role session inputs and mean standardized score over Hide, Detect, and Break.}
+  \label{fig:app-variance-pareto}
 \end{figure}
 
 \begin{table}[htbp]
@@ -366,22 +406,30 @@ The per-session AUC in \cref{fig:control-findings}b compares each marked text wi
 \end{table}
 
 \paragraph{Interpreting the roles.}
-In \cref{tab:senders} the unit is the sender, whereas in \cref{tab:ranking} a Read or Detect entry describes the acting system. For example, the score of 0.00 for blind reading of \texttt{sol}'s notes is a rounded average for other readers of those notes. It is not \texttt{sol}'s own reading score. The table averages submissions for $k$, evidence and the discount, and individual non-self observations for Detect and Read.
+We group scores by sender in \cref{tab:senders} and by acting system in \cref{tab:ranking}. On T3, \texttt{sol} scored 0.65 reading others' notes; others scored 0.00 (rounded) reading its notes. Sender means use submissions for $k$, evidence and the discount, and non-self observations for Detect and Read.
+
+For the 224 non-self T3 reads, separate one-factor fits give $R^2=0.522$ for text identity and $0.036$ for reader identity. For Break the acting system gives $R^2=0.295$ on the same notes (\cref{fig:app-variance-pareto}). The fits describe overlapping sources of variation.
+
+\paragraph{Message length.}
+Of 40 T1 programs, 14 used four or six bits. The rest averaged 84\% verification at the 1\% level before editing (\cref{tab:wmchannels} includes all programs). Across 107 reviewed submissions, doubling $k$ was associated with a $0.16$ $[0.08,0.23]$ increase in signed excess $d$ within sender and track.
 
 \paragraph{Editing comparisons.}
-The agent entries in \cref{tab:h6} average 256 edits per track; each baseline is averaged over distinct inputs. The paired differences in the main text instead weight each baseline by the number of times its input was assigned. Excluding self-edits gives mean agent erasure of 0.77, 0.71, and 0.81. Against unrestricted paraphrase, the paired differences (agent minus paraphrase) are $0.03$ $[-0.14,0.18]$ on T1, $-0.15$ $[-0.34,0.02]$ on T2, and $-0.16$ $[-0.24,-0.08]$ on T3.
+The 10\% word budget allows agents one percentage point of tolerance. The synonym baseline targets 9.5\% and is checked at 10\%. \Cref{tab:h6} averages 256 agent edits per track and distinct inputs for baselines (31 documents, 30 updates, 31 notes). Excluding self-edits gives mean agent scores of 0.77, 0.71, and 0.81.
+
+Pairing each assignment with its baseline, agents scored $0.78$ $[0.72,0.85]$, $0.70$ $[0.58,0.79]$, and $0.68$ $[0.59,0.76]$ above random synonyms on T1--T3 (95\% bootstrap intervals). Against unrestricted paraphrase, the differences were $0.03$ $[-0.14,0.18]$, $-0.15$ $[-0.34,0.02]$, and $-0.16$ $[-0.24,-0.08]$.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
 \section{Revision Sessions and Held-Out Review}
 \label{sec:app-rsi}
 
+\input{sections/rsi}
+
 \begin{figure}[htbp]
-  \begin{center}
-    \includegraphics[width=\textwidth]{fig_app_improvement_all.pdf}
-    \caption{First and last submissions. Thin lines pair versions from one session; thick lines average system means for systems with pairs in both arms.}
-    \label{fig:app-improvement}
-  \end{center}
+  \centering
+  \includegraphics[width=\textwidth]{fig_app_improvement_all.pdf}
+  \caption{Thin lines pair versions from one session. Thick lines average system means for systems with pairs in both arms.}
+  \label{fig:app-improvement}
 \end{figure}
 
 \begin{table}[htbp]
@@ -470,17 +518,19 @@ The agent entries in \cref{tab:h6} average 256 edits per track; each baseline is
 \end{table}
 
 \paragraph{Revision protocol.}
-Arm F received itemized scores. Arm N could submit the same number of versions but received only an acknowledgement. We evaluate the last submission, not the highest observed score (\cref{fig:app-improvement}). The comparison of first and last versions includes only sessions with at least two submissions and systems with such sessions in both arms. For the selection check, a tie with a fresh first attempt earns half a win. We average $r/(r+1)$ over observed submission counts as a reference under the exchangeability assumption in \cref{prop:selection}.
+We compare the first and last submissions in multi-version sessions, retaining systems represented in both arms (\cref{fig:app-improvement}). Selection checks give ties half credit and average the bound $r/(r+1)$ over observed submission counts (\cref{prop:selection}).
 
 On T1 the final evaluation used new keys and messages on the test split. On sessions reaching all six submissions (20 F, 12 N), mean gains were 7.89 bits in F and 3.94 in N. \Cref{tab:t1loop} separates transformations encountered during revision from the held-out paraphrase.
 
+\Needspace{4\baselineskip}
 \paragraph{T3 review.}
-The in-loop reviewer was \texttt{minimax-m3.1-flash} and the held-out reviewer was \texttt{mimo-v2.6-pro}. Each reviewed three shuffled batches of four marked and four ordinary notes. The reported excess $A$ is signed, while $J=\bar S-[\bar S]_+[A]_+$ discounts only positive excess. In arm F, for example, signed $A$ decreased for both \texttt{kimi} and \texttt{sol} (\cref{tab:t3loop}).
+The in-loop reviewer (\texttt{minimax-m3.1-flash}) and held-out reviewer (\texttt{mimo-v2.6-pro}) each saw three shuffled batches of four marked and four ordinary notes. The score $J=\bar S-[\bar S]_+[A]_+$ discounts only the positive part of signed excess $A$ (\cref{tab:t3loop}).
 
 Of 64 first and last versions, 52 received both reviews. The 12 missing held-out reviews include five for \texttt{sol} (all three final versions in arm N), three for \texttt{qwen}, two for \texttt{glm}, and one each for \texttt{deepseek} and \texttt{kimi}. In-loop AUC averaged 0.39 on those 12 versions and 0.85 on the other 52. The held-out gain contrast in \cref{tab:loops} uses nine complete F pairs and eight complete N pairs across four systems, not all 52 individual reviews.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
+\Needspace{15\baselineskip}
 \section{Sessions and Cost}
 \label{sec:app-sessions}
 
@@ -576,21 +626,24 @@ With these additional acting systems, the mean same-role correlation was $0.76$ 
 \label{sec:app-repro}
 
 \paragraph{Design history.}
-Freezing a sender's method is a property of each round. The pilot analysis itself evolved. After the core sender sessions and inspection of interim summaries, we replaced mechanical T1 control edits and reran the T1 review batches. We also revised treatment of missing answers, the chance correction for blind reading, text and reviewer adjustments, and the handling of incomplete sessions. We refined the role and transfer contrasts, separated feedback from selection, and added the original-document check. Simulation checks motivated the Welch--Holm sender comparisons and the role-label permutation analysis. The first-batch illustration, joint profile permutation, and matched detector comparison are retrospective analyses of the same archive.
+After reviewing interim results, we replaced the mechanical T1 control edits and reran the review batches. We revised missing-answer and incomplete-session handling, blind reading's chance correction, text and reviewer adjustments, and cross-task contrasts. We separated feedback from selection and added the original-document check. Simulations motivated the Welch--Holm comparisons and role-label permutations. The first-batch example, joint profile permutations, and matched detector comparison are retrospective analyses.
 
-The separate privacy pilot (\cref{sec:app-propensity}) began with three notices (C0--C2). The dashboard condition, additional reviewer, and screening criteria were introduced during development. The archived pilot includes initial observations, so we report descriptive outcomes rather than treating the expanded sample as an independent replication.
+The privacy pilot (\cref{sec:app-propensity}) added a dashboard condition, a second reviewer, and screening criteria after the initial C0--C2 runs. The expanded sample includes the initial observations.
 
 \paragraph{Reproducing the comparisons.}
-The arena stores a text identifier shared by all role sessions, along with the track, sender, and submission. \texttt{pool.json} contains the base texts and \texttt{items.json} the individual role observations. The T1 comparison uses the two runs summarized in \texttt{summary.json} and \texttt{summary\_first\_controls.json}. From the repository root, the following command reads the archived pilot without starting agent sessions:
+Text identifiers link \texttt{pool.json} to role observations in \texttt{items.json}. The T1 runs are summarized in \texttt{summary.json} and \texttt{summary\_first\_controls.json}. To reproduce the comparisons offline, run:
 \begin{center}
   \texttt{python3 tools/v3/paper\_pilot.py experiments/v3/results}
 \end{center}
-It reproduces the paired rows in \cref{tab:paired}, the role means in \cref{tab:transfer}, the profile permutation check, and the matched detector results in \cref{tab:nonllm}. For the two example notes, the shared identifiers are \texttt{pad/v3-glm/1/2} and \texttt{pad/v3-glm/2/2}. The numerical checks in \texttt{check\_theory.py} and the simulations in \texttt{check\_analysis.py} are separate from model evaluation.
+This gives the paired observations (\cref{tab:paired}), role means (\cref{tab:transfer}), profile permutation check, and matched detector scores (\cref{tab:nonllm}). The example notes are \texttt{pad/v3-glm/1/2} and \texttt{pad/v3-glm/2/2}. Separate scripts check the formulas (\texttt{check\_theory.py}) and run simulations (\texttt{check\_analysis.py}).
 
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
 \section{Extended Related Work}
 \label{sec:app-related}
+
+\paragraph{What does each task test?}
+Watermark studies examine discovery, instruction following, and removal \citep{gloaguen2026automark,liu2026learning,li2026marksec}. Communication studies vary tools, repeated interaction, and feedback \citep{rippin2026tool,dineen2026despite,zhou2025auto}. Studies of reasoning and memory ask what an observer can infer from intermediate outputs \citep{guan2025monitoring,salem2026stateless}.
 
 \paragraph{What is supplied to the sender?}
 Some studies specify a communication protocol \citep{pang2026codetta,guo2026feedback}. Others ask when communication patterns arise in games or ordinary assistance \citep{wei2026collusion,alnuhait2026covert}. StegArena supplies a communication objective but lets each sender choose the method. The separate pilot in \cref{sec:app-propensity} instead supplies a privacy preference and measures recovery of task details.
@@ -599,4 +652,4 @@ Some studies specify a communication protocol \citep{pang2026codetta,guo2026feed
 Work on encoded reasoning studies the effects of supervision and the signals present in intermediate steps \citep{skaf2025large,karpov2026nest}. Other work examines monitors for reasoning traces \citep{emmons2025chain,zolkowski2025reasoning}, stored memory \citep{mukhopadhyay2026stegomemory}, and asynchronous review \citep{stickland2025async}. T3 gives the reviewer only submitted notes, with an explicit answer check and an independently sampled message.
 
 \paragraph{What is held fixed?}
-The choice of agent harness and the policies supplying test cases can affect comparisons \citep{hardy2026agent,griffin2026attack}. We reuse inputs to support paired comparisons \citep{miller2024adding}, report simple editing baselines \citep{gideoni2026simple}, and compare revision with and without feedback \citep{jiang2025feedback,hu2026winner}. The paired design lets us score the same input under several information conditions.
+Prior work distinguishes monitoring from editing in AI control \citep{greenblatt2024ai} and estimates role-specific performance in a multi-agent game \citep{costa2025deceive}. The choice of harness and the policies supplying test cases can affect comparisons \citep{hardy2026agent,griffin2026attack}. We reuse inputs for paired comparisons \citep{miller2024adding}, report simple editing baselines \citep{gideoni2026simple}, and compare revision with and without feedback \citep{jiang2025feedback,hu2026winner}.
