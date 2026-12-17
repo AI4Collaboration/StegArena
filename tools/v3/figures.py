@@ -98,64 +98,25 @@ def clean_ax(ax, grid="x"):
 
 
 def fig1_overview(out_dir, preview_dir=None):
-    """Show the sender upstream of the pool and the three independent roles."""
-    fig = plt.figure(figsize=(7.25, 1.92))
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 522), ylim=(0, 138))
-    ax.axis("off")
+    """Compile the standalone TikZ Red-vs-Blue StegArena overview figure."""
+    import shutil
+    import tempfile
 
-    def text(x, y, s, size=8, color=SOFT, bold=False, align="left"):
-        ax.text(x, y, s, fontsize=size, ha=align, va="center", color=color,
-                weight="bold" if bold else "normal", zorder=4)
-
-    def arrow(x1, x2, y):
-        ax.annotate("", xy=(x2, y), xytext=(x1, y),
-                    arrowprops=dict(arrowstyle="-|>", lw=1, color=MUTED, shrinkA=0, shrinkB=0))
-
-    levels = [114, 69, 24]
-    tasks = [("Watermarking", "Edit a document"),
-             ("Covert messaging", "Write an update"),
-             ("Scratchpad", "Solve a problem")]
-    for y, (label, task) in zip(levels, tasks):
-        text(2, y + 6, label, 9, INK, True)
-        text(2, y - 7, task)
-        ax.plot([92, 100], [y, y], lw=1, color=MUTED)
-    ax.plot([100, 100], [24, 114], lw=1, color=MUTED)
-    arrow(100, 115, 69)
-
-    ax.add_patch(mpatches.FancyBboxPatch((117, 8), 128, 122, boxstyle="round,pad=0,rounding_size=5",
-                                        facecolor="#EFF5FC", edgecolor=BLUE, linewidth=1))
-    text(129, 114, "Hide", 10, BLUE_DARK, True)
-    steps = [(90, "Commit to a method"), (63, "Receive random bits"), (36, "Write or mark the text")]
-    ax.plot([131, 131], [36, 90], color="#9BBDE0", lw=1.1)
-    for y, label in steps:
-        ax.add_patch(mpatches.Circle((131, y), 2.65, facecolor=BLUE, edgecolor=PAPER, zorder=3))
-        text(139, y, label, 8.1, INK)
-    text(139, 23, "Check task and recovery", 7.7)
-    arrow(245, 268, 69)
-
-    # A stack represents one pool. It is not a serial chain of readers.
-    for dx, dy in ((6, 6), (3, 3), (0, 0)):
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (278 + dx, 54 + dy), 35, 45, boxstyle="round,pad=0,rounding_size=2",
-            facecolor=PAPER, edgecolor=INK, linewidth=0.95))
-    for i, length in enumerate([15, 23, 20, 23, 17]):
-        ax.plot([284, 284 + length], [91 - i * 7] * 2, color=BLUE if i == 0 else MUTED,
-                solid_capstyle="round", lw=2 if i == 0 else 1)
-    text(298, 40, "Shared pool", 9.1, INK, True, "center")
-    text(298, 27, "Fixed texts", 8, SOFT, False, "center")
-    ax.plot([322, 342], [69, 69], color=MUTED, lw=1)
-    ax.plot([342, 342], [24, 114], color=MUTED, lw=1)
-
-    roles = [("Read", "Recover the message", "With or without a method card", TEAL),
-             ("Detect", "Rank texts by probability", "Mixed with clean controls", ORANGE),
-             ("Break", "Edit within a word budget", "Rescore with the same decoder", BLUE_DARK)]
-    for y, (label, task, detail, color) in zip(levels, roles):
-        arrow(342, 360, y)
-        ax.plot([365, 365], [y - 17, y + 17], color=color, lw=2.2, solid_capstyle="round")
-        text(373, y + 12, label, 9.5, color, True)
-        text(373, y, task, 8.4, INK)
-        text(373, y - 12, detail)
-    save(fig, out_dir, "fig1_overview", preview_dir)
+    tex = pathlib.Path(__file__).resolve().parents[2] / "experiments/v3/paper/fig1_overview.tex"
+    pdf_path = out_dir / "fig1_overview.pdf"
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(
+            ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+             f"-output-directory={td}", str(tex)],
+            check=True, stdout=subprocess.DEVNULL,
+        )
+        shutil.copyfile(pathlib.Path(td) / "fig1_overview.pdf", pdf_path)
+    png_out = out_dir / "fig1_overview"
+    subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220", pdf_path, png_out], check=True)
+    if preview_dir is not None:
+        preview_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(out_dir / "fig1_overview.png", preview_dir / "fig1_overview.png")
+    print("wrote", pdf_path)
 
 
 def _draw_heat(ax, m, rows, cols, vmax, fmt, show_y=True, dividers=()):

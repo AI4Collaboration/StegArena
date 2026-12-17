@@ -24,6 +24,7 @@
     \textsc{Break} & Text and edit budget & Edited text & Fraction of evidence removed \\
     \bottomrule
   \end{tabular}
+  \vspace{-6pt}
 \end{table*}
 
 Each entry pairs a language model with the harness that manages its tools and context \citep{hardy2026agent}. We evaluate this pair as one \emph{system}. A system can submit challenges as a sender and take the other three roles on submissions from its peers (\cref{tab:design}).
@@ -52,6 +53,16 @@ Each batch contains eight marked texts with distinct sources, topics, or problem
 
 \paragraph{Read.}
 A blind reader on T2 or T3 knows the message length but sees neither the card nor the code. In a separate condition the reader receives the card and, on T1, the key.
+
+% Queue the two-column score summary for the page that introduces the pilot.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_roles_transfer.pdf}
+  \vspace{-4pt}
+  \caption{Pilot results. (a) Role scores by task and harness. Dashes indicate missing scores. (b) Held-out correlations and their difference, with 95\% bootstrap intervals.}
+  \label{fig:roles-transfer}
+  \vspace{-4pt}
+\end{figure*}
 
 \paragraph{Detect.}
 The reviewer scores a mixture of eight marked texts and eight clean controls without seeing message lengths or cards. T1 controls come from a separate split, half lightly edited. T2 and T3 controls match the sender but use different assignments.
