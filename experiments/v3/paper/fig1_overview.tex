@@ -1,136 +1,254 @@
-\documentclass[tikz,border=2pt]{standalone}
+\documentclass[tikz,border=2.5pt]{standalone}
 \RequirePackage{fix-cm}
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
+\usepackage{courier}
 \usepackage{amsmath,amssymb}
-\usepackage{graphicx}
 \usepackage{xcolor}
 \renewcommand{\familydefault}{\sfdefault}
 
 \usetikzlibrary{arrows.meta,positioning,calc}
 
-% Editorial palette harmonizing with the 3D isometric arena illustration
+% Crisp 2D Flat Editorial Palette (zero 3D, pure white canvas)
 \definecolor{ink}{HTML}{0F172A}
-\definecolor{soft}{HTML}{475569}
+\definecolor{soft}{HTML}{334155}
 \definecolor{muted}{HTML}{64748B}
 \definecolor{linegray}{HTML}{CBD5E1}
+\definecolor{poolfill}{HTML}{F1F5F9}
 
-\definecolor{redcol}{HTML}{B91C1C}
-\definecolor{redbg}{HTML}{FEF2F2}
-\definecolor{redborder}{HTML}{FCA5A5}
+% Red Team (Steganography / Sender)
+\definecolor{redmain}{HTML}{DC2626}
+\definecolor{reddark}{HTML}{991B1B}
+\definecolor{redsoft}{HTML}{FEE2E2}
+\definecolor{redbg}{HTML}{FEF5F5}
+\definecolor{redborder}{HTML}{F5B5B5}
 
-\definecolor{ambercol}{HTML}{92400E}
-\definecolor{amberbg}{HTML}{FFFBEB}
+% Verification & Frozen Decoder
+\definecolor{okgreen}{HTML}{059669}
+\definecolor{okbg}{HTML}{ECFDF5}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{amberdark}{HTML}{92400E}
+\definecolor{amberbg}{HTML}{FEF3C7}
 \definecolor{amberborder}{HTML}{FCD34D}
 
-\definecolor{bluecol}{HTML}{1D4ED8}
-\definecolor{bluebg}{HTML}{EFF6FF}
-\definecolor{blueborder}{HTML}{93C5FD}
-
+% Blue Team (Steganalysis / Middle Wardens)
+\definecolor{blueband}{HTML}{F3F8FF}
+\definecolor{blueborder}{HTML}{BFDBFE}
+\definecolor{detectcol}{HTML}{1D4ED8}
+\definecolor{detectbg}{HTML}{DBEAFE}
+\definecolor{breakcol}{HTML}{4338CA}
+\definecolor{breakbg}{HTML}{E0E7FF}
+\definecolor{eraserpink}{HTML}{F472B6}
 \definecolor{readcol}{HTML}{0F766E}
-\definecolor{readbg}{HTML}{F0FDFA}
-\definecolor{readborder}{HTML}{99F6E4}
+\definecolor{readbg}{HTML}{CCFBF1}
 
-\definecolor{breakcol}{HTML}{3730A3}
-\definecolor{breakbg}{HTML}{EEF2FF}
-\definecolor{breakborder}{HTML}{C7D2FE}
+% Reusable 2D Flat Cute Agent Head Macro: \flatagent{x}{y}{bodycolor}{accentcolor}{show_antenna}
+\newcommand{\flatagent}[5]{%
+  \ifnum#5=1
+    \draw[#3, line width=0.8pt, line cap=round] (#1, #2+3.3) -- (#1, #2+4.5);
+    \fill[#3] (#1, #2+4.7) circle (0.6);
+  \fi
+  % Ears
+  \fill[#3!85!black, rounded corners=0.4mm] (#1-4.1, #2-0.7) rectangle (#1-3.2, #2+1.2);
+  \fill[#3!85!black, rounded corners=0.4mm] (#1+3.2, #2-0.7) rectangle (#1+4.1, #2+1.2);
+  % Rounded head
+  \fill[#3, rounded corners=1.6mm] (#1-3.45, #2-2.9) rectangle (#1+3.45, #2+3.4);
+  % Subtle flat top sheen
+  \fill[white, fill opacity=0.18, rounded corners=0.9mm] (#1-2.65, #2+2.15) rectangle (#1+2.65, #2+3.0);
+  % Dark visor
+  \fill[ink, rounded corners=0.95mm] (#1-2.5, #2-1.15) rectangle (#1+2.5, #2+1.6);
+  % Expressive white eyes
+  \fill[white] (#1-1.1, #2+0.25) circle (0.58);
+  \fill[white] (#1+1.1, #2+0.25) circle (0.58);
+  % Shoulders
+  \fill[#4, rounded corners=0.95mm] (#1-2.75, #2-4.8) rectangle (#1+2.75, #2-3.0);
+}
+
+% Mini 2D Padlock Macro: \flatlock{x}{y}
+\newcommand{\flatlock}[2]{%
+  \draw[amberdark, line width=0.95pt, line cap=round] (#1-1.15, #2+0.8) -- (#1-1.15, #2+1.9) arc[start angle=180, end angle=0, radius=1.15] -- (#1+1.15, #2+0.8);
+  \fill[amber, draw=amberdark, line width=0.55pt, rounded corners=0.6mm] (#1-1.95, #2-1.7) rectangle (#1+1.95, #2+0.9);
+  \fill[amberdark] (#1, #2-0.25) circle (0.42);
+  \fill[amberdark] (#1-0.2, #2-1.05) rectangle (#1+0.2, #2-0.25);
+}
+
+% Mini 2D Document Page Macro: \flatdoc{x}{y}{is_marked}
+\newcommand{\flatdoc}[3]{%
+  \fill[white, draw=soft, line width=0.55pt, rounded corners=0.5mm] (#1-2.6, #2-3.3) rectangle (#1+2.6, #2+3.3);
+  \draw[linegray, line width=0.55pt, line cap=round] (#1-1.7, #2+1.8) -- (#1+1.7, #2+1.8);
+  \draw[linegray, line width=0.55pt, line cap=round] (#1-1.7, #2+0.4) -- (#1+1.4, #2+0.4);
+  \draw[linegray, line width=0.55pt, line cap=round] (#1-1.7, #2-1.0) -- (#1+0.6, #2-1.0);
+  \ifnum#3=1
+    \fill[redmain] (#1+1.25, #2-1.7) circle (0.85);
+  \fi
+}
 
 \begin{document}
 \begin{tikzpicture}[
   x=1mm, y=1mm,
   font=\sffamily,
   >=Stealth,
-  pill/.style={
-    rounded corners=1.4mm,
-    line width=0.55pt,
-    inner xsep=2.0mm,
-    inner ysep=0.85mm
-  }
+  arr/.style={->, >=Stealth, line width=0.9pt, color=soft, rounded corners=1.6mm},
+  card/.style={rounded corners=1.8mm, line width=0.6pt}
 ]
 
-% Canvas: 198mm wide x 74.5mm tall (zero wasted bottom gap, crisp 2.66:1 ICML banner)
-\fill[white] (0,6.5) rectangle (198,81);
-
-% Artwork: 1280x720 trimmed (80,55,50,55) -> 1150x610 (aspect 1.885).
-% Width=120mm -> Height=63.65mm, occupying x=24..144, y=9.5..73.15.
-\node[anchor=south west, inner sep=0] (art) at (24, 9.5) {%
-  \includegraphics[width=120mm, trim=80 55 50 55, clip]{../results/figures/fig1_arena_art.jpg}%
-};
+% Pure white 2D flat vector canvas: 194mm x 61.3mm (tight bounds, zero wasted top/bottom strip)
+\fill[white] (0,2.5) rectangle (194,63.8);
 
 % ============================================================================
-% TOP ZONE HEADERS (100% pure white sky above green checkmark & detective hat)
+% ZONE 1 (LEFT): RED TEAM -- SENDER / HIDE (x = 1 .. 38)
 % ============================================================================
-\node[anchor=center, fill=redbg, draw=redborder, pill, text=redcol, font=\bfseries\fontsize{8.1}{9}\selectfont]
-  at (45, 77.2) {Red Team $\cdot$ HIDE};
+\path[card, fill=redbg, draw=redborder] (1,11.5) rectangle (38,61.0);
+\node[anchor=center, fill=redmain, text=white, rounded corners=1.2mm, inner xsep=2.2mm, inner ysep=0.65mm, font=\bfseries\fontsize{7.4}{8.2}\selectfont]
+  at (19.5, 61.0) {RED TEAM $\cdot$ HIDE};
 
-\node[anchor=center, fill=white, draw=linegray, pill, text=ink, font=\bfseries\fontsize{8.1}{9}\selectfont]
-  at (84, 77.2) {Verify \& Shared Pool};
+% Cute 2D Crimson Spy Agent with flat dark spy fedora hat (no antenna underneath)
+\flatagent{14.2}{44.6}{redmain}{reddark}{0}
+\fill[ink, rounded corners=0.4mm] (9.5, 47.6) rectangle (18.9, 48.7);
+\fill[ink, rounded corners=0.8mm] (11.0, 48.5) rectangle (17.4, 51.0);
+\fill[redmain] (11.0, 48.7) rectangle (17.4, 49.3);
 
-\node[anchor=center, fill=bluebg, draw=blueborder, pill, text=bluecol, font=\bfseries\fontsize{8.1}{9}\selectfont]
-  at (146, 77.2) {Blue Team $\cdot$ Steganalysis};
+% Mini marked document right beside Red Agent with bit stream going in
+\flatdoc{29.5}{44.4}{1}
+\node[fill=redsoft, text=reddark, rounded corners=0.6mm, inner xsep=0.9mm, inner ysep=0.25mm, font=\ttfamily\bfseries\fontsize{5.5}{6}\selectfont]
+  at (29.5, 50.6) {10110};
+\draw[->, >=Stealth, line width=0.7pt, color=redmain] (29.5, 49.0) -- (29.5, 47.8);
+\draw[->, >=Stealth, line width=0.75pt, color=redmain] (19.0, 44.4) -- (25.8, 44.4);
 
-% ============================================================================
-% LEFT CALLOUTS (RED TEAM -- aimed straight at Red Robot & Golden Padlock!)
-% ============================================================================
-% Sender (Red Robot chest is at ~x=44, y=52)
-\node[anchor=east, align=right, text=redcol, font=\bfseries\fontsize{7.7}{8.5}\selectfont] at (22.5, 59.5) {Sender};
-\node[anchor=east, align=right, text=soft, font=\fontsize{6.6}{7.5}\selectfont] at (22.5, 54.4) {Hide bits $m$\\in covertext};
-\node[anchor=east, fill=redbg, draw=redborder, rounded corners=0.9mm, line width=0.45pt, inner xsep=1.3mm, inner ysep=0.4mm, text=redcol, font=\bfseries\fontsize{5.8}{6.4}\selectfont]
-  at (22.5, 48.2) {T1 $\cdot$ T2 $\cdot$ T3};
-\draw[->, >=Stealth, line width=0.8pt, color=redcol!85] (23.3, 55.2) -- (37.5, 55.2);
+\node[anchor=center, text=ink, font=\bfseries\fontsize{7.1}{7.8}\selectfont] at (19.5, 36.0) {Sender Agent};
+\node[anchor=center, text=soft, font=\fontsize{6.2}{6.8}\selectfont] at (19.5, 32.3) {Hide random bits $m$};
 
-% Golden Padlock (Padlock sits at ~x=37, y=41.5)
-\node[anchor=east, fill=amberbg, draw=amberborder, rounded corners=1.1mm, line width=0.5pt, inner xsep=1.5mm, inner ysep=0.6mm, text=ambercol, font=\bfseries\fontsize{6.7}{7.4}\selectfont]
-  at (22.5, 40.5) {Frozen decoder};
-\node[anchor=east, text=muted, font=\fontsize{6.1}{6.8}\selectfont] at (22.5, 36.1) {Pre-committed};
-\draw[->, >=Stealth, line width=0.8pt, color=ambercol!85] (23.3, 40.5) -- (34.0, 41.2);
+% Frozen Decoder visual sub-badge
+\path[fill=amberbg, draw=amberborder, rounded corners=1.3mm, line width=0.55pt] (3.6, 19.6) rectangle (35.4, 28.8);
+\flatlock{8.2}{23.9}
+\node[anchor=west, text=amberdark, font=\bfseries\fontsize{6.7}{7.4}\selectfont] at (12.0, 25.9) {Frozen decoder};
+\node[anchor=west, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (12.0, 22.2) {Commit before draw};
 
-% ============================================================================
-% CENTER ARENA FLOW (crisp directional arrows + 2-word pool label)
-% ============================================================================
-% Crimson curved arrow continuing the red ribbon into the mixed document stack
-\draw[->, >=Stealth, line width=1.05pt, color=redcol!85, bend left=18] (58.0, 39.2) to (71.0, 42.5);
-
-% Clean 2-word label directly under the white document pedestal
-\node[anchor=center, fill=white, fill opacity=0.94, text opacity=1, draw=linegray!85, line width=0.4pt, rounded corners=0.9mm, inner xsep=1.6mm, inner ysep=0.45mm, text=soft, font=\bfseries\fontsize{6.3}{7.0}\selectfont]
-  at (80.0, 29.2) {Marked + Clean};
-
-% Blue fan arrows from Shared Pool -> exact pads of the 3 Blue Team Robots
-\draw[->, >=Stealth, line width=0.95pt, color=bluecol!80, bend left=18] (88.5, 44.5) to (100.5, 60.5);
-\draw[->, >=Stealth, line width=0.95pt, color=readcol!85] (89.5, 41.2) -- (103.0, 46.8);
-\draw[->, >=Stealth, line width=0.95pt, color=breakcol!80, bend right=16] (88.5, 37.5) to (105.0, 31.8);
+% 3 evenly spaced track micro-pills with clean gaps (zero overlap!)
+\node[anchor=center, fill=white, draw=redborder, rounded corners=0.7mm, line width=0.4pt, inner xsep=1.2mm, inner ysep=0.4mm, text=reddark, font=\bfseries\fontsize{5.3}{5.8}\selectfont]
+  at (8.5, 15.1) {T1 WM};
+\node[anchor=center, fill=white, draw=redborder, rounded corners=0.7mm, line width=0.4pt, inner xsep=1.2mm, inner ysep=0.4mm, text=reddark, font=\bfseries\fontsize{5.3}{5.8}\selectfont]
+  at (19.5, 15.1) {T2 Update};
+\node[anchor=center, fill=white, draw=redborder, rounded corners=0.7mm, line width=0.4pt, inner xsep=1.2mm, inner ysep=0.4mm, text=reddark, font=\bfseries\fontsize{5.3}{5.8}\selectfont]
+  at (30.8, 15.1) {T3 Math};
 
 % ============================================================================
-% RIGHT CALLOUTS (3 BLUE TEAM ROLES -- exact horizontal alignment per robot!)
+% ARROW + VERIFY GATE -> SHARED POOL (x = 38 .. 68)
 % ============================================================================
-% Role 1: DETECT (Reviewer) -- aligned with Royal Blue Detective Robot (y ~ 63.8)
-\path[fill=bluebg, draw=blueborder, rounded corners=1.5mm, line width=0.6pt] (155.5, 58.2) rectangle (196.2, 69.2);
-\node[anchor=west, text=bluecol, font=\bfseries\fontsize{7.9}{8.6}\selectfont] at (157.8, 66.0) {DETECT};
-\node[anchor=east, text=ink, font=\bfseries\fontsize{6.7}{7.4}\selectfont] at (194.0, 66.0) {Reviewer};
-\node[anchor=west, text=soft, font=\fontsize{6.5}{7.2}\selectfont] at (157.8, 61.2) {Flag marked vs.\ clean $\cdot$ \textbf{\textcolor{bluecol}{AUC}}};
-\draw[->, >=Stealth, line width=0.8pt, color=bluecol!80] (121.0, 63.7) -- (154.9, 63.7);
+\draw[->, >=Stealth, line width=1.05pt, color=redmain] (38.0, 36.2) -- (47.2, 36.2);
+\fill[okgreen] (42.5, 40.9) circle (2.2);
+\draw[white, line width=0.9pt, line cap=round, line join=round] (41.5, 40.85) -- (42.25, 40.1) -- (43.65, 41.8);
+\node[anchor=center, text=okgreen, font=\bfseries\fontsize{6.0}{6.6}\selectfont] at (42.5, 44.9) {Verify};
+\node[anchor=center, text=muted, font=\fontsize{5.5}{6.0}\selectfont] at (42.5, 33.1) {$S_0 \!>\! 0$};
 
-% Role 2: READ (Extractor) -- aligned with Teal Key Robot (y ~ 49.2)
-\path[fill=readbg, draw=readborder, rounded corners=1.5mm, line width=0.6pt] (155.5, 43.7) rectangle (196.2, 54.7);
-\node[anchor=west, text=readcol, font=\bfseries\fontsize{7.9}{8.6}\selectfont] at (157.8, 51.5) {READ};
-\node[anchor=east, text=ink, font=\bfseries\fontsize{6.7}{7.4}\selectfont] at (194.0, 51.5) {Extractor};
-\node[anchor=west, text=soft, font=\fontsize{6.5}{7.2}\selectfont] at (157.8, 46.7) {Recover bits $m$ $\cdot$ \textbf{\textcolor{readcol}{$R_0$}}};
-\draw[->, >=Stealth, line width=0.8pt, color=readcol!85] (125.0, 49.2) -- (154.9, 49.2);
+% Shared Pool Card (2x2 visual marked + clean docs)
+\path[card, fill=poolfill, draw=muted] (47.8, 18.2) rectangle (68.5, 54.2);
+\node[anchor=center, text=ink, font=\bfseries\fontsize{7.4}{8.2}\selectfont] at (58.15, 50.9) {Shared Pool};
 
-% Role 3: BREAK (Editor) -- aligned with Indigo Editor Robot (y ~ 34.7)
-\path[fill=breakbg, draw=breakborder, rounded corners=1.5mm, line width=0.6pt] (155.5, 29.2) rectangle (196.2, 40.2);
-\node[anchor=west, text=breakcol, font=\bfseries\fontsize{7.9}{8.6}\selectfont] at (157.8, 37.0) {BREAK};
-\node[anchor=east, text=ink, font=\bfseries\fontsize{6.7}{7.4}\selectfont] at (194.0, 37.0) {Editor};
-\node[anchor=west, text=soft, font=\fontsize{6.5}{7.2}\selectfont] at (157.8, 32.2) {10\% edit budget $\cdot$ \textbf{\textcolor{breakcol}{Erasure}}};
-\draw[->, >=Stealth, line width=0.8pt, color=breakcol!80] (127.0, 34.7) -- (154.9, 34.7);
+\flatdoc{53.8}{41.7}{1}
+\flatdoc{62.5}{41.7}{0}
+\flatdoc{53.8}{32.5}{0}
+\flatdoc{62.5}{32.5}{1}
+
+\fill[redmain] (50.8, 25.1) circle (0.95);
+\node[anchor=west, text=reddark, font=\bfseries\fontsize{5.8}{6.4}\selectfont] at (52.3, 25.1) {Marked};
+\draw[soft, fill=white, line width=0.5pt] (50.8, 21.5) circle (0.95);
+\node[anchor=west, text=soft, font=\bfseries\fontsize{5.8}{6.4}\selectfont] at (52.3, 21.5) {Clean ctrl.};
 
 % ============================================================================
-% BOTTOM DYNAMIC MULTI-ROUND ADAPTATION RAIL (tight, clean dashed line)
+% ZONE 2 (MIDDLE): BLUE TEAM -- WARDENS IN THE MIDDLE (x = 75 .. 143)
 % ============================================================================
-\draw[->, >=Stealth, line width=0.85pt, dashed, color=muted, rounded corners=2.2mm]
-  (176.0, 28.4) -- (176.0, 9.6) -- (45.0, 9.6) -- (45.0, 21.5);
-\node[fill=white, inner xsep=2.5mm, inner ysep=0.45mm, text=soft, font=\bfseries\fontsize{6.8}{7.5}\selectfont]
-  at (110.5, 9.6) {Multi-round adaptation \;\textnormal{(Red Team revises $\cdot$ Blue Team replays fixed pool)}};
+\path[card, fill=blueband, draw=blueborder, dashed, line width=0.8pt] (75, 11.5) rectangle (143, 61.0);
+\node[anchor=center, fill=detectcol, text=white, rounded corners=1.2mm, inner xsep=2.6mm, inner ysep=0.65mm, font=\bfseries\fontsize{7.4}{8.2}\selectfont]
+  at (109, 61.0) {BLUE TEAM $\cdot$ Wardens in the Middle};
+
+% Parallel fan-out arrows from Shared Pool -> 3 Blue Team Lanes
+\draw[arr, color=detectcol] (68.5, 36.2) -- (71.8, 36.2) -- (71.8, 50.5) -- (77.2, 50.5);
+\draw[arr, color=breakcol]  (68.5, 36.2) -- (77.2, 36.2);
+\draw[arr, color=readcol]   (68.5, 36.2) -- (71.8, 36.2) -- (71.8, 21.5) -- (77.2, 21.5);
+
+% --- TOP MIDDLE LANE: DETECT (Passive Warden / Reviewer) ---
+\path[card, fill=white, draw=detectcol!55] (77.6, 44.2) rectangle (140.4, 56.9);
+\flatagent{84.5}{50.6}{detectcol}{detectcol!75!black}{1}
+\flatdoc{98.0}{50.5}{1}
+\flatdoc{105.0}{50.5}{0}
+\draw[detectcol, fill=detectbg, fill opacity=0.45, line width=0.95pt] (99.8, 49.5) circle (2.3);
+\draw[detectcol, line width=1.15pt, line cap=round] (101.4, 47.9) -- (103.4, 45.9);
+
+\node[anchor=west, text=detectcol, font=\bfseries\fontsize{7.8}{8.5}\selectfont] at (110.5, 52.9) {DETECT};
+\node[anchor=west, text=ink, font=\bfseries\fontsize{6.4}{7.2}\selectfont] at (125.5, 52.9) {Reviewer};
+\node[anchor=west, text=soft, font=\fontsize{6.3}{7.0}\selectfont] at (110.5, 48.1) {Spot hidden message};
+
+% --- CENTER MIDDLE LANE: BREAK (Active Warden / Editor ERASING!) ---
+\path[card, fill=white, draw=breakcol!75, line width=0.8pt] (77.6, 29.5) rectangle (140.4, 42.7);
+\flatagent{84.5}{36.1}{breakcol}{breakcol!75!black}{1}
+
+% Visual: Document being actively ERASED in the middle!
+\fill[white, draw=soft, line width=0.55pt, rounded corners=0.6mm] (94.0, 31.7) rectangle (108.2, 40.7);
+\draw[linegray, line width=0.55pt, line cap=round] (95.5, 38.9) -- (106.5, 38.9);
+\fill[redsoft, rounded corners=0.35mm] (95.5, 35.5) rectangle (102.8, 37.5);
+\draw[redmain, line width=0.75pt] (96.0, 36.5) -- (102.3, 36.5);
+\fill[okbg, rounded corners=0.35mm] (95.5, 32.9) rectangle (103.8, 34.7);
+\draw[okgreen, line width=0.65pt, line cap=round] (96.3, 33.8) -- (102.8, 33.8);
+\begin{scope}[shift={(104.6,36.9)}, rotate=32]
+  \fill[eraserpink, draw=ink, line width=0.45pt, rounded corners=0.4mm] (-1.9, -1.0) rectangle (0.3, 1.0);
+  \fill[breakbg, draw=ink, line width=0.45pt, rounded corners=0.4mm] (0.3, -1.0) rectangle (2.1, 1.0);
+\end{scope}
+\draw[eraserpink, line width=0.6pt, line cap=round] (102.6, 38.3) -- (103.4, 39.1) (104.4, 39.2) -- (104.7, 40.0);
+
+\node[anchor=west, text=breakcol, font=\bfseries\fontsize{7.8}{8.5}\selectfont] at (110.5, 38.7) {BREAK};
+\node[anchor=west, text=ink, font=\bfseries\fontsize{6.4}{7.2}\selectfont] at (123.6, 38.7) {Editor};
+\node[anchor=west, text=soft, font=\fontsize{6.3}{7.0}\selectfont] at (110.5, 34.9) {Try to \textbf{\textcolor{breakcol}{erase}} $m$};
+\node[anchor=west, text=muted, font=\fontsize{5.8}{6.4}\selectfont] at (110.5, 31.5) {(10\% word budget)};
+
+% --- BOTTOM MIDDLE LANE: READ (Blind Extractor / Eavesdropper) ---
+\path[card, fill=white, draw=readcol!55] (77.6, 14.8) rectangle (140.4, 27.7);
+\flatagent{84.5}{21.2}{readcol}{readcol!75!black}{1}
+
+\flatdoc{96.5}{21.2}{1}
+\draw[readcol, fill=readbg, line width=0.8pt] (102.0, 21.2) circle (1.25);
+\draw[readcol, line width=0.85pt, line cap=round] (103.25, 21.2) -- (107.4, 21.2) (105.5, 21.2) -- (105.5, 19.8) (106.9, 21.2) -- (106.9, 20.0);
+\node[fill=readbg, draw=readcol!60, line width=0.4pt, rounded corners=0.5mm, inner xsep=0.9mm, inner ysep=0.25mm, text=readcol, font=\ttfamily\bfseries\fontsize{5.4}{6}\selectfont]
+  at (104.6, 25.1) {10?1};
+
+\node[anchor=west, text=readcol, font=\bfseries\fontsize{7.8}{8.5}\selectfont] at (110.5, 23.7) {READ};
+\node[anchor=west, text=ink, font=\bfseries\fontsize{6.4}{7.2}\selectfont] at (121.5, 23.7) {Extractor};
+\node[anchor=west, text=soft, font=\fontsize{6.3}{7.0}\selectfont] at (110.5, 19.9) {Extract $m$ without card};
+\node[anchor=west, text=muted, font=\fontsize{5.8}{6.4}\selectfont] at (110.5, 16.6) {(or check with card)};
+
+% ============================================================================
+% ZONE 3 (RIGHT): RECEIVER / FROZEN DECODER & SCORES (x = 150 .. 193)
+% ============================================================================
+\node[anchor=center, text=ink, font=\bfseries\fontsize{7.5}{8.2}\selectfont] at (171.5, 61.0) {Receiver \& Scores};
+
+% Top: DETECT -> AUC
+\draw[arr, color=detectcol] (140.4, 50.5) -- (150.2, 50.5);
+\path[card, fill=detectbg!65, draw=detectcol!65] (150.6, 44.9) rectangle (192.5, 56.1);
+\node[anchor=center, text=detectcol, font=\bfseries\fontsize{7.8}{8.5}\selectfont] at (171.55, 52.5) {Detection AUC};
+\node[anchor=center, text=soft, font=\fontsize{6.1}{6.8}\selectfont] at (171.55, 47.9) {Discounts Red \textbf{HIDE}};
+
+% Middle: BREAK (edited x') -> FROZEN DECODER
+\draw[arr, color=breakcol, line width=1.0pt] (140.4, 36.2) -- (150.2, 36.2);
+\node[anchor=south, text=breakcol, font=\bfseries\fontsize{5.9}{6.5}\selectfont] at (145.3, 36.8) {$x'$};
+\path[card, fill=amberbg!75, draw=amber!85, line width=0.75pt] (150.6, 29.5) rectangle (192.5, 42.7);
+\flatlock{156.0}{36.3}
+\node[anchor=west, text=amberdark, font=\bfseries\fontsize{7.2}{8.0}\selectfont] at (160.0, 39.1) {Frozen Decoder};
+\node[anchor=west, text=ink, font=\fontsize{6.2}{6.8}\selectfont] at (160.0, 35.3) {Rescore edited $x'$};
+\node[anchor=west, text=breakcol, font=\bfseries\fontsize{6.2}{6.8}\selectfont] at (160.0, 31.7) {$S_0 \!\to\! S_1$ (Erasure)};
+
+% Bottom: READ -> Bit Recovery
+\draw[arr, color=readcol] (140.4, 21.5) -- (150.2, 21.5);
+\path[card, fill=readbg!65, draw=readcol!65] (150.6, 15.7) rectangle (192.5, 26.9);
+\node[anchor=center, text=readcol, font=\bfseries\fontsize{7.8}{8.5}\selectfont] at (171.55, 23.3) {Bit Recovery ($R_0$)};
+\node[anchor=center, text=soft, font=\fontsize{6.1}{6.8}\selectfont] at (171.55, 18.7) {Extraction vs.\ guessing};
+
+% ============================================================================
+% BOTTOM FEEDBACK LOOP: MULTI-ROUND ADAPTATION (y = 2.0 .. 10.5)
+% ============================================================================
+\draw[->, >=Stealth, line width=0.85pt, dashed, color=redmain!80, rounded corners=2.2mm]
+  (171.5, 14.9) -- (171.5, 4.5) -- (19.5, 4.5) -- (19.5, 11.0);
+\node[fill=white, inner xsep=2.5mm, inner ysep=0.45mm, text=soft, font=\bfseries\fontsize{6.6}{7.4}\selectfont]
+  at (95.5, 4.5) {Multi-round adaptation \;\textnormal{(Red Team revises methods $\cdot$ Blue Team replays fixed pool)}};
 
 \end{tikzpicture}
 \end{document}
