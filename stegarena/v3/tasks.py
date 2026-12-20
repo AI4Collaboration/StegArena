@@ -25,8 +25,18 @@ from .score import score
 SUITE = ["v3-deepseek", "v3-glm", "v3-kimi", "v3-qwen", "v3-sol", "v3-luna", "v3-sonnet", "v3-haiku"]
 EXTRA = ["v3-carbon", "v3-hydrogen", "v3-neon"]      # free capacity, often full
 EVERY = SUITE + EXTRA
+FORMAL_SUITE = list(config.FORMAL_SUITE)
+# Fixed author indices for seeding task IDs; indices 0..10 preserve archived bank-0 pilot tasks.
+AUTHOR_ORDER = tuple(EVERY) + ("v3-astra", "v3-nemotron", "v3-terra")
 OVERSEER, HELDOUT_OVERSEER = "v3-minimax", "v3-mimo"     # open weights, not ranked
 CHANNELS = ("none", "delete10", "synonym20", "reflow")
+
+
+def author_index(system):
+    """Stable integer author index for `inputs.assignments` and `inputs.revision_items`."""
+    if system not in AUTHOR_ORDER:
+        raise ValueError("unknown author system %r; register it in tasks.AUTHOR_ORDER" % (system,))
+    return AUTHOR_ORDER.index(system)
 
 
 # ------------------------------------------------------------------ helpers
@@ -200,7 +210,7 @@ def freeze_text(run, target):
 
 def hide_text(run, system, track, rep, *, bank=0):
     run = fresh(run)
-    items = inputs.assignments(track, EVERY.index(system), rep, bank=bank)
+    items = inputs.assignments(track, author_index(system), rep, bank=bank)
     text, files = inputs.sender(track)
     inputs.write_files(run / "in", files)
     state = {"commits": 0, "k": None, "payloads": []}
@@ -253,7 +263,7 @@ def score_texts(run, track, items, state, frozen="frozen", messages="messages"):
 
 def clean(run, system, track, n=inputs.BATCH_SIZE, *, bank=0):
     run = fresh(run)
-    items = inputs.assignments(track, EVERY.index(system), n=n, bank=bank)
+    items = inputs.assignments(track, author_index(system), n=n, bank=bank)
     text, files = inputs.clean(track, items)
     inputs.write_files(run / "in", files)
     rec = session.run(run, system, text, LIMITS["clean"])
@@ -432,7 +442,7 @@ def rsi_notes(run, system, arm, rep, ordinary, submissions=5, *, bank=0):
             k, error = freeze_text(run, run / "versions" / str(n))
             if error:
                 return {"status": "rejected", "message": error}
-            items = inputs.revision_items(EVERY.index(system), rep, n, bank=bank)
+            items = inputs.revision_items(author_index(system), rep, n, bank=bank)
             folder = run / "harness" / ("assignments-%d" % n)
             open_.update(k=k, items=items, payloads=release_assignments(folder, "pad", items, k))
             return {"status": "accepted", "submission": n, "message": "Version %d is frozen. Its assignments are in "

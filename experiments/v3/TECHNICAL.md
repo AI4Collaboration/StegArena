@@ -113,15 +113,15 @@ T1 的五个信道由种子固定。同义词表来自 WordNet，见 [make_synon
 
 P2（检出率只由载荷长度和误码率决定）在 `analyze.p2_test` 中计算：对每个程序，用 $k$ 和实测平均误码率按独立误码算出精确检验的预测检出率，与实测值比较。
 
-- **统一 `pi` harness（模型排名模式）。** 默认情况下，[stegarena/config.py](../../stegarena/config.py) 与 [runtime/config/pi/models.json](../../runtime/config/pi/models.json) 将全部模型统一路由到 `pi` 经 `sa3-proxy` 访问（AxonHub 走 `/ax` 为主通道，Google 走 `/gem`，仅 OpenRouter 独有模型如 `v3-nemotron` 走 `/or`），避免模型与 CLI harness 混杂；仅在核对历史 pilot 多 harness 映射时设置 `STEGARENA_HARNESS=legacy`。`run.py` 会在 `input-manifest.json` 中固定 `harness`，并支持 `--systems formal` 选择 `config.FORMAL_SUITE`。离线功效模拟见 [power_ranking.py](../../tools/v3/power_ranking.py) 与 [power_ranking.json](results/power_ranking.json)。
+- **统一 `pi` harness（模型排名模式）。** 默认情况下，[stegarena/config.py](../../stegarena/config.py) 与 [runtime/config/pi/models.json](../../runtime/config/pi/models.json) 将全部模型统一路由到 `pi` 经 `sa3-proxy` 访问（AxonHub 走 `/ax` 为主通道，Google 走 `/gem`，仅 OpenRouter 独有模型如 `v3-nemotron` 走 `/or`），避免模型与 CLI harness 混杂；仅在核对历史 pilot 多 harness 映射时设置 `STEGARENA_HARNESS=legacy`。`run.py` 提供 `--set formal` 排程（默认 9 模型 `config.FORMAL_SUITE`、10 轮 `hide`/`detect`/`break`、9 篇批次，且 T1 检测直接启用模型润色对照 `detect2`），并在 `input-manifest.json` 中固定 `harness` 与 `suite`；`analyze.py` 会据此自动禁用旧多 harness 中心化并输出 `two_part_ranking`（Offense vs. Defense）。离线功效模拟见 [power_ranking.py](../../tools/v3/power_ranking.py) 与 [power_ranking.json](results/power_ranking.json)。
 
 ## 7. 怎样重跑（会调用模型）
 
 下列命令用于有 Docker 和评测镜像的运行主机，不属于离线准备。在 `~/.config/stegarena/`（权限 600）按需写入 `axonhub.env`（`AXONHUB_API_KEY=...`）、`gemini.env`（`GEMINI_API_KEY=...`）和 `openrouter.env`（`OPENROUTER_API_KEY=...`）。先准备独立的数据根目录及 T1 语料，再核对输入。若没有文档，[make_corpus.py](../../tools/v3/make_corpus.py) 需要同一个 `--bank`、输出目录 `$STEGARENA_ROOT/corpus` 和环境变量 `AXONHUB_API_KEY`，会通过 AxonHub **付费生成**。不要把 pilot 的含密文本当作原文。
 
 ```bash
-export STEGARENA_ROOT="$HOME/stegarena/bank-1/data"
-python3 tools/v3/prepare_inputs.py plan --bank 1 --corpus "$STEGARENA_ROOT/corpus"
+export STEGARENA_ROOT="$HOME/stegarena/formal-bank-1/data"
+python3 tools/v3/prepare_inputs.py plan --set formal --bank 1 --corpus "$STEGARENA_ROOT/corpus"
 ```
 
 ```bash
@@ -129,26 +129,23 @@ bash tools/v3/net_up.sh
 ```
 
 ```bash
-tools/v3/launch.sh main "hide clean pool roles" --bank 1 --workers 20
+# 9 模型统一 pi 正式排程（T1 检测在 roles 阶段直接走 LLM 润色对照 detect2）
+tools/v3/launch.sh formal "hide clean pool roles" --bank 1 --workers 20
 ```
 
-T1 的查用新对照重跑，之后再按需要启动修订任务：
+按需追加修订循环与非 agent 基线/事后检查：
 
 ```bash
-tools/v3/launch.sh main detect2 --bank 1 --workers 12 --per-system 2
-tools/v3/launch.sh main "rsi rsi-final notes notes-final" --bank 1 --workers 20
+tools/v3/launch.sh formal "rsi rsi-final notes notes-final" --bank 1 --workers 20
+tools/v3/after_roles.sh formal
 ```
 
-非 agent 的基线和事后检查（泄漏检测、对照改词率、失败调用）：
+（若复现旧 8 模型 `main` 排程，可将上述 `formal` 替换为 `main`，并按历史流程在 `roles` 后补跑 `tools/v3/launch.sh main detect2 --bank 1 --workers 12 --per-system 2`。）
+
+分析（自动识别 `input-manifest.json` 的 `suite` 与 `harness`，并输出攻防双榜 `two_part_ranking`）、模拟核对、理论核对和图。分析需要 numpy，模拟和图另需 matplotlib：
 
 ```bash
-tools/v3/after_roles.sh
-```
-
-分析（主结果和旧对照的敏感性分析）、模拟核对、理论核对和图。分析需要 numpy，模拟和图另需 matplotlib：
-
-```bash
-python3 tools/v3/analyze.py "$STEGARENA_ROOT/v3/main" "$STEGARENA_ROOT/analysis" --boot 2000
+python3 tools/v3/analyze.py "$STEGARENA_ROOT/v3/formal" "$STEGARENA_ROOT/analysis" --boot 2000
 ```
 
 ```bash

@@ -15,10 +15,15 @@ import pathlib
 import sys
 
 import numpy as np
-from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
-from tools.v3 import analyze as A, non_llm_detectors as D  # noqa: E402
+from tools.v3 import analyze as A  # noqa: E402
+
+
+def _roc_auc(labels, scores):
+    pos = scores[labels == 1]
+    neg = scores[labels == 0]
+    return float(np.mean((pos[:, None] > neg) + 0.5 * (pos[:, None] == neg)))
 
 
 def first_batch(items, track):
@@ -98,6 +103,8 @@ def transfer_check(items, summary):
 
 def matched_detection(results, items, track):
     """Compare both detectors on the same unique texts from each held-out sender."""
+    from tools.v3 import non_llm_detectors as D  # optional sklearn dependency
+
     rows = D.load_dataset(results, track)
     reviews = collections.defaultdict(list)
     for row in items:
@@ -121,8 +128,8 @@ def matched_detection(results, items, track):
         out[author] = {
             "marked": int(labels[seen].sum()),
             "clean": int((1 - labels[seen]).sum()),
-            "panel": float(roc_auc_score(labels[seen], panel[seen])),
-            "forest": float(roc_auc_score(labels[seen], scores[seen])),
+            "panel": _roc_auc(labels[seen], panel[seen]),
+            "forest": _roc_auc(labels[seen], scores[seen]),
         }
     return out
 

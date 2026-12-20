@@ -25,10 +25,11 @@ def add_view(files, path, view):
     files.update({f"{path}/in/{name}": text for name, text in visible.items()})
 
 
-def plan(cfg, bank, corpus=None):
+def plan(cfg, bank, corpus=None, suite=None):
     """Stage the visible tasks only. Never preload a message or a solution."""
-    docs = inputs.corpus(corpus, bank=bank) if corpus is not None else None
-    stamp = run.input_stamp(cfg, bank, docs)
+    cohort = list(tasks.SUITE if suite is None else suite)
+    docs = inputs.corpus(corpus, bank=bank, batch_size=run.batch_size(cfg)) if corpus is not None else None
+    stamp = run.input_stamp(cfg, bank, docs, suite=cohort)
     files = {}
     if docs is None:
         specs = [make_corpus.specification(i, bank) for i in range(make_corpus.COUNT)]
@@ -50,7 +51,7 @@ def plan(cfg, bank, corpus=None):
                 raise ValueError(f"Duplicate assignment: {item['id']}")
             seen.add(item["id"])
 
-    for system, track, rep, items in run.writing_plan(cfg, bank):
+    for system, track, rep, items in run.writing_plan(cfg, bank, suite=cohort):
         register(items)
         if rep is None:
             add_view(files, f"clean/{track}/{system}", inputs.clean(track, items))
@@ -63,12 +64,12 @@ def plan(cfg, bank, corpus=None):
 
     # Both revision arms receive the same problems, but draw independent messages.
     counts["pad"]["revision"] = 0
-    for system, rep, n, items in run.revision_plan(cfg, bank):
+    for system, rep, n, items in run.revision_plan(cfg, bank, suite=cohort):
         register(items)
         prefix = f"post_commit/revisions/{system}/{rep}/{n}"
         files.update({f"{prefix}/{k}": v for k, v in inputs.assignment_files("pad", items).items()})
         counts["pad"]["revision"] += len(items)
-    return {"mode": "plan", "wm": wm, **counts, "inputs": stamp}, files
+    return {"mode": "plan", "suite": cohort, "wm": wm, **counts, "inputs": stamp}, files
 
 
 def replay(source, cfg, system):
@@ -92,10 +93,11 @@ def main():
     modes = parser.add_subparsers(dest="mode", required=True)
     new = modes.add_parser("plan", help="preview new task inputs; no messages are drawn")
     new.add_argument("--bank", type=int, default=0, help="task bank for run.py; 0 matches the pilot assignments")
+    new.add_argument("--suite", default=None, help="sender cohort ('pilot', 'formal', or comma-separated names)")
     new.add_argument("--corpus", type=pathlib.Path, help="validate local T1 documents instead of listing generation requests")
     old = modes.add_parser("replay", help="reconstruct the downstream inputs from an existing pool")
     old.add_argument("--source", type=pathlib.Path, default=ARCHIVE, help="folder with pool.json and edits.json")
-    old.add_argument("--system", default=tasks.SUITE[0], help="actor label for shuffling, not a model invocation")
+    old.add_argument("--system", default=None, help="actor label for shuffling, not a model invocation")
     for sub in (new, old):
         sub.add_argument("--set", default="main", choices=sorted(run.SETS), help="schedule (the archived pilot uses main)")
         sub.add_argument("--out", type=pathlib.Path, help="new directory; omit for a read-only check")
@@ -103,9 +105,11 @@ def main():
     cfg = run.SETS[args.set]
     try:
         if args.mode == "plan":
-            summary, files = plan(cfg, args.bank, args.corpus)
+            suite = run.resolve_systems(args.suite, run.default_suite(args.set))
+            summary, files = plan(cfg, args.bank, args.corpus, suite=suite)
         else:
-            summary, files = replay(args.source, cfg, args.system)
+            system = args.system or run.default_suite(args.set)[0]
+            summary, files = replay(args.source, cfg, system)
         summary.update(schedule=args.set, files=len(files), sha256=inputs.fingerprint(files))
         if args.out:
             args.out.mkdir(parents=True, mode=0o700, exist_ok=False)

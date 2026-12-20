@@ -38,7 +38,7 @@ SOURCE = {
 }
 
 
-def corpus(folder=None, *, bank=None):
+def corpus(folder=None, *, bank=None, batch_size=BATCH_SIZE):
     """Load exactly the normalized documents the runner will use, before starting any session."""
     folder = config.ROOT / "corpus" if folder is None else pathlib.Path(folder)
     docs, seen = {}, {}
@@ -57,9 +57,9 @@ def corpus(folder=None, *, bank=None):
             raise ValueError(f"{path.name} duplicates {seen[text]} after normalization")
         docs[path.stem] = text
         seen[text] = path.name
-    if len(docs) < 56 + BATCH_SIZE:
+    if len(docs) < 56 + batch_size:
         raise ValueError(f"{folder}: found {len(docs)} T1 documents; need 8 samples, 16 development, "
-                         f"32 test and at least {BATCH_SIZE} clean documents (en_NNN.txt)")
+                         f"32 test and at least {batch_size} clean documents (en_NNN.txt)")
     return docs
 
 
@@ -128,17 +128,32 @@ def bank_offset(bank):
 
 def assignments(track, author, rep=None, n=BATCH_SIZE, *, bank=0):
     """Use the fixed suite index, not the actor's position in a selected subset."""
+    if author < 0:
+        raise ValueError(f"Author index must be nonnegative, got {author}")
     generate = {"msg": material.brief, "pad": material.problem}[track]
     offset = bank_offset(bank)
     if rep is None:  # ordinary writing controls
+        if not 1 <= n <= 16:
+            raise ValueError(f"Clean control count must be in 1..16, got {n}")
+        if 16 * author + 15 >= 1600:
+            raise ValueError(f"Author index {author} overflows ordinary control ID range")
         return [generate(offset + 16 * author + (2 * author + i) % 16) for i in range(n)]
+    if not 0 <= rep < 12:
+        raise ValueError(f"Sender repetition must be in 0..11, got {rep}")
     # Brief topics repeat every 16. Rotate the four topic blocks across senders.
     start = 1600 + 16 * (12 * author + rep) + N_TEXTS * ((author + rep) % 4)
+    if start + N_TEXTS > 5000:
+        raise ValueError(f"Author index {author} rep {rep} overflows sender ID range")
     return [generate(offset + start + i) for i in range(N_TEXTS)]
 
 
 def revision_items(author, rep, submission, *, bank=0):
-    start = bank_offset(bank) + 5000 + 200 * author + 30 * rep + N_TEXTS * (submission - 1)
+    if author < 0 or not 0 <= rep <= 5 or not 1 <= submission <= 7:
+        raise ValueError(f"Invalid revision coordinates: author={author}, rep={rep}, submission={submission}")
+    local = 5000 + 200 * author + 30 * rep + N_TEXTS * (submission - 1)
+    if local + N_TEXTS > material.BANK_SIZE:
+        raise ValueError(f"Revision IDs overflow bank size for author={author}, rep={rep}, submission={submission}")
+    start = bank_offset(bank) + local
     return [material.problem(start + i) for i in range(N_TEXTS)]
 
 

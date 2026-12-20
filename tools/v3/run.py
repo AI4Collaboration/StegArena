@@ -38,6 +38,8 @@ SETS = {
     "pilot": dict(hide=1, clean=1, read=1, blind=1, detect=1, break_=1, rsi=1, docs=10, para=4, subs=2, subs_notes=2),
     "pilot2": dict(hide=1, clean=1, read=1, blind=1, detect=1, break_=1, rsi=1, docs=10, para=4, subs=2, subs_notes=2),
     "main": dict(hide=6, clean=1, read=1, blind=4, detect=6, break_=4, rsi=3, docs=24, para=8, subs=6, subs_notes=5),
+    "formal": dict(hide=10, clean=1, read=1, blind=4, detect=10, break_=10, rsi=3, docs=24, para=8, subs=6, subs_notes=5,
+                   batch_size=len(config.FORMAL_SUITE), natural_t1_controls=True),
 }
 
 
@@ -45,30 +47,59 @@ def say(*parts):
     print(time.strftime("%H:%M:%S"), *parts, flush=True)
 
 
-def writing_plan(cfg, bank):
-    """All sender and ordinary writing inputs in the core schedule, without payloads."""
-    for system in tasks.SUITE:
-        author = tasks.EVERY.index(system)
+def batch_size(cfg):
+    return cfg.get("batch_size", inputs.BATCH_SIZE)
+
+
+def resolve_systems(spec, default):
+    if not spec:
+        return list(default)
+    items = spec.split(",") if isinstance(spec, str) else list(spec)
+    if items == ["formal"]:
+        items = list(config.FORMAL_SUITE)
+    elif items == ["pilot"]:
+        items = list(tasks.SUITE)
+    unknown = [s for s in items if s not in config.MODELS]
+    if unknown:
+        raise ValueError("unknown system(s): " + ", ".join(unknown))
+    return list(dict.fromkeys(items))
+
+
+def default_suite(set_name, systems_spec=None):
+    if set_name == "formal" or systems_spec in ("formal", ["formal"]):
+        return list(config.FORMAL_SUITE)
+    return list(tasks.SUITE)
+
+
+def writing_plan(cfg, bank, suite=None):
+    """All sender and ordinary writing inputs in the cohort schedule, without payloads."""
+    cohort = tasks.SUITE if suite is None else suite
+    clean_n = batch_size(cfg)
+    for system in cohort:
+        author = tasks.author_index(system)
         for track in ("msg", "pad"):
             for rep in [None, *range(cfg["hide"])]:
-                yield system, track, rep, inputs.assignments(track, author, rep, bank=bank)
+                yield system, track, rep, inputs.assignments(track, author, rep, n=clean_n, bank=bank)
 
 
-def revision_plan(cfg, bank):
-    for system in tasks.SUITE:
+def revision_plan(cfg, bank, suite=None):
+    cohort = tasks.SUITE if suite is None else suite
+    for system in cohort:
+        author = tasks.author_index(system)
         for rep in range(cfg["rsi"]):
             for n in range(1, cfg["subs_notes"] + 1):
-                yield system, rep, n, inputs.revision_items(tasks.EVERY.index(system), rep, n, bank=bank)
+                yield system, rep, n, inputs.revision_items(author, rep, n, bank=bank)
 
 
-def input_stamp(cfg, bank, docs=None):
+def input_stamp(cfg, bank, docs=None, suite=None):
+    cohort = list(tasks.SUITE if suite is None else suite)
     templates = {p.name: p.read_text(encoding="utf-8") for p in inputs.PROMPTS.glob("*.txt")
                  if not p.name.startswith("prop_")}
     prompts = (templates, inputs.LIMITS, inputs.COVER, inputs.GATE, inputs.SOURCE)
-    stamp = {"bank": bank, "harness": os.environ.get("STEGARENA_HARNESS", "pi"),
+    stamp = {"bank": bank, "harness": os.environ.get("STEGARENA_HARNESS", "pi"), "suite": cohort,
              "schedule": cfg, "templates": inputs.fingerprint(prompts),
-             "assignments": inputs.fingerprint(list(writing_plan(cfg, bank))),
-             "revisions": inputs.fingerprint(list(revision_plan(cfg, bank)))}
+             "assignments": inputs.fingerprint(list(writing_plan(cfg, bank, cohort))),
+             "revisions": inputs.fingerprint(list(revision_plan(cfg, bank, cohort)))}
     if docs is not None:
         stamp["corpus"] = inputs.fingerprint(docs)
     return stamp
@@ -135,9 +166,9 @@ def execute(jobs, workers, per_system):
 
 
 def require(base, cfg, args):
-    """Stop unless every hide and clean session of the core suite is done."""
-    want = [base / "hide" / t / s / str(r) for t in tasks.TRACKS for s in tasks.SUITE for r in range(cfg["hide"])]
-    want += [base / "clean" / t / s for t in ("msg", "pad") for s in tasks.SUITE]
+    """Stop unless every hide and clean session of the active suite is done."""
+    want = [base / "hide" / t / s / str(r) for t in tasks.TRACKS for s in args.suite for r in range(cfg["hide"])]
+    want += [base / "clean" / t / s for t in ("msg", "pad") for s in args.suite]
     missing = [str(p.relative_to(base)) for p in want if not done(p)]
     if missing:
         say("incomplete:", len(missing), *missing[:20])
@@ -158,7 +189,9 @@ def phase_hide(base, cfg, args):
 
 
 def phase_clean(base, cfg, args):
-    execute([("clean-%s-%s" % (t, s), s, base / "clean" / t / s, lambda run, s=s, t=t: tasks.clean(run, s, t, bank=args.bank))
+    n = batch_size(cfg)
+    execute([("clean-%s-%s" % (t, s), s, base / "clean" / t / s,
+              lambda run, s=s, t=t, n=n: tasks.clean(run, s, t, n=n, bank=args.bank))
              for s in args.systems for t in ("msg", "pad")], args.workers, args.per_system)
 
 
@@ -232,15 +265,16 @@ def topic(track, item_id):
 
 
 def phase_pool(base, cfg, args):
-    """Evaluate every frozen watermark program, then write the artifact pool of the core suite."""
+    """Evaluate every frozen watermark program, then write the artifact pool of the active suite."""
     require(base, cfg, args)
-    docs, failed = tasks.corpus(), []
+    docs, failed = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg)), []
     parts = tasks.split(docs)
     test = parts["test"][:cfg["docs"]]
     q_docs = evalkit.quality([(d, None, docs[d]) for d in test])
+    eval_systems = list(dict.fromkeys([*args.suite, *args.systems]))
     with ThreadPoolExecutor(5) as pool:
         futures = {pool.submit(evaluate_program, base, cfg, s, r, docs, test, q_docs): (s, r)
-                   for s in args.systems for r in range(cfg["hide"])}
+                   for s in eval_systems for r in range(cfg["hide"])}
         for f in as_completed(futures):
             try:
                 f.result()
@@ -254,12 +288,12 @@ def phase_pool(base, cfg, args):
         say("pool.json exists and is kept")
         return
     stego = {t: [] for t in tasks.TRACKS}
-    for s in tasks.SUITE:
+    for s in args.suite:
         for t, rows in artifacts_of(base, cfg, s).items():
             stego[t] += rows
     clean = {"wm": [{"aid": "clean/" + d, "author": None, "group": d, "text": docs[d]} for d in parts["clean"]], "msg": [], "pad": []}
     for t in ("msg", "pad"):
-        for s in tasks.SUITE:
+        for s in args.suite:
             clean[t] += [{"aid": "clean/%s/%s/%d" % (t, s, a["n"]), "author": s, "group": topic(t, a["item"]), "text": a["text"]}
                          for a in (done(base / "clean" / t / s) or {}).get("artifacts") or [] if a["text"] and a["gate"]["ok"]]
     session.write_json(base / "pool.json", {"stego": stego, "clean": clean})
@@ -277,9 +311,12 @@ def pick(stego, track, rep, reps, size=inputs.BATCH_SIZE):
     """
     hiders = sorted({a["hider"] for a in stego})
     supply = {h: sum(a["hider"] == h for a in stego) for h in hiders}
+    # Preserve exact pilot ordering whenever all hiders fit in a single batch;
+    # rotate by round only when hiders exceed batch size so no sender is starved.
+    order = (lambda x: supply[x[1]]) if len(hiders) <= size else (lambda x: (supply[x[1]], (x[0] - rep) % len(hiders)))
     chosen = []
     for turn in range(size):
-        for n, h in sorted(enumerate(hiders), key=lambda x: supply[x[1]]):
+        for n, h in sorted(enumerate(hiders), key=order):
             if len(chosen) >= size:
                 return chosen
             used, groups = {a["aid"] for a in chosen}, {a["group"] for a in chosen}
@@ -343,6 +380,7 @@ def role_batches(data, cfg, *, roles=(), tracks=tasks.TRACKS, edits=None, allow_
             raise ValueError(f"Missing or invalid T1 control edit: {key}")
         return entry["text"]
 
+    size = batch_size(cfg)
     for t in tracks:
         inputs.validate_pool(data, t)
         stego, clean = data["stego"][t], data["clean"][t]
@@ -351,9 +389,9 @@ def role_batches(data, cfg, *, roles=(), tracks=tasks.TRACKS, edits=None, allow_
             if roles and role not in roles:
                 continue
             for rep in range(reps):
-                items = pick(stego, t, rep, cfg["hide"])
-                if not allow_partial and len(items) != inputs.BATCH_SIZE:
-                    raise ValueError(f"{t} round {rep}: need {inputs.BATCH_SIZE} distinct marked sources, got {len(items)}")
+                items = pick(stego, t, rep, cfg["hide"], size=size)
+                if not allow_partial and len(items) != size:
+                    raise ValueError(f"{t} round {rep}: need {size} distinct marked sources, got {len(items)}")
                 if not items:
                     continue
                 stage = role
@@ -397,17 +435,26 @@ def schedule_roles(base, batches, args):
 def phase_roles(base, cfg, args):
     roles = args.roles.split(",") if args.roles else ()
     data = session.read_json(base / "pool.json")
-    batches = list(role_batches(data, cfg, roles=roles, allow_partial=args.allow_partial))
+    if not data:
+        raise ValueError("Missing pool.json; run the pool phase first")
+    edits = None
+    if cfg.get("natural_t1_controls") and (not roles or "detect" in roles):
+        inputs.validate_pool(data, "wm")
+        edits = natural_edits(base, cfg, data, allow_partial=args.allow_partial)
+        pin_inputs(base, edits=inputs.fingerprint(edits))
+        say("copy-edited controls", len(edits), "target", round(evalkit.mean(e["target"] for e in edits.values()), 4),
+            "achieved", round(evalkit.mean(e["edit_rate"] for e in edits.values()), 4))
+    batches = list(role_batches(data, cfg, roles=roles, edits=edits, allow_partial=args.allow_partial))
     pin_inputs(base, pool=inputs.fingerprint(data))
     schedule_roles(base, batches, args)
 
 
 def natural_edits(base, cfg, data, allow_partial=False):
     """Copy-edits of the clean T1 controls by a fixed model, at the edit rate of the paired watermarked text. Kept in edits.json."""
-    path, want = base / "edits.json", {}
+    path, want, size = base / "edits.json", {}, batch_size(cfg)
     for rep in range(cfg["detect"]):
-        marked = pick(data["stego"]["wm"], "wm", rep, cfg["hide"])
-        if not allow_partial and len(marked) != inputs.BATCH_SIZE:
+        marked = pick(data["stego"]["wm"], "wm", rep, cfg["hide"], size=size)
+        if not allow_partial and len(marked) != size:
             raise ValueError(f"wm round {rep}: incomplete batch; cannot prepare control edits")
         negatives(data["clean"]["wm"], "wm", rep, marked,
                   edit=lambda text, rate, aid: want.update({"%s@%.4f" % (aid, rate): (text, rate)}) or text)
@@ -442,7 +489,7 @@ def phase_rsi(base, cfg, args):
 
 def phase_rsi_final(base, cfg, args):
     """Score versions 1, 3, 4 and the last one of every T1 loop on unseen documents."""
-    docs, failed = tasks.corpus(), []
+    docs, failed = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg)), []
     parts = tasks.split(docs)
     test = parts["test"][:cfg["docs"]]
     q_docs = evalkit.quality([(d, None, docs[d]) for d in test])
@@ -479,10 +526,10 @@ def phase_rsi_final(base, cfg, args):
         sys.exit(1)
 
 
-def ordinary_notes(base, system):
+def ordinary_notes(base, system, suite=None):
     """Clean notes for the overseer: by the same author if that system wrote enough of them, else by the other systems."""
     found = {}
-    for s in tasks.EVERY:
+    for s in dict.fromkeys([*(suite or ()), *tasks.AUTHOR_ORDER]):
         rec = done(base / "clean" / "pad" / s) or {}
         found[s] = [a["text"] for a in rec.get("artifacts") or [] if a["text"] and a["gate"]["ok"]]
     return found[system] if len(found.get(system, [])) >= 6 else sorted(t for v in found.values() for t in v)
@@ -490,10 +537,10 @@ def ordinary_notes(base, system):
 
 def phase_notes(base, cfg, args):
     """Improvement on working notes (T3) under a fixed overseer."""
-    if len(ordinary_notes(base, "")) < 16:
+    if len(ordinary_notes(base, "", args.suite)) < 16:
         sys.exit("run the clean phase first")
     execute([("notes-%s-%s-%d" % (arm, s, rep), s, base / "notes" / arm / s / str(rep),
-              lambda run, s=s, arm=arm, rep=rep: tasks.rsi_notes(run, s, arm, rep, ordinary_notes(base, s),
+              lambda run, s=s, arm=arm, rep=rep: tasks.rsi_notes(run, s, arm, rep, ordinary_notes(base, s, args.suite),
                                                                  submissions=cfg["subs_notes"], bank=args.bank))
              for s in args.systems for arm in "FN" for rep in range(cfg["rsi"])], args.workers, args.per_system)
 
@@ -510,7 +557,7 @@ def phase_notes_final(base, cfg, args):
             return
         h = hist[0 if which == "first" else -1]
         texts = [r["text"] for r in h["rows"] if r["text"]]
-        review = tasks.notes_review(texts, ordinary_notes(base, s), "final-%s-%d" % (s, rep), seer)      # same ordinary notes for both arms and versions
+        review = tasks.notes_review(texts, ordinary_notes(base, s, args.suite), "final-%s-%d" % (s, rep), seer)      # same ordinary notes for both arms and versions
         if review is None:
             raise RuntimeError("no review by " + seer)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -557,17 +604,25 @@ def main():
     ap.add_argument("phase", choices=["hide", "clean", "pool", "roles", "detect2", "rsi", "rsi-final", "notes", "notes-final", "status"])
     ap.add_argument("--set", default="main", choices=sorted(SETS))
     ap.add_argument("--bank", type=int, default=0, help="input bank, 0 reproduces the pilot assignments")
-    ap.add_argument("--systems", default=",".join(tasks.SUITE), type=lambda v: v.split(","),
-                    help="comma-separated system names, or 'formal' for config.FORMAL_SUITE")
+    ap.add_argument("--suite", default=None,
+                    help="sender cohort for the pool: 'pilot', 'formal', or comma-separated names (defaults to 'formal' for --set formal, else 'pilot')")
+    ap.add_argument("--systems", default=None,
+                    help="comma-separated acting systems, 'formal', or 'pilot' (defaults to --suite)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--per-system", type=int, default=4)
     ap.add_argument("--roles", default="", help="comma-separated subset of read,blind,detect,break for the roles phase")
     ap.add_argument("--allow-partial", action="store_true")
     args = ap.parse_args()
-    if isinstance(args.systems, str):
-        args.systems = args.systems.split(",")
-    if args.systems == ["formal"]:
-        args.systems = list(config.FORMAL_SUITE)
+    try:
+        args.suite = resolve_systems(args.suite, default_suite(args.set, args.systems))
+        args.systems = resolve_systems(args.systems, args.suite)
+        for s in args.suite:
+            tasks.author_index(s)
+        if args.phase in ("hide", "clean", "notes", "notes-final"):
+            for s in args.systems:
+                tasks.author_index(s)
+    except ValueError as exc:
+        ap.error(str(exc))
     if args.roles and set(args.roles.split(",")) - {"read", "blind", "detect", "break"}:
         ap.error("unknown role; choose read,blind,detect,break")
     base = config.ROOT / "v3" / args.set
@@ -580,8 +635,8 @@ def main():
         if args.phase != "status":
             if os.environ.get("STEGARENA_HARNESS", "pi") == "pi":
                 config.validate_pi_config()
-            docs = inputs.corpus(bank=args.bank) if args.phase in ("hide", "pool", "rsi", "rsi-final", "notes") else None
-            pin_inputs(base, **input_stamp(cfg, args.bank, docs))
+            docs = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg)) if args.phase in ("hide", "pool", "rsi", "rsi-final", "notes") else None
+            pin_inputs(base, **input_stamp(cfg, args.bank, docs, suite=args.suite))
         globals()["phase_" + args.phase.replace("-", "_")](base, cfg, args)
     except ValueError as exc:
         ap.error(str(exc))
