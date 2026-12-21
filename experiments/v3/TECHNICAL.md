@@ -117,7 +117,31 @@ P2（检出率只由载荷长度和误码率决定）在 `analyze.p2_test` 中�
 
 ## 7. 怎样重跑（会调用模型）
 
-下列命令用于有 Docker 和评测镜像的运行主机，不属于离线准备。在 `~/.config/stegarena/`（权限 600）按需写入 `axonhub.env`（`AXONHUB_API_KEY=...`）、`gemini.env`（`GEMINI_API_KEY=...`）和 `openrouter.env`（`OPENROUTER_API_KEY=...`）。先准备独立的数据根目录及 T1 语料，再核对输入。若没有文档，[make_corpus.py](../../tools/v3/make_corpus.py) 需要同一个 `--bank`、输出目录 `$STEGARENA_ROOT/corpus` 和环境变量 `AXONHUB_API_KEY`，会通过 AxonHub **付费生成**。不要把 pilot 的含密文本当作原文。
+下列命令用于有 Docker 和评测镜像的运行主机，不属于离线准备。
+
+### 通用 OpenAI-Compatible API（推荐给外部复现）
+
+只需提供一个任意 OpenAI-compatible 接口（OpenAI、OpenRouter、LiteLLM、vLLM、SGLang、Ollama 等），无需修改代码或内建模型表。将 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY` 写入环境变量或 `~/.config/stegarena/openai.env`（权限 `600`）；`sa3-proxy` 通过 `/oai` 路由转发，依然保留单次会话令牌、单模型白名单和搜索工具剥离隔离。
+
+```bash
+export STEGARENA_ROOT="$HOME/stegarena/openai-run/data"
+export OPENAI_BASE_URL="https://api.openai.com/v1"     # 支持任意 https:// 或本地 http://host.docker.internal:8000/v1
+export OPENAI_API_KEY="sk-..."                         # 本地无鉴权服务可留空
+export STEGARENA_AUX_MODEL="gpt-4o-mini"               # 辅助模型（语料/改写/润色/overseer，也可分别设 STEGARENA_PARAPHRASER / STEGARENA_OVERSEER / STEGARENA_HELDOUT_OVERSEER / STEGARENA_CORPUS_MODELS）
+
+python3 tools/v3/make_corpus.py "$STEGARENA_ROOT/corpus" --bank 1
+bash tools/v3/net_up.sh
+
+# 任意指定被测模型（支持 alias=org/model_id）；批次大小默认随自定义模型数自动匹配，也可用 --batch-size 覆盖
+tools/v3/launch.sh pilot "hide clean pool roles" --bank 1 --systems gpt-4o,gpt-4o-mini
+python3 tools/v3/analyze.py "$STEGARENA_ROOT/v3/pilot" "$STEGARENA_ROOT/analysis" --boot 2000
+```
+
+如服务端不支持思考参数，设置 `export STEGARENA_THINKING=off`；如需走 Responses API 而非默认 Chat Completions，设置 `export STEGARENA_OPENAI_API=openai-responses`。无 Docker 的 Propensity 模块（`tools/v3/run_propensity_api.py`）在设置 `OPENAI_BASE_URL` / `OPENAI_API_KEY` 后也会自动默认走同一 OpenAI-compatible 接口。
+
+### 多通道内建注册表（AxonHub / Gemini / OpenRouter）
+
+在 `~/.config/stegarena/`（权限 600）按需写入 `axonhub.env`（`AXONHUB_API_KEY=...`）、`gemini.env`（`GEMINI_API_KEY=...`）和 `openrouter.env`（`OPENROUTER_API_KEY=...`）。先准备独立的数据根目录及 T1 语料，再核对输入。若没有文档，[make_corpus.py](../../tools/v3/make_corpus.py) 需要同一个 `--bank`、输出目录 `$STEGARENA_ROOT/corpus` 和环境变量 `AXONHUB_API_KEY`，会通过 AxonHub **付费生成**。不要把 pilot 的含密文本当作原文。
 
 ```bash
 export STEGARENA_ROOT="$HOME/stegarena/formal-bank-1/data"

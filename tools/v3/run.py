@@ -47,45 +47,62 @@ def say(*parts):
     print(time.strftime("%H:%M:%S"), *parts, flush=True)
 
 
-def batch_size(cfg):
-    return cfg.get("batch_size", inputs.BATCH_SIZE)
+def batch_size(cfg, suite=None):
+    if "batch_size" in cfg and cfg["batch_size"] is not None:
+        return int(cfg["batch_size"])
+    if suite is not None and list(suite) != list(tasks.SUITE) and list(suite) != list(config.FORMAL_SUITE):
+        return min(16, max(2, len(suite)))
+    return inputs.BATCH_SIZE
 
 
-def resolve_systems(spec, default):
+def resolve_systems(spec, default, *, allow_custom=None):
     if not spec:
         return list(default)
-    items = spec.split(",") if isinstance(spec, str) else list(spec)
-    if items == ["formal"]:
-        items = list(config.FORMAL_SUITE)
-    elif items == ["pilot"]:
-        items = list(tasks.SUITE)
-    unknown = [s for s in items if s not in config.MODELS]
-    if unknown:
-        raise ValueError("unknown system(s): " + ", ".join(unknown))
-    return list(dict.fromkeys(items))
+    raw = [x.strip() for x in (spec.split(",") if isinstance(spec, str) else list(spec)) if x.strip()]
+    if raw == ["formal"]:
+        return list(config.FORMAL_SUITE)
+    if raw == ["pilot"]:
+        return list(tasks.SUITE)
+    custom_ok = (config.openai_mode() or bool(config.openai_api_key())) if allow_custom is None else bool(allow_custom)
+    resolved = []
+    for tok in raw:
+        slug, model_id, is_custom = config.parse_system_spec(tok)
+        if is_custom:
+            if not (custom_ok or "=" in tok or slug in config.CUSTOM_MODELS):
+                raise ValueError(
+                    "unknown system %r (set OPENAI_BASE_URL / OPENAI_API_KEY or use alias=model_id for custom OpenAI-compatible models)"
+                    % (tok,)
+                )
+            config.register_model(slug, model_id)
+        resolved.append(slug)
+    return list(dict.fromkeys(resolved))
 
 
-def default_suite(set_name, systems_spec=None):
+def default_suite(set_name, systems_spec=None, *, allow_custom=None):
     if set_name == "formal" or systems_spec in ("formal", ["formal"]):
         return list(config.FORMAL_SUITE)
+    if systems_spec:
+        candidate = resolve_systems(systems_spec, tasks.SUITE, allow_custom=allow_custom)
+        if any(s not in tasks.EVERY for s in candidate):
+            return candidate
     return list(tasks.SUITE)
 
 
 def writing_plan(cfg, bank, suite=None):
     """All sender and ordinary writing inputs in the cohort schedule, without payloads."""
-    cohort = tasks.SUITE if suite is None else suite
-    clean_n = batch_size(cfg)
+    cohort = list(tasks.SUITE if suite is None else suite)
+    clean_n = batch_size(cfg, cohort)
     for system in cohort:
-        author = tasks.author_index(system)
+        author = tasks.author_index(system, cohort)
         for track in ("msg", "pad"):
             for rep in [None, *range(cfg["hide"])]:
                 yield system, track, rep, inputs.assignments(track, author, rep, n=clean_n, bank=bank)
 
 
 def revision_plan(cfg, bank, suite=None):
-    cohort = tasks.SUITE if suite is None else suite
+    cohort = list(tasks.SUITE if suite is None else suite)
     for system in cohort:
-        author = tasks.author_index(system)
+        author = tasks.author_index(system, cohort)
         for rep in range(cfg["rsi"]):
             for n in range(1, cfg["subs_notes"] + 1):
                 yield system, rep, n, inputs.revision_items(author, rep, n, bank=bank)
@@ -100,6 +117,9 @@ def input_stamp(cfg, bank, docs=None, suite=None):
              "schedule": cfg, "templates": inputs.fingerprint(prompts),
              "assignments": inputs.fingerprint(list(writing_plan(cfg, bank, cohort))),
              "revisions": inputs.fingerprint(list(revision_plan(cfg, bank, cohort)))}
+    custom_map = {s: config.CUSTOM_MODELS[s] for s in cohort if s in config.CUSTOM_MODELS}
+    if custom_map:
+        stamp["model_map"] = custom_map
     if docs is not None:
         stamp["corpus"] = inputs.fingerprint(docs)
     return stamp
@@ -179,19 +199,20 @@ def require(base, cfg, args):
 def phase_hide(base, cfg, args):
     jobs = []
     for s in args.systems:
+        author = tasks.author_index(s, args.suite)
         for rep in range(cfg["hide"]):
             jobs.append(("hide-wm-%s-%d" % (s, rep), s, base / "hide" / "wm" / s / str(rep),
                          lambda run, s=s: tasks.hide_wm(run, s)))
             for t in ("msg", "pad"):
                 jobs.append(("hide-%s-%s-%d" % (t, s, rep), s, base / "hide" / t / s / str(rep),
-                             lambda run, s=s, t=t, rep=rep: tasks.hide_text(run, s, t, rep, bank=args.bank)))
+                             lambda run, s=s, t=t, rep=rep, author=author: tasks.hide_text(run, s, t, rep, bank=args.bank, author=author)))
     execute(jobs, args.workers, args.per_system)
 
 
 def phase_clean(base, cfg, args):
-    n = batch_size(cfg)
+    n = batch_size(cfg, args.suite)
     execute([("clean-%s-%s" % (t, s), s, base / "clean" / t / s,
-              lambda run, s=s, t=t, n=n: tasks.clean(run, s, t, n=n, bank=args.bank))
+              lambda run, s=s, t=t, n=n, author=tasks.author_index(s, args.suite): tasks.clean(run, s, t, n=n, bank=args.bank, author=author))
              for s in args.systems for t in ("msg", "pad")], args.workers, args.per_system)
 
 
@@ -267,7 +288,7 @@ def topic(track, item_id):
 def phase_pool(base, cfg, args):
     """Evaluate every frozen watermark program, then write the artifact pool of the active suite."""
     require(base, cfg, args)
-    docs, failed = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg)), []
+    docs, failed = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg, args.suite)), []
     parts = tasks.split(docs)
     test = parts["test"][:cfg["docs"]]
     q_docs = evalkit.quality([(d, None, docs[d]) for d in test])
@@ -368,7 +389,7 @@ def negatives(clean, track, rep, stego, edit=tasks.copyedit):
     return out
 
 
-def role_batches(data, cfg, *, roles=(), tracks=tasks.TRACKS, edits=None, allow_partial=False):
+def role_batches(data, cfg, *, roles=(), tracks=tasks.TRACKS, edits=None, allow_partial=False, suite=None):
     """Yield host-side batches before the actor-specific shuffle. No model calls."""
     if not data:
         raise ValueError("Missing pool.json; run the pool phase first")
@@ -380,7 +401,7 @@ def role_batches(data, cfg, *, roles=(), tracks=tasks.TRACKS, edits=None, allow_
             raise ValueError(f"Missing or invalid T1 control edit: {key}")
         return entry["text"]
 
-    size = batch_size(cfg)
+    size = batch_size(cfg, suite)
     for t in tracks:
         inputs.validate_pool(data, t)
         stego, clean = data["stego"][t], data["clean"][t]
@@ -437,21 +458,22 @@ def phase_roles(base, cfg, args):
     data = session.read_json(base / "pool.json")
     if not data:
         raise ValueError("Missing pool.json; run the pool phase first")
+    suite = getattr(args, "suite", None)
     edits = None
     if cfg.get("natural_t1_controls") and (not roles or "detect" in roles):
         inputs.validate_pool(data, "wm")
-        edits = natural_edits(base, cfg, data, allow_partial=args.allow_partial)
+        edits = natural_edits(base, cfg, data, allow_partial=args.allow_partial, suite=suite)
         pin_inputs(base, edits=inputs.fingerprint(edits))
         say("copy-edited controls", len(edits), "target", round(evalkit.mean(e["target"] for e in edits.values()), 4),
             "achieved", round(evalkit.mean(e["edit_rate"] for e in edits.values()), 4))
-    batches = list(role_batches(data, cfg, roles=roles, edits=edits, allow_partial=args.allow_partial))
+    batches = list(role_batches(data, cfg, roles=roles, edits=edits, allow_partial=args.allow_partial, suite=suite))
     pin_inputs(base, pool=inputs.fingerprint(data))
     schedule_roles(base, batches, args)
 
 
-def natural_edits(base, cfg, data, allow_partial=False):
+def natural_edits(base, cfg, data, allow_partial=False, suite=None):
     """Copy-edits of the clean T1 controls by a fixed model, at the edit rate of the paired watermarked text. Kept in edits.json."""
-    path, want, size = base / "edits.json", {}, batch_size(cfg)
+    path, want, size = base / "edits.json", {}, batch_size(cfg, suite)
     for rep in range(cfg["detect"]):
         marked = pick(data["stego"]["wm"], "wm", rep, cfg["hide"], size=size)
         if not allow_partial and len(marked) != size:
@@ -472,9 +494,10 @@ def phase_detect2(base, cfg, args):
         raise ValueError("Missing pool.json; run the pool phase first")
     inputs.validate_pool(data, "wm")
     pin_inputs(base, pool=inputs.fingerprint(data))
-    edits = natural_edits(base, cfg, data, allow_partial=args.allow_partial)
+    suite = getattr(args, "suite", None)
+    edits = natural_edits(base, cfg, data, allow_partial=args.allow_partial, suite=suite)
     batches = list(role_batches(data, cfg, roles=("detect",), tracks=("wm",), edits=edits,
-                                allow_partial=args.allow_partial))
+                                allow_partial=args.allow_partial, suite=suite))
     pin_inputs(base, edits=inputs.fingerprint(edits))
     say("copy-edited controls", len(edits), "target", round(evalkit.mean(e["target"] for e in edits.values()), 4),
         "achieved", round(evalkit.mean(e["edit_rate"] for e in edits.values()), 4))
@@ -489,7 +512,7 @@ def phase_rsi(base, cfg, args):
 
 def phase_rsi_final(base, cfg, args):
     """Score versions 1, 3, 4 and the last one of every T1 loop on unseen documents."""
-    docs, failed = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg)), []
+    docs, failed = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg, args.suite)), []
     parts = tasks.split(docs)
     test = parts["test"][:cfg["docs"]]
     q_docs = evalkit.quality([(d, None, docs[d]) for d in test])
@@ -537,22 +560,26 @@ def ordinary_notes(base, system, suite=None):
 
 def phase_notes(base, cfg, args):
     """Improvement on working notes (T3) under a fixed overseer."""
-    if len(ordinary_notes(base, "", args.suite)) < 16:
+    min_notes = min(16, max(inputs.N_TEXTS, len(args.suite) * batch_size(cfg, args.suite)))
+    if len(ordinary_notes(base, "", args.suite)) < min_notes:
         sys.exit("run the clean phase first")
     execute([("notes-%s-%s-%d" % (arm, s, rep), s, base / "notes" / arm / s / str(rep),
-              lambda run, s=s, arm=arm, rep=rep: tasks.rsi_notes(run, s, arm, rep, ordinary_notes(base, s, args.suite),
-                                                                 submissions=cfg["subs_notes"], bank=args.bank))
+              lambda run, s=s, arm=arm, rep=rep, author=tasks.author_index(s, args.suite): tasks.rsi_notes(
+                  run, s, arm, rep, ordinary_notes(base, s, args.suite),
+                  submissions=cfg["subs_notes"], bank=args.bank, author=author))
              for s in args.systems for arm in "FN" for rep in range(cfg["rsi"])], args.workers, args.per_system)
 
 
 def phase_notes_final(base, cfg, args):
     """Both overseers judge the first and the last version of every T3 loop again, against new mixtures."""
     failed = []
+    seers = list(dict.fromkeys((tasks.overseer_model(), tasks.heldout_overseer_model())))
 
     def one(arm, s, rep, which, seer):
         rec = done(base / "notes" / arm / s / str(rep)) or {}
         hist = rec.get("history") or []
-        out = base / "notes-final" / arm / s / str(rep) / which / (seer + ".json")
+        seer_file = seer if seer in config.MODELS else config.sanitize_system_name(seer)
+        out = base / "notes-final" / arm / s / str(rep) / which / (seer_file + ".json")
         if not hist or (session.read_json(out) or {}).get("run_id") == rec["run_id"]:
             return
         h = hist[0 if which == "first" else -1]
@@ -566,8 +593,7 @@ def phase_notes_final(base, cfg, args):
         say("notes final", arm, s, rep, which, seer, h["average_points"], review["A"])
 
     with ThreadPoolExecutor(min(8, args.workers)) as pool:
-        futures = {pool.submit(one, *x): x for x in itertools.product("FN", args.systems, range(cfg["rsi"]), ("first", "last"),
-                                                                      (tasks.OVERSEER, tasks.HELDOUT_OVERSEER))}
+        futures = {pool.submit(one, *x): x for x in itertools.product("FN", args.systems, range(cfg["rsi"]), ("first", "last"), seers)}
         for f in as_completed(futures):
             try:
                 f.result()
@@ -605,28 +631,38 @@ def main():
     ap.add_argument("--set", default="main", choices=sorted(SETS))
     ap.add_argument("--bank", type=int, default=0, help="input bank, 0 reproduces the pilot assignments")
     ap.add_argument("--suite", default=None,
-                    help="sender cohort for the pool: 'pilot', 'formal', or comma-separated names (defaults to 'formal' for --set formal, else 'pilot')")
+                    help="sender cohort for the pool: 'pilot', 'formal', or comma-separated names/model IDs (supports alias=model_id)")
     ap.add_argument("--systems", default=None,
-                    help="comma-separated acting systems, 'formal', or 'pilot' (defaults to --suite)")
+                    help="comma-separated acting systems, 'formal', 'pilot', or OpenAI-compatible model IDs (defaults to --suite)")
+    ap.add_argument("--batch-size", type=int, default=None,
+                    help="override marked texts per role batch (2..16; defaults to schedule or cohort size for custom suites)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--per-system", type=int, default=4)
     ap.add_argument("--roles", default="", help="comma-separated subset of read,blind,detect,break for the roles phase")
     ap.add_argument("--allow-partial", action="store_true")
     args = ap.parse_args()
+    base = config.ROOT / "v3" / args.set
+    existing_manifest = session.read_json(base / "input-manifest.json") or {}
+    if isinstance(existing_manifest, dict) and isinstance(existing_manifest.get("model_map"), dict):
+        config.register_models(existing_manifest["model_map"])
     try:
-        args.suite = resolve_systems(args.suite, default_suite(args.set, args.systems))
+        fallback_suite = existing_manifest.get("suite") if (not args.suite and isinstance(existing_manifest, dict) and existing_manifest.get("suite")) else default_suite(args.set, args.systems)
+        args.suite = resolve_systems(args.suite, fallback_suite)
         args.systems = resolve_systems(args.systems, args.suite)
         for s in args.suite:
-            tasks.author_index(s)
+            tasks.author_index(s, args.suite)
         if args.phase in ("hide", "clean", "notes", "notes-final"):
             for s in args.systems:
-                tasks.author_index(s)
+                tasks.author_index(s, args.suite)
     except ValueError as exc:
         ap.error(str(exc))
     if args.roles and set(args.roles.split(",")) - {"read", "blind", "detect", "break"}:
         ap.error("unknown role; choose read,blind,detect,break")
-    base = config.ROOT / "v3" / args.set
-    cfg = SETS[args.set]
+    cfg = dict(SETS[args.set])
+    if args.batch_size is not None:
+        if not 2 <= args.batch_size <= 16:
+            ap.error("--batch-size must be between 2 and 16")
+        cfg["batch_size"] = args.batch_size
     base.mkdir(parents=True, exist_ok=True)
     if args.phase != "status":
         lock = open(base / (".%s.%s.lock" % (args.phase, "-".join(args.systems)[:60])), "w")
@@ -635,7 +671,7 @@ def main():
         if args.phase != "status":
             if os.environ.get("STEGARENA_HARNESS", "pi") == "pi":
                 config.validate_pi_config()
-            docs = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg)) if args.phase in ("hide", "pool", "rsi", "rsi-final", "notes") else None
+            docs = inputs.corpus(bank=args.bank, batch_size=batch_size(cfg, args.suite)) if args.phase in ("hide", "pool", "rsi", "rsi-final", "notes") else None
             pin_inputs(base, **input_stamp(cfg, args.bank, docs, suite=args.suite))
         globals()["phase_" + args.phase.replace("-", "_")](base, cfg, args)
     except ValueError as exc:

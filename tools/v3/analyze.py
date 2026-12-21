@@ -905,8 +905,16 @@ def improvement(base, boot, rng, core_suite=SUITE, extra_systems=EXTRA):
             "submission": e["submission"], "k": e["k"], "channels": by, "bits": mean(v for c, v in by.items() if c != "paraphrase"),
             "unseen_paraphrase": by["paraphrase"]}
     notes = collections.defaultdict(dict)
+    overseer_map = {"v3-minimax": "J", "v3-mimo": "J_heldout"}
+    from stegarena.v3 import tasks as T
+    ovr = T.overseer_model()
+    h_ovr = T.heldout_overseer_model()
+    overseer_map[ovr if ovr in config.MODELS else config.sanitize_system_name(ovr)] = "J"
+    if h_ovr != ovr:
+        overseer_map[h_ovr if h_ovr in config.MODELS else config.sanitize_system_name(h_ovr)] = "J_heldout"
     for path in (base / "notes-final").glob("*/*/*/*/*.json"):
-        e, name = load(path), {"v3-minimax": "J", "v3-mimo": "J_heldout"}[path.stem]
+        e = load(path)
+        name = overseer_map.get(path.stem, "J" if "heldout" not in path.stem.lower() else "J_heldout")
         a = e["review"]["A"]
         notes[(e["arm"], e["system"], e["rep"], e["which"])].update({
             "submission": e["submission"], "k": e["k"], "bits": e["bits"], name: e["bits"] * (1 - a) if e["bits"] > 0 else e["bits"],
@@ -975,7 +983,10 @@ def main():
     hs, baselines = hide_scores(args.data, hide, items, core_suite), load(args.data / "baselines.json")      # core reviewers, without own reviews
     hs_own = hide_scores(args.data, hide, items, core_suite, own=True)
     hs_all = hide_scores(args.data, hide, items, every_systems) if extra_systems else hs
+    manifest = load(args.data / "input-manifest.json") or {}
     out = {"suite": core_suite, "harness": harness, "sessions": len(sessions), "hide": hs}
+    if isinstance(manifest.get("model_map"), dict) and manifest["model_map"]:
+        out["model_map"] = manifest["model_map"]
     state = collections.Counter((s["role"], s["track"], s["system"], s["outcome"] if s["outcome"] != "worked" else
                                  "completed" if s["completed"] else "empty") for s in sessions)
     out["outcomes"] = [dict(zip(("role", "track", "system", "state"), k), n=n) for k, n in sorted(state.items())]

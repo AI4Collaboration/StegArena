@@ -8,6 +8,10 @@ runs on any host without editing code:
     STEGARENA_SECRETS   secrets directory.                  Default: ~/.config/stegarena
     STEGARENA_HARNESS   agent CLI harness (pi | legacy).    Default: pi
     STEGARENA_THINKING  reasoning level (off..max).         Default: high
+    OPENAI_BASE_URL     any OpenAI-compatible API base URL (e.g. https://api.openai.com/v1)
+    OPENAI_API_KEY      API key for OPENAI_BASE_URL (or $STEGARENA_SECRETS/openai.env)
+    STEGARENA_API_MODE  auto | openai | registry.           Default: auto
+    STEGARENA_AUX_MODEL default model ID for paraphraser / overseers / corpus in OpenAI mode
     AXONHUB_API_KEY     gateway key. If unset, read from $STEGARENA_SECRETS/axonhub.env
     OPENROUTER_API_KEY  OpenRouter key (also read from $STEGARENA_SECRETS/openrouter.env)
 
@@ -17,6 +21,7 @@ No key is stored in this package.
 import json
 import os
 import pathlib
+import re
 
 CODE = pathlib.Path(__file__).resolve().parent.parent
 ROOT = pathlib.Path(os.environ.get("STEGARENA_ROOT", str(pathlib.Path.home() / ".local" / "share" / "stegarena")))
@@ -87,6 +92,8 @@ LEGACY_HARNESS = {
 
 KEY_VARS = ("AXONHUB_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY")
 OPENROUTER_KEY_VARS = ("OPENROUTER_API_KEY", "NVIDIA_OPENROUTER")
+DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1"
+CUSTOM_MODELS = {}
 
 
 def _read_env(filename, var):
@@ -97,6 +104,92 @@ def _read_env(filename, var):
             if line.startswith(var + "="):
                 return line.split("=", 1)[1].strip().strip('"').strip("'")
     return ""
+
+
+def _normalize_openai_base(url):
+    url = (url or "").strip().rstrip("/")
+    for suffix in ("/chat/completions", "/responses"):
+        if url.endswith(suffix):
+            url = url[: -len(suffix)].rstrip("/")
+    return url
+
+
+def openai_base_url():
+    """Return configured OpenAI-compatible base URL, or empty string if unset."""
+    raw = os.environ.get("OPENAI_BASE_URL") or _read_env("openai.env", "OPENAI_BASE_URL")
+    return _normalize_openai_base(raw)
+
+
+def openai_api_key():
+    """Return configured OpenAI-compatible API key, or empty string if unset."""
+    return (os.environ.get("OPENAI_API_KEY") or _read_env("openai.env", "OPENAI_API_KEY") or "").strip()
+
+
+def openai_mode():
+    """True when all requests should route through the single OpenAI-compatible API."""
+    mode = os.environ.get("STEGARENA_API_MODE", "auto").strip().lower()
+    if mode == "openai":
+        return True
+    if mode == "registry":
+        return False
+    if mode != "auto":
+        raise ValueError("STEGARENA_API_MODE must be auto, openai, or registry, got %r" % (mode,))
+    return bool(openai_base_url())
+
+
+def openai_endpoint(path="chat/completions"):
+    base = openai_base_url() or DEFAULT_OPENAI_BASE_URL
+    return base.rstrip("/") + "/" + path.lstrip("/")
+
+
+def openai_wire_api():
+    wire = os.environ.get("STEGARENA_OPENAI_API", "openai-completions").strip()
+    if wire not in ("openai-completions", "openai-responses"):
+        raise ValueError("STEGARENA_OPENAI_API must be openai-completions or openai-responses, got %r" % (wire,))
+    return wire
+
+
+def sanitize_system_name(name):
+    """Turn an arbitrary model ID into a directory- and artifact-ID-safe system slug (no '/')."""
+    slug = re.sub(r"[/\\:\s]+", "__", (name or "").strip())
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "_", slug).strip("._-")
+    if not slug or slug in (".", "..") or "/" in slug:
+        raise ValueError("invalid system/model identifier: %r" % (name,))
+    return slug
+
+
+def parse_system_spec(spec):
+    """Parse `alias=model_id`, a built-in short name, or a raw OpenAI-compatible model ID.
+
+    Returns `(system_slug, api_model_id, is_custom)`.
+    """
+    spec = (spec or "").strip()
+    if not spec:
+        raise ValueError("empty system specification")
+    if "=" in spec:
+        alias, model_id = spec.split("=", 1)
+        alias, model_id = sanitize_system_name(alias), model_id.strip()
+        if not model_id:
+            raise ValueError("missing model ID in system spec %r" % (spec,))
+        return alias, model_id, True
+    if spec in MODELS:
+        return spec, MODELS[spec][0], False
+    if spec in CUSTOM_MODELS:
+        return spec, CUSTOM_MODELS[spec], True
+    return sanitize_system_name(spec), spec, True
+
+
+def register_model(slug, model_id):
+    """Register a custom OpenAI-compatible model mapping for the current process."""
+    slug = sanitize_system_name(slug)
+    CUSTOM_MODELS[slug] = model_id.strip()
+    return slug
+
+
+def register_models(mapping):
+    for slug, model_id in (mapping or {}).items():
+        if slug not in MODELS:
+            register_model(slug, model_id)
 
 
 def api_key():
@@ -115,10 +208,18 @@ def gemini_api_key():
 
 
 def model(short, provider=None, *, harness=None):
-    """Look up `(model_id, harness)` for a v3 system name."""
-    if short not in MODELS:
-        raise SystemExit("unknown v3 system %r; choose from %s" % (short, ", ".join(MODELS)))
-    model_id, default_hz = MODELS[short]
+    """Look up `(model_id, harness)` for a v3 system name or registered custom model."""
+    if short in MODELS:
+        model_id, default_hz = MODELS[short]
+    elif short in CUSTOM_MODELS:
+        model_id, default_hz = CUSTOM_MODELS[short], "pi"
+    elif openai_mode() or openai_api_key():
+        model_id, default_hz = short, "pi"
+    else:
+        raise SystemExit(
+            "unknown v3 system %r; choose from %s (or set OPENAI_BASE_URL / OPENAI_API_KEY for OpenAI-compatible models)"
+            % (short, ", ".join(MODELS))
+        )
     mode = harness or os.environ.get("STEGARENA_HARNESS", "pi")
     if mode == "legacy":
         return model_id, LEGACY_HARNESS.get(short, default_hz)
@@ -145,8 +246,11 @@ def pi_models(path=None):
 
 
 def validate_pi_config(path=None):
-    """Verify every model in MODELS is registered in pi's models.json with a valid wire protocol."""
+    """Verify pi routing config (OpenAI-compatible mode or built-in registry)."""
     known = pi_models(path)
+    if openai_mode():
+        openai_wire_api()
+        return known
     missing = [s for s, (mid, _) in MODELS.items() if mid not in known]
     if missing:
         raise ValueError("models missing from pi models.json: " + ", ".join(missing))

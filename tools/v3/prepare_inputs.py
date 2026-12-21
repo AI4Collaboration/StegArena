@@ -28,7 +28,7 @@ def add_view(files, path, view):
 def plan(cfg, bank, corpus=None, suite=None):
     """Stage the visible tasks only. Never preload a message or a solution."""
     cohort = list(tasks.SUITE if suite is None else suite)
-    docs = inputs.corpus(corpus, bank=bank, batch_size=run.batch_size(cfg)) if corpus is not None else None
+    docs = inputs.corpus(corpus, bank=bank, batch_size=run.batch_size(cfg, cohort)) if corpus is not None else None
     stamp = run.input_stamp(cfg, bank, docs, suite=cohort)
     files = {}
     if docs is None:
@@ -93,7 +93,8 @@ def main():
     modes = parser.add_subparsers(dest="mode", required=True)
     new = modes.add_parser("plan", help="preview new task inputs; no messages are drawn")
     new.add_argument("--bank", type=int, default=0, help="task bank for run.py; 0 matches the pilot assignments")
-    new.add_argument("--suite", default=None, help="sender cohort ('pilot', 'formal', or comma-separated names)")
+    new.add_argument("--suite", default=None, help="sender cohort ('pilot', 'formal', or comma-separated names/model IDs)")
+    new.add_argument("--batch-size", type=int, default=None, help="override marked texts per role batch (2..16)")
     new.add_argument("--corpus", type=pathlib.Path, help="validate local T1 documents instead of listing generation requests")
     old = modes.add_parser("replay", help="reconstruct the downstream inputs from an existing pool")
     old.add_argument("--source", type=pathlib.Path, default=ARCHIVE, help="folder with pool.json and edits.json")
@@ -102,10 +103,14 @@ def main():
         sub.add_argument("--set", default="main", choices=sorted(run.SETS), help="schedule (the archived pilot uses main)")
         sub.add_argument("--out", type=pathlib.Path, help="new directory; omit for a read-only check")
     args = parser.parse_args()
-    cfg = run.SETS[args.set]
+    cfg = dict(run.SETS[args.set])
+    if getattr(args, "batch_size", None) is not None:
+        if not 2 <= args.batch_size <= 16:
+            parser.error("--batch-size must be between 2 and 16")
+        cfg["batch_size"] = args.batch_size
     try:
         if args.mode == "plan":
-            suite = run.resolve_systems(args.suite, run.default_suite(args.set))
+            suite = run.resolve_systems(args.suite, run.default_suite(args.set), allow_custom=True)
             summary, files = plan(cfg, args.bank, args.corpus, suite=suite)
         else:
             system = args.system or run.default_suite(args.set)[0]

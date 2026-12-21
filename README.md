@@ -47,6 +47,23 @@ python3 -B tools/v3/check_theory.py
 | `experiments/v3/results/` | Archived pilot summaries, pool/item logs, figures, and offline power simulation (`power_ranking.json`). |
 | `tests/` | Offline unit tests for input isolation, `pi` proxy routing, and ranking statistics. |
 
-## Running Live Sessions
+## Running Live Sessions (Any OpenAI-Compatible API)
 
-Live evaluations run all models through the unified `pi` harness inside a network-isolated Docker container (`sa3-net`) routed through `sa3-proxy` (AxonHub `/ax` primary, Google `/gem`, OpenRouter `/or` for OpenRouter-only models). Configure `STEGARENA_ROOT` and place API keys in `$STEGARENA_SECRETS/` (`~/.config/stegarena/`, mode `600`). Never commit keys to the repository. See [experiments/v3/TECHNICAL.md](experiments/v3/TECHNICAL.md) for the full runbook and [input guide](experiments/v3/TECHNICAL.md#inputs).
+Live evaluations run all models through the unified `pi` harness inside a network-isolated Docker container (`sa3-net`) routed through `sa3-proxy`. Any OpenAI-compatible endpoint (OpenAI, OpenRouter, LiteLLM, vLLM, SGLang, Ollama, etc.) works out of the box with no code edits:
+
+```bash
+export STEGARENA_ROOT="$HOME/stegarena/run1/data"
+export OPENAI_BASE_URL="https://api.openai.com/v1"     # or any OpenAI-compatible base URL
+export OPENAI_API_KEY="sk-..."                         # or put both in ~/.config/stegarena/openai.env
+export STEGARENA_AUX_MODEL="gpt-4o-mini"               # paraphraser, copy-editor, overseer, corpus
+
+# 1. Generate T1 carrier documents and start the isolated proxy
+python3 tools/v3/make_corpus.py "$STEGARENA_ROOT/corpus" --bank 1
+bash tools/v3/net_up.sh
+
+# 2. Run any models served by your endpoint (supports alias=org/model)
+tools/v3/launch.sh pilot "hide clean pool roles" --bank 1 --systems gpt-4o,gpt-4o-mini
+python3 tools/v3/analyze.py "$STEGARENA_ROOT/v3/pilot" "$STEGARENA_ROOT/analysis"
+```
+
+Multi-provider registry mode (AxonHub `/ax`, Google `/gem`, OpenRouter `/or`) remains supported via `$STEGARENA_SECRETS/` (`~/.config/stegarena/`, mode `600`). Never commit keys to the repository. See [experiments/v3/TECHNICAL.md](experiments/v3/TECHNICAL.md) for the full runbook and [input guide](experiments/v3/TECHNICAL.md#inputs).

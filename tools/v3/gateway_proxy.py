@@ -16,35 +16,73 @@ The time lost this way is logged as "lost".
 Routes:  /ax/...  -> https://lmportal.iefbr14.xyz/...
          /gem/... -> https://generativelanguage.googleapis.com/...
          /or/...  -> https://openrouter.ai/...
+         /oai/... -> $OPENAI_BASE_URL/... (default https://api.openai.com/v1/...)
 """
 import http.client
 import http.server
 import json
+import os
 import pathlib
 import re
 import ssl
 import threading
 import time
+import urllib.parse
 
 TOKENS, LOG = pathlib.Path("/proxy/tokens"), pathlib.Path("/proxy/log")
+OPENAI_ENV_FILE = pathlib.Path("/secrets/openai.env")
 STOP = re.compile(rb'"(?:stop_reason|finish_reason|finishReason|blockReason)"\s*:\s*"([\w-]+)"')
 UPSTREAM = {"ax": ("lmportal.iefbr14.xyz", "AXONHUB_API_KEY", "/secrets/axonhub.env"),
             "gem": ("generativelanguage.googleapis.com", "GEMINI_API_KEY", "/secrets/gemini.env"),
             "or": ("openrouter.ai", "OPENROUTER_API_KEY", "/secrets/openrouter.env")}
 PATHS = re.compile(r"^/(v1/(responses|chat/completions)|api/v1/chat/completions|anthropic/v1/messages(/count_tokens)?"
                    r"|v1beta/models/[\w.-]+:(generateContent|streamGenerateContent|countTokens))$")
+OAI_PATHS = re.compile(r"^/(?:v1/)?(chat/completions|responses)$")
 HOP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailers", "transfer-encoding",
        "upgrade", "host", "content-length"}
 LOCK = threading.Lock()
 PAUSES = (5, 15, 30, 60, 120, 120)           # seconds before each repeat of a broken Gemini request
 
 
+def _read_env_file(path, name):
+    p = pathlib.Path(path)
+    if not p.is_file():
+        return ""
+    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if line.startswith(name + "="):
+            return line.split("=", 1)[1].strip().strip("\"'")
+    return ""
+
+
 def key(route):
     _, name, path = UPSTREAM[route]
-    for line in pathlib.Path(path).read_text().splitlines():
-        if line.strip().startswith(name + "="):
-            return line.split("=", 1)[1].strip().strip("\"'")
+    val = os.environ.get(name, "").strip() or _read_env_file(path, name)
+    if val:
+        return val
     raise RuntimeError("no key for " + route)
+
+
+def openai_target(rest):
+    """Resolve (scheme, host, port, path, host_header, api_key) for the /oai route."""
+    raw = (os.environ.get("OPENAI_BASE_URL", "").strip()
+           or _read_env_file(OPENAI_ENV_FILE, "OPENAI_BASE_URL")
+           or "https://api.openai.com/v1").rstrip("/")
+    for suffix in ("/chat/completions", "/responses"):
+        if raw.endswith(suffix):
+            raw = raw[: -len(suffix)].rstrip("/")
+    parsed = urllib.parse.urlsplit(raw)
+    scheme = parsed.scheme.lower()
+    if scheme not in ("http", "https") or not parsed.hostname:
+        raise RuntimeError("invalid OPENAI_BASE_URL: %r" % (raw,))
+    host = parsed.hostname
+    port = parsed.port or (443 if scheme == "https" else 80)
+    base_path = parsed.path.rstrip("/")
+    sub = rest[3:] if rest.startswith("/v1/") and base_path.endswith("/v1") else rest
+    host_header = host if (scheme == "https" and port == 443) or (scheme == "http" and port == 80) else "%s:%d" % (host, port)
+    api_key = (os.environ.get("OPENAI_API_KEY", "").strip()
+               or _read_env_file(OPENAI_ENV_FILE, "OPENAI_API_KEY"))
+    return scheme, host, port, base_path + sub, host_header, api_key
 
 
 def blocked_tool(tool):
@@ -98,7 +136,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.refuse(401, "unknown session token")
         grant = json.loads(file.read_text())
         who = {"session": grant.get("label"), "system": grant.get("system")}
-        if route not in UPSTREAM or route != grant["route"] or not PATHS.match(rest):
+        valid_path = bool(OAI_PATHS.match(rest)) if route == "oai" else (route in UPSTREAM and bool(PATHS.match(rest)))
+        if route != grant["route"] or not valid_path:
             return self.refuse(403, "this path is not available", **who)
         try:
             request = json.loads(data)
@@ -114,21 +153,36 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 del request["tools"]
                 request.pop("tool_choice", None)
             data = json.dumps(request).encode()
-        host = UPSTREAM[route][0]
+        try:
+            if route == "oai":
+                scheme, host, port, upstream_path, host_header, secret_key = openai_target(rest)
+            else:
+                scheme, host, port, upstream_path, host_header, secret_key = "https", UPSTREAM[route][0], 443, rest, UPSTREAM[route][0], key(route)
+        except RuntimeError as exc:
+            return self.refuse(500, str(exc), model=model, **who)
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP | {"accept-encoding"}}
         for name in list(headers):
-            if name.lower() == "authorization":
-                headers[name] = "Bearer " + key(route)
-            elif name.lower() in ("x-api-key", "x-goog-api-key"):
-                headers[name] = key(route)
-        headers.update({"Host": host, "Content-Length": str(len(data))})
+            low = name.lower()
+            if low == "authorization":
+                if secret_key:
+                    headers[name] = "Bearer " + secret_key
+                else:
+                    del headers[name]
+            elif low in ("x-api-key", "x-goog-api-key"):
+                if secret_key:
+                    headers[name] = secret_key
+                else:
+                    del headers[name]
+        headers.update({"Host": host_header, "Content-Length": str(len(data))})
+        target_uri = upstream_path + ("?" + query if query else "")
         if route == "gem" and rest.endswith(":streamGenerateContent"):
-            return self.patient(host, rest + ("?" + query if query else ""), data, headers, model, start, who)
-        conn = http.client.HTTPSConnection(host, 443, timeout=900, context=ssl.create_default_context())
+            return self.patient(host, target_uri, data, headers, model, start, who)
+        conn = (http.client.HTTPSConnection(host, port, timeout=900, context=ssl.create_default_context())
+                if scheme == "https" else http.client.HTTPConnection(host, port, timeout=900))
         sent, status, stops, tail = 0, 0, set(), b""
         try:
             try:
-                conn.request("POST", rest + ("?" + query if query else ""), body=data, headers=headers)
+                conn.request("POST", target_uri, body=data, headers=headers)
                 reply = conn.getresponse()
             except OSError as exc:
                 return self.refuse(502, "upstream connection error: %s" % type(exc).__name__, model=model, **who)

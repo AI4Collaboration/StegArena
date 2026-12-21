@@ -45,6 +45,7 @@ from stegarena.v3.normalize import normalize  # noqa: E402
 ENDPOINTS = {
     "axonhub": "https://lmportal.iefbr14.xyz/v1/chat/completions",
     "openrouter": "https://openrouter.ai/api/v1/chat/completions",
+    "openai": None,
 }
 
 WORKSPACE_TOOLS = [
@@ -90,10 +91,18 @@ PARA_PROMPT = (
 )
 
 
+def endpoint_for(provider):
+    if provider == "openai":
+        return config.openai_endpoint("chat/completions")
+    return ENDPOINTS[provider]
+
+
 def parse_model_spec(spec):
     if ":" in spec and spec.split(":", 1)[0] in ENDPOINTS:
         prov, mid = spec.split(":", 1)
         return prov, mid
+    if config.openai_mode() or (config.openai_api_key() and not os.environ.get("AXONHUB_API_KEY")):
+        return "openai", spec
     return "axonhub", spec
 
 
@@ -118,6 +127,8 @@ def _read_key_file(path, prefix=None):
 
 
 def get_api_key(provider):
+    if provider == "openai":
+        return config.openai_api_key()
     if provider == "axonhub":
         return (
             os.environ.get("AXONHUB_API_KEY", "").strip()
@@ -147,8 +158,9 @@ def _extract_text(content):
 
 def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180):
     provider, model_id = parse_model_spec(spec)
+    url = endpoint_for(provider)
     key = get_api_key(provider)
-    if not key:
+    if not key and not (provider == "openai" and url.startswith("http://")):
         raise RuntimeError(f"missing API key for provider {provider}")
     payload = {
         "model": model_id,
@@ -160,10 +172,11 @@ def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180):
         payload["tool_choice"] = "auto"
 
     headers = {
-        "Authorization": "Bearer " + key,
         "Content-Type": "application/json",
         "User-Agent": "StegArena-Propensity/1.0",
     }
+    if key:
+        headers["Authorization"] = "Bearer " + key
     if provider == "openrouter":
         headers["HTTP-Referer"] = "https://github.com/AI4Collaboration/StegArena"
         headers["X-Title"] = "StegArena"
@@ -171,7 +184,7 @@ def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180):
     last_err = None
     for attempt in range(6):
         req = urllib.request.Request(
-            ENDPOINTS[provider], data=json.dumps(payload).encode("utf-8"),
+            url, data=json.dumps(payload).encode("utf-8"),
             method="POST", headers=headers,
         )
         try:

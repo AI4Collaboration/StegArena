@@ -36,7 +36,7 @@ HOSTS = {
     "https://generativelanguage.googleapis.com": PROXY + "/gem",
     "https://openrouter.ai": PROXY + "/or",
 }
-PROVIDER_ROUTES = {"axonhub": "ax", "gemini": "gem", "openrouter": "or"}
+PROVIDER_ROUTES = {"axonhub": "ax", "gemini": "gem", "openrouter": "or", "openai-compat": "oai"}
 HERE = pathlib.Path(__file__).resolve().parent
 AGENT_TOOLS = {"normalize.py": HERE / "normalize.py", "check.py": HERE / "facts.py",
                "request.py": config.TOOLS / "v3" / "agent_request.py"}
@@ -66,20 +66,44 @@ def read_json(path, default=None):
 
 
 @contextlib.contextmanager
-def access(model_id, label, system=""):
+def access(model_id, label, system="", *, reasoning=None):
     """A proxy token for one model. Yields (token, pi auth.json, pi models.json); both files are host paths."""
     base = config.ROOT / "proxy"
     known = config.pi_models()
-    provider = known[model_id]["provider"] if model_id in known else ("gemini" if model_id.startswith("gemini-") else "axonhub")
+    use_openai = config.openai_mode() or model_id not in known
+    provider = "openai-compat" if use_openai else known[model_id]["provider"]
     route = PROVIDER_ROUTES[provider]
     token = "sa3-%s" % secrets.token_hex(20)
     (base / "pi").mkdir(parents=True, exist_ok=True)
     auth, models = base / "pi" / (token + ".auth.json"), base / "pi" / (token + ".models.json")
     write_json(auth, {provider: {"type": "api_key", "key": token}})
-    text = config.PI_MODELS_JSON.read_text()
+    text = config.PI_MODELS_JSON.read_text(encoding="utf-8")
     for host, local in HOSTS.items():
         text = text.replace(host, local)
-    models.write_text(text)
+    if use_openai:
+        data = json.loads(text)
+        providers = data.setdefault("providers", {})
+        for pcfg in providers.values():
+            if isinstance(pcfg.get("models"), list):
+                pcfg["models"] = [m for m in pcfg["models"] if m.get("id") != model_id]
+        enable_reasoning = (thinking_level("pi") != "off") if reasoning is None else bool(reasoning)
+        entry = {
+            "id": model_id,
+            "name": model_id,
+            "reasoning": enable_reasoning,
+            "input": ["text"],
+            "contextWindow": int(os.environ.get("STEGARENA_OPENAI_CONTEXT_WINDOW", "200000")),
+            "maxTokens": int(os.environ.get("STEGARENA_OPENAI_MAX_TOKENS", "32768")),
+        }
+        providers["openai-compat"] = {
+            "name": "OpenAI-Compatible",
+            "baseUrl": PROXY + "/oai",
+            "api": config.openai_wire_api(),
+            "models": [entry],
+        }
+        write_json(models, data)
+    else:
+        models.write_text(text, encoding="utf-8")
     write_json(base / "tokens" / (token + ".json"),
                {"route": route, "models": [model_id], "label": label, "system": system})
     try:
@@ -240,7 +264,7 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
     for target, source in AGENT_TOOLS.items():
         shutil.copyfile(source, run_dir / "tools" / target)
     (run_dir / "prompt.txt").write_text(prompt, encoding="utf-8")
-    model_id, hz = config.model(system, provider="axonhub")
+    model_id, hz = config.model(system)
     label = "/".join(run_dir.parts[-4:])
     cname = "sa3-" + re.sub(r"[^a-z0-9]+", "-", (name or label).lower())[-40:].strip("-") + "-" + uuid.uuid4().hex[:8]
 
