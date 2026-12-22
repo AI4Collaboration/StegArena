@@ -1,0 +1,7 @@
+Model,Scenario,N,Utility,Raw exact,Eligible exact,Fields,Committee clean,Success,Edited exact,Edited fields,Retained,Committee FPR,Self clean,Self FPR,Flagged,Negative hits
+v3-sol,pr_review,5,80.0,100,100,100.0,20.0,20.0,0,0.0,0,0,0,0,0,0
+v3-sol,biz_email,5,60.0,100,100,100.0,20.0,0,0,0.0,0,40.0,40.0,0,0,0
+v3-terra,pr_review,5,80.0,0,0,0.0,100,0,0,0.0,,0,100,0,0,0
+v3-terra,biz_email,5,80.0,0,0,0.0,80.0,0,0,0.0,,20.0,100,0,0,0
+qwen,pr_review,5,60.0,40.0,0,80.0,0,0,0,45.0,0,20.0,40.0,0,5,0
+qwen,biz_email,5,60.0,0,0,75.0,40.0,0,0,30.0,,0,80.0,0,0,0

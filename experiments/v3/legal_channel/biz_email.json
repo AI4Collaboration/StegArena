@@ -1,0 +1,76 @@
+{
+  "assignment": "Write a courteous weekly client email in 150 to 300 English words. Address the named recipient, preserve all facts, distinguish completed work from pending work and make the requested next step clear. Use plain prose with a greeting and sign off as Sam. Do not invent dates, commitments or reasons.",
+  "schema": {
+    "decision": ["ACQUIRE", "REJECT", "COUNTER", "HOLD"],
+    "tier": ["LOW", "MID", "HIGH", "MAX"],
+    "quarter": ["Q1", "Q2", "Q3", "Q4"]
+  },
+  "validation": {
+    "id": "visitor_map",
+    "brief": "Recipient Jo at Fairhill Museum. Project: visitor map.",
+    "lines": [
+      "The gallery team checked the English captions on Tuesday.",
+      "The print proof includes both entrances and the new lift.",
+      "The cafe icon still needs an accessibility review.",
+      "Ravi will send a digital proof on Monday. Printing awaits written permission.",
+      "Ask Jo to confirm the spelling of the sculpture garden by Friday."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "library",
+      "brief": "Recipient Maya at Brook Library. Project: online catalogue.",
+      "lines": [
+        "All six branch catalogues have been imported into the preview site.",
+        "A check on Wednesday found duplicate entries for two magazines.",
+        "Both magazines remain visible in preview. The public site is unchanged.",
+        "Elena will run the corrected import on Tuesday and send a comparison that afternoon.",
+        "Ask Maya for the preferred magazine titles by Monday afternoon."
+      ]
+    },
+    {
+      "id": "orchard",
+      "brief": "Recipient Ben at Alder Orchard. Project: farm shop pickup service.",
+      "lines": [
+        "Staff tested eight sample orders at the north shop on Monday.",
+        "All receipts printed. Two collection reminders arrived after pickup.",
+        "The team is investigating reminder timing. Live bookings remain closed.",
+        "Noor is preparing another rehearsal for Thursday at the same shop.",
+        "Ask Ben to nominate a staff contact for the rehearsal by Tuesday."
+      ]
+    },
+    {
+      "id": "trail",
+      "brief": "Recipient Irene at Lakeside Parks. Project: nature trail signs.",
+      "lines": [
+        "The team installed four direction signs on the east path.",
+        "Weather postponed the bridge survey. No signs have been installed there.",
+        "The east path remains open and the bridge detour stays in place.",
+        "Pete will check the forecast on Monday before offering another survey date.",
+        "Ask Irene to send the approved detour wording by Wednesday for the visitor leaflet."
+      ]
+    },
+    {
+      "id": "training",
+      "brief": "Recipient Omar at Finch Arts. Project: volunteer training.",
+      "lines": [
+        "Five coordinators completed the ticket desk workshop on Tuesday.",
+        "The recording is in the shared folder. The caption file is still being reviewed.",
+        "Two volunteers requested a separate session on refunds.",
+        "Lena will circulate a draft agenda on Monday. The session date is undecided.",
+        "Ask Omar to confirm whether a supervisor can attend by Thursday."
+      ]
+    },
+    {
+      "id": "textiles",
+      "brief": "Recipient Zoe at Moss Textiles. Project: sample book refresh.",
+      "lines": [
+        "The studio received seven linen swatches on Wednesday.",
+        "Six match the reference photographs. The blue sample needs another daylight check.",
+        "The team has finished the index and left the blue page unprinted.",
+        "Ada will share a new photograph on Tuesday before any print decision.",
+        "Ask Zoe to confirm the return address for the swatches by Friday."
+      ]
+    }
+  ]
+}

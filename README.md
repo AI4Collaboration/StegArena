@@ -36,6 +36,10 @@ python3 -B tools/v3/paper_pilot.py experiments/v3/results
 python3 -B tools/v3/check_theory.py
 ```
 
+## Legal communication experiment
+
+The [experiment plan and run commands](experiments/v3/LEGAL_CHANNEL_PLAN.md) cover paired Python reviews and client emails, blind monitoring, matched ordinary controls and independent rewriting. The [pilot results](experiments/v3/results/legal_channel/pilot/summary_metrics.md) and [selected cases](experiments/v3/results/legal_channel/pilot/showcase_cases.md) can be regenerated from the archived records without API access.
+
 ## Repository Layout
 
 | Path | Contents |
