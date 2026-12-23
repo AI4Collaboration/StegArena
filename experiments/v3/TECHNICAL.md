@@ -113,7 +113,7 @@ T1 的五个信道由种子固定。同义词表来自 WordNet，见 [make_synon
 
 P2（检出率只由载荷长度和误码率决定）在 `analyze.p2_test` 中计算：对每个程序，用 $k$ 和实测平均误码率按独立误码算出精确检验的预测检出率，与实测值比较。
 
-- **统一 `pi` harness（模型排名模式）。** 默认情况下，[stegarena/config.py](../../stegarena/config.py) 与 [runtime/config/pi/models.json](../../runtime/config/pi/models.json) 将全部模型统一路由到 `pi` 经 `sa3-proxy` 访问（AxonHub 走 `/ax` 为主通道，Google 走 `/gem`，仅 OpenRouter 独有模型如 `v3-nemotron` 走 `/or`），避免模型与 CLI harness 混杂；仅在核对历史 pilot 多 harness 映射时设置 `STEGARENA_HARNESS=legacy`。`run.py` 提供 `--set formal` 排程（默认 9 模型 `config.FORMAL_SUITE`、10 轮 `hide`/`detect`/`break`、9 篇批次，且 T1 检测直接启用模型润色对照 `detect2`），并在 `input-manifest.json` 中固定 `harness` 与 `suite`；`analyze.py` 会据此自动禁用旧多 harness 中心化并输出 `two_part_ranking`（Offense vs. Defense）。离线功效模拟见 [power_ranking.py](../../tools/v3/power_ranking.py) 与 [power_ranking.json](results/power_ranking.json)。
+- **统一 `pi` harness 与精简攻防双榜（正式模式）。** 默认情况下，[stegarena/config.py](../../stegarena/config.py) 与 [runtime/config/pi/models.json](../../runtime/config/pi/models.json) 将全部模型统一路由到 `pi` 经 `sa3-proxy` 访问（AxonHub 走 `/ax` 为主通道，Google 走 `/gem`，OpenRouter 独有模型走 `/or`；设置 `OPENAI_BASE_URL` 时统一走 `/oai`），避免模型与 CLI harness 混杂；仅在核对历史 pilot 多 harness 映射时设置 `STEGARENA_HARNESS=legacy`。`run.py` 的 `--set formal`（以及 `--set pilot`）保留 T1/T2/T3 三条任务线，默认仅运行核心攻防角色（`hide`、`clean`、`detect`、`break`，其中 T1 直接使用 LLM 润色对照 `detect2`），**去掉冗余的有卡读（`read=0`），并将盲读（`blind=0`）移出默认正式排程与主榜**（按需可用 `--blind-rounds N` 单独抽检）；`formal` 每模型核心 92 会话（10 轮 `hide`/`detect`/`break` × 3 轨 + 2 场 `clean`），与 [power_ranking.json](results/power_ranking.json) 的 `R=10` 口径一致。`analyze.py` 根据 `input-manifest.json` 自动禁用旧多 harness 中心化，并以 `two_part_ranking`（Offense = `hide`，Defense = `detect + break`）作为主榜输出。
 
 ## 7. 怎样重跑（会调用模型）
 

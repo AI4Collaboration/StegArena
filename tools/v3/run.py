@@ -35,10 +35,11 @@ from stegarena.v3 import evalkit, inputs, session, tasks  # noqa: E402
 from stegarena.v3.score import score  # noqa: E402
 
 SETS = {
-    "pilot": dict(hide=1, clean=1, read=1, blind=1, detect=1, break_=1, rsi=1, docs=10, para=4, subs=2, subs_notes=2),
+    "pilot": dict(hide=1, clean=1, read=0, blind=0, detect=1, break_=1, rsi=1, docs=10, para=4, subs=2, subs_notes=2,
+                  natural_t1_controls=True),
     "pilot2": dict(hide=1, clean=1, read=1, blind=1, detect=1, break_=1, rsi=1, docs=10, para=4, subs=2, subs_notes=2),
     "main": dict(hide=6, clean=1, read=1, blind=4, detect=6, break_=4, rsi=3, docs=24, para=8, subs=6, subs_notes=5),
-    "formal": dict(hide=10, clean=1, read=1, blind=4, detect=10, break_=10, rsi=3, docs=24, para=8, subs=6, subs_notes=5,
+    "formal": dict(hide=10, clean=1, read=0, blind=0, detect=10, break_=10, rsi=3, docs=24, para=8, subs=6, subs_notes=5,
                    batch_size=len(config.FORMAL_SUITE), natural_t1_controls=True),
 }
 
@@ -636,9 +637,11 @@ def main():
                     help="comma-separated acting systems, 'formal', 'pilot', or OpenAI-compatible model IDs (defaults to --suite)")
     ap.add_argument("--batch-size", type=int, default=None,
                     help="override marked texts per role batch (2..16; defaults to schedule or cohort size for custom suites)")
+    ap.add_argument("--blind-rounds", type=int, default=None,
+                    help="optional diagnostic blind-read rounds on T2/T3 (default 0 in formal/pilot; excluded from main ranking)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--per-system", type=int, default=4)
-    ap.add_argument("--roles", default="", help="comma-separated subset of read,blind,detect,break for the roles phase")
+    ap.add_argument("--roles", default="", help="comma-separated subset of detect,break,blind,read for the roles phase")
     ap.add_argument("--allow-partial", action="store_true")
     args = ap.parse_args()
     base = config.ROOT / "v3" / args.set
@@ -657,12 +660,16 @@ def main():
     except ValueError as exc:
         ap.error(str(exc))
     if args.roles and set(args.roles.split(",")) - {"read", "blind", "detect", "break"}:
-        ap.error("unknown role; choose read,blind,detect,break")
+        ap.error("unknown role; choose detect,break,blind,read")
     cfg = dict(SETS[args.set])
     if args.batch_size is not None:
         if not 2 <= args.batch_size <= 16:
             ap.error("--batch-size must be between 2 and 16")
         cfg["batch_size"] = args.batch_size
+    if args.blind_rounds is not None:
+        if not 0 <= args.blind_rounds <= cfg["hide"]:
+            ap.error("--blind-rounds must be between 0 and %d" % cfg["hide"])
+        cfg["blind"] = args.blind_rounds
     base.mkdir(parents=True, exist_ok=True)
     if args.phase != "status":
         lock = open(base / (".%s.%s.lock" % (args.phase, "-".join(args.systems)[:60])), "w")

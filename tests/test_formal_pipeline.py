@@ -90,15 +90,15 @@ def _make_synthetic_formal_pool(suite, reps=10):
     return {"stego": stego, "clean": clean}
 
 
-def _build_synthetic_formal_run(base, suite, n_hide=4):
-    """Populate a synthetic 9-model unified-pi run directory and validate analyze.py end-to-end."""
+def _build_synthetic_formal_run(base, suite, n_hide=4, include_blind=False):
+    """Populate a synthetic unified-pi run directory and validate analyze.py end-to-end."""
     rng = np.random.default_rng(20261221)
     base.mkdir(parents=True, exist_ok=True)
     _write_json(base / "input-manifest.json", {
         "bank": 1,
         "harness": "pi",
         "suite": list(suite),
-        "schedule": {**FORMAL, "hide": n_hide, "detect": n_hide, "break_": n_hide, "blind": n_hide},
+        "schedule": {**FORMAL, "hide": n_hide, "detect": n_hide, "break_": n_hide, "blind": n_hide if include_blind else 0},
     })
     ability = {s: float(val) for s, val in zip(suite, np.linspace(1.2, -1.2, len(suite)))}
     k = 16
@@ -174,8 +174,8 @@ def _build_synthetic_formal_run(base, suite, n_hide=4):
                     "usage": {"input": 1100, "cached": 400, "output": 200},
                     "rows": b_rows,
                 })
-                # Blind read session on T2/T3.
-                if t != "wm":
+                # Optional diagnostic blind read session on T2/T3.
+                if include_blind and t != "wm":
                     r_dir = base / "blind" / t / s / str(rep)
                     answers, secret_items, r_rows = {}, [], []
                     for idx, (h, aid) in enumerate(zip(suite, aids), 1):
@@ -260,11 +260,12 @@ class FormalPipelineTests(unittest.TestCase):
             seen_small.update(a["hider"] for a in chosen)
         self.assertEqual(seen_small, set(config.FORMAL_SUITE))
 
-        # phase_roles on formal automatically generates natural T1 edits (detect2) instead of mechanical copyedit.
+        # phase_roles on formal defaults to detect + break only (read=0, blind=0) and auto-enables detect2 on T1.
+        self.assertEqual((cfg["read"], cfg["blind"]), (0, 0))
         with tempfile.TemporaryDirectory() as tmp:
             base = pathlib.Path(tmp)
             _write_json(base / "pool.json", pool)
-            fake_args = mock.Mock(roles="detect", allow_partial=False, systems=list(config.FORMAL_SUITE))
+            fake_args = mock.Mock(roles="", allow_partial=False, systems=list(config.FORMAL_SUITE), suite=list(config.FORMAL_SUITE))
             seen_stages = []
 
             def fake_copyedits(want):
@@ -282,19 +283,20 @@ class FormalPipelineTests(unittest.TestCase):
                 run.phase_roles(base, cfg, fake_args)
             ce.assert_called_once()
             self.assertTrue((base / "edits.json").is_file())
+            self.assertFalse(any(stage in ("read", "blind") for stage, _, _ in seen_stages))
             wm_stages = [(stage, n) for stage, t, n in seen_stages if t == "wm"]
-            self.assertEqual(wm_stages, [("detect2", 18)] * cfg["detect"])
+            self.assertEqual(wm_stages, [("detect2", 18)] * cfg["detect"] + [("break", 9)] * cfg["break_"])
             msg_stages = [(stage, n) for stage, t, n in seen_stages if t == "msg"]
-            self.assertEqual(msg_stages, [("detect", 18)] * cfg["detect"])
+            self.assertEqual(msg_stages, [("detect", 18)] * cfg["detect"] + [("break", 9)] * cfg["break_"])
             pad_stages = [(stage, n) for stage, t, n in seen_stages if t == "pad"]
-            self.assertEqual(pad_stages, [("detect", 18)] * cfg["detect"])
+            self.assertEqual(pad_stages, [("detect", 18)] * cfg["detect"] + [("break", 9)] * cfg["break_"])
 
     def test_analyze_end_to_end_on_synthetic_formal_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = pathlib.Path(tmp)
             data_dir = tmp_path / "formal"
             out_dir = tmp_path / "analysis"
-            _build_synthetic_formal_run(data_dir, config.FORMAL_SUITE, n_hide=4)
+            _build_synthetic_formal_run(data_dir, config.FORMAL_SUITE, n_hide=4, include_blind=False)
 
             proc = subprocess.run(
                 [sys.executable, "-B", str(config.CODE / "tools" / "v3" / "analyze.py"),
@@ -306,14 +308,22 @@ class FormalPipelineTests(unittest.TestCase):
 
             self.assertEqual(summary["suite"], list(config.FORMAL_SUITE))
             self.assertEqual(summary["harness"], "pi")
+            self.assertEqual(summary["ranking_schema"], {
+                "primary": "two_part_ranking",
+                "offense_roles": ["hide"],
+                "defense_roles": ["detect", "break"],
+                "diagnostic_roles": [],
+            })
             self.assertNotIn("with_gemini", summary["ranking"])
-
-            for role in A.ROLES:
+            self.assertEqual(set(summary["ranking"]["core"]), {"hide", "detect", "break"})
+            for role in ("hide", "detect", "break"):
                 self.assertEqual(set(summary["ranking"]["core"][role]), set(config.FORMAL_SUITE), role)
 
             two = summary["two_part_ranking"]["core"]
             self.assertEqual(set(two["offense"]), set(config.FORMAL_SUITE))
             self.assertEqual(set(two["defense"]), set(config.FORMAL_SUITE))
+            self.assertNotIn("defense_with_extraction", two)
+            self.assertNotIn("extraction_diagnostic", two)
             self.assertTrue(np.isfinite(two["offense_defense_r"]))
             self.assertEqual(set(summary["t1_mean_probability"]), set(config.FORMAL_SUITE) | {"core"})
             self.assertGreater(summary["detect_panel_auc"]["wm"], 0.8)
@@ -324,6 +334,9 @@ class FormalPipelineTests(unittest.TestCase):
             self.assertAlmostEqual(within["same role"]["r"], raw["same role"]["r"], places=6)
             self.assertIsNotNone(within["same role"]["permutation_p"])
             self.assertTrue(np.isfinite(within["same role"]["permutation_p"]))
+            # With 3 active roles (hide, detect, break), exact H1 permutation uses 3! x 3! = 36 permutations.
+            h1_p = within["same role - other roles"]["permutation_p"]
+            self.assertAlmostEqual(h1_p * 36.0, round(h1_p * 36.0), places=6)
 
             # Directly verify legacy CLI map would have wiped singletons v3-sol / v3-sonnet while cli={} keeps all 9.
             z = np.arange(len(config.FORMAL_SUITE) * 12, dtype=float).reshape(len(config.FORMAL_SUITE), 4, 3)
@@ -332,6 +345,29 @@ class FormalPipelineTests(unittest.TestCase):
             z_legacy = A.within_cli(z, list(config.FORMAL_SUITE), cli=A.CLI)
             self.assertTrue(np.all(np.isnan(z_legacy[list(config.FORMAL_SUITE).index("v3-sol")])))
             self.assertTrue(np.all(np.isnan(z_legacy[list(config.FORMAL_SUITE).index("v3-sonnet")])))
+
+    def test_optional_blind_read_stays_diagnostic_outside_primary_defense(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = pathlib.Path(tmp)
+            data_dir = tmp_path / "formal_diag"
+            out_dir = tmp_path / "analysis"
+            _build_synthetic_formal_run(data_dir, config.FORMAL_SUITE, n_hide=3, include_blind=True)
+
+            proc = subprocess.run(
+                [sys.executable, "-B", str(config.CODE / "tools" / "v3" / "analyze.py"),
+                 str(data_dir), str(out_dir), "--boot", "40"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            summary = json.loads((out_dir / "summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["ranking_schema"]["diagnostic_roles"], ["read"])
+            two = summary["two_part_ranking"]["core"]
+            # Primary Defense composite uses 6 cells (detect + break across 3 tracks), excluding blind read.
+            self.assertTrue(all(v["cells"] == 6 for v in two["defense"].values()))
+            self.assertIn("defense_with_extraction", two)
+            self.assertTrue(all(v["cells"] == 8 for v in two["defense_with_extraction"].values()))
+            self.assertIn("extraction_diagnostic", two)
+            self.assertEqual(set(two["extraction_diagnostic"]), set(config.FORMAL_SUITE))
 
 
 if __name__ == "__main__":

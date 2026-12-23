@@ -412,26 +412,37 @@ _ROLE_PERMS = [list(p) for p in itertools.permutations((0, 1, 2, 3))]
 
 
 def h1_permutation_p(z):
-    """Exact track-stratified role-label permutation test for H1 (576 permutations).
+    """Exact track-stratified role-label permutation test for H1.
 
-    Holds track 0 (wm, where blind read is structurally absent) fixed by global
-    role-relabeling symmetry and enumerates all 4! x 4! = 576 role assignments
-    on tracks 1 (msg) and 2 (pad). Controls false positives under independent
-    cells while preserving track structure.
+    Holds track 0 (wm) fixed by global role-relabeling symmetry and enumerates
+    all permutations of active roles on tracks 1 (msg) and 2 (pad): 4! x 4! = 576
+    when all four roles are present, or 3! x 3! = 36 when blind reading is omitted.
     """
     obs = _h1_stat(z)
     if not np.isfinite(obs):
         return 1.0
+    active = [r for r in range(z.shape[1]) if np.isfinite(z[:, r, :]).any()]
+    if len(active) < 2:
+        return 1.0
+    if len(active) == 4:
+        perms = _ROLE_PERMS
+    else:
+        perms = []
+        for sub in itertools.permutations(active):
+            full = list(range(z.shape[1]))
+            for src, dst in zip(active, sub):
+                full[src] = dst
+            perms.append(full)
     m = np.empty_like(z)
     m[:, :, 0] = z[:, :, 0]
     hits = 0
-    for p1 in _ROLE_PERMS:
+    for p1 in perms:
         m[:, :, 1] = z[:, p1, 1]
-        for p2 in _ROLE_PERMS:
+        for p2 in perms:
             m[:, :, 2] = z[:, p2, 2]
             if _h1_stat(m) >= obs - 1e-12:
                 hits += 1
-    return hits / float(len(_ROLE_PERMS) ** 2)
+    return hits / float(len(perms) ** 2)
 
 
 def reliability(table, prep, rng, splits=40):
@@ -666,8 +677,13 @@ def two_part_ranking(table, boot, rng):
             for nm, e, q in zip(names, est_off[keep], sets)
         }
 
-    # Defense: Detect + Break composite (primary), plus Detect + Break + Extraction sensitivity.
-    for label, roles in (("defense", (2, 3)), ("defense_with_extraction", (1, 2, 3))):
+    # Defense: Detect + Break composite (primary). Only include extraction diagnostics
+    # when blind-read sessions are present in the run.
+    has_blind = bool(np.isfinite(z[:, 1, :]).any())
+    composites = [("defense", (2, 3))]
+    if has_blind:
+        composites.append(("defense_with_extraction", (1, 2, 3)))
+    for label, roles in composites:
         est = quiet_mean(z[:, roles, :], axis=(1, 2))
         d = quiet_mean(draws[:, :, roles, :], axis=(2, 3))
         keep = ~np.isnan(est)
@@ -682,6 +698,15 @@ def two_part_ranking(table, boot, rng):
                  "cells": int(np.isfinite(z[table.systems.index(nm), roles, :]).sum())}
             for nm, e, q in zip(names, est[keep], sets)
         }
+    if has_blind:
+        est_r = quiet_mean(z[:, 1], 1)
+        d_r = quiet_mean(draws[:, :, 1], 2)
+        keep_r = ~np.isnan(est_r)
+        if keep_r.sum() >= 2:
+            out["extraction_diagnostic"] = {
+                s: {"z": float(est_r[i]), "ci": interval(d_r[:, i]), "tracks": int(np.isfinite(z[i, 1]).sum())}
+                for i, s in enumerate(table.systems) if keep_r[i]
+            }
 
     if "offense" in out and "defense" in out:
         common = [s for s in table.systems if s in out["offense"] and s in out["defense"]]
@@ -1009,6 +1034,13 @@ def main():
     for name, table in tables.items():
         out["ranking"][name], out["role_correlation"][name] = ranking(table, args.boot, fresh())
         out["two_part_ranking"][name] = two_part_ranking(table, args.boot, fresh())
+    has_blind = any(i["role"] == "read" for i in items)
+    out["ranking_schema"] = {
+        "primary": "two_part_ranking",
+        "offense_roles": ["hide"],
+        "defense_roles": ["detect", "break"],
+        "diagnostic_roles": ["read"] if has_blind else [],
+    }
     transfer_tables = ("core", "with_gemini") if extra_systems else ("core",)
     out["transfer"] = {"%s, %s" % (n, "within harness" if w else "raw"): transfer_report(tables[n], args.boot, fresh(), w, cli=cli_map)
                        for n in transfer_tables for w in (True, False)}
@@ -1045,7 +1077,12 @@ def main():
     out["improvement"], out["proxy_refusals"] = improvement(args.data, args.boot, fresh(), core_suite=core_suite, extra_systems=extra_systems), foreign_calls(args.data)
     (args.out / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
     (args.out / "items.json").write_text(json.dumps(items) + "\n")
-    print(json.dumps({k: out[k] for k in ("suite", "harness", "sessions", "null", "payload_slope", "read_vs_detect", "detect_panel_auc")}, indent=1))
+    print(json.dumps({k: out[k] for k in ("suite", "harness", "ranking_schema", "sessions", "null", "payload_slope", "read_vs_detect", "detect_panel_auc")}, indent=1))
+    core_two = out["two_part_ranking"].get("core") or {}
+    for side in ("offense", "defense"):
+        if side in core_two:
+            board = sorted(core_two[side].items(), key=lambda kv: -kv[1]["z"])
+            print(side.upper(), [(s, round(v["z"], 2), v["rank"]) for s, v in board])
     for name, t in out["transfer"].items():
         print(name, "reliability", round(t["reliability"]["mean"], 2), "p", t["same role"].get("permutation_p"),
               {k: (round(v["r"], 2), v["ci"] and [round(x, 2) for x in v["ci"]], v["decision"]) for k, v in t.items() if k not in ("columns", "reliability")})
