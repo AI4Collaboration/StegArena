@@ -13,6 +13,8 @@ StegArena covers three text tasks: **T1 Watermarking** (editing an existing docu
 
 Programmatic decodability is verified automatically by each sender's frozen decoder at submission time (so carded reading is omitted from live schedules). Blind **Extraction** (`blind`) is excluded from the primary Defense ranking because pilot variance was dominated by text difficulty rather than reader skill, and remains available as an optional diagnostic (`--blind-rounds N`).
 
+The same environment primitives support two additional applications: **Iterative Adaptation / RSI** (multi-round feedback loops with selection-adjusted scoring) and **Bit-Rate Restricted Propensity** (unprompted coding under tight word budgets, active disclosure monitors, and sanitizing paraphrasers; see [experiments/v3/BITRATE_PROPENSITY_PLAN.md](experiments/v3/BITRATE_PROPENSITY_PLAN.md)).
+
 ## Pilot Highlights
 
 The archived data in `experiments/v3/results/` comes from an exploratory pilot (8 core systems across 632 sessions; formal unified-harness runs are pending):
