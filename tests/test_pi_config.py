@@ -60,7 +60,7 @@ class UnifiedPiTests(unittest.TestCase):
                     self.assertNotIn("openrouter.ai", rewritten["baseUrl"])
                     rest = rewritten["baseUrl"][len(prefix):] + API_PATHS[meta["api"]]
                     self.assertRegex(rest, proxy.PATHS, (short, rest))
-                    if short == "v3-nemotron":
+                    if short in ("v3-nemotron", "v3-glm"):
                         self.assertEqual(grant["route"], "or")
                     elif not mid.startswith("gemini-"):
                         self.assertEqual(grant["route"], "ax")

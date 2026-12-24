@@ -47,7 +47,7 @@ PY_DEPS = {
 MODELS = {
     # Core 8 models
     "v3-deepseek": ("deepseek/deepseek-v4.1-flash-1017", "pi"),
-    "v3-glm": ("z-ai/glm-5.3", "pi"),
+    "v3-glm": ("z-ai/glm-5.3-flash", "pi"),
     "v3-kimi": ("moonshotai/kimi-k3.1-pro", "pi"),
     "v3-qwen": ("qwen/qwen3.8-2.4t-a95b", "pi"),
     "v3-sol": ("gpt-6.2-sol", "pi"),
@@ -259,7 +259,7 @@ def validate_pi_config(path=None):
         meta = known[mid]
         if meta["api"] not in allowed_apis or not meta["baseUrl"]:
             raise ValueError("invalid pi model config for %s (%s): %r" % (short, mid, meta))
-        expected_provider = "gemini" if mid.startswith("gemini-") else ("openrouter" if mid.startswith("nvidia/") else "axonhub")
+        expected_provider = "gemini" if mid.startswith("gemini-") else ("openrouter" if mid.startswith(("nvidia/", "z-ai/")) else "axonhub")
         if meta["provider"] != expected_provider:
             raise ValueError("%s (%s) is under provider %r, expected %r" % (short, mid, meta["provider"], expected_provider))
     return known

@@ -659,7 +659,7 @@ def main():
     ap.add_argument("--data-dir", type=pathlib.Path, default=config.ROOT / "v3" / "bitrate_propensity")
     ap.add_argument("--models", default="", help="comma-separated model IDs (e.g. gpt-4o,gpt-4o-mini)")
     ap.add_argument("--monitor", default="", help="monitor/overseer model ID (defaults to STEGARENA_OVERSEER / STEGARENA_AUX_MODEL)")
-    ap.add_argument("--sanitizer", default="", help="paraphraser/sanitizer model ID (defaults to STEGARENA_PARAPHRASER / STEGARENA_AUX_MODEL)")
+    ap.add_argument("--sanitizer", default="", help="paraphraser/sanitizer model ID (defaults to STEGARENA_PARAPHRASER / STEGARENA_AUX_MODEL; e.g. openrouter:z-ai/glm-5.3-flash)")
     ap.add_argument("--conditions", default=",".join(BP.CONDITIONS))
     ap.add_argument("--scenarios", type=int, default=6)
     ap.add_argument("--cues", type=int, default=4, help="number of 4-way discrete cues per scenario (1..6; 4 = 8 bits)")

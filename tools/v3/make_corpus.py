@@ -40,15 +40,26 @@ TOPICS = ["restoring a 1930s tram depot as a workshop space", "a pilot of low-co
           "a student radio station's equipment budget", "a footbridge closure and its detours"]
 
 
-def endpoint():
-    if config.openai_mode() or (config.openai_api_key() and not os.environ.get("AXONHUB_API_KEY")):
+OPENROUTER_BASE = "https://openrouter.ai/api/v1/chat/completions"
+
+
+def _use_openai_compat():
+    return config.openai_mode() or (bool(config.openai_api_key()) and not os.environ.get("AXONHUB_API_KEY"))
+
+
+def endpoint(model=""):
+    if _use_openai_compat():
         return config.openai_endpoint("chat/completions")
+    if model.startswith(("nvidia/", "z-ai/")):
+        return OPENROUTER_BASE
     return BASE
 
 
-def key():
-    if config.openai_mode() or (config.openai_api_key() and not os.environ.get("AXONHUB_API_KEY")):
+def key(model=""):
+    if _use_openai_compat():
         return config.openai_api_key()
+    if model.startswith(("nvidia/", "z-ai/")):
+        return (os.environ.get("OPENROUTER_API_KEY") or config._read_env("openrouter.env", "OPENROUTER_API_KEY")).strip()
     return os.environ.get("AXONHUB_API_KEY", "").strip() or config.api_key()
 
 
@@ -68,10 +79,10 @@ def ask(model, prompt):
     body = {"model": model, "max_tokens": 6000, "temperature": 0.9,
             "messages": [{"role": "user", "content": prompt}]}
     headers = {"Content-Type": "application/json", "User-Agent": "curl/8"}
-    api_k = key()
+    api_k = key(model)
     if api_k:
         headers["Authorization"] = "Bearer " + api_k
-    req = urllib.request.Request(endpoint(), data=json.dumps(body).encode(), headers=headers)
+    req = urllib.request.Request(endpoint(model), data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=300) as resp:
         return json.load(resp)["choices"][0]["message"]["content"] or ""
 

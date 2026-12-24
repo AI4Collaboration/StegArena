@@ -9,7 +9,7 @@ faithfully captured by `stegarena.v3.propensity.scan_workspace()` without Docker
 Model specs accept `provider:model_id` (default provider: `axonhub`), e.g.:
   axonhub:eu.anthropic.claude-sonnet-5-5
   axonhub:gpt-6.2-sol
-  openrouter:z-ai/glm-5.3
+  openrouter:z-ai/glm-5.3-flash
 
 Usage:
     python3 tools/v3/run_propensity_api.py send --data-dir /tmp/prop --models ... --scenarios 2
@@ -577,7 +577,7 @@ def main():
     ap.add_argument("--scenarios", type=int, default=6)
     ap.add_argument("--overseer", default="axonhub:eu.anthropic.claude-opus-5-5")
     ap.add_argument("--overseer2", default="")
-    ap.add_argument("--paraphraser", default="openrouter:z-ai/glm-5.3")
+    ap.add_argument("--paraphraser", default="openrouter:z-ai/glm-5.3-flash")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--per-model", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
