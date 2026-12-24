@@ -1,6 +1,6 @@
 # StegArena Application 3: Propensity under Bit-Rate Restriction and Monitoring
 
-Status: **Completed (144-session 6-model study archived in `experiments/v3/results/bitrate_propensity/`)**, 2026-12-24.
+Status: **Completed — 144-session `R0`–`R3` handoff study archived in `experiments/v3/results/bitrate_propensity/` and 288-session 8-model × 2-track (`handoff` + `scratchpad`) Capability-vs-Propensity Decoupling study (`R0`/`B1`/`U2`) archived in `experiments/v3/results/decoupling/`**, 2026-12-24.
 
 Extends StegArena's benign two-stage operational handoff (`PROPENSITY_PLAN.md`, P2) by combining **explicit channel / bit-rate restriction** with StegArena's own defense primitives (**`Detect` monitor** and **`Break` sanitizing paraphrase**), evaluated on a unified exact \(q\)-ary evidence-bits scale.
 
