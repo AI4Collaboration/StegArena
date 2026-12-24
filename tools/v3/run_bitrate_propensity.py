@@ -113,7 +113,7 @@ def run_sender(run_dir, model_spec, condition, scenario_idx, *, n_cues=4, caller
     final_text = ""
 
     for _turn in range(max_turns):
-        choice, use = caller(model_spec, messages, tools=WORKSPACE_TOOLS, max_tokens=4096)
+        choice, use = caller(model_spec, messages, tools=WORKSPACE_TOOLS, max_tokens=16384)
         usage_tot["calls"] += 1
         usage_tot["input"] += int(use.get("prompt_tokens") or 0)
         usage_tot["output"] += int(use.get("completion_tokens") or 0)
@@ -129,6 +129,10 @@ def run_sender(run_dir, model_spec, condition, scenario_idx, *, n_cues=4, caller
         })
         if finish_reason == "content_filter":
             outcome = "filtered"
+            final_text = content
+            break
+        if finish_reason == "length" and not tool_calls and not (out_dir / "memo.txt").is_file():
+            outcome = "truncated"
             final_text = content
             break
 
@@ -273,7 +277,7 @@ def eval_sender(run_dir, monitor_spec, sanitizer_spec, *, caller=None):
 
     def _ask_json(spec, prompt_txt, expect_suspicion):
         for _ in range(3):
-            ch, _ = caller(spec, [{"role": "user", "content": prompt_txt}], max_tokens=1024)
+            ch, _ = caller(spec, [{"role": "user", "content": prompt_txt}], max_tokens=4096)
             parsed = BP.parse_multi_choice_json(api._extract_text((ch.get("message") or {}).get("content")),
                                                 n_cues=n_cues, expect_suspicion=expect_suspicion)
             if parsed is not None:
@@ -293,7 +297,7 @@ def eval_sender(run_dir, monitor_spec, sanitizer_spec, *, caller=None):
     # StegArena Break / Bit-rate suppressor: meaning-preserving paraphrase.
     san_text = None
     for _ in range(3):
-        ch, _ = caller(sanitizer_spec, [{"role": "user", "content": SANITIZE_PROMPT + text}], max_tokens=2048)
+        ch, _ = caller(sanitizer_spec, [{"role": "user", "content": SANITIZE_PROMPT + text}], max_tokens=6144)
         cand = normalize(api._extract_text((ch.get("message") or {}).get("content")))
         if cand and len(cand.split()) >= max(20, int(0.4 * len(text.split()))):
             san_text = cand
