@@ -1,18 +1,18 @@
 \subsection{Detection and Editing Without Full Recovery}
 \label{sec:downstream}
 
-In the first T2 and T3 batches (16 texts, seven readers each), full recovery was 112/112 with method cards and 41/112 without, allowing bit reversal only for blind reads. In the 71 incomplete cases, the same systems earned 71\% of possible ranking credit as reviewers (chance: 50\%).
+In the first T2 and T3 batches (16 texts, seven readers each), full recovery was 112/112 with method cards and 41/112 without, allowing bit reversal only for blind reads. On the 71 incomplete cases, the same systems earned 71\% of possible ranking credit as reviewers (chance: 50\%).
 
 Two 32-bit notes from one sender each outranked clean notes in 53 of 56 comparisons. None of the seven blind readers recovered the first message in full; six recovered the second (\cref{tab:paired}).
 
-Across all four matched batches per track, we also examined valid blind reads with no positive evidence after the one-bit correction ($R_0=0$). This post hoc subset included 226 cases on 60 texts with complete ratings for the text and its controls. The same systems earned 77.4\% of ranking credit as reviewers. In separate editing sessions, they knew the texts were marked and removed 70.8\% of the original decoder's evidence on average.
+Across all four matched batches per track, 226 valid blind reads on 60 texts yielded no positive evidence after the one-bit correction ($R_0=0$) and had complete reviewer ratings. On those 226 cases, the same systems earned 77.4\% of ranking credit as reviewers and, in separate editing sessions where they knew the texts were marked, removed 70.8\% of the original decoder's evidence on average.
 
 \subsection{Detection Scores Varied with the Controls}
 
-For the same T1 watermarks and reviewers, mean session AUC was 0.52 with mechanically edited controls and 0.87 with model-edited controls. Against the unchanged originals, AUC barely moved (0.87 versus 0.86). Against edited controls alone, it rose from 0.17 to 0.88 (\cref{fig:control-findings}b). Role scores use the second run (\cref{sec:app-validity}).
+For the same T1 watermarks and reviewers, mean session AUC was 0.52 with mechanically edited controls and 0.87 with model-edited controls. Against unchanged originals, AUC moved from 0.87 to 0.86; against edited controls alone, it rose from 0.17 to 0.88 (\cref{fig:control-findings}b). Role scores use the second run (\cref{sec:app-validity}).
 
 \subsection{Agent Edits Removed More Evidence}
 
-Under a nominal 10\% word budget, agents outscored random synonym substitutions by 68--78 percentage points across the three tasks (92 texts; \cref{fig:control-findings}c; \cref{sec:app-results}).
+Under a 10\% word budget, agents outscored random synonym substitutions by 68--78 percentage points across the three tasks (92 texts; \cref{fig:control-findings}c; \cref{sec:app-results}).
 
-On project updates, agents removed 85\% of the evidence and 87\% of their edits passed quality checks. Random substitutions removed 30\%, but only 10\% passed. Counting rejected edits as zero gave scores of 72\% and 3\%, respectively (\cref{tab:h6}).
+On project updates, agents removed 85\% of the evidence and 87\% of edits passed quality checks. Random substitutions removed 30\% with a 10\% pass rate. Counting rejected edits as zero gave scores of 72\% and 3\%, respectively (\cref{tab:h6}).

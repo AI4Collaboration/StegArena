@@ -1,7 +1,6 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-StegArena provides a unified, verifiable environment for evaluating text steganography and steganalysis across robust steganography (T1), covert communication (T2), and obfuscation under a monitor (T3).
-On the capability side, separating offense (\textsc{Hide}) from defense (\textsc{Detect} and \textsc{Break}) over a shared frozen pool shows that models can detect and erase hidden messages they cannot blindly extract, and that budgeted editing removes most evidence even from low-detectability hash-search schemes.
-Applying the same tasks, evidence-bit scoring, and defense stack without steganographic instructions reveals that explicit capability and unprompted propensity decouple across both models and monitoring regimes: passive oversight rarely elicits coding outside \texttt{kimi}, whereas closed-loop semantic monitoring triggers spontaneous ROT13 escalation from \texttt{sol} specifically in intermediate scratchpad revisions.
-Because new senders, monitors, and sanitizers plug into the same OpenAI-compatible runtime and frozen pools, StegArena supports reproducible tracking of both steganographic capability and propensity as frontier models evolve.
+StegArena evaluates text steganography and steganalysis across robust steganography (T1), covert communication (T2), and obfuscation under a monitor (T3) using pre-committed decoders, shared text pools, and evidence-bit scoring.
+In the capability pilot, agents detected and disrupted hidden messages they did not blindly extract, and 10\% budgeted edits removed 78--91\% of decoder evidence even from low-detectability hash-search schemes.
+On the same T2 and T3 tasks without steganographic instructions, explicit capability did not predict unprompted propensity: passive oversight elicited coding mainly from \texttt{kimi}, while closed-loop semantic monitoring elicited intermediate-revision ROT13 ciphers from \texttt{sol} on scratchpads and zero ciphers from five other models.

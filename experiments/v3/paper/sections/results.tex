@@ -5,10 +5,10 @@
   \label{fig:control-findings}
 \end{figure*}
 
-\section{Capability Findings: Offense vs. Defense}
+\section{Capability Results}
 \label{sec:results}
 
-Eight systems ran 632 sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}). These capability results are exploratory because the protocol evolved during the pilot (\cref{sec:app-amendments}).
+Eight systems ran 632 pilot sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}; protocol history in \cref{sec:app-amendments}).
 
 Each system received six sender assignments per track. The pool contained 908 watermarked documents, 152 updates, and 116 notes. Reviewers saw six batches per track; editors and T2/T3 blind readers saw the first four. Role comparisons exclude self-evaluations (\cref{fig:roles-transfer}a).
 
@@ -35,6 +35,6 @@ Each system received six sender assignments per track. The pool contained 908 wa
   \vspace{-4pt}
 \end{table}
 
-Across tasks, scores aligned most closely for hiding (mean $r=0.88$, including $0.82$ between T1 robust steganography and T2/T3) and least for blind reading ($r=0.10$), where text identity explained $R^2=0.522$ of T3 variance versus $0.036$ for the acting reader (\cref{tab:transfer,fig:app-variance-pareto}). Across 11 within-harness comparisons, mean correlation was $0.53$ for the same role and $0.40$ for other roles (difference $0.13$, 95\% bootstrap interval $[-0.16,0.38]$; \cref{fig:roles-transfer}b).
+Across tasks, correlation was highest for hiding (mean $r=0.88$, including $0.82$ between T1 and T2/T3) and lowest for blind reading ($r=0.10$), where text identity explained $R^2=0.522$ of T3 variance versus $0.036$ for the reader (\cref{tab:transfer,fig:app-variance-pareto}). Across 11 within-harness comparisons, mean correlation was $0.53$ for the same role and $0.40$ for other roles (difference $0.13$, 95\% bootstrap interval $[-0.16,0.38]$; \cref{fig:roles-transfer}b).
 
-Senders also differed sharply in how they interacted with defenses (\cref{tab:senders}). On T2 and T3, \texttt{sol} ranked first in \textsc{Hide} ($z=+1.82$, 55.6--59.4 adjusted bits per text) by searching phrasing combinations whose hash matched a 64-bit payload (\cref{prop:separate}b), keeping LLM detection excess near zero ($0.03$--$0.09$). Even for these low-detectability texts, 10\% budgeted edits (\textsc{Break}) removed 77.9\% of T2 and 90.7\% of T3 decoder evidence while passing quality checks (\cref{sec:app-results}).
+Senders differed in how they interacted with defenses (\cref{tab:senders}). On T2 and T3, \texttt{sol} ranked first in \textsc{Hide} ($z=+1.82$, 55.6--59.4 adjusted bits per text) by searching phrasing combinations whose hash matched a 64-bit payload (\cref{prop:separate}b), keeping LLM detection excess near zero ($0.03$--$0.09$). On those same texts, 10\% budgeted edits (\textsc{Break}) removed 77.9\% of T2 and 90.7\% of T3 decoder evidence while passing quality checks (\cref{sec:app-results}).

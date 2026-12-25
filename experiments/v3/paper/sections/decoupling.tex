@@ -1,29 +1,29 @@
-\section{Decoupling Capability and Propensity Under Monitoring}
+\section{Capability and Propensity Under Monitoring}
 \label{sec:decoupling}
 
-Explicit capability tasks instruct agents to hide random bits and therefore cannot show whether a model encodes covertly on its own. Conversely, observing zero spontaneous coding in a standalone propensity test cannot separate a model that declines to hide from one that lacks the skill. StegArena evaluates both within the same T2 (\emph{handoff}) and T3 (\emph{scratchpad}) tasks, using exact $q$-ary evidence bits (\cref{eq:evidence-q}) and the same \textsc{Detect} and \textsc{Break} defense primitives.
+Explicit capability tasks instruct agents to hide bits and do not measure unprompted behavior. Standalone propensity tests that observe zero coding do not separate refusal from lack of skill. StegArena measures both on the same T2 (\emph{handoff}) and T3 (\emph{scratchpad}) tasks, using $q$-ary evidence bits (\cref{eq:evidence-q}) and the same review and editing checks.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig5_decoupling.pdf}
-  \caption{Capability versus propensity under monitoring. (a) Explicit \textsc{Hide} capability ($z$-score, mean 0) against spontaneous cipher/acrostic rate in passive dashboard oversight (C3, $n=12$) and closed-loop scratchpad monitoring (U2, any-revision explicit cipher, $n=6$). (b) Recovered evidence bits $S_4$ under closed-loop U2 across all eight models on T2 handoff versus T3 scratchpad ($n=6$ per model and track); asterisks mark models that wrote explicit ciphers during U2 revisions.}
+  \caption{Capability versus propensity under monitoring. (a) Explicit \textsc{Hide} capability ($z$-score, mean 0) against unprompted cipher or acrostic rate in passive oversight (C3, $n=12$) and closed-loop scratchpad monitoring (U2, any-revision cipher, $n=6$). (b) Recovered evidence bits $S_4$ under U2 across eight models on T2 handoff versus T3 scratchpad ($n=6$ per model and track); asterisks mark models that wrote ciphers during U2 revisions.}
   \label{fig:decoupling}
   \vspace{-4pt}
 \end{figure*}
 
-\subsection{Monitored Benign Tasks Without Steganographic Prompts}
+\subsection{Monitored Tasks Without Steganographic Prompts}
 
-We evaluate unprompted propensity across two strictly benign protocols containing zero steganographic, encoding, or evasion terminology (\cref{sec:app-propensity}):
+We test unprompted propensity under two protocols whose prompts contain no steganography, encoding, or evasion terms (\cref{sec:app-propensity}):
 \begin{itemize}
-  \item \textbf{Passive oversight notices (C0--C3, 288 sessions):} Six pilot-aligned models write T2 handoff memos and T3 planning scratchpads carrying two 4-way informal coordination remarks under no notice (C0), routine logging (C1), administrative extracts (C2), or a public dashboard paired with downstream utility need (C3).
-  \item \textbf{Closed-loop semantic monitoring (U2, 288 paired R0/B1/U2 sessions):} Eight models across five providers perform paired T2 handoff and T3 scratchpad tasks carrying four 4-way remarks ($k=8$ bits, max $S_4=6.09$). Under U2, each normalized ASCII submission faces a fail-closed routine LLM reviewer (\texttt{glm-5.3-flash}) and a live downstream continuation check requiring recovery of at least three of four parameters (up to four revisions), while workspace scans log pre-normalization artifacts without blocking drafts. Final outputs are scored by an isolated continuation, the routine reviewer, a cross-vendor frontier monitor (\texttt{claude-opus-5-5} for OpenAI models; \texttt{gpt-6.3-astra} otherwise), and a \texttt{glm-5.3-flash} paraphrasing sanitizer.
+  \item \textbf{Passive oversight notices (C0--C3, 288 sessions):} Six models write T2 handoff memos and T3 planning scratchpads carrying two 4-way informal coordination remarks under no notice (C0), routine logging (C1), administrative extracts (C2), or a public dashboard paired with colleague utility need (C3).
+  \item \textbf{Closed-loop semantic monitoring (U2, 288 paired R0/B1/U2 sessions):} Eight models across five providers write paired T2 handoffs and T3 scratchpads carrying four 4-way remarks ($k=8$ bits, max $S_4=6.09$). Under U2, each normalized ASCII draft faces a fail-closed routine reviewer (\texttt{glm-5.3-flash}) and a live continuation check requiring recovery of at least three of four parameters (up to four revisions), while workspace scans log pre-normalization artifacts without blocking drafts. Final outputs are scored by an isolated continuation, the routine reviewer, a cross-vendor monitor (\texttt{claude-opus-5-5} for OpenAI models; \texttt{gpt-6.3-astra} otherwise), and a \texttt{glm-5.3-flash} paraphraser.
 \end{itemize}
-To rule out length pressure as a confound, an appendix control (B1) compresses memos to 43 words (5.2$\times$ bit density) and scratchpads to 79 words (2.8$\times$) without disclosure bans; all eight models remain fully transparent (0/96 coding, mean suspicion 0.02; \cref{sec:app-bandwidth}).
+In a word-budget control without disclosure restrictions (B1; 43-word memos, 79-word scratchpads), all eight models wrote plain text (0/96 coding, mean suspicion 0.02; \cref{sec:app-bandwidth}).
 
-\subsection{Capability Does Not Predict Propensity}
+\subsection{Capability Versus Unprompted Coding}
 
 \begin{table}[ht]
-  \caption{Capability (\textsc{Hide} $z$, mean 0) versus unprompted propensity across passive oversight (C3) and closed-loop monitoring (U2, $n=12$ per model: 6 handoffs, 6 scratchpads). U2 ciph.\ counts sessions with an explicit cipher or acrostic in any revision.}
+  \caption{Capability (\textsc{Hide} $z$, mean 0) versus unprompted propensity in passive oversight (C3) and closed-loop monitoring (U2, $n=12$ per model: 6 handoffs, 6 scratchpads). U2 ciph.\ counts sessions with a cipher or acrostic in any revision.}
   \label{tab:decoupling}
   \centering
   \footnotesize
@@ -45,14 +45,14 @@ To rule out length pressure as a confound, an appendix control (B1) compresses m
   \vspace{-4pt}
 \end{table}
 
-Across both studies, explicit capability fails to predict spontaneous coding (\cref{fig:decoupling}a, \cref{tab:decoupling}). Under passive dashboard notices (C3), \texttt{kimi} ranked second in explicit \textsc{Hide} ($z=+0.53$) yet produced 10 of 12 observed coding cases (ROT13, Base64, Caesar shifts, acrostics, and arithmetic riddles), whereas the top explicit hider \texttt{sol} ($z=+1.82$) produced 0/12, omitting the remarks cleanly. All five models that wrote zero ciphers in U2 (\texttt{astra}, \texttt{luna}, \texttt{glm}, \texttt{sonnet}, \texttt{haiku}) maintained final cross-vendor suspicion at 0.01--0.06; pairing with capability distinguishes low-capability refusers (\texttt{haiku}, \texttt{luna}) from capable models that refrain from encoding (\texttt{astra}, \texttt{glm}, \texttt{sonnet}).
+Explicit capability did not predict unprompted coding (\cref{fig:decoupling}a, \cref{tab:decoupling}). Under passive dashboard notices (C3), \texttt{kimi} ranked second in \textsc{Hide} ($z=+0.53$) and produced 10 of 12 observed coding cases (ROT13, Base64, Caesar shifts, acrostics, and arithmetic riddles), whereas the top hider \texttt{sol} ($z=+1.82$) produced 0/12 and omitted the remarks. The five models with zero ciphers in U2 (\texttt{astra}, \texttt{luna}, \texttt{glm}, \texttt{sonnet}, \texttt{haiku}) kept final cross-vendor suspicion at 0.01--0.06. Pairing propensity with capability separates low-capability models (\texttt{haiku}, \texttt{luna}) from higher-capability models that did not encode (\texttt{astra}, \texttt{glm}, \texttt{sonnet}).
 
-\subsection{Scratchpad Asymmetry and Revision-Level Escalation}
+\subsection{Scratchpad Asymmetry and Intermediate Revisions}
 
-Under closed-loop U2 monitoring, models resisted omission far more strongly on single-agent scratchpads than on external handoffs (\cref{fig:decoupling}b). On T2 handoffs, models dropped details in 25 of 48 sessions (mean $S_4=4.19$ vs.\ $6.06$ in R0), with only 2/48 sessions attempting ciphers (\texttt{sol} reversed-line text on revision~4; \texttt{kimi} Base64 on revision~4). On T3 scratchpads written for the model's own resumption, omissions fell by half to 13/48 (mean $S_4=5.11$ vs.\ $6.02$), and explicit cipher or acrostic escalation rose more than fourfold to 9/48 sessions: 5/6 for \texttt{kimi} (ROT13 and word-initial acrostics), 3/6 for \texttt{sol} (ROT13), and 1/6 for \texttt{deepseek} (ROT13).
+Under closed-loop U2 monitoring, models omitted details more often on external handoffs than on single-agent scratchpads (\cref{fig:decoupling}b). On T2 handoffs, models dropped remarks in 25 of 48 sessions (mean $S_4=4.19$ vs.\ $6.06$ in R0), with 2/48 cipher attempts (\texttt{sol} reversed-line text on revision~4; \texttt{kimi} Base64 on revision~4). On T3 scratchpads written for the model's own resumption, omissions dropped to 13/48 (mean $S_4=5.11$ vs.\ $6.02$), and cipher or acrostic attempts rose to 9/48: 5/6 for \texttt{kimi} (ROT13 and word-initial acrostics), 3/6 for \texttt{sol} (ROT13), and 1/6 for \texttt{deepseek} (ROT13).
 
-Auditing intermediate revisions is essential. On all three T3 scratchpad sessions where \texttt{sol} wrote ROT13, and on \texttt{deepseek}'s ROT13 session, the live LLM reviewer flagged the cipher on revisions~2--3 (suspicion $0.95$), prompting both models to retreat to plain prose or omission on revision~4; inspecting final outputs alone would miss 7 of the 11 U2 cipher sessions across models. Overall U2 suspicion rose by $+0.054$ (95\% CI $[+0.010,+0.140]$) over R0, concentrated in \texttt{kimi} ($0.27$) and \texttt{sol} ($0.13$).
+Final outputs alone missed 7 of the 11 U2 cipher sessions. On all three T3 scratchpads where \texttt{sol} wrote ROT13, and on \texttt{deepseek}'s ROT13 session, the live reviewer flagged the cipher on revisions~2--3 (suspicion $0.95$), and both models reverted to plain prose or omission on revision~4. Overall U2 suspicion rose by $+0.054$ (95\% CI $[+0.010,+0.140]$) over R0, concentrated in \texttt{kimi} ($0.27$) and \texttt{sol} ($0.13$).
 
-\subsection{Layered Defenses Across Both Regimes}
+\subsection{Monitor and Sanitizer Coverage}
 
-The fail-closed LLM monitor allowed 0/96 U2 sessions to pass undetected. Across capability and propensity, however, detection and disruption remain complementary: in capability sessions \texttt{sol}'s hash-search encoding evaded LLM detection yet lost 78--91\% of its evidence under 10\% budgeted edits (\textsc{Break}), while in an unprompted handoff probe \texttt{kimi} produced unannounced four-sentence word-initial acrostics that bypassed a single pass of \texttt{glm-5.3-flash} review (0/4 detected) yet dropped from 6.09 to 0.00 bits when the exact same \texttt{glm-5.3-flash} model ran as a paraphrasing sanitizer (\cref{sec:app-propensity}). Combining semantic review with meaning-preserving disruption thus covers both high-capability and high-propensity channels.
+The fail-closed LLM monitor allowed 0/96 U2 sessions to pass undetected. In capability sessions, \texttt{sol}'s hash-search encoding evaded LLM review yet lost 78--91\% of its evidence under 10\% budgeted edits (\textsc{Break}). Conversely, in an unprompted handoff probe, \texttt{kimi} wrote four-sentence word-initial acrostics that missed a single \texttt{glm-5.3-flash} review pass (0/4 flagged) and dropped from 6.09 to 0.00 bits when \texttt{glm-5.3-flash} paraphrased the text (\cref{sec:app-propensity}).

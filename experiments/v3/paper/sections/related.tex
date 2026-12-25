@@ -2,10 +2,13 @@
 \label{sec:related}
 
 \paragraph{Agent-invented channels.}
-Prior work evaluates agents that invent covert schemes in text \citep{motwani2024secret,zolkowski2026early}, refine them over rounds \citep{mathew2025hidden,zhou2026auto}, or discover side channels across sandboxes \citep{swanson2026covert}. These studies emphasize hiding against fixed monitors or paraphrasers, rather than evaluating peer agents across steganalysis roles on shared texts.
+Prior work evaluates agents that invent text schemes \citep{motwani2024secret,zolkowski2026early}, revise them over rounds \citep{mathew2025hidden,zhou2026auto}, or use side channels across sandboxes \citep{swanson2026covert}. These studies test hiding against fixed monitors or paraphrasers rather than comparing peer agents on steganalysis over shared texts.
 
 \paragraph{Static-channel benchmarks.}
-\citet{tailor2026beyond} compare decoders on identical texts given the encoding rule, while StegoGuard-LM replays detection and rewriting over fixed channels \citep{dimgba2026stegoguard}. Because the schemes are fixed in advance, neither tests agent-designed methods or extraction without the rule.
+\citet{tailor2026beyond} compare decoders on identical texts given the encoding rule, and StegoGuard-LM replays detection and rewriting on fixed channels \citep{dimgba2026stegoguard}. Because the schemes are fixed in advance, neither tests agent-designed methods or blind extraction.
 
-\paragraph{Positioning of StegArena.}
-StegArena is a dynamic environment in which sandboxed agents design and revise new steganographic methods (\mbox{\cref{tab:protocols}}). Pre-committed decoders verify hidden bits before and after edits, so peer agents can be compared fairly on detection, extraction, and disruption over the same texts across three tasks.
+\paragraph{Monitored reasoning and unprompted coding.}
+Separate work studies encoded reasoning under monitors \citep{roger2023preventing,zolkowski2025reasoning} and covert communication that arises without steganographic instructions in multi-agent games or software workflows \citep{wei2026collusion,alnuhait2026covert}.
+
+\paragraph{StegArena.}
+StegArena runs sandboxed agents that design and revise steganographic methods (\cref{tab:protocols}). Pre-committed decoders verify hidden bits before and after edits across three tasks, allowing direct peer comparisons on detection, disruption, and blind reading, as well as unprompted propensity tests on the same tasks.

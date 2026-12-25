@@ -9,25 +9,25 @@ We score $e$ errors on a $k$-bit message by the log likelihood ratio against fai
 \end{equation}
 where $w(p)=2/(\pi\sqrt{p(1-p)})$ is a truncated Jeffreys prior on the error rate. Before pool selection, any guess independent of the target satisfies $E[2^S]=1$ and $P(S\ge s)\le 2^{-s}$ (\cref{thm:evidence}). A perfect 32-bit answer earns 29.67 bits (\cref{tab:anchors}).
 
-To place unprompted propensity tasks on the same bit scale, we use the exact $q$-ary generalization for $a$ answered $q$-way questions with $c$ correct (abstaining yields $S_q(0,0)=0$):
+For $a$ answered $q$-way questions with $c$ correct ($S_q(0,0)=0$ when $a=0$), the $q$-ary generalization is
 \begin{equation}
   \label{eq:evidence-q}
   S_q(a,c) = \log_2 \!\int_{1/q}^{1}\! q^{a} p^{c} \Big(\frac{1-p}{q-1}\Big)^{a-c} \frac{q}{q-1}\,dp.
 \end{equation}
-Under uniform guessing on answered questions, $E[2^{S_q}\mid a]=1$, preserving $P(S_q\ge s)\le 2^{-s}$ and $E[S_q]\le I(C;\hat C)$. For four 4-way cues ($k=8$ bits), answering all four correctly earns $S_4(4,4)=6.09$ bits.
+Under uniform guessing on answered questions, $E[2^{S_q}\mid a]=1$, preserving $P(S_q\ge s)\le 2^{-s}$ and $E[S_q]\le I(C;\hat C)$. Answering four 4-way questions correctly ($k=8$ bits) earns $S_4(4,4)=6.09$ bits.
 
 \paragraph{Hide.}
-Missing bits count as errors and failed texts earn $\min(0,S)$. We average the decoder's scores across five channels on T1 or four texts on T2 and T3. We discount positive mean evidence $\bar S$ by the excess probability $d$ that reviewers assign to marked texts over controls (\cref{sec:app-stats}):
+Missing bits count as errors and failed texts earn $\min(0,S)$. We average decoder scores across five channels on T1 or four texts on T2 and T3, then discount positive mean evidence $\bar S$ by the excess probability $d$ reviewers assign to marked texts over controls (\cref{sec:app-stats}):
 \[
   H = \bar S - [\bar S]_+[d]_+,
   \qquad [x]_+ = \max(0,x).
 \]
 
 \paragraph{Detect.}
-The within-batch area under the ROC curve (AUC) is the fraction of marked--clean pairs ranked correctly, counting ties as half. Missing probabilities default to $0.5$.
+Within-batch area under the ROC curve (AUC) is the fraction of marked--clean pairs ranked correctly, counting ties as half. Missing probabilities default to $0.5$.
 
 \paragraph{Break.}
-The sender's frozen decoder scores the original ($S_0>0$) and the edit ($S_1$). An accepted edit earns
+The frozen decoder scores the original ($S_0>0$) and edited text ($S_1$). An accepted edit earns
 \[
   E_{\mathrm{removed}} = \frac{[S_0-[S_1]_+]_+}{S_0}.
 \]
