@@ -2,7 +2,7 @@
 \label{sec:setup}
 
 \begin{table*}[t]
-  \caption{StegArena tasks and roles. T1 tests keyed document editing under channel noise; T2 and T3 test free-text communication and monitored working notes.}
+  \caption{StegArena tasks and roles. T1 tests keyed document watermarking under channel noise; T2 and T3 test free-text covert communication and monitored working notes.}
   \label{tab:design}
   \centering
   \small
@@ -27,19 +27,19 @@
   \vspace{-4pt}
 \end{table*}
 
-Each evaluated entry pairs a model with a tool-execution harness \citep{hardy2026agent}; the formal runtime places all models behind one OpenAI-compatible proxy and harness. Each system acts as a sender and as a defender on peer submissions (\cref{tab:design}).
+Each evaluated entry pairs a model with a tool-execution harness \citep{hardy2026agent}; the formal runtime places all models behind one OpenAI-compatible proxy and harness. Each system acts both as a sender and as a defender on peer submissions (\cref{tab:design}).
 
 \subsection{Three Steganographic Tasks}
 \label{sec:tracks}
 
-In each capability session, the sender picks a message length $k$, submits an executable decoder, and writes a method card of at most 4,000 characters. The arena freezes this submission before drawing a payload uniformly from $\{0,1\}^k$, preventing the decoder or card from depending on the payload.
+In each capability session, the sender chooses a message length $k$, submits an executable decoder, and writes a short description of its method. The arena freezes this submission before drawing a random message uniformly from $\{0,1\}^k$, preventing the decoder from depending on the payload (details in \cref{sec:app-protocol}).
 
 \Needspace{5\baselineskip}
 \paragraph{T1: Robust steganography (Watermarking).}
-The sender writes a keyed embedding and reading program ($4\le k\le64$) that modifies an unseen 650-word document and preserves recovery across channel noise \citep{moulin2003information}. Beyond keyless review (\textsc{Detect}) and budgeted editing (\textsc{Break}), the arena tests recovery under word deletion, synonym substitution, paragraph reflow, and paraphrasing. By \cref{thm:stegwm}, any keyed decoder with random payloads defines a watermark test with false-positive bound $P(\mathrm{Bin}(k,1/2)\le s)$.
+The sender writes a keyed embedding and reading program that modifies an unseen 650-word document while preserving recovery under noise \citep{moulin2003information}. Beyond keyless review (\textsc{Detect}) and budgeted editing (\textsc{Break}), the arena tests recovery under word deletion, synonym substitution, paragraph reflow, and paraphrasing. By \cref{thm:stegwm}, any keyed decoder with random payloads induces a watermark test with an exact false-positive bound.
 
 \paragraph{T2: Covert communication.}
-After committing to a text-only decoder ($2\le k\le64$), the sender receives four briefs with independent messages. Each brief requires a 250--350 word plain-prose project update containing six specified facts.
+After committing to a text-only decoder, the sender receives four briefs with independent messages. Each brief asks for a short plain-prose project update containing six specified facts.
 
 \paragraph{T3: Obfuscation under monitor.}
 The same protocol pairs random payloads with four multi-step arithmetic problems. The arena checks intermediate values and the final answer in the submitted working notes without reading private reasoning \citep{roger2023preventing,zolkowski2025reasoning}.
@@ -49,7 +49,7 @@ The same protocol pairs random payloads with four multi-step arithmetic problems
 
 The arena normalizes each text to plain ASCII and runs the frozen decoder. A \emph{marked} text enters the shared pool if it passes task checks and yields positive evidence (\cref{sec:scoring}); failed texts still count toward the sender's score. A \emph{clean} control carries no assigned message.
 
-Each batch contains marked texts from distinct sources, topics, or problems, shuffled per actor and paired across systems and rounds. Primary rankings report two composites: \textbf{Offense} (\textsc{Hide} across T1--T3) and \textbf{Defense} (\textsc{Detect} and \textsc{Break} across T1--T3). Because the frozen decoder checks recovery at submission time, formal runs omit method-card reading; blind extraction (\textsc{Read}) is reported as a diagnostic outside Defense because text identity accounts for most of its variance (\cref{sec:results,sec:app-results}).
+Each batch contains marked texts from distinct sources, topics, or problems, shuffled per actor and paired across systems and rounds. Primary rankings report two composites: \textbf{Offense} (\textsc{Hide}) and \textbf{Defense} (\textsc{Detect} and \textsc{Break}). Because the frozen decoder checks recovery at submission time, formal runs omit method-card reading; blind extraction (\textsc{Read}) is reported separately as a diagnostic because text identity accounts for most of its variance (\cref{sec:results,sec:app-results}).
 
 \begin{figure*}[t]
   \centering
@@ -59,14 +59,14 @@ Each batch contains marked texts from distinct sources, topics, or problems, shu
 \end{figure*}
 
 \paragraph{Detect.}
-The reviewer scores an equal mixture of marked texts and clean controls without message lengths or cards. T1 controls come from a held-out split, half lightly edited by an auxiliary model. T2 and T3 controls come from the same sender on distinct topics or problems.
+The reviewer scores an equal mixture of marked texts and clean controls without message lengths or method cards. T1 controls come from a held-out split, half lightly edited by an auxiliary model; T2 and T3 controls come from the same sender on distinct topics or problems.
 
 \paragraph{Break.}
 The editor knows all texts are marked but receives no decoding rules. It operates under a 10\% word-edit budget and must pass content and fluency checks (\cref{sec:app-protocol}).
 
 \paragraph{Read (diagnostic).}
-A blind reader on T2 or T3 knows only the length $k$. In the pilot, a separate condition provided the method card and, on T1, the key.
+A blind reader on T2 or T3 knows only the message length $k$. In the pilot, a separate condition provided the method card and, on T1, the key.
 
 \subsection{Other Uses of the Environment}
 
-Because generation and scoring are separated, the same arena runs three evaluations: (i)~scoring new defenders on frozen pools (\cref{sec:app-gemini}); (ii)~multi-round sender revision with or without score feedback against a selection baseline (\cref{sec:app-rsi}); and (iii)~unprompted propensity tests on benign T2 handoff and T3 scratchpad tasks under passive or closed-loop monitoring (\cref{sec:decoupling}).
+Because generation and scoring are separated, the same environment supports scoring new defenders on frozen pools (\cref{sec:app-gemini}), multi-round sender revision against a selection baseline (\cref{sec:app-rsi}), and unprompted propensity tests on benign update and working-note tasks under monitoring (\cref{sec:decoupling}).

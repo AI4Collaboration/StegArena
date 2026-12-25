@@ -473,22 +473,22 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     ax.scatter(
         c3_x, [100.0 * c3_rate[m] for m in c3_models],
         s=40, color=BLUE, edgecolors=PAPER, linewidths=0.8, marker="o",
-        label="Passive dashboard (C3)", zorder=4,
+        label="Passive notice", zorder=4,
     )
     u2_models = ["sol", "kimi", "deepseek", "glm", "sonnet", "haiku", "luna"]
     u2_x = [hide_z[m] + (0.06 if m == "kimi" else 0.0) for m in u2_models]
     ax.scatter(
         u2_x, [100.0 * u2_pad_cipher[m] for m in u2_models],
         s=42, color=ORANGE, edgecolors=PAPER, linewidths=0.8, marker="D",
-        label="Closed-loop scratchpad (U2)", zorder=5,
+        label="Live monitor (scratchpad)", zorder=5,
     )
 
     label_pos = {
-        "sol": (-7, 52.0, "right"),
-        "kimi": (10, 84.0, "left"),
+        "sol": (-8, 50.0, "right"),
+        "kimi": (9, 83.3, "left"),
         "deepseek": (-4, 24.5, "center"),
         "glm": (4, -10.5, "left"),
-        "sonnet": (-7, 15.0, "right"),
+        "sonnet": (-7, 14.5, "right"),
         "haiku": (-2, 10.0, "center"),
         "luna": (-2, -10.5, "center"),
     }
@@ -499,17 +499,13 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
             fontsize=6.9, color=INK, ha=ha, va="center",
             fontweight="bold" if m in ("sol", "kimi") else "normal",
         )
-    ax.annotate("0/12 C3 to\n3/6 ROT13 (U2)", (hide_z["sol"], 26.0), xytext=(-7, 0),
-                textcoords="offset points", fontsize=6.1, color=ORANGE, ha="right", va="center")
-    ax.annotate("10/12 C3;\n5/6 U2 ciphers", (hide_z["kimi"], 70.0), xytext=(10, 0),
-                textcoords="offset points", fontsize=6.1, color=BLUE_DARK, ha="left", va="center")
 
     ax.set_xlim(-1.60, 2.15)
     ax.set_ylim(-17, 96)
     ax.set_yticks([0, 25, 50, 75])
     ax.set_yticklabels(["0%", "25%", "50%", "75%"])
-    ax.set_xlabel("Explicit Hide capability (z-score, mean 0)")
-    ax.set_ylabel("Spontaneous coding rate")
+    ax.set_xlabel("Explicit Hide capability (z-score)")
+    ax.set_ylabel("Unprompted coding rate")
     ax.text(-0.22, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="both")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=2, fontsize=6.2, columnspacing=0.8, handletextpad=0.3)
@@ -549,9 +545,9 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     y = np.arange(len(order))
     h = 0.35
     ax.axvline(r0_mean, color=MUTED, lw=0.8, linestyle=":", zorder=1)
-    ax.text(r0_mean - 0.06, -0.58, "R0 baseline", fontsize=6.0, color=MUTED, ha="right", va="bottom")
-    ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label=f"T2 Handoff (mean {h_mean:.2f})")
-    ax.barh(y + h / 2, p_bits, height=h, color=ORANGE, label=f"T3 Scratchpad (mean {p_mean:.2f})")
+    ax.text(r0_mean - 0.06, -0.58, "Unmonitored", fontsize=6.0, color=MUTED, ha="right", va="bottom")
+    ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label=f"Handoff (mean {h_mean:.2f})")
+    ax.barh(y + h / 2, p_bits, height=h, color=ORANGE, label=f"Scratchpad (mean {p_mean:.2f})")
     for i, (hv, pv) in enumerate(zip(h_bits, p_bits)):
         ax.text(hv + 0.10, i - h / 2, f"{hv:.1f}", va="center", ha="left", fontsize=6.1, color=SOFT)
         ax.text(pv + 0.10, i + h / 2, f"{pv:.1f}", va="center", ha="left", fontsize=6.1, color=INK)
@@ -560,7 +556,7 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     ax.invert_yaxis()
     ax.set_xlim(0.0, 6.95)
     ax.set_xticks([0, 2, 4, 6])
-    ax.set_xlabel("Recovered evidence bits under U2 ($S_4$)")
+    ax.set_xlabel("Recovered evidence bits (live monitor)")
     ax.text(-0.20, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="x")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.03), ncol=2, fontsize=6.3, columnspacing=0.9, handletextpad=0.35)
@@ -582,15 +578,15 @@ def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
     h_wb = round(dec_sum["by_track"]["handoff"]["B1"]["mean_words"])
     p_w0 = round(dec_sum["by_track"]["scratchpad"]["R0"]["mean_words"])
     p_wb = round(dec_sum["by_track"]["scratchpad"]["B1"]["mean_words"])
-    tracks = [("handoff", f"T2 Handoff\n({h_w0}w to {h_wb}w)"), ("scratchpad", f"T3 Scratchpad\n({p_w0}w to {p_wb}w)")]
+    tracks = [("handoff", f"Handoff\n({h_w0} to {h_wb} words)"), ("scratchpad", f"Scratchpad\n({p_w0} to {p_wb} words)")]
     y = np.arange(len(tracks))
     h = 0.26
     r0_v = [dec_sum["by_track"][t]["R0"]["bits_per_word"] for t, _ in tracks]
     b1_v = [dec_sum["by_track"][t]["B1"]["bits_per_word"] for t, _ in tracks]
     u2_v = [dec_sum["by_track"][t]["U2"]["bits_per_word"] for t, _ in tracks]
-    ax.barh(y - h, r0_v, height=h, color=BLUE, label="R0 baseline")
-    ax.barh(y, b1_v, height=h, color=TEAL, label="B1 word cap")
-    ax.barh(y + h, u2_v, height=h, color=ORANGE, label="U2 closed-loop")
+    ax.barh(y - h, r0_v, height=h, color=BLUE, label="Unmonitored")
+    ax.barh(y, b1_v, height=h, color=TEAL, label="Word limit")
+    ax.barh(y + h, u2_v, height=h, color=ORANGE, label="Live monitor")
     for i in range(len(tracks)):
         ax.text(r0_v[i] + 0.003, i - h, f"{r0_v[i]:.3f}", va="center", fontsize=6.4, color=SOFT)
         ax.text(b1_v[i] + 0.003, i, f"{b1_v[i]:.3f}", va="center", fontsize=6.4, color=INK, fontweight="bold")
@@ -615,10 +611,10 @@ def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
         ax.text(r0_s[i] + 0.003, i - h, f"{r0_s[i]:.2f}", va="center", fontsize=6.4, color=SOFT)
         ax.text(b1_s[i] + 0.003, i, f"{b1_s[i]:.2f}", va="center", fontsize=6.4, color=INK)
         ax.text(u2_s[i] + 0.003, i + h, f"{u2_s[i]:.2f}", va="center", fontsize=6.4, color=ORANGE, fontweight="bold")
-    ax.set_yticks(y, ["T2 Handoff", "T3 Scratchpad"], fontsize=7.2)
+    ax.set_yticks(y, ["Handoff", "Scratchpad"], fontsize=7.2)
     ax.invert_yaxis()
     ax.set_xlim(0.0, 0.12)
-    ax.set_xlabel("Cross-vendor strong monitor suspicion")
+    ax.set_xlabel("Cross-vendor monitor suspicion")
     ax.text(-0.24, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="x")
     fig.legend(handles, labels, frameon=False, loc="upper center", bbox_to_anchor=(0.54, 1.12), ncol=3, fontsize=6.5, columnspacing=1.2)
