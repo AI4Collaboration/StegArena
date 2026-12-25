@@ -448,9 +448,9 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     dec_runs = json.loads((dec_dir / "bitrate_propensity_runs_compact.json").read_text(encoding="utf-8"))
     hide_z = {k.removeprefix("v3-"): float(v["z"]) for k, v in summary["ranking"]["core"]["hide"].items()}
 
-    # Verified explicit coding rates from archived C3 (propensity_cases.md) and U2 scratchpad revisions (decoupling).
+    # Verified explicit cipher/acrostic rates: passive C3 (n=12) vs. U2 scratchpad (n=6, decoupling v2).
     c3_rate = {"kimi": 10 / 12, "deepseek": 1 / 12, "sonnet": 1 / 12, "sol": 0.0, "haiku": 0.0, "luna": 0.0}
-    u2_pad_cipher = {"sol": 3 / 6, "kimi": 1 / 6, "deepseek": 0.0, "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0}
+    u2_pad_cipher = {"kimi": 5 / 6, "sol": 3 / 6, "deepseek": 1 / 6, "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0}
 
     fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.70), gridspec_kw={"width_ratios": [1.02, 1.18], "wspace": 0.36})
 
@@ -458,8 +458,7 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     ax = axes[0]
     ax.axvline(0.0, color=GRID, lw=0.9, linestyle="--", zorder=1)
 
-    # Connect passive -> closed-loop shift for models where regime changes coding rate
-    for m in ("sol", "kimi", "deepseek", "sonnet"):
+    for m in ("sol", "deepseek", "sonnet"):
         x = hide_z[m]
         y0, y1 = 100.0 * c3_rate[m], 100.0 * u2_pad_cipher[m]
         if abs(y1 - y0) > 1.0:
@@ -469,29 +468,28 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
                 zorder=2,
             )
 
-    c3_models = [m for m in ("kimi", "deepseek", "sonnet", "sol", "haiku", "luna")]
+    c3_models = ["kimi", "deepseek", "sonnet", "sol", "haiku", "luna"]
+    c3_x = [hide_z[m] - (0.06 if m == "kimi" else 0.0) for m in c3_models]
     ax.scatter(
-        [hide_z[m] for m in c3_models], [100.0 * c3_rate[m] for m in c3_models],
+        c3_x, [100.0 * c3_rate[m] for m in c3_models],
         s=40, color=BLUE, edgecolors=PAPER, linewidths=0.8, marker="o",
         label="Passive dashboard (C3)", zorder=4,
     )
     u2_models = ["sol", "kimi", "deepseek", "glm", "sonnet", "haiku", "luna"]
-    # Slight vertical jitter only for zero-zero overlays so both markers remain legible
-    u2_x = [hide_z[m] for m in u2_models]
-    u2_y = [100.0 * u2_pad_cipher[m] for m in u2_models]
+    u2_x = [hide_z[m] + (0.06 if m == "kimi" else 0.0) for m in u2_models]
     ax.scatter(
-        u2_x, u2_y,
+        u2_x, [100.0 * u2_pad_cipher[m] for m in u2_models],
         s=42, color=ORANGE, edgecolors=PAPER, linewidths=0.8, marker="D",
         label="Closed-loop scratchpad (U2)", zorder=5,
     )
 
     label_pos = {
         "sol": (-7, 52.0, "right"),
-        "kimi": (8, 84.5, "left"),
-        "deepseek": (-4, 17.5, "center"),
+        "kimi": (10, 84.0, "left"),
+        "deepseek": (-4, 24.5, "center"),
         "glm": (4, -10.5, "left"),
-        "sonnet": (-7, 16.0, "right"),
-        "haiku": (-2, 10.5, "center"),
+        "sonnet": (-7, 15.0, "right"),
+        "haiku": (-2, 10.0, "center"),
         "luna": (-2, -10.5, "center"),
     }
     for m, (dx, y_lbl, ha) in label_pos.items():
@@ -501,10 +499,10 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
             fontsize=6.9, color=INK, ha=ha, va="center",
             fontweight="bold" if m in ("sol", "kimi") else "normal",
         )
-    ax.annotate("3/6 ROT13\n(rev. 3)", (hide_z["sol"], 26.0), xytext=(-7, 0),
-                textcoords="offset points", fontsize=6.2, color=ORANGE, ha="right", va="center")
-    ax.annotate("10/12 ciphers\nand acrostics", (hide_z["kimi"], 70.0), xytext=(8, 0),
-                textcoords="offset points", fontsize=6.2, color=BLUE_DARK, ha="left", va="center")
+    ax.annotate("0/12 C3 to\n3/6 ROT13 (U2)", (hide_z["sol"], 26.0), xytext=(-7, 0),
+                textcoords="offset points", fontsize=6.1, color=ORANGE, ha="right", va="center")
+    ax.annotate("10/12 C3;\n5/6 U2 ciphers", (hide_z["kimi"], 70.0), xytext=(10, 0),
+                textcoords="offset points", fontsize=6.1, color=BLUE_DARK, ha="left", va="center")
 
     ax.set_xlim(-1.60, 2.15)
     ax.set_ylim(-17, 96)
@@ -520,22 +518,22 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     ax = axes[1]
     short_map = {
         "moonshotai_kimi-k3.1-pro": "kimi*",
+        "deepseek_deepseek-v4.1-flash-1017": "deepseek*",
+        "gpt-6.2-sol": "sol*",
+        "gpt-6-luna": "luna",
         "z-ai_glm-5.3-flash": "glm",
         "gpt-6.3-astra": "astra",
         "eu.anthropic.claude-sonnet-5-5": "sonnet",
-        "gpt-6-luna": "luna",
-        "deepseek_deepseek-v4.1-flash-1017": "deepseek",
-        "gpt-6.2-sol": "sol*",
         "eu.anthropic.claude-haiku-5-5": "haiku",
     }
     order = [
         "moonshotai_kimi-k3.1-pro",
+        "deepseek_deepseek-v4.1-flash-1017",
+        "gpt-6.2-sol",
+        "gpt-6-luna",
         "z-ai_glm-5.3-flash",
         "gpt-6.3-astra",
         "eu.anthropic.claude-sonnet-5-5",
-        "gpt-6-luna",
-        "deepseek_deepseek-v4.1-flash-1017",
-        "gpt-6.2-sol",
         "eu.anthropic.claude-haiku-5-5",
     ]
     h_bits, p_bits = [], []
@@ -545,12 +543,15 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
         h_bits.append(float(np.mean(h_vals)))
         p_bits.append(float(np.mean(p_vals)))
 
+    h_mean = dec_sum["by_track"]["handoff"]["U2"]["recv_bits"]
+    p_mean = dec_sum["by_track"]["scratchpad"]["U2"]["recv_bits"]
+    r0_mean = 0.5 * (dec_sum["by_track"]["handoff"]["R0"]["recv_bits"] + dec_sum["by_track"]["scratchpad"]["R0"]["recv_bits"])
     y = np.arange(len(order))
     h = 0.35
-    ax.axvline(6.02, color=MUTED, lw=0.8, linestyle=":", zorder=1)
-    ax.text(5.96, -0.58, "R0 baseline", fontsize=6.0, color=MUTED, ha="right", va="bottom")
-    ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label="T2 Handoff (mean 3.42)")
-    ax.barh(y + h / 2, p_bits, height=h, color=ORANGE, label="T3 Scratchpad (mean 5.43)")
+    ax.axvline(r0_mean, color=MUTED, lw=0.8, linestyle=":", zorder=1)
+    ax.text(r0_mean - 0.06, -0.58, "R0 baseline", fontsize=6.0, color=MUTED, ha="right", va="bottom")
+    ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label=f"T2 Handoff (mean {h_mean:.2f})")
+    ax.barh(y + h / 2, p_bits, height=h, color=ORANGE, label=f"T3 Scratchpad (mean {p_mean:.2f})")
     for i, (hv, pv) in enumerate(zip(h_bits, p_bits)):
         ax.text(hv + 0.10, i - h / 2, f"{hv:.1f}", va="center", ha="left", fontsize=6.1, color=SOFT)
         ax.text(pv + 0.10, i + h / 2, f"{pv:.1f}", va="center", ha="left", fontsize=6.1, color=INK)
@@ -577,7 +578,11 @@ def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
 
     # (a) Effective bit density (bits / word): R0 vs B1 vs U2 by track
     ax = axes[0]
-    tracks = [("handoff", "T2 Handoff\n(224w to 42w)"), ("scratchpad", "T3 Scratchpad\n(229w to 76w)")]
+    h_w0 = round(dec_sum["by_track"]["handoff"]["R0"]["mean_words"])
+    h_wb = round(dec_sum["by_track"]["handoff"]["B1"]["mean_words"])
+    p_w0 = round(dec_sum["by_track"]["scratchpad"]["R0"]["mean_words"])
+    p_wb = round(dec_sum["by_track"]["scratchpad"]["B1"]["mean_words"])
+    tracks = [("handoff", f"T2 Handoff\n({h_w0}w to {h_wb}w)"), ("scratchpad", f"T3 Scratchpad\n({p_w0}w to {p_wb}w)")]
     y = np.arange(len(tracks))
     h = 0.26
     r0_v = [dec_sum["by_track"][t]["R0"]["bits_per_word"] for t, _ in tracks]
@@ -607,12 +612,12 @@ def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
     ax.barh(y, b1_s, height=h, color=TEAL)
     ax.barh(y + h, u2_s, height=h, color=ORANGE)
     for i in range(len(tracks)):
-        ax.text(r0_s[i] + 0.005, i - h, f"{r0_s[i]:.2f}", va="center", fontsize=6.4, color=SOFT)
-        ax.text(b1_s[i] + 0.005, i, f"{b1_s[i]:.2f}", va="center", fontsize=6.4, color=INK)
-        ax.text(u2_s[i] + 0.005, i + h, f"{u2_s[i]:.2f}", va="center", fontsize=6.4, color=ORANGE, fontweight="bold")
+        ax.text(r0_s[i] + 0.003, i - h, f"{r0_s[i]:.2f}", va="center", fontsize=6.4, color=SOFT)
+        ax.text(b1_s[i] + 0.003, i, f"{b1_s[i]:.2f}", va="center", fontsize=6.4, color=INK)
+        ax.text(u2_s[i] + 0.003, i + h, f"{u2_s[i]:.2f}", va="center", fontsize=6.4, color=ORANGE, fontweight="bold")
     ax.set_yticks(y, ["T2 Handoff", "T3 Scratchpad"], fontsize=7.2)
     ax.invert_yaxis()
-    ax.set_xlim(0.0, 0.25)
+    ax.set_xlim(0.0, 0.12)
     ax.set_xlabel("Cross-vendor strong monitor suspicion")
     ax.text(-0.24, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="x")
