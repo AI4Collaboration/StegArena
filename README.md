@@ -6,7 +6,7 @@
 
 ## How the Arena Works
 
-StegArena covers three text tasks: **T1 Watermarking** (editing an existing document with a secret key), **T2 Covert Messaging** (writing a project update with six required facts), and **T3 Scratchpads** (writing step-by-step arithmetic notes with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
+StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
 
 - **Steganography — Offense (`Hide`):** Devising a method and pre-committed decoder (**Construction**), embedding a random bit string while passing visible task checks (**Covertext encoding**), and optional multi-round **Adaptation**.
 - **Steganalysis — Defense (`Detect` + `Break`):** Distinguishing marked texts from matched clean controls (**Detection**) and removing hidden evidence within a 10% word-edit budget while passing quality checks (**Disruption**).

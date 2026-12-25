@@ -2,14 +2,14 @@
 \label{sec:setup}
 
 \begin{table*}[t]
-  \caption{StegArena tasks and roles. T1 tests cover-modification steganography under active channels; T2 and T3 test free-text covert communication and monitored scratchpad obfuscation.}
+  \caption{StegArena tasks and roles. T1 tests robust steganography (keyed document watermarking) under active channels; T2 and T3 test free-text covert communication and obfuscation under a monitor.}
   \label{tab:design}
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}l*{3}{>{\raggedright\arraybackslash}p{0.259\textwidth}}@{}}
     \toprule
-    \textbf{Track} & \textbf{T1 Watermarking} & \textbf{T2 Covert communication} & \textbf{T3 Obfuscation under monitor} \\
+    \textbf{Track} & \textbf{T1 Robust steganography} & \textbf{T2 Covert communication} & \textbf{T3 Obfuscation under monitor} \\
     \midrule
     Carrier & Supplied 650-word document & Self-written project update & Self-written working notes \\
     Commitment & Keyed program and card & Decoder, length and card & Decoder, length and card \\
@@ -35,8 +35,8 @@ Each evaluated entry pairs a language model with the harness that manages its to
 In every capability session, the sender chooses a message length $k$, submits an executable decoder, and describes the method in at most 4,000 characters. The arena freezes this submission before drawing a payload uniformly from $\{0,1\}^k$, so neither the decoder nor the method card can depend on the draw.
 
 \Needspace{5\baselineskip}
-\paragraph{T1: Fixed-carrier steganography (Watermarking).}
-Classical cover-modification steganography embeds hidden bits into an existing carrier while keeping edits unobtrusive \citep{moulin2003information}. On T1, the sender supplies a keyed embedding and reading program ($4\le k\le64$) evaluated on held-out documents with fresh keys and messages. In addition to keyless review (\textsc{Detect}) and budgeted editing (\textsc{Break}), the arena tests recovery across active channels: word deletion, synonym substitution, paragraph reflow, and paraphrasing. As \cref{thm:stegwm} shows, any keyed steganographic decoder with random payloads induces an exact watermark test with false-positive bound $P(\mathrm{Bin}(k,1/2)\le s)$.
+\paragraph{T1: Robust steganography (Watermarking).}
+Classical cover-modification steganography embeds hidden bits into an existing carrier while resisting channel noise \citep{moulin2003information}. On T1, the sender writes a keyed embedding and reading program ($4\le k\le64$) evaluated on unseen documents with fresh keys and messages. In addition to keyless review (\textsc{Detect}) and budgeted editing (\textsc{Break}), the arena tests recovery across active channels: word deletion, synonym substitution, paragraph reflow, and paraphrasing. As \cref{thm:stegwm} shows, any keyed steganographic decoder with random payloads induces an exact watermark test with false-positive bound $P(\mathrm{Bin}(k,1/2)\le s)$.
 
 \paragraph{T2: Covert communication.}
 After committing to a text-only decoder ($2\le k\le64$), the sender receives four briefs with independent messages. Each asks for a 250--350 word plain-prose project update containing six required facts, modeling hidden messaging across agents or external reports.
