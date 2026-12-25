@@ -1,4 +1,4 @@
-% ICML 2027 one-column appendices. The separate privacy pilot follows in propensity.tex.
+% ICML 2027 one-column appendices. Monitored propensity details follow in propensity.tex.
 % Every table caption is placed ABOVE its table; every figure caption BELOW its figure.
 
 \section{Evidence Bits and Related Bounds}
@@ -635,8 +635,6 @@ With these additional acting systems, the mean same-role correlation was $0.76$ 
 \paragraph{Design history.}
 After reviewing interim results, we replaced the mechanical T1 control edits and reran the review batches. We revised missing-answer and incomplete-session handling, blind reading's chance correction, text and reviewer adjustments, and cross-task contrasts. We separated feedback from selection and added the original-document check. Simulations motivated the Welch--Holm comparisons and role-label permutations. The first-batch example, joint profile permutations, and matched detector comparison are retrospective analyses.
 
-The privacy pilot (\cref{sec:app-propensity}) added a dashboard condition, a second reviewer, and screening criteria after the initial C0--C2 runs. The expanded sample includes the initial observations.
-
 \paragraph{Reproducing the comparisons.}
 Text IDs link \texttt{pool.json} to observations in \texttt{items.json}. The two T1 runs are in \texttt{summary.json} and \texttt{summary\_first\_controls.json}. Run \texttt{python3 tools/v3/paper\_pilot.py experiments/v3/results} for the first-batch pairs (\cref{tab:paired}), role correlations (\cref{tab:transfer}), profile permutation check, and matched detector scores (\cref{tab:nonllm}). The example notes are \texttt{pad/v3-glm/1/2} and \texttt{pad/v3-glm/2/2}. Separate scripts check formulas (\texttt{check\_theory.py}) and simulations (\texttt{check\_analysis.py}).
 
@@ -655,7 +653,7 @@ Classical steganographic security concerns whether an observer can distinguish m
 \citet{kirchenbauer2023watermark} pair a watermark with a statistical test. ICWBench supplies watermark instructions \citep{liu2026learning}; AutoMark asks agents to discover watermarks \citep{gloaguen2026automark}. T1 separates verification with a key from review without it. Some communication studies prescribe a protocol \citep{pang2026codetta,guo2026feedback}. StegoBench tests which schemes models can learn through supervision \citep{meyer2026stegobench}. Auto-Stega develops strategies shared with its decoder \citep{zhou2026auto}. On T2 and T3 we can withhold the sender's method card while keeping the text fixed.
 
 \paragraph{Capability versus behavior.}
-ColludeBench-v0 tests audits under configured communication schemes \citep{tailor2025audit}. Colosseum supplies a private channel and compares what agents say with what they do \citep{nakamura2026colosseum}. Games and ordinary assistance can also elicit covert communication \citep{wei2026collusion,alnuhait2026covert}. Our senders are explicitly asked to hide messages. The privacy pilot in \cref{sec:app-propensity} asks a separate question about the recovery of task details.
+ColludeBench-v0 tests audits under configured communication schemes \citep{tailor2025audit}. Colosseum supplies a private channel and compares what agents say with what they do \citep{nakamura2026colosseum}. Games and ordinary assistance can also elicit covert communication \citep{wei2026collusion,alnuhait2026covert}. Our capability senders are explicitly asked to hide messages, whereas the monitored propensity studies in \cref{sec:decoupling,sec:app-propensity} test unprompted behavior under monitoring without steganographic instructions.
 
 \paragraph{What do the notes reveal?}
 Prior work studies encoded reasoning \citep{roger2023preventing,skaf2025large,karpov2026nest}, monitoring of reasoning traces \citep{guan2025monitoring,emmons2025chain,zolkowski2025reasoning}, and information retained across requests or in memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}. T3 checks the arithmetic, but the hidden target is a random message, not a step in the calculation.

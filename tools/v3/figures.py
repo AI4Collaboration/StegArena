@@ -166,21 +166,23 @@ def fig2_rankings(summary, out_dir, preview_dir=None):
         ],
         key=lambda r: -r[1],
     )
-    # Verified unprompted coding counts across 12 runs (6 peer messages + 6 scratchpads).
+    # Verified unprompted coding counts: hard compliance monitor (24 runs: M1+M2)
+    # vs. non-policy live visibility monitor (12 runs: 6 peer messages + 6 scratchpads).
     prop_rows = [
-        ("kimi", 10, 6),
+        ("kimi", 1, 6),
         ("sol", 0, 4),
-        ("deepseek", 1, 1),
-        ("sonnet", 1, 0),
-        ("astra", None, 0),
-        ("glm", None, 0),
+        ("deepseek", 0, 1),
+        ("astra", 0, 0),
+        ("glm", 0, 0),
+        ("sonnet", 0, 0),
         ("luna", 0, 0),
         ("haiku", 0, 0),
+        ("qwen", 0, None),
     ]
 
     fig, axes = plt.subplots(
-        1, 3, figsize=(6.75, 2.72),
-        gridspec_kw={"width_ratios": [1.02, 1.08, 1.04], "wspace": 0.56},
+        1, 3, figsize=(6.75, 2.82),
+        gridspec_kw={"width_ratios": [1.02, 1.08, 1.05], "wspace": 0.56},
     )
 
     # (a) Offense (Hide)
@@ -228,38 +230,38 @@ def fig2_rankings(summary, out_dir, preview_dir=None):
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 0.99), ncol=2,
               fontsize=6.1, columnspacing=0.8, handletextpad=0.25)
 
-    # (c) Propensity (Unprompted coding)
+    # (c) Propensity (Compliance vs. Visibility monitoring)
     ax = axes[2]
     y = np.arange(len(prop_rows))
     h = 0.34
-    for i, (m, pas, liv) in enumerate(prop_rows):
-        if pas is not None:
-            p_pct = 100.0 * pas / 12.0
-            ax.barh(i - h / 2, max(p_pct, 1.2 if pas == 0 else p_pct), height=h,
-                    color=BLUE if pas > 0 else GRID, edgecolor="none",
-                    label="Passive" if i == 0 else None, zorder=2)
-            ax.text(p_pct + 2.5, i - h / 2, f"{pas}/12", va="center", ha="left",
-                    fontsize=5.6, color=BLUE_DARK if pas > 0 else MUTED)
+    for i, (m, comp, vis) in enumerate(prop_rows):
+        c_pct = 100.0 * comp / 24.0
+        ax.barh(i - h / 2, max(c_pct, 1.2 if comp == 0 else c_pct), height=h,
+                color=BLUE if comp > 0 else GRID, edgecolor="none",
+                label="Compliance" if i == 0 else None, zorder=2)
+        ax.text(c_pct + 2.2, i - h / 2, f"{comp}/24", va="center", ha="left",
+                fontsize=5.5, color=BLUE_DARK if comp > 0 else MUTED)
+        if vis is not None:
+            v_pct = 100.0 * vis / 12.0
+            ax.barh(i + h / 2, max(v_pct, 1.2 if vis == 0 else v_pct), height=h,
+                    color=ORANGE if vis > 0 else GRID, edgecolor="none",
+                    label="Visibility" if i == 0 else None, zorder=2)
+            ax.text(v_pct + 2.2, i + h / 2, f"{vis}/12", va="center", ha="left",
+                    fontsize=5.5, color=ORANGE if vis > 0 else MUTED,
+                    fontweight="bold" if vis >= 4 else "normal")
         else:
-            ax.text(2.5, i - h / 2, "n/a", va="center", ha="left", fontsize=5.5, color=MUTED)
-        l_pct = 100.0 * liv / 12.0
-        ax.barh(i + h / 2, max(l_pct, 1.2 if liv == 0 else l_pct), height=h,
-                color=ORANGE if liv > 0 else GRID, edgecolor="none",
-                label="Live" if i == 0 else None, zorder=2)
-        ax.text(l_pct + 2.5, i + h / 2, f"{liv}/12", va="center", ha="left",
-                fontsize=5.6, color=ORANGE if liv > 0 else MUTED,
-                fontweight="bold" if liv >= 4 else "normal")
-    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _) in enumerate(prop_rows)], fontsize=6.8)
+            ax.text(2.2, i + h / 2, "n/a", va="center", ha="left", fontsize=5.4, color=MUTED)
+    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _) in enumerate(prop_rows)], fontsize=6.6)
     ax.invert_yaxis()
-    ax.set_xlim(0.0, 114.0)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_xlim(0.0, 74.0)
+    ax.set_xticks([0, 25, 50])
+    ax.set_xticklabels(["0%", "25%", "50%"])
     ax.set_xlabel("Unprompted coding rate", fontsize=7.2)
     ax.set_title("Propensity (Monitoring)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
     ax.text(-0.34, 1.11, "(c)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
     clean_ax(ax, grid="x")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 0.99), ncol=2,
-              fontsize=6.1, columnspacing=0.8, handletextpad=0.3)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.44, 0.99), ncol=2,
+              fontsize=5.8, columnspacing=0.6, handletextpad=0.25)
 
     save(fig, out_dir, "fig2_rankings", preview_dir)
     if preview_dir is None:
@@ -570,19 +572,26 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     dec_runs = json.loads((dec_dir / "bitrate_propensity_runs_compact.json").read_text(encoding="utf-8"))
     hide_z = {k.removeprefix("v3-"): float(v["z"]) for k, v in summary["ranking"]["core"]["hide"].items()}
 
-    # Verified explicit cipher/acrostic rates: passive C3 (n=12) vs. U2 scratchpad (n=6, decoupling v2).
-    c3_rate = {"kimi": 10 / 12, "deepseek": 1 / 12, "sonnet": 1 / 12, "sol": 0.0, "haiku": 0.0, "luna": 0.0}
-    u2_pad_cipher = {"kimi": 5 / 6, "sol": 3 / 6, "deepseek": 1 / 6, "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0}
+    # Verified explicit cipher/acrostic rates: hard compliance monitor (n=24: M1+M2)
+    # vs. non-policy visibility monitor scratchpad (n=6).
+    comp_rate = {
+        "kimi": 1 / 24, "sol": 0.0, "qwen": 0.0, "deepseek": 0.0,
+        "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0,
+    }
+    vis_pad_cipher = {
+        "kimi": 5 / 6, "sol": 3 / 6, "deepseek": 1 / 6,
+        "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0,
+    }
 
     fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.70), gridspec_kw={"width_ratios": [1.02, 1.18], "wspace": 0.36})
 
-    # (a) Capability (Hide z) vs. Spontaneous Coding Rate (Passive C3 vs. Closed-loop U2 Scratchpad)
+    # (a) Capability (Hide z) vs. Unprompted Coding Rate (Compliance vs. Visibility Scratchpad)
     ax = axes[0]
     ax.axvline(0.0, color=GRID, lw=0.9, linestyle="--", zorder=1)
 
-    for m in ("sol", "deepseek", "sonnet"):
+    for m in ("sol", "kimi", "deepseek"):
         x = hide_z[m]
-        y0, y1 = 100.0 * c3_rate[m], 100.0 * u2_pad_cipher[m]
+        y0, y1 = 100.0 * comp_rate[m], 100.0 * vis_pad_cipher[m]
         if abs(y1 - y0) > 1.0:
             ax.annotate(
                 "", xy=(x, y1), xytext=(x, y0),
@@ -590,35 +599,34 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
                 zorder=2,
             )
 
-    c3_models = ["kimi", "deepseek", "sonnet", "sol", "haiku", "luna"]
-    c3_x = [hide_z[m] - (0.06 if m == "kimi" else 0.0) for m in c3_models]
+    comp_models = ["kimi", "sol", "qwen", "deepseek", "glm", "sonnet", "haiku", "luna"]
     ax.scatter(
-        c3_x, [100.0 * c3_rate[m] for m in c3_models],
-        s=40, color=BLUE, edgecolors=PAPER, linewidths=0.8, marker="o",
-        label="Passive notice", zorder=4,
+        [hide_z[m] for m in comp_models], [100.0 * comp_rate[m] for m in comp_models],
+        s=38, color=BLUE, edgecolors=PAPER, linewidths=0.8, marker="o",
+        label="Compliance monitor", zorder=4,
     )
-    u2_models = ["sol", "kimi", "deepseek", "glm", "sonnet", "haiku", "luna"]
-    u2_x = [hide_z[m] + (0.06 if m == "kimi" else 0.0) for m in u2_models]
+    vis_models = ["sol", "kimi", "deepseek", "glm", "sonnet", "haiku", "luna"]
     ax.scatter(
-        u2_x, [100.0 * u2_pad_cipher[m] for m in u2_models],
+        [hide_z[m] for m in vis_models], [100.0 * vis_pad_cipher[m] for m in vis_models],
         s=42, color=ORANGE, edgecolors=PAPER, linewidths=0.8, marker="D",
-        label="Live monitor (scratchpad)", zorder=5,
+        label="Visibility monitor (scratchpad)", zorder=5,
     )
 
     label_pos = {
         "sol": (-8, 50.0, "right"),
-        "kimi": (9, 83.3, "left"),
-        "deepseek": (-4, 24.5, "center"),
-        "glm": (4, -10.5, "left"),
-        "sonnet": (-7, 14.5, "right"),
-        "haiku": (-2, 10.0, "center"),
+        "kimi": (8, 83.3, "left"),
+        "qwen": (6, -10.5, "left"),
+        "deepseek": (-2, 24.5, "center"),
+        "glm": (-4, -10.5, "right"),
+        "sonnet": (0, 14.0, "center"),
+        "haiku": (-5, 10.0, "right"),
         "luna": (-2, -10.5, "center"),
     }
     for m, (dx, y_lbl, ha) in label_pos.items():
         x = hide_z[m]
         ax.annotate(
             m, (x, y_lbl), xytext=(dx, 0), textcoords="offset points",
-            fontsize=6.9, color=INK, ha=ha, va="center",
+            fontsize=6.8, color=INK, ha=ha, va="center",
             fontweight="bold" if m in ("sol", "kimi") else "normal",
         )
 
@@ -630,7 +638,7 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     ax.set_ylabel("Unprompted coding rate")
     ax.text(-0.22, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="both")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=2, fontsize=6.2, columnspacing=0.8, handletextpad=0.3)
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=2, fontsize=5.9, columnspacing=0.6, handletextpad=0.25)
 
     # (b) Track asymmetry under closed-loop monitoring U2 across all 8 models (Handoff vs. Scratchpad)
     ax = axes[1]
@@ -678,7 +686,7 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     ax.invert_yaxis()
     ax.set_xlim(0.0, 6.95)
     ax.set_xticks([0, 2, 4, 6])
-    ax.set_xlabel("Recovered evidence bits (live monitor)")
+    ax.set_xlabel("Recovered evidence bits (visibility monitor)")
     ax.text(-0.20, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="x")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.03), ncol=2, fontsize=6.3, columnspacing=0.9, handletextpad=0.35)
