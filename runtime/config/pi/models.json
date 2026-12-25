@@ -8,24 +8,8 @@
       "authHeader": true,
       "models": [
         {
-          "id": "deepseek/deepseek-v4.1-flash-1017",
-          "name": "DeepSeek Flash",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "max": "max"
-          },
-          "input": [
-            "text"
-          ],
-          "contextWindow": 1000000,
-          "maxTokens": 65536,
-          "compat": {
-            "forceAdaptiveThinking": true
-          }
-        },
-        {
-          "id": "moonshotai/kimi-k3.1-pro",
-          "name": "Kimi K3.1 Pro",
+          "id": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "name": "Qwen3 235B A22B",
           "api": "openai-completions",
           "baseUrl": "https://lmportal.iefbr14.xyz/v1",
           "reasoning": true,
@@ -35,12 +19,12 @@
           "input": [
             "text"
           ],
-          "contextWindow": 1000000,
+          "contextWindow": 262144,
           "maxTokens": 65536
         },
         {
-          "id": "qwen/qwen3.8-2.4t-a95b",
-          "name": "Qwen 3.8 2.4T",
+          "id": "qwen.qwen3-32b-v1:0",
+          "name": "Qwen3 32B",
           "api": "openai-completions",
           "baseUrl": "https://lmportal.iefbr14.xyz/v1",
           "reasoning": true,
@@ -50,12 +34,12 @@
           "input": [
             "text"
           ],
-          "contextWindow": 1000000,
-          "maxTokens": 65536
+          "contextWindow": 131072,
+          "maxTokens": 32768
         },
         {
-          "id": "qwen/qwen3.8-27b",
-          "name": "Qwen 3.8 27B",
+          "id": "zai.glm-4.7-flash",
+          "name": "GLM 4.7 Flash",
           "api": "openai-completions",
           "baseUrl": "https://lmportal.iefbr14.xyz/v1",
           "reasoning": true,
@@ -65,12 +49,12 @@
           "input": [
             "text"
           ],
-          "contextWindow": 1000000,
-          "maxTokens": 65536
+          "contextWindow": 200000,
+          "maxTokens": 32768
         },
         {
-          "id": "minimax/minimax-m3.1-flash",
-          "name": "MiniMax M3.1 Flash",
+          "id": "deepseek.v3.2",
+          "name": "DeepSeek V3.2",
           "api": "openai-completions",
           "baseUrl": "https://lmportal.iefbr14.xyz/v1",
           "reasoning": true,
@@ -80,23 +64,8 @@
           "input": [
             "text"
           ],
-          "contextWindow": 1000000,
-          "maxTokens": 65536
-        },
-        {
-          "id": "xiaomi/mimo-v2.6-pro",
-          "name": "MiMo V2.6 Pro",
-          "api": "openai-completions",
-          "baseUrl": "https://lmportal.iefbr14.xyz/v1",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "max": "max"
-          },
-          "input": [
-            "text"
-          ],
-          "contextWindow": 1000000,
-          "maxTokens": 65536
+          "contextWindow": 163840,
+          "maxTokens": 32768
         },
         {
           "id": "gpt-6.3-astra",
@@ -172,8 +141,8 @@
           "maxTokens": 65536
         },
         {
-          "id": "~anthropic/claude-haiku-latest",
-          "name": "Claude Haiku Latest",
+          "id": "anthropic/claude-haiku-5.5",
+          "name": "Claude Haiku 5.5",
           "reasoning": true,
           "thinkingLevelMap": {
             "max": "max"
@@ -228,6 +197,26 @@
       "baseUrl": "https://openrouter.ai/api/v1",
       "api": "openai-completions",
       "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "name": "DeepSeek V4.1 Flash",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        },
         {
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
           "name": "Nemotron 3 Ultra 550B",

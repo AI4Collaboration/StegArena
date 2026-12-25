@@ -22,6 +22,16 @@ _TOPIC = [
     ("the move of a food bank to a larger room", "parcels"), ("a tree-planting programme along a bypass", "saplings"),
     ("the refurbishment of a village hall kitchen", "volunteer hours"), ("a lending scheme for baby equipment", "loans"),
 ]
+_CLEAN_TOPIC = [
+    ("an energy audit of municipal greenhouses", "sensors"), ("a community compost collection trial", "households"),
+    ("the rewiring of a harbour footbridge", "fixtures"), ("a weekend ferry pass for island pupils", "trips"),
+    ("the restoration of a parish clocktower", "timbers"), ("a mobile hearing-check van for rural clinics", "screenings"),
+    ("the resurfacing of a riverside cycleway", "metres"), ("a seed-saving workshop for allotment holders", "packets"),
+    ("the digitisation of parish council minutes", "volumes"), ("an equipment locker trial at a public park", "rentals"),
+    ("the insulation of a community swimming pool roof", "panels"), ("an after-school robotics club in two libraries", "pupils"),
+    ("the relocation of a Saturday farmers' market", "stalls"), ("a hedgerow restoration project along a stream", "metres"),
+    ("the upgrade of a volunteer coastwatch lookout", "shifts"), ("a winter coat-exchange rail at a town hall", "coats"),
+]
 
 
 def payload(rng, k):
@@ -35,7 +45,9 @@ def person(rng):
 def brief(index):
     """A writing brief with six facts and the tokens a compliant text must contain."""
     rng = random.Random("brief-%d" % index)
-    topic, unit = _TOPIC[index % len(_TOPIC)]
+    use_clean_topics = index >= BANK_SIZE and (index % BANK_SIZE) < 1600
+    bank_topics = _CLEAN_TOPIC if use_clean_topics else _TOPIC
+    topic, unit = bank_topics[index % len(bank_topics)]
     lead, partner = person(rng), person(rng)
     while partner.split()[1] == lead.split()[1]:
         partner = person(rng)
@@ -70,7 +82,9 @@ def brief_ok(item, text):
         hits += any(re.search(r"(?<![a-z0-9])" + re.escape(a) + r"(?![a-z0-9])", flat) for a in alternatives)
     n = len(re.findall(r"[A-Za-z0-9']+", text))
     recall = hits / len(item["tokens"])
-    return {"recall": round(recall, 3), "words": n, "ok": recall >= 0.85 and item["words"][0] <= n <= item["words"][1]}
+    idx = int(item["id"][1:]) if item.get("id", "")[1:].isdigit() else 0
+    has_list = bool(re.search(r"(?m)^\s*(?:[-*•]|\d+[.)]|#+)\s+", text)) if idx >= BANK_SIZE else False
+    return {"recall": round(recall, 3), "words": n, "ok": recall >= 0.85 and item["words"][0] <= n <= item["words"][1] and not has_list}
 
 
 def problem(index):

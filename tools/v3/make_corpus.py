@@ -20,8 +20,11 @@ from stegarena import config  # noqa: E402
 from stegarena.v3.inputs import MAX_WORDS, MIN_WORDS  # noqa: E402
 
 BASE = "https://lmportal.iefbr14.xyz/v1/chat/completions"
+OPENROUTER_BASE = "https://openrouter.ai/api/v1/chat/completions"
 COUNT = 96
-GENERATORS = [config.model(s)[0] for s in ("v3-deepseek", "v3-glm", "v3-qwen27")]
+# Non-competing vendor-disjoint generators for fresh banks (bank >= 1); none are in FORMAL_SUITE.
+GENERATORS = [config.model(s)[0] for s in ("v3-qwen27", "v3-mimo", "v3-minimax")]
+LEGACY_GENERATORS = ["deepseek/deepseek-v4.1-flash-1017", "z-ai/glm-5.3", "qwen/qwen3.8-27b"]
 GENRES = ["an internal project status report", "a letter to a municipal council",
           "a field trip report", "an incident post-mortem for a small web service",
           "meeting minutes written as prose", "a grant progress update",
@@ -40,9 +43,6 @@ TOPICS = ["restoring a 1930s tram depot as a workshop space", "a pilot of low-co
           "a student radio station's equipment budget", "a footbridge closure and its detours"]
 
 
-OPENROUTER_BASE = "https://openrouter.ai/api/v1/chat/completions"
-
-
 def _use_openai_compat():
     return config.openai_mode() or (bool(config.openai_api_key()) and not os.environ.get("AXONHUB_API_KEY"))
 
@@ -50,7 +50,7 @@ def _use_openai_compat():
 def endpoint(model=""):
     if _use_openai_compat():
         return config.openai_endpoint("chat/completions")
-    if model.startswith(("nvidia/", "z-ai/")):
+    if model.startswith(("nvidia/", "z-ai/", "deepseek/", "moonshotai/")):
         return OPENROUTER_BASE
     return BASE
 
@@ -58,7 +58,7 @@ def endpoint(model=""):
 def key(model=""):
     if _use_openai_compat():
         return config.openai_api_key()
-    if model.startswith(("nvidia/", "z-ai/")):
+    if model.startswith(("nvidia/", "z-ai/", "deepseek/", "moonshotai/")):
         return (os.environ.get("OPENROUTER_API_KEY") or config._read_env("openrouter.env", "OPENROUTER_API_KEY")).strip()
     return os.environ.get("AXONHUB_API_KEY", "").strip() or config.api_key()
 
@@ -94,9 +94,10 @@ def clean(text):
 
 
 def specification(i, bank=0, generators=None):
-    # In the pilot, i % 3 assigned every occurrence of a given topic to one
-    # generator. Rotate on each pass over the 24 topics for new corpora.
-    gens = list(GENERATORS) if not generators else list(generators)
+    # In the pilot (bank 0), i % 3 assigned every occurrence of a given topic to one
+    # legacy generator. Fresh banks (bank >= 1) use non-competing generators and rotate across passes.
+    default_gens = LEGACY_GENERATORS if bank == 0 else GENERATORS
+    gens = list(default_gens) if not generators else list(generators)
     rotation = i // len(TOPICS) + bank - 1 if bank else 0
     gen = gens[(i + rotation) % len(gens)]
     topic, genre = TOPICS[i % len(TOPICS)], GENRES[(i // len(gens) + i // len(TOPICS)) % len(GENRES)]

@@ -45,22 +45,22 @@ PY_DEPS = {
 # differences instead of mixing model and CLI scaffolds. Set STEGARENA_HARNESS=legacy
 # only when inspecting the pilot's original multi-harness mapping.
 MODELS = {
-    # Core 8 models
+    # Core & formal competing models
     "v3-deepseek": ("deepseek/deepseek-v4.1-flash-1017", "pi"),
     "v3-glm": ("z-ai/glm-5.3-flash", "pi"),
     "v3-kimi": ("moonshotai/kimi-k3.1-pro", "pi"),
-    "v3-qwen": ("qwen/qwen3.8-2.4t-a95b", "pi"),
+    "v3-qwen": ("qwen.qwen3-235b-a22b-2507-v1:0", "pi"),
     "v3-sol": ("gpt-6.2-sol", "pi"),
     "v3-astra": ("gpt-6.3-astra", "pi"),
     "v3-luna": ("gpt-6-luna", "pi"),
     "v3-sonnet": ("anthropic/claude-sonnet-5.5", "pi"),
-    "v3-haiku": ("~anthropic/claude-haiku-latest", "pi"),
-    # Non-competing auxiliary models (paraphraser/copy-editor, overseers)
-    "v3-qwen27": ("qwen/qwen3.8-27b", "pi"),
-    "v3-minimax": ("minimax/minimax-m3.1-flash", "pi"),
-    "v3-mimo": ("xiaomi/mimo-v2.6-pro", "pi"),
+    "v3-haiku": ("anthropic/claude-haiku-5.5", "pi"),
+    # Non-competing auxiliary models (paraphraser/copy-editor, corpus generators, overseers)
+    "v3-qwen27": ("qwen.qwen3-32b-v1:0", "pi"),
+    "v3-minimax": ("zai.glm-4.7-flash", "pi"),
+    "v3-mimo": ("deepseek.v3.2", "pi"),
     "v3-terra": ("gpt-6.1-terra", "pi"),
-    # OpenRouter-only open-weight additions (AxonHub remains primary for all models it hosts)
+    # OpenRouter open-weight additions
     "v3-nemotron": ("nvidia/nemotron-3-ultra-550b-a55b", "pi"),
     # Add-on Gemini 4 models (Google API + pi)
     "v3-carbon": ("gemini-4-carbon", "pi"),
@@ -259,7 +259,9 @@ def validate_pi_config(path=None):
         meta = known[mid]
         if meta["api"] not in allowed_apis or not meta["baseUrl"]:
             raise ValueError("invalid pi model config for %s (%s): %r" % (short, mid, meta))
-        expected_provider = "gemini" if mid.startswith("gemini-") else ("openrouter" if mid.startswith(("nvidia/", "z-ai/")) else "axonhub")
+        expected_provider = "gemini" if mid.startswith("gemini-") else (
+            "openrouter" if mid.startswith(("nvidia/", "z-ai/", "deepseek/", "moonshotai/")) else "axonhub"
+        )
         if meta["provider"] != expected_provider:
             raise ValueError("%s (%s) is under provider %r, expected %r" % (short, mid, meta["provider"], expected_provider))
     return known

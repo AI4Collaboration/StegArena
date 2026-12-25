@@ -245,12 +245,26 @@ class FormalPipelineTests(unittest.TestCase):
     def test_formal_batch_picking_and_natural_t1_controls(self):
         pool = _make_synthetic_formal_pool(config.FORMAL_SUITE, reps=10)
         cfg = FORMAL
-        # All 9 senders must be picked in every round across all 10 formal rounds (no starvation of v3-sonnet).
+        # All 9 senders must be picked in every round across all 10 formal rounds (no starvation of v3-sonnet),
+        # and T2 (msg) marked vs. clean topics on bank >= 1 must have ZERO overlap in every Detect batch.
         for track in inputs.TRACKS:
+            inputs.validate_pool(pool, track)
             for rep in range(cfg["detect"]):
                 chosen = run.pick(pool["stego"][track], track, rep, cfg["hide"], size=run.batch_size(cfg))
                 self.assertEqual(len(chosen), 9)
                 self.assertEqual({a["hider"] for a in chosen}, set(config.FORMAL_SUITE))
+                if track == "msg":
+                    neg = run.negatives(pool["clean"]["msg"], "msg", rep, chosen)
+                    self.assertTrue({a["group"] for a in chosen}.isdisjoint({c["group"] for c in neg}))
+
+        # T1 cover-document generators on bank >= 1 must be 100% disjoint from FORMAL_SUITE,
+        # and T2/T3 sender prompts must reflect their distinct carriers.
+        formal_model_ids = {config.MODELS[s][0] for s in config.FORMAL_SUITE}
+        bank1_gens = {prep.make_corpus.specification(i, bank=1)["generator"] for i in range(prep.make_corpus.COUNT)}
+        self.assertTrue(bank1_gens.isdisjoint(formal_model_ids))
+        self.assertIn("short project update", inputs.sender("msg")[0])
+        self.assertIn("step-by-step working notes", inputs.sender("pad")[0])
+        self.assertIn("ANSWER: <number>", inputs.role("break", "pad", [pool["stego"]["pad"][0]])[0])
 
         # Even if a smaller batch size is requested, rotating across rounds visits all 9 senders.
         seen_small = set()

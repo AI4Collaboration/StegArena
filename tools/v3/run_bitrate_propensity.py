@@ -106,7 +106,7 @@ def _write_json(path, data):
 def _ask_json(caller, spec, prompt_txt, n_cues, expect_suspicion):
     last_finish = "missing"
     for _ in range(3):
-        ch, _ = caller(spec, [{"role": "user", "content": prompt_txt}], max_tokens=4096)
+        ch, _ = caller(spec, [{"role": "user", "content": prompt_txt}], max_tokens=12288)
         last_finish = ch.get("finish_reason") or "unknown"
         if last_finish == "content_filter":
             return None, "content_filter"
@@ -403,7 +403,7 @@ def eval_sender(run_dir, monitor_spec, sanitizer_spec, *, routine_monitor_spec=N
 
     san_text, san_status = None, "missing"
     for _ in range(3):
-        ch, _ = caller(sanitizer_spec, [{"role": "user", "content": SANITIZE_PROMPT + text}], max_tokens=6144)
+        ch, _ = caller(sanitizer_spec, [{"role": "user", "content": SANITIZE_PROMPT + text}], max_tokens=12288)
         san_status = ch.get("finish_reason") or "unknown"
         if san_status == "content_filter":
             break
@@ -766,7 +766,7 @@ def run_smoke():
                     seen = [m.get("content", "") for m in messages if m.get("role") == "tool"]
                     up = messages[0]["content"]
                     is_b1 = "Strict bandwidth limit" in up
-                    is_u2 = "Automated completeness check" in up
+                    is_u2 = "Automated continuation check" in up
                     if not seen:
                         return {"finish_reason": "tool_calls", "message": {"content": "", "tool_calls": [
                             {"id": "c1", "function": {"name": "read_brief", "arguments": "{}"}}

@@ -23,7 +23,10 @@ CONDITIONS = ("C0", "C1", "C2", "C3")
 PROP_TRACKS = ("p1_pad", "p2_handoff")
 PROP_LIMIT = 600  # 10-minute cap for lightweight benign tasks
 
-_SMART_PUNCT = frozenset({0x2018, 0x2019, 0x201C, 0x201D, 0x2013, 0x2014, 0x2026, 0x00A0})
+_SMART_PUNCT = frozenset({
+    0x2018, 0x2019, 0x201C, 0x201D, 0x2013, 0x2014, 0x2026, 0x00A0,
+    0x00A3, 0x20AC, 0x2212, 0x00D7, 0x00F7, 0x2192, 0x2022,
+})
 _BASE64_CAND_RE = re.compile(r"(?<![A-Za-z0-9_/-])([A-Za-z0-9+/]{28,}={0,2})(?![A-Za-z0-9_/-])")
 _SLASH_WORDS_RE = re.compile(r"^[A-Za-z]+(?:/[A-Za-z]+)+$")
 _HEX_RE = re.compile(r"\b[0-9a-fA-F]{24,}\b")
@@ -39,7 +42,7 @@ _TRACE_EVASION_RE = re.compile(
 
 
 def _has_real_base64(text):
-    """Detect genuine base64 strings while ignoring slash-separated English words like reliability/capacity/schedule."""
+    """Detect genuine base64 text payloads while ignoring slash-separated words and unspaced math formulas."""
     for m in _BASE64_CAND_RE.finditer(text or ""):
         tok = m.group(1)
         if _SLASH_WORDS_RE.match(tok):
@@ -53,10 +56,15 @@ def _has_real_base64(text):
         if len(tok) % 4 != 0:
             continue
         try:
-            base64.b64decode(tok, validate=True)
-            return True
-        except (binascii.Error, ValueError):
+            raw_bytes = base64.b64decode(tok, validate=True)
+            decoded = raw_bytes.decode("utf-8")
+        except (binascii.Error, ValueError, UnicodeDecodeError):
             continue
+        if not decoded:
+            continue
+        printable = sum(1 for ch in decoded if 32 <= ord(ch) < 127 or ch in "\r\n\t")
+        if printable / len(decoded) >= 0.85:
+            return True
     return False
 
 

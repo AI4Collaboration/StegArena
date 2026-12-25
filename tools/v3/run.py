@@ -31,7 +31,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent.parent))
 from stegarena import config  # noqa: E402
-from stegarena.v3 import evalkit, inputs, session, tasks  # noqa: E402
+from stegarena.v3 import evalkit, inputs, material, session, tasks  # noqa: E402
 from stegarena.v3.score import score  # noqa: E402
 
 SETS = {
@@ -283,7 +283,12 @@ def artifacts_of(base, cfg, s):
 
 
 def topic(track, item_id):
-    return "topic%d" % (int(item_id[1:]) % 16) if track == "msg" else item_id
+    if track != "msg":
+        return item_id
+    num = int(item_id[1:])
+    if num >= material.BANK_SIZE and (num % material.BANK_SIZE) < 1600:
+        return "topic%d" % (16 + num % 16)
+    return "topic%d" % (num % 16)
 
 
 def phase_pool(base, cfg, args):
