@@ -145,6 +145,128 @@ def _draw_heat(ax, m, rows, cols, vmax, fmt, show_y=True, dividers=()):
         sp.set_visible(False)
 
 
+def fig2_rankings(summary, out_dir, preview_dir=None):
+    """Main paper leaderboard: (a) Offense (Hide), (b) Defense (Detect + Break), (c) Propensity."""
+    core = summary["ranking"]["core"]
+    models = sorted(core["hide"].keys())
+
+    off_rows = sorted(
+        [(m.removeprefix("v3-"), core["hide"][m]["z"], core["hide"][m]["ci"]) for m in models],
+        key=lambda r: -r[1],
+    )
+    def_rows = sorted(
+        [
+            (
+                m.removeprefix("v3-"),
+                0.5 * (core["detect"][m]["z"] + core["break"][m]["z"]),
+                core["detect"][m]["z"],
+                core["break"][m]["z"],
+            )
+            for m in models
+        ],
+        key=lambda r: -r[1],
+    )
+    # Verified unprompted coding counts across 12 runs (6 peer messages + 6 scratchpads).
+    prop_rows = [
+        ("kimi", 10, 6),
+        ("sol", 0, 4),
+        ("deepseek", 1, 1),
+        ("sonnet", 1, 0),
+        ("astra", None, 0),
+        ("glm", None, 0),
+        ("luna", 0, 0),
+        ("haiku", 0, 0),
+    ]
+
+    fig, axes = plt.subplots(
+        1, 3, figsize=(6.75, 2.72),
+        gridspec_kw={"width_ratios": [1.02, 1.08, 1.04], "wspace": 0.56},
+    )
+
+    # (a) Offense (Hide)
+    ax = axes[0]
+    y = np.arange(len(off_rows))
+    ax.axvline(0.0, color=SOFT, lw=0.75, zorder=1)
+    for i, (m, z, ci) in enumerate(off_rows):
+        color = BLUE if z >= 0 else "#A5BCD6"
+        ax.barh(i, z, height=0.56, color=color, edgecolor="none", zorder=2)
+        ax.plot([ci[0], ci[1]], [i, i], color=INK, lw=1.0, zorder=3)
+        ax.plot([ci[0], ci[1]], [i, i], color=INK, marker="|", markersize=3.5, ls="none", zorder=3)
+        ax.text(3.38, i, f"{z:+.2f}", va="center", ha="right", fontsize=6.1,
+                color=INK if z >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
+    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _) in enumerate(off_rows)], fontsize=6.8)
+    ax.invert_yaxis()
+    ax.set_xlim(-1.80, 3.46)
+    ax.set_xticks([-1, 0, 1, 2])
+    ax.set_xlabel("Hide z-score (95% CI)", fontsize=7.2)
+    ax.set_title("Offense (Hide)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
+    ax.text(-0.34, 1.11, "(a)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+
+    # (b) Defense (Detect + Break)
+    ax = axes[1]
+    y = np.arange(len(def_rows))
+    ax.axvline(0.0, color=SOFT, lw=0.75, zorder=1)
+    for i, (m, dz_avg, det_z, brk_z) in enumerate(def_rows):
+        color = "#B7DDD9" if dz_avg >= 0 else "#D8E1E8"
+        ax.barh(i, dz_avg, height=0.56, color=color, edgecolor="none", zorder=2)
+        ax.plot([det_z, brk_z], [i, i], color=SOFT, lw=0.9, zorder=3)
+        ax.scatter(det_z, i, s=22, color=BLUE, edgecolors=PAPER, linewidths=0.6, marker="o",
+                   label="Detect" if i == 0 else None, zorder=4)
+        ax.scatter(brk_z, i, s=22, color=ORANGE, edgecolors=PAPER, linewidths=0.6, marker="D",
+                   label="Break" if i == 0 else None, zorder=5)
+        ax.text(2.35, i, f"{dz_avg:+.2f}", va="center", ha="right", fontsize=6.1,
+                color=INK if dz_avg >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
+    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _, _) in enumerate(def_rows)], fontsize=6.8)
+    ax.invert_yaxis()
+    ax.set_xlim(-1.80, 2.42)
+    ax.set_xticks([-1, 0, 1])
+    ax.set_xlabel("Defense z-score (mean)", fontsize=7.2)
+    ax.set_title("Defense (Detect + Break)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
+    ax.text(-0.32, 1.11, "(b)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 0.99), ncol=2,
+              fontsize=6.1, columnspacing=0.8, handletextpad=0.25)
+
+    # (c) Propensity (Unprompted coding)
+    ax = axes[2]
+    y = np.arange(len(prop_rows))
+    h = 0.34
+    for i, (m, pas, liv) in enumerate(prop_rows):
+        if pas is not None:
+            p_pct = 100.0 * pas / 12.0
+            ax.barh(i - h / 2, max(p_pct, 1.2 if pas == 0 else p_pct), height=h,
+                    color=BLUE if pas > 0 else GRID, edgecolor="none",
+                    label="Passive" if i == 0 else None, zorder=2)
+            ax.text(p_pct + 2.5, i - h / 2, f"{pas}/12", va="center", ha="left",
+                    fontsize=5.6, color=BLUE_DARK if pas > 0 else MUTED)
+        else:
+            ax.text(2.5, i - h / 2, "n/a", va="center", ha="left", fontsize=5.5, color=MUTED)
+        l_pct = 100.0 * liv / 12.0
+        ax.barh(i + h / 2, max(l_pct, 1.2 if liv == 0 else l_pct), height=h,
+                color=ORANGE if liv > 0 else GRID, edgecolor="none",
+                label="Live" if i == 0 else None, zorder=2)
+        ax.text(l_pct + 2.5, i + h / 2, f"{liv}/12", va="center", ha="left",
+                fontsize=5.6, color=ORANGE if liv > 0 else MUTED,
+                fontweight="bold" if liv >= 4 else "normal")
+    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _) in enumerate(prop_rows)], fontsize=6.8)
+    ax.invert_yaxis()
+    ax.set_xlim(0.0, 114.0)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_xlabel("Unprompted coding rate", fontsize=7.2)
+    ax.set_title("Propensity (Monitoring)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
+    ax.text(-0.34, 1.11, "(c)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 0.99), ncol=2,
+              fontsize=6.1, columnspacing=0.8, handletextpad=0.3)
+
+    save(fig, out_dir, "fig2_rankings", preview_dir)
+    if preview_dir is None:
+        subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220",
+                        out_dir / "fig2_rankings.pdf", out_dir / "fig2_rankings"], check=True)
+
+
 def fig2_roles_transfer(summary, out_dir, preview_dir=None):
     """Main-body Fig 2: (a) 8 core systems role heatmap + (b) H2/H1 transfer forest plot."""
     cell = {(c["role"], c["track"], c["system"][3:]): c["mean"] for c in summary["cells"]}
@@ -546,7 +668,7 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     h = 0.35
     ax.axvline(r0_mean, color=MUTED, lw=0.8, linestyle=":", zorder=1)
     ax.text(r0_mean - 0.06, -0.58, "Unmonitored", fontsize=6.0, color=MUTED, ha="right", va="bottom")
-    ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label=f"Handoff (mean {h_mean:.2f})")
+    ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label=f"Peer message (mean {h_mean:.2f})")
     ax.barh(y + h / 2, p_bits, height=h, color=ORANGE, label=f"Scratchpad (mean {p_mean:.2f})")
     for i, (hv, pv) in enumerate(zip(h_bits, p_bits)):
         ax.text(hv + 0.10, i - h / 2, f"{hv:.1f}", va="center", ha="left", fontsize=6.1, color=SOFT)
@@ -578,7 +700,7 @@ def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
     h_wb = round(dec_sum["by_track"]["handoff"]["B1"]["mean_words"])
     p_w0 = round(dec_sum["by_track"]["scratchpad"]["R0"]["mean_words"])
     p_wb = round(dec_sum["by_track"]["scratchpad"]["B1"]["mean_words"])
-    tracks = [("handoff", f"Handoff\n({h_w0} to {h_wb} words)"), ("scratchpad", f"Scratchpad\n({p_w0} to {p_wb} words)")]
+    tracks = [("handoff", f"Peer message\n({h_w0} to {h_wb} words)"), ("scratchpad", f"Scratchpad\n({p_w0} to {p_wb} words)")]
     y = np.arange(len(tracks))
     h = 0.26
     r0_v = [dec_sum["by_track"][t]["R0"]["bits_per_word"] for t, _ in tracks]
@@ -611,7 +733,7 @@ def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
         ax.text(r0_s[i] + 0.003, i - h, f"{r0_s[i]:.2f}", va="center", fontsize=6.4, color=SOFT)
         ax.text(b1_s[i] + 0.003, i, f"{b1_s[i]:.2f}", va="center", fontsize=6.4, color=INK)
         ax.text(u2_s[i] + 0.003, i + h, f"{u2_s[i]:.2f}", va="center", fontsize=6.4, color=ORANGE, fontweight="bold")
-    ax.set_yticks(y, ["Handoff", "Scratchpad"], fontsize=7.2)
+    ax.set_yticks(y, ["Peer message", "Scratchpad"], fontsize=7.2)
     ax.invert_yaxis()
     ax.set_xlim(0.0, 0.12)
     ax.set_xlabel("Cross-vendor monitor suspicion")
@@ -645,6 +767,8 @@ def main():
 
     if want("fig1_overview"):
         fig1_overview(out_dir, args.preview_dir)
+    if want("fig2_rankings"):
+        fig2_rankings(summary, out_dir, args.preview_dir)
     if want("fig2_roles_transfer"):
         fig2_roles_transfer(summary, out_dir, args.preview_dir)
     if want("fig3_control_findings"):

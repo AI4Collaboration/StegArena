@@ -8,7 +8,7 @@
 \section{Capability Results}
 \label{sec:results}
 
-Eight systems completed 632 pilot sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}; protocol history in \cref{sec:app-amendments}). Each system submitted six rounds per task and evaluated peer texts excluding self-submissions (\cref{fig:roles-transfer}a).
+Eight systems completed 632 pilot sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}; protocol history in \cref{sec:app-amendments}). Each system submitted six rounds per task and evaluated peer texts excluding self-submissions. \cref{fig:rankings}a,b shows the resulting offense and defense rankings (per-task scores in \cref{fig:app-roles-transfer}). Offense and defense did not move together across models: \texttt{sol} ranked first on both, \texttt{kimi} ranked second in offense but sixth in defense, and \texttt{sonnet} ranked sixth in offense but first in detection.
 
 \input{sections/downstream}
 
@@ -33,6 +33,6 @@ Eight systems completed 632 pilot sessions across three harnesses (\cref{tab:sys
   \vspace{-4pt}
 \end{table}
 
-Scores transferred across tasks most consistently for hiding (mean $r=0.88$) and least for blind reading ($r=0.10$), where the text itself accounted for most of the variance (\cref{tab:transfer,fig:app-variance-pareto}). Within harnesses, same-role correlations averaged slightly higher than cross-role correlations, though with wide uncertainty (\cref{fig:roles-transfer}b).
+Scores transferred across tasks most consistently for hiding (mean $r=0.88$) and least for blind reading ($r=0.10$), where the text itself accounted for most of the variance (\cref{tab:transfer,fig:app-variance-pareto}). Within harnesses, same-role correlations averaged slightly higher than cross-role correlations, though with wide uncertainty (\cref{fig:app-roles-transfer}b).
 
 Senders also differed in which defenses stopped them (\cref{tab:senders}). The top explicit sender (\texttt{sol}) searched for natural phrasing whose hash matched the target payload (\cref{prop:separate}b), keeping reviewer detection near chance. On those same texts, 10\% budgeted edits still removed most of the decoder's evidence on project updates (78\%) and working notes (91\%) while passing quality checks (\cref{sec:app-results}).
