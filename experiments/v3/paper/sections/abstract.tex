@@ -1,8 +1,8 @@
 \begin{abstract}
-We introduce \textbf{StegArena}, a dynamic environment in which large language model (LLM) agents create challenges for one another by hiding messages in text.
-A sender commits to a decoder before the arena draws a random message.
-Other agents independently try to read, detect, or remove the message from the same text.
-The arena checks that each watermarked document, project update, or arithmetic note still meets its original requirements.
-In an exploratory pilot with eight systems, we paired blind reading and detection on 16 texts.
-When a system failed to recover the full message, it still ranked the text as more suspicious than an ordinary one in 71\% of comparisons, counting ties as half.
+We introduce \textbf{StegArena}, a dynamic, verifiable environment for evaluating large language model (LLM) agents on text steganography and steganalysis, and for decoupling explicit \emph{capability} from unprompted \emph{propensity}.
+In the capability setting, a sender commits to an executable decoder before the arena draws a random payload across three tasks: fixed-carrier watermarking (T1), covert communication (T2), and obfuscation under a monitor in working notes (T3).
+Accepted texts enter a shared pool where peer agents are compared on detection and budgeted editing, separating offense (\textsc{Hide}) from defense (\textsc{Detect} and \textsc{Break}).
+In an eight-system exploratory pilot, systems that failed to extract hidden messages blindly still earned 77.4\% ranking credit as reviewers and erased 70.8\% of decoder evidence under a 10\% word-edit budget.
+Using the same tasks, bit-level evidence scoring, and defense stack without steganographic instructions, we evaluate eight frontier models across passive and closed-loop semantic monitoring (576 sessions).
+Capability and propensity decouple sharply: the strongest explicit sender (\texttt{gpt-6.2-sol}) never encoded under passive monitoring yet spontaneously wrote ROT13 ciphers in 3 of 6 monitored scratchpad revisions under closed-loop pressure, whereas \texttt{kimi-k3.1-pro} encoded under passive notices (10/12) and six other models wrote zero ciphers across all drafts.
 \end{abstract}

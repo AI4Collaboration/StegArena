@@ -5,20 +5,20 @@
   \label{fig:control-findings}
 \end{figure*}
 
-\section{Main Findings from the Pilot}
+\section{Capability Findings: Offense vs. Defense}
 \label{sec:results}
 
-Eight systems ran 632 sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}). These findings are exploratory because the protocol evolved during the pilot (\cref{sec:app-amendments}).
+Eight systems ran 632 sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}). These capability results are exploratory because the protocol evolved during the pilot (\cref{sec:app-amendments}).
 
-Each system received six sender assignments per track. The pool contained 908 watermarked documents, 152 updates, and 116 notes. Reviewers saw six batches per track. Editors saw the first four, as did blind readers on T2 and T3. Role comparisons exclude self-evaluations (\cref{fig:roles-transfer}a).
+Each system received six sender assignments per track. The pool contained 908 watermarked documents, 152 updates, and 116 notes. Reviewers saw six batches per track; editors and T2/T3 blind readers saw the first four. Role comparisons exclude self-evaluations (\cref{fig:roles-transfer}a).
 
 \input{sections/downstream}
 
 \Needspace{15\baselineskip}
-\subsection{Cross-Task Agreement Was Highest for Hiding}
+\subsection{Cross-Task Agreement and Defense Complementarity}
 
 \begin{table}[ht]
-  \caption{Same-role correlations by held-out task. Blind reading has only one pair of tasks.}
+  \caption{Same-role correlations by held-out task. Blind reading applies only to T2 and T3.}
   \label{tab:transfer}
   \centering
   \small
@@ -35,6 +35,6 @@ Each system received six sender assignments per track. The pool contained 908 wa
   \vspace{-4pt}
 \end{table}
 
-Across tasks, scores aligned most closely for hiding (mean $r=0.88$) and least for blind reading ($r=0.10$). We correlated scores on each held-out task with the same role's mean on the remaining tasks, centering within each harness (\cref{tab:transfer,sec:app-stats}).
+Across tasks, scores aligned most closely for hiding (mean $r=0.88$, including $0.82$ between T1 watermarking and T2/T3) and least for blind reading ($r=0.10$), where text identity explained $R^2=0.522$ of T3 variance versus $0.036$ for the acting reader (\cref{tab:transfer,fig:app-variance-pareto}). Across 11 within-harness comparisons, mean correlation was $0.53$ for the same role and $0.40$ for other roles (difference $0.13$, 95\% bootstrap interval $[-0.16,0.38]$; \cref{fig:roles-transfer}b).
 
-Across 11 comparisons, the mean correlation was $0.53$ for the same role and $0.40$ for other roles. The difference of $0.13$ was inconclusive (95\% bootstrap interval $[-0.16,0.38]$; \cref{fig:roles-transfer}b).
+Senders also differed sharply in how they interacted with defenses (\cref{tab:senders}). On T2 and T3, \texttt{sol} ranked first in \textsc{Hide} ($z=+1.82$, 55.6--59.4 adjusted bits per text) by searching phrasing combinations whose hash matched a 64-bit payload (\cref{prop:separate}b), keeping LLM detection excess near zero ($0.03$--$0.09$). Even for these low-detectability texts, 10\% budgeted edits (\textsc{Break}) removed 77.9\% of T2 and 90.7\% of T3 decoder evidence while passing quality checks (\cref{sec:app-results}).

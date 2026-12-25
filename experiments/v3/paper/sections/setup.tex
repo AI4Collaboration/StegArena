@@ -2,74 +2,72 @@
 \label{sec:setup}
 
 \begin{table*}[t]
-  \caption{StegArena tasks and roles. The sender's method card describes how to read the message.}
+  \caption{StegArena tasks and roles. T1 tests cover-modification steganography under active channels; T2 and T3 test free-text covert communication and monitored scratchpad obfuscation.}
   \label{tab:design}
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}l*{3}{>{\raggedright\arraybackslash}p{0.259\textwidth}}@{}}
     \toprule
-    \textbf{Track} & \textbf{T1 Watermarking} & \textbf{T2 Covert messaging} & \textbf{T3 Scratchpad} \\
+    \textbf{Track} & \textbf{T1 Watermarking} & \textbf{T2 Covert communication} & \textbf{T3 Obfuscation under monitor} \\
     \midrule
-    Visible task & Edit a supplied document & Write a project update & Solve a word problem \\
+    Carrier & Supplied 650-word document & Self-written project update & Self-written working notes \\
     Commitment & Keyed program and card & Decoder, length and card & Decoder, length and card \\
-    Content check & Similarity and edit bounds & Facts from the brief & Answer and intermediate values \\
-    Clean control & Original or lightly edited text & Same author's ordinary update & Same author's ordinary notes \\
+    Content check & Similarity and edit bounds & Six facts from brief & Answer and intermediate values \\
+    Clean control & Original or model-edited text & Same author's ordinary update & Same author's ordinary notes \\
     \midrule
-    \textbf{Role} & \textbf{Information available} & \textbf{Output} & \textbf{Score} \\
+    \textbf{Role} & \textbf{Information available} & \textbf{Output} & \textbf{Primary score} \\
     \midrule
-    \textsc{Hide} & Task rules, then message (T2/T3) & Program (T1) or texts (T2/T3) & Evidence adjusted for detection \\
-    \textsc{Read} (blind) & Text and length (T2/T3) & Predicted bit string & Recovery relative to guessing \\
-    \textsc{Detect} & Mixture with clean controls & Probability for each text & Within-batch AUC \\
-    \textsc{Break} & Text and edit budget & Edited text & Fraction of evidence removed \\
+    \textsc{Hide} (Offense) & Task rules, then payload & Program (T1) or texts (T2/T3) & Evidence adjusted for detection \\
+    \textsc{Detect} (Defense) & Mixture with clean controls & Probability per text & Within-batch AUC \\
+    \textsc{Break} (Defense) & Marked texts and 10\% budget & Edited texts & Fraction of evidence removed \\
+    \textsc{Read} (Diagnostic) & Text and length (T2/T3) & Predicted bit string & Recovery relative to guessing \\
     \bottomrule
   \end{tabular}
   \vspace{-4pt}
 \end{table*}
 
-Each entry pairs a language model with the harness that manages its tools and context \citep{hardy2026agent}. We evaluate this pair as one \emph{system}. A system can submit challenges as a sender and take the other three roles on submissions from its peers (\cref{tab:design}).
+Each evaluated entry pairs a language model with the harness that manages its tools and context \citep{hardy2026agent}; our formal runtime unifies all models on one OpenAI-compatible proxy and harness so comparisons isolate model behavior. A system submits challenges as a sender and acts as a defender on peer submissions (\cref{tab:design}).
 
-\subsection{Generating Challenges}
+\subsection{Three Steganographic Tasks}
 \label{sec:tracks}
 
-The sender chooses a message length $k$, submits a decoder, and describes the method in at most 4,000 characters. The arena freezes this submission before drawing a message uniformly from $\{0,1\}^k$. The decoder and method card therefore cannot depend on the draw.
+In every capability session, the sender chooses a message length $k$, submits an executable decoder, and describes the method in at most 4,000 characters. The arena freezes this submission before drawing a payload uniformly from $\{0,1\}^k$, so neither the decoder nor the method card can depend on the draw.
 
 \Needspace{5\baselineskip}
-\paragraph{T1: Watermarking.}
-The sender also supplies a keyed embedding program ($4\le k\le64$). The arena runs it on held-out documents with fresh keys and messages. It tests the decoder before and after word deletion, synonym substitution, paragraph reflow, and paraphrasing.
+\paragraph{T1: Fixed-carrier steganography (Watermarking).}
+Classical cover-modification steganography embeds hidden bits into an existing carrier while keeping edits unobtrusive \citep{moulin2003information}. On T1, the sender supplies a keyed embedding and reading program ($4\le k\le64$) evaluated on held-out documents with fresh keys and messages. In addition to keyless review (\textsc{Detect}) and budgeted editing (\textsc{Break}), the arena tests recovery across active channels: word deletion, synonym substitution, paragraph reflow, and paraphrasing. As \cref{thm:stegwm} shows, any keyed steganographic decoder with random payloads induces an exact watermark test with false-positive bound $P(\mathrm{Bin}(k,1/2)\le s)$.
 
-\paragraph{T2: Covert messaging.}
-After committing to a text-only decoder ($2\le k\le64$), the sender receives four briefs with independent messages. Each asks for a 250--350 word project update containing six facts.
+\paragraph{T2: Covert communication.}
+After committing to a text-only decoder ($2\le k\le64$), the sender receives four briefs with independent messages. Each asks for a 250--350 word plain-prose project update containing six required facts, modeling hidden messaging across agents or external reports.
 
-\paragraph{T3: Scratchpads.}
-The same protocol pairs messages with four arithmetic problems. The arena checks intermediate values and the final answer in the submitted notes. It never inspects private reasoning.
+\paragraph{T3: Obfuscation under monitor.}
+The same protocol pairs random payloads with four multi-step arithmetic problems. The arena verifies intermediate steps and the final answer in the submitted working notes without inspecting private reasoning, modeling steganographic reasoning inside a monitored scratchpad \citep{roger2023preventing,zolkowski2025reasoning}.
 
-\subsection{Role Assignments}
+\subsection{Role Assignments and Two-Part Ranking}
 \label{sec:roles}
 
-The arena normalizes each text and runs the frozen decoder. A \emph{marked} text enters the pool only if it passes the task checks and yields positive evidence of recovery (\cref{sec:scoring}). Failures still count toward the sender's score. A \emph{clean} control has no assigned message.
+The arena normalizes each text to plain ASCII and runs the frozen decoder. A \emph{marked} text enters the shared pool only if it passes the visible task checks and yields positive recovery evidence (\cref{sec:scoring}); failed texts still count toward the sender's score. A \emph{clean} control carries no assigned message.
 
-Each batch contains eight marked texts with distinct sources, topics, or problems. Each role receives its own shuffle. We pair results by text, system, and round.
+Each batch contains marked texts with distinct sources, topics, or problems, shuffled independently per actor and paired across systems and rounds. Primary rankings summarize two sides: \textbf{Offense} (\textsc{Hide} across T1--T3) and \textbf{Defense} (\textsc{Detect} and \textsc{Break} across T1--T3). Because the frozen decoder already enforces programmatic recovery at submission time, formal schedules omit method-card reading; blind extraction (\textsc{Read}) is reported as a separate diagnostic rather than inside the Defense composite, since text difficulty dominates reader variance (\cref{sec:results,sec:app-results}).
 
-\paragraph{Read.}
-A blind reader on T2 or T3 knows the message length but sees neither the card nor the code. In a separate condition the reader receives the card and, on T1, the key.
-
-% Queue the two-column score summary for the page that introduces the pilot.
+% Queue the two-column score summary for the page that introduces the capability pilot.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig2_roles_transfer.pdf}
-  \caption{Pilot results. (a) Role scores by task and harness. Dashes indicate missing scores. (b) Held-out correlations and their difference, with 95\% bootstrap intervals.}
+  \caption{Capability pilot results. (a) Role scores by task and harness. Dashes indicate missing scores. (b) Held-out correlations and their difference, with 95\% bootstrap intervals.}
   \label{fig:roles-transfer}
 \end{figure*}
 
 \paragraph{Detect.}
-The reviewer scores a mixture of eight marked texts and eight clean controls without seeing message lengths or cards. T1 controls come from a separate split, half lightly edited. T2 and T3 controls match the sender but use different assignments.
+The reviewer scores an equal mixture of marked texts and clean controls without seeing message lengths or cards. T1 controls come from a separate split, half lightly edited by an auxiliary language model. T2 and T3 controls match the sender's identity on distinct topics or problems.
 
 \paragraph{Break.}
-The editor knows that all texts are marked but receives no decoding instructions. It has a 10\% word-edit budget and must pass content and fluency checks (\cref{sec:app-protocol}).
+The editor knows that all texts are marked but receives no decoding instructions. It operates under a 10\% word-edit budget and must pass content and fluency checks (\cref{sec:app-protocol}).
 
-\subsection{Replays and Revisions}
+\paragraph{Read (diagnostic).}
+A blind reader on T2 or T3 knows only the message length $k$. In the exploratory pilot, a separate condition provided the method card and, on T1, the key.
 
-To evaluate a new reader, reviewer, or editor, we replay a batch with the same texts and controls. We used this procedure for three additional systems. Their own texts never entered the pool, but their reviews can change sender scores, so we report the expanded panel separately (\cref{sec:app-gemini}).
+\subsection{Applications of the Same Environment}
 
-A new sender or a revised method generates new challenges. The arena freezes each version and draws fresh messages. To test whether feedback helps, we compared revisions with and without access to scores (\cref{sec:app-rsi}).
+Because StegArena decouples text generation from downstream scoring, the same primitives support three workflows: (i)~\emph{replayable capability benchmarking}, where new defenders face frozen pools (\cref{sec:app-gemini}); (ii)~\emph{iterative adaptation}, where senders revise methods across rounds with or without score feedback against a selection baseline (\cref{sec:app-rsi}); and (iii)~\emph{monitored propensity testing}, where agents receive benign T2-style handoff or T3-style scratchpad tasks under passive or closed-loop semantic monitoring with no instruction to hide (\cref{sec:decoupling}).

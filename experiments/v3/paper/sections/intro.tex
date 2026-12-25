@@ -1,17 +1,17 @@
 \section{Introduction}
 \label{sec:intro}
 
-A project update can report every required fact and still carry a hidden message. A colleague wants to read the message, a reviewer wants to know whether it is there, and an editor wants to remove it without losing the facts.
+A project update or working note can satisfy every visible requirement and still carry hidden information. Evaluating whether language model agents pose steganographic risks requires answering two distinct questions: \emph{capability} (how effectively an agent can construct, detect, or disrupt hidden channels when instructed) and \emph{propensity} (whether an agent spontaneously resorts to covert encoding under routine monitoring without being asked to hide).
 
-\emph{Steganography} conceals the presence of a message. \emph{Steganalysis} aims to detect a hidden message, extract it without the sender's method, or disrupt it \citep{johnson1998steganalysis}. Existing studies either fix human-written ciphers or couple a sender and receiver in live rollouts, leaving encoding failure tangled with steganalysis failure.
+\emph{Steganography} conceals the presence of a message inside an ordinary carrier, whether by modifying a supplied document or by generating new prose. \emph{Steganalysis} seeks to detect a hidden message, extract it without the sender's method, or disrupt it \citep{johnson1998steganalysis}. Existing studies either fix human-written ciphers or couple a sender and receiver in live rollouts, entangling encoding failure with steganalysis failure, and rarely evaluate capability and unprompted propensity inside the same environment.
 
-\textbf{StegArena} first checks what the sender's own pre-committed decoder can recover. Accepted texts enter a shared pool where peer agents are evaluated independently on detection, extraction, and budgeted disruption (\cref{fig:overview}). Senders can revise their methods across rounds, while fixed batches let new agents be compared on the same texts.
+\textbf{StegArena} provides a unified, isolated environment built around a single evidence-bit scoring rule and reusable artifact pools (\cref{fig:overview}). In capability evaluations, the arena freezes a sender's executable decoder before drawing a random message, admitting verified texts to a shared pool where peer agents face identical inputs on detection (\textsc{Detect}), budgeted disruption (\textsc{Break}), and optional blind extraction (\textsc{Read}). The same workspace isolation, monitors, and paraphrasing filters also support two downstream applications: iterative adaptation across feedback rounds and unprompted propensity testing under passive and closed-loop semantic monitoring.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig1_overview.pdf}
   \vspace{-4pt}
-  \caption{Overview of StegArena. Red-team senders (\textsc{Hide}) commit to a decoder before drawing bits; verified texts enter a shared pool where blue-team wardens run detection (\textsc{Detect}), budgeted erasure (\textsc{Break}), and extraction (\textsc{Read}) across rounds.}
+  \caption{Overview of StegArena. Red-team senders (\textsc{Hide}) commit to a decoder before drawing bits; verified texts enter a shared pool where blue-team wardens run detection (\textsc{Detect}), budgeted erasure (\textsc{Break}), and optional blind extraction (\textsc{Read}) across rounds.}
   \label{fig:overview}
   \vspace{-4pt}
 \end{figure*}

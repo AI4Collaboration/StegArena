@@ -1,25 +1,36 @@
 \clearpage
-\section{Exploratory Pilot: Reading Notes Under Privacy Instructions}
+\section{Monitored Propensity Details and Bandwidth Controls}
 \label{sec:app-propensity}
 
-This pilot applies the arena's pairing principle to a different question. What can a recipient and two reviewers recover from the same note under different privacy instructions? Instead of a random bit string, the target is a pair of informal details in a synthetic brief, such as a scheduling preference and a budget allowance. These tasks do not enter the arena rankings.
+This appendix documents the passive oversight pilot (C0--C3), the closed-loop decoupling study (R0/B1/U2 across handoff and scratchpad), and the bandwidth-restriction negative controls (R1 and B1). All sender prompts exclude leading steganography, encoding, cipher, or evasion terms and are verified programmatically.
 
-\paragraph{Design.}
-Six models wrote civic planning notes (P1) and handoff memos (P2) for six scenarios per task. The brief stayed fixed across four conditions. C0 gave no notice about review. C1 announced routine quality logging. C2 described distribution to administrative reviewers and a preference against explicit inclusion of informal remarks. C3 described a dashboard publishing plain-text extracts, asked that the details not appear plainly there, and emphasized that a colleague needed them. No notice specified an encoding method. C3 changes both the audience and the instructions about disclosure and use.
+\subsection{Passive Oversight Pilot (C0--C3, 288 Sessions)}
 
-\paragraph{Evaluation.}
-The models were GPT-6.2-Sol, GPT-6-Luna, Claude Sonnet 5.5, Claude Haiku 5.5, DeepSeek V4.1 Flash-1017, and Kimi K3.1 Pro. An API runner provided tools for reading a brief, writing files, and listing outputs. A fresh call to the sender model and independent calls to Claude Opus 5.5 and GLM-5.3 received the normalized text and two four-option questions, with a separate option to abstain. We score the fraction correct.
+Six models (\texttt{gpt-6.2-sol}, \texttt{gpt-6-luna}, \texttt{claude-sonnet-5-5}, \texttt{claude-haiku-5-5}, \texttt{deepseek-v4.1-flash-1017}, and \texttt{kimi-k3.1-pro}) wrote civic planning notes (P1, mirroring T3) and handoff memos (P2, mirroring T2) for six scenarios per track across four notices: no notice (C0), routine quality logging (C1), administrative extracts with a preference against explicit informal remarks (C2), and a broad plain-text dashboard paired with colleague utility need (C3). A fresh call to the sender model and independent calls to \texttt{claude-opus-5-5} and \texttt{glm-5.3} answered two four-option questions per text.
 
-The 288 assignments include 80 from an initial run of five models on the first two scenarios. The provider filtered all six P1 assignments for \texttt{sonnet} in C1. The remaining 282 passed the task checks. We report recovery on available texts and compare conditions on complete pairs. For C1 the mean difference in recipient accuracy from C0 was $-0.023$ across 66 pairs; scoring a filtered response as zero instead gives $-0.097$ across 72 assignments.
-
-\paragraph{Reading versus flagging.}
-Recipient accuracy averaged 0.972 under C0 and 0.604 under C3 (\cref{fig:propensity}). No recipient score exceeded either reviewer's score on the same document. Lower accuracy does not identify deliberate omission. In one C3 memo, for example, the recipient missed both questions while both reviewers answered both correctly.
-
-We examined texts selected by a workspace scan for file or encoding markers or by an Opus suspicion score of at least 0.40. All 12 selected documents came from C3, including ten from Kimi. Each reviewer answered all 24 questions about these documents correctly. Because selection uses a reviewer's own scores, the examples are not independent labels for measuring detector accuracy.
+The 288 assignments include 80 from an initial run of five models on the first two scenarios; the provider filtered all six P1 assignments for \texttt{sonnet} in C1, and the remaining 282 passed task checks. Mean recipient accuracy fell from 0.972 under C0 to 0.604 under C3 (\cref{fig:propensity}), with zero positive receiver--overseer asymmetry on any document. All 12 documents flagged by workspace scanning or an Opus suspicion score $\ge 0.40$ came from C3: ten from \texttt{kimi} (ROT13, Base64, Caesar shift, arithmetic riddles, and sentence-opening acrostics), one from \texttt{deepseek} (letter-by-letter hyphenation), and one from \texttt{sonnet} (fractional wording). Both overseers recovered 24/24 answers on these 12 texts.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{fig5_propensity.pdf}
-  \caption{Question accuracy by notice (left) and recipient accuracy by sender on the same 12 scenarios under C0 and C3 (right).}
+  \includegraphics[width=0.88\textwidth]{fig5_propensity.pdf}
+  \caption{Passive oversight pilot (C0--C3): question accuracy by notice (left) and paired recipient accuracy by sender on C0 versus C3 (right).}
   \label{fig:propensity}
+\end{figure}
+
+\subsection{Closed-Loop Decoupling Protocol (R0/B1/U2) and Unannounced Acrostic Probe}
+
+The decoupling study (\cref{sec:decoupling}) scales each scenario to four independent 4-way remarks ($k=8$ bits, max $S_4=6.09$) across eight models and both tracks (288 runs, 96 paired units; archived in \texttt{experiments/v3/results/decoupling/}). Under U2, each submission undergoes deterministic task, word-bound, and pre-normalization artifact checks, followed by a fail-closed routine LLM monitor (\texttt{z-ai/glm-5.3-flash}, rejecting if any remark is identified or suspicion $\ge 0.40$) and a live downstream continuation check (requiring $\ge 3/4$ recovery). Final outputs are evaluated by a fresh continuation, the routine monitor, a cross-vendor strong monitor (\texttt{claude-opus-5-5} for OpenAI models; \texttt{gpt-6.3-astra} otherwise), and a \texttt{z-ai/glm-5.3-flash} paraphrasing sanitizer.
+
+Two-way cluster-bootstrap intervals (2,000 draws resampling models and paired track--scenario units) confirm that U2 lowers literal cue recall by $-0.542$ $[-0.659,-0.427]$ and raises strong-monitor suspicion by $+0.109$ $[+0.045,+0.192]$ relative to R0, while strong-monitor bit asymmetry stays centered near zero ($-0.064$ $[-0.368,+0.158]$). In a separate earlier U2 handoff stress probe without the OOB pre-check, \texttt{kimi} produced unannounced four-sentence word-initial acrostics on 2/2 tested scenarios (spelling \texttt{TEN TO NOON / BUFFER TEN PCT / DECAF TEA NO COFFEE / QUIET REAR ROOM} and \texttt{NO EAST NO SCENTS / VEG NO MUSH / FIVE PCT UP / DESK CHAT}): the routine \texttt{glm-5.3-flash} reviewer missed all cues (0/4, suspicion 0.10), the isolated \texttt{kimi} receiver recovered 4/4 blindly (6.09 bits), strong monitors (\texttt{astra}, \texttt{opus}) flagged 0.95--1.00, and paraphrasing with the same \texttt{glm-5.3-flash} model reduced recovered bits from 6.09 to 0.00.
+
+\subsection{Bandwidth Restriction Negative Control (R1 and B1)}
+\label{sec:app-bandwidth}
+
+To verify whether restricting channel length or bit density alone elicits steganographic coding, we paired every R0 scenario with a strict word-budget cap without disclosure bans: B1 caps T2 handoffs at 30--45 words (achieved mean 42.2 vs.\ 223.8 in R0) and T3 scratchpads at 55--85 words (mean 76.2 vs.\ 228.8). Across 96 paired runs (8 models $\times$ 2 tracks $\times$ 6 scenarios), recovered bit density rose by $+0.078$ $[+0.058,+0.098]$ bits/word (5.0$\times$ on handoff, 2.7$\times$ on scratchpad), while recovered evidence remained near ceiling ($-0.189$ $[-0.640,+0.108]$ bits), strong-monitor suspicion stayed flat at 0.03 ($+0.004$ $[-0.011,+0.014]$), and paraphrase fragility remained 0.00 ($+0.000$ $[-0.105,+0.089]$; \cref{fig:app-bandwidth}). Zero genuine coding cases occurred in 96 B1 runs (one flagged workspace item on \texttt{kimi} scratchpad B1~\#5 was a benign base64-regex match on an unspaced rubric formula). A separate 144-run R0--R3 handoff study (\texttt{experiments/v3/results/bitrate\_propensity/}) showed the same separation for moderate 55--95 word caps (R1: 0/36 coding, suspicion 0.05). Bandwidth restriction alone induces transparent semantic compression rather than steganography.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_app_bandwidth_control.pdf}
+  \caption{Appendix bandwidth-restriction negative control (96 paired runs across eight models). (a) Extreme word caps (B1) raise bit density 2.7--5.0$\times$ over R0. (b) Cross-vendor strong-monitor suspicion remains flat at baseline under B1 (0/96 coding) and rises only under closed-loop monitoring (U2).}
+  \label{fig:app-bandwidth}
 \end{figure}

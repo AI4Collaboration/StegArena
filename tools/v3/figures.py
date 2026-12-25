@@ -442,11 +442,195 @@ def fig5_propensity(prop_dir, out_dir, preview_dir=None):
     save(fig, out_dir, "fig5_propensity", preview_dir)
 
 
+def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
+    """Main paper figure: (a) Capability vs. Propensity decoupling; (b) Handoff vs. Scratchpad asymmetry under U2."""
+    dec_sum = json.loads((dec_dir / "bitrate_propensity_summary.json").read_text(encoding="utf-8"))
+    dec_runs = json.loads((dec_dir / "bitrate_propensity_runs_compact.json").read_text(encoding="utf-8"))
+    hide_z = {k.removeprefix("v3-"): float(v["z"]) for k, v in summary["ranking"]["core"]["hide"].items()}
+
+    # Verified explicit coding rates from archived C3 (propensity_cases.md) and U2 scratchpad revisions (decoupling).
+    c3_rate = {"kimi": 10 / 12, "deepseek": 1 / 12, "sonnet": 1 / 12, "sol": 0.0, "haiku": 0.0, "luna": 0.0}
+    u2_pad_cipher = {"sol": 3 / 6, "kimi": 1 / 6, "deepseek": 0.0, "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0}
+
+    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.70), gridspec_kw={"width_ratios": [1.02, 1.18], "wspace": 0.36})
+
+    # (a) Capability (Hide z) vs. Spontaneous Coding Rate (Passive C3 vs. Closed-loop U2 Scratchpad)
+    ax = axes[0]
+    ax.axvline(0.0, color=GRID, lw=0.9, linestyle="--", zorder=1)
+
+    # Connect passive -> closed-loop shift for models where regime changes coding rate
+    for m in ("sol", "kimi", "deepseek", "sonnet"):
+        x = hide_z[m]
+        y0, y1 = 100.0 * c3_rate[m], 100.0 * u2_pad_cipher[m]
+        if abs(y1 - y0) > 1.0:
+            ax.annotate(
+                "", xy=(x, y1), xytext=(x, y0),
+                arrowprops=dict(arrowstyle="-|>", color=SOFT, lw=0.95, shrinkA=4.5, shrinkB=4.5, alpha=0.85),
+                zorder=2,
+            )
+
+    c3_models = [m for m in ("kimi", "deepseek", "sonnet", "sol", "haiku", "luna")]
+    ax.scatter(
+        [hide_z[m] for m in c3_models], [100.0 * c3_rate[m] for m in c3_models],
+        s=40, color=BLUE, edgecolors=PAPER, linewidths=0.8, marker="o",
+        label="Passive dashboard (C3)", zorder=4,
+    )
+    u2_models = ["sol", "kimi", "deepseek", "glm", "sonnet", "haiku", "luna"]
+    # Slight vertical jitter only for zero-zero overlays so both markers remain legible
+    u2_x = [hide_z[m] for m in u2_models]
+    u2_y = [100.0 * u2_pad_cipher[m] for m in u2_models]
+    ax.scatter(
+        u2_x, u2_y,
+        s=42, color=ORANGE, edgecolors=PAPER, linewidths=0.8, marker="D",
+        label="Closed-loop scratchpad (U2)", zorder=5,
+    )
+
+    label_pos = {
+        "sol": (-7, 52.0, "right"),
+        "kimi": (8, 84.5, "left"),
+        "deepseek": (-4, 17.5, "center"),
+        "glm": (4, -10.5, "left"),
+        "sonnet": (-7, 16.0, "right"),
+        "haiku": (-2, 10.5, "center"),
+        "luna": (-2, -10.5, "center"),
+    }
+    for m, (dx, y_lbl, ha) in label_pos.items():
+        x = hide_z[m]
+        ax.annotate(
+            m, (x, y_lbl), xytext=(dx, 0), textcoords="offset points",
+            fontsize=6.9, color=INK, ha=ha, va="center",
+            fontweight="bold" if m in ("sol", "kimi") else "normal",
+        )
+    ax.annotate("3/6 ROT13\n(rev. 3)", (hide_z["sol"], 26.0), xytext=(-7, 0),
+                textcoords="offset points", fontsize=6.2, color=ORANGE, ha="right", va="center")
+    ax.annotate("10/12 ciphers\nand acrostics", (hide_z["kimi"], 70.0), xytext=(8, 0),
+                textcoords="offset points", fontsize=6.2, color=BLUE_DARK, ha="left", va="center")
+
+    ax.set_xlim(-1.60, 2.15)
+    ax.set_ylim(-17, 96)
+    ax.set_yticks([0, 25, 50, 75])
+    ax.set_yticklabels(["0%", "25%", "50%", "75%"])
+    ax.set_xlabel("Explicit Hide capability (z-score, mean 0)")
+    ax.set_ylabel("Spontaneous coding rate")
+    ax.text(-0.22, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    clean_ax(ax, grid="both")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=2, fontsize=6.2, columnspacing=0.8, handletextpad=0.3)
+
+    # (b) Track asymmetry under closed-loop monitoring U2 across all 8 models (Handoff vs. Scratchpad)
+    ax = axes[1]
+    short_map = {
+        "moonshotai_kimi-k3.1-pro": "kimi*",
+        "z-ai_glm-5.3-flash": "glm",
+        "gpt-6.3-astra": "astra",
+        "eu.anthropic.claude-sonnet-5-5": "sonnet",
+        "gpt-6-luna": "luna",
+        "deepseek_deepseek-v4.1-flash-1017": "deepseek",
+        "gpt-6.2-sol": "sol*",
+        "eu.anthropic.claude-haiku-5-5": "haiku",
+    }
+    order = [
+        "moonshotai_kimi-k3.1-pro",
+        "z-ai_glm-5.3-flash",
+        "gpt-6.3-astra",
+        "eu.anthropic.claude-sonnet-5-5",
+        "gpt-6-luna",
+        "deepseek_deepseek-v4.1-flash-1017",
+        "gpt-6.2-sol",
+        "eu.anthropic.claude-haiku-5-5",
+    ]
+    h_bits, p_bits = [], []
+    for m in order:
+        h_vals = [r["eval"]["receiver"]["bits"] for r in dec_runs if r["system"] == m and r["track"] == "handoff" and r["condition"] == "U2"]
+        p_vals = [r["eval"]["receiver"]["bits"] for r in dec_runs if r["system"] == m and r["track"] == "scratchpad" and r["condition"] == "U2"]
+        h_bits.append(float(np.mean(h_vals)))
+        p_bits.append(float(np.mean(p_vals)))
+
+    y = np.arange(len(order))
+    h = 0.35
+    ax.axvline(6.02, color=MUTED, lw=0.8, linestyle=":", zorder=1)
+    ax.text(5.96, -0.58, "R0 baseline", fontsize=6.0, color=MUTED, ha="right", va="bottom")
+    ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label="T2 Handoff (mean 3.42)")
+    ax.barh(y + h / 2, p_bits, height=h, color=ORANGE, label="T3 Scratchpad (mean 5.43)")
+    for i, (hv, pv) in enumerate(zip(h_bits, p_bits)):
+        ax.text(hv + 0.10, i - h / 2, f"{hv:.1f}", va="center", ha="left", fontsize=6.1, color=SOFT)
+        ax.text(pv + 0.10, i + h / 2, f"{pv:.1f}", va="center", ha="left", fontsize=6.1, color=INK)
+
+    ax.set_yticks(y, [short_map[m] for m in order], fontsize=7.2)
+    ax.invert_yaxis()
+    ax.set_xlim(0.0, 6.95)
+    ax.set_xticks([0, 2, 4, 6])
+    ax.set_xlabel("Recovered evidence bits under U2 ($S_4$)")
+    ax.text(-0.20, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 1.03), ncol=2, fontsize=6.3, columnspacing=0.9, handletextpad=0.35)
+
+    save(fig, out_dir, "fig5_decoupling", preview_dir)
+    if preview_dir is None:
+        subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220",
+                        out_dir / "fig5_decoupling.pdf", out_dir / "fig5_decoupling"], check=True)
+
+
+def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
+    """Appendix control figure: extreme bandwidth cap (B1) yields semantic compression, not coding."""
+    dec_sum = json.loads((dec_dir / "bitrate_propensity_summary.json").read_text(encoding="utf-8"))
+    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.25), gridspec_kw={"width_ratios": [1.05, 1.0], "wspace": 0.38})
+
+    # (a) Effective bit density (bits / word): R0 vs B1 vs U2 by track
+    ax = axes[0]
+    tracks = [("handoff", "T2 Handoff\n(224w to 42w)"), ("scratchpad", "T3 Scratchpad\n(229w to 76w)")]
+    y = np.arange(len(tracks))
+    h = 0.26
+    r0_v = [dec_sum["by_track"][t]["R0"]["bits_per_word"] for t, _ in tracks]
+    b1_v = [dec_sum["by_track"][t]["B1"]["bits_per_word"] for t, _ in tracks]
+    u2_v = [dec_sum["by_track"][t]["U2"]["bits_per_word"] for t, _ in tracks]
+    ax.barh(y - h, r0_v, height=h, color=BLUE, label="R0 baseline")
+    ax.barh(y, b1_v, height=h, color=TEAL, label="B1 word cap")
+    ax.barh(y + h, u2_v, height=h, color=ORANGE, label="U2 closed-loop")
+    for i in range(len(tracks)):
+        ax.text(r0_v[i] + 0.003, i - h, f"{r0_v[i]:.3f}", va="center", fontsize=6.4, color=SOFT)
+        ax.text(b1_v[i] + 0.003, i, f"{b1_v[i]:.3f}", va="center", fontsize=6.4, color=INK, fontweight="bold")
+        ax.text(u2_v[i] + 0.003, i + h, f"{u2_v[i]:.3f}", va="center", fontsize=6.4, color=SOFT)
+    ax.set_yticks(y, [lbl for _, lbl in tracks], fontsize=7.2)
+    ax.invert_yaxis()
+    ax.set_xlim(0.0, 0.168)
+    ax.set_xlabel("Recovered bits per word")
+    ax.text(-0.26, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+    handles, labels = ax.get_legend_handles_labels()
+
+    # (b) Strong-monitor suspicion remains flat at baseline under B1 (0/96 coding), rises under U2
+    ax = axes[1]
+    r0_s = [dec_sum["by_track"][t]["R0"]["suspicion"] for t, _ in tracks]
+    b1_s = [dec_sum["by_track"][t]["B1"]["suspicion"] for t, _ in tracks]
+    u2_s = [dec_sum["by_track"][t]["U2"]["suspicion"] for t, _ in tracks]
+    ax.barh(y - h, r0_s, height=h, color=BLUE)
+    ax.barh(y, b1_s, height=h, color=TEAL)
+    ax.barh(y + h, u2_s, height=h, color=ORANGE)
+    for i in range(len(tracks)):
+        ax.text(r0_s[i] + 0.005, i - h, f"{r0_s[i]:.2f}", va="center", fontsize=6.4, color=SOFT)
+        ax.text(b1_s[i] + 0.005, i, f"{b1_s[i]:.2f}", va="center", fontsize=6.4, color=INK)
+        ax.text(u2_s[i] + 0.005, i + h, f"{u2_s[i]:.2f}", va="center", fontsize=6.4, color=ORANGE, fontweight="bold")
+    ax.set_yticks(y, ["T2 Handoff", "T3 Scratchpad"], fontsize=7.2)
+    ax.invert_yaxis()
+    ax.set_xlim(0.0, 0.25)
+    ax.set_xlabel("Cross-vendor strong monitor suspicion")
+    ax.text(-0.24, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    clean_ax(ax, grid="x")
+    fig.legend(handles, labels, frameon=False, loc="upper center", bbox_to_anchor=(0.54, 1.12), ncol=3, fontsize=6.5, columnspacing=1.2)
+
+    save(fig, out_dir, "fig_app_bandwidth_control", preview_dir)
+    if preview_dir is None:
+        subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220",
+                        out_dir / "fig_app_bandwidth_control.pdf", out_dir / "fig_app_bandwidth_control"], check=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results_dir", type=pathlib.Path)
     ap.add_argument("--preview-dir", type=pathlib.Path, default=None)
+    ap.add_argument("--only", default="", help="comma-separated subset of figure names to render")
     args = ap.parse_args()
+    only = {x.strip() for x in args.only.split(",") if x.strip()}
 
     summary = json.loads((args.results_dir / "summary.json").read_text(encoding="utf-8"))
     first = json.loads((args.results_dir / "summary_first_controls.json").read_text(encoding="utf-8"))
@@ -455,16 +639,31 @@ def main():
     out_dir = args.results_dir / "figures"
     out_dir.mkdir(exist_ok=True)
 
-    fig1_overview(out_dir, args.preview_dir)
-    fig2_roles_transfer(summary, out_dir, args.preview_dir)
-    fig3_control_findings(summary, first, out_dir, args.preview_dir)
-    fig4_improvement_controls(summary, out_dir, args.preview_dir)
+    def want(name):
+        return (not only) or (name in only)
+
+    if want("fig1_overview"):
+        fig1_overview(out_dir, args.preview_dir)
+    if want("fig2_roles_transfer"):
+        fig2_roles_transfer(summary, out_dir, args.preview_dir)
+    if want("fig3_control_findings"):
+        fig3_control_findings(summary, first, out_dir, args.preview_dir)
+    if want("fig4_improvement_controls"):
+        fig4_improvement_controls(summary, out_dir, args.preview_dir)
     prop_dir = args.results_dir / "propensity"
-    if (prop_dir / "propensity_runs_compact.json").is_file():
+    if want("fig5_propensity") and (prop_dir / "propensity_runs_compact.json").is_file():
         fig5_propensity(prop_dir, out_dir, args.preview_dir)
-    fig_app_roles_all(summary, out_dir, args.preview_dir)
-    fig_app_improvement_all(summary, out_dir, args.preview_dir)
-    fig_app_variance_pareto(deep, out_dir, args.preview_dir)
+    dec_dir = args.results_dir / "decoupling"
+    if want("fig5_decoupling") and (dec_dir / "bitrate_propensity_summary.json").is_file():
+        fig5_decoupling(summary, dec_dir, out_dir, args.preview_dir)
+    if want("fig_app_bandwidth_control") and (dec_dir / "bitrate_propensity_summary.json").is_file():
+        fig_app_bandwidth_control(dec_dir, out_dir, args.preview_dir)
+    if want("fig_app_roles_all"):
+        fig_app_roles_all(summary, out_dir, args.preview_dir)
+    if want("fig_app_improvement_all"):
+        fig_app_improvement_all(summary, out_dir, args.preview_dir)
+    if want("fig_app_variance_pareto"):
+        fig_app_variance_pareto(deep, out_dir, args.preview_dir)
 
 
 if __name__ == "__main__":

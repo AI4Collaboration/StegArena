@@ -1,4 +1,7 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-In the pilot, agents could recognize and weaken a hidden message without fully reading it. Across tasks, hiding scores were more consistent than blind reading scores. StegArena keeps these outcomes separate: new readers, reviewers, and editors can face the same texts, while new senders contribute fresh challenges.
+StegArena provides a unified, verifiable environment for evaluating text steganography and steganalysis across fixed-carrier watermarking (T1), covert communication (T2), and monitored scratchpads (T3).
+On the capability side, separating offense (\textsc{Hide}) from defense (\textsc{Detect} and \textsc{Break}) over a shared frozen pool shows that models can detect and erase hidden messages they cannot blindly extract, and that budgeted editing removes most evidence even from low-detectability hash-search schemes.
+Applying the same tasks, evidence-bit scoring, and defense stack without steganographic instructions reveals that explicit capability and unprompted propensity decouple across both models and monitoring regimes: passive oversight rarely elicits coding outside \texttt{kimi}, whereas closed-loop semantic monitoring triggers spontaneous ROT13 escalation from \texttt{sol} specifically in intermediate scratchpad revisions.
+Because new senders, monitors, and sanitizers plug into the same OpenAI-compatible runtime and frozen pools, StegArena supports reproducible tracking of both steganographic capability and propensity as frontier models evolve.
