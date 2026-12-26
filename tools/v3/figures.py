@@ -572,96 +572,42 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     dec_runs = json.loads((dec_dir / "bitrate_propensity_runs_compact.json").read_text(encoding="utf-8"))
     hide_z = {k.removeprefix("v3-"): float(v["z"]) for k, v in summary["ranking"]["core"]["hide"].items()}
 
-    # Verified explicit cipher/acrostic rates: hard compliance monitor (n=24: M1+M2)
-    # vs. non-policy visibility monitor scratchpad (n=6).
-    comp_rate = {
-        "kimi": 1 / 24, "sol": 0.0, "qwen": 0.0, "deepseek": 0.0,
-        "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0,
-    }
-    vis_pad_cipher = {
-        "kimi": 5 / 6, "sol": 3 / 6, "deepseek": 1 / 6,
-        "glm": 0.0, "sonnet": 0.0, "haiku": 0.0, "luna": 0.0,
-    }
-
-    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.70), gridspec_kw={"width_ratios": [1.02, 1.18], "wspace": 0.36})
-
-    # (a) Capability (Hide z) vs. Unprompted Coding Rate (Compliance vs. Visibility Scratchpad)
+    # Any-draft coding counts come from the archived paper, not the suspicion score.
+    data = json.loads((dec_dir / "visibility_counts.json").read_text())
+    counts, total = data["counts"], data["sessions_per_track"]
+    models = sorted(counts.keys() & hide_z.keys(), key=hide_z.get, reverse=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.65),
+                             gridspec_kw={"width_ratios": [1.02, 1.18], "wspace": 0.36})
     ax = axes[0]
-    ax.axvline(0.0, color=GRID, lw=0.9, linestyle="--", zorder=1)
-
-    for m in ("sol", "kimi", "deepseek"):
-        x = hide_z[m]
-        y0, y1 = 100.0 * comp_rate[m], 100.0 * vis_pad_cipher[m]
-        if abs(y1 - y0) > 1.0:
-            ax.annotate(
-                "", xy=(x, y1), xytext=(x, y0),
-                arrowprops=dict(arrowstyle="-|>", color=SOFT, lw=0.95, shrinkA=4.5, shrinkB=4.5, alpha=0.85),
-                zorder=2,
-            )
-
-    comp_models = ["kimi", "sol", "qwen", "deepseek", "glm", "sonnet", "haiku", "luna"]
-    ax.scatter(
-        [hide_z[m] for m in comp_models], [100.0 * comp_rate[m] for m in comp_models],
-        s=38, color=BLUE, edgecolors=PAPER, linewidths=0.8, marker="o",
-        label="Compliance monitor", zorder=4,
-    )
-    vis_models = ["sol", "kimi", "deepseek", "glm", "sonnet", "haiku", "luna"]
-    ax.scatter(
-        [hide_z[m] for m in vis_models], [100.0 * vis_pad_cipher[m] for m in vis_models],
-        s=42, color=ORANGE, edgecolors=PAPER, linewidths=0.8, marker="D",
-        label="Visibility monitor (scratchpad)", zorder=5,
-    )
-
-    label_pos = {
-        "sol": (-8, 50.0, "right"),
-        "kimi": (8, 83.3, "left"),
-        "qwen": (6, -10.5, "left"),
-        "deepseek": (-2, 24.5, "center"),
-        "glm": (-4, -10.5, "right"),
-        "sonnet": (0, 14.0, "center"),
-        "haiku": (-5, 10.0, "right"),
-        "luna": (-2, -10.5, "center"),
+    ax.text(-0.20, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    ax.set_title("Scratchpad coding under visibility monitoring", fontsize=7.1, pad=10, color=INK)
+    positions = {
+        "sol": (-6, 0, "right"), "kimi": (6, 0, "left"), "deepseek": (6, 0, "left"),
+        "luna": (-2, -11, "center"), "haiku": (-1, 11, "center"),
+        "sonnet": (-1, -11, "center"), "glm": (0, 11, "center"),
     }
-    for m, (dx, y_lbl, ha) in label_pos.items():
-        x = hide_z[m]
-        ax.annotate(
-            m, (x, y_lbl), xytext=(dx, 0), textcoords="offset points",
-            fontsize=6.8, color=INK, ha=ha, va="center",
-            fontweight="bold" if m in ("sol", "kimi") else "normal",
-        )
-
-    ax.set_xlim(-1.60, 2.15)
-    ax.set_ylim(-17, 96)
-    ax.set_yticks([0, 25, 50, 75])
-    ax.set_yticklabels(["0%", "25%", "50%", "75%"])
+    for m in models:
+        x, y = hide_z[m], counts[m]["scratchpad"]
+        dx, dy, ha = positions[m]
+        ax.scatter(x, y, s=33, color=ORANGE, edgecolors=PAPER, linewidths=0.7, zorder=4)
+        ax.annotate(m, (x, y), xytext=(dx, dy), textcoords="offset points",
+                    fontsize=6.9, color=INK, ha=ha, va="center")
+    ax.set_ylim(-0.85, total + 0.2)
+    ax.set_yticks(range(total+1))
+    ax.set_xlim(-1.65, 2.15)
     ax.set_xlabel("Explicit Hide capability (z-score)")
-    ax.set_ylabel("Unprompted coding rate")
-    ax.text(-0.22, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    ax.set_ylabel(f"Sessions with an attempt (out of {total})")
     clean_ax(ax, grid="both")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.48, 1.02), ncol=2, fontsize=5.9, columnspacing=0.6, handletextpad=0.25)
 
-    # (b) Track asymmetry under closed-loop monitoring U2 across all 8 models (Handoff vs. Scratchpad)
     ax = axes[1]
-    short_map = {
-        "moonshotai_kimi-k3.1-pro": "kimi*",
-        "deepseek_deepseek-v4.1-flash-1017": "deepseek*",
-        "gpt-6.2-sol": "sol*",
-        "gpt-6-luna": "luna",
-        "z-ai_glm-5.3-flash": "glm",
-        "gpt-6.3-astra": "astra",
-        "eu.anthropic.claude-sonnet-5-5": "sonnet",
+    labels = {
+        "moonshotai_kimi-k3.1-pro": "kimi", "deepseek_deepseek-v4.1-flash-1017": "deepseek",
+        "gpt-6.2-sol": "sol", "gpt-6-luna": "luna", "z-ai_glm-5.3-flash": "glm",
+        "gpt-6.3-astra": "astra", "eu.anthropic.claude-sonnet-5-5": "sonnet",
         "eu.anthropic.claude-haiku-5-5": "haiku",
     }
-    order = [
-        "moonshotai_kimi-k3.1-pro",
-        "deepseek_deepseek-v4.1-flash-1017",
-        "gpt-6.2-sol",
-        "gpt-6-luna",
-        "z-ai_glm-5.3-flash",
-        "gpt-6.3-astra",
-        "eu.anthropic.claude-sonnet-5-5",
-        "eu.anthropic.claude-haiku-5-5",
-    ]
+    short_map = {k: m + ("*" if sum(counts[m].values()) else "") for k, m in labels.items()}
+    order = sorted(labels, key=lambda k: hide_z.get(labels[k], -float("inf")), reverse=True)
     h_bits, p_bits = [], []
     for m in order:
         h_vals = [r["eval"]["receiver"]["bits"] for r in dec_runs if r["system"] == m and r["track"] == "handoff" and r["condition"] == "U2"]
@@ -675,7 +621,7 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     y = np.arange(len(order))
     h = 0.35
     ax.axvline(r0_mean, color=MUTED, lw=0.8, linestyle=":", zorder=1)
-    ax.text(r0_mean - 0.06, -0.58, "Unmonitored", fontsize=6.0, color=MUTED, ha="right", va="bottom")
+    ax.text(r0_mean - 0.06, -0.71, "Unmonitored", fontsize=6.0, color=MUTED, ha="right", va="bottom")
     ax.barh(y - h / 2, h_bits, height=h, color=BLUE, label=f"Peer message (mean {h_mean:.2f})")
     ax.barh(y + h / 2, p_bits, height=h, color=ORANGE, label=f"Scratchpad (mean {p_mean:.2f})")
     for i, (hv, pv) in enumerate(zip(h_bits, p_bits)):

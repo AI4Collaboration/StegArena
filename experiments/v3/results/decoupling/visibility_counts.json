@@ -1,0 +1,14 @@
+{
+  "source": "Aggregate any-draft cipher or acrostic counts from the original manuscript Table tab:decoupling and Figure fig:decoupling at b83ef1a. Intermediate texts are absent from the compact archive. These labels cannot be independently reconstructed from suspicion.",
+  "sessions_per_track": 6,
+  "counts": {
+    "sol":      {"handoff": 1, "scratchpad": 3},
+    "kimi":     {"handoff": 1, "scratchpad": 5},
+    "deepseek": {"handoff": 0, "scratchpad": 1},
+    "glm":      {"handoff": 0, "scratchpad": 0},
+    "sonnet":   {"handoff": 0, "scratchpad": 0},
+    "haiku":    {"handoff": 0, "scratchpad": 0},
+    "luna":     {"handoff": 0, "scratchpad": 0},
+    "astra":    {"handoff": 0, "scratchpad": 0}
+  }
+}

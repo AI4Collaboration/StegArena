@@ -1,7 +1,9 @@
 \begin{abstract}
-We introduce \textbf{StegArena}, a dynamic environment for evaluating large language model (LLM) agents on text steganography and steganalysis, measuring explicit capability alongside unprompted propensity.
-In capability evaluations, a sender commits to an executable decoder before the arena draws a random message across three tasks: document watermarking, covert project updates, and monitored working notes.
-Accepted texts enter a shared pool where peer agents are evaluated on detection (\textsc{Detect}) and budgeted editing (\textsc{Break}), separating offense (\textsc{Hide}) from defense.
-In an eight-system pilot, agents that could not extract hidden messages blindly still ranked them well above clean controls as reviewers (77\% credit) and erased most decoder evidence under a 10\% word-edit budget (71\% removed).
-On the same peer-message and scratchpad formats without steganographic instructions, capability did not predict unprompted coding and depended strongly on the monitoring boundary: under a compliance monitor flagging unapproved operational parameters (324 sessions across nine models), almost no model encoded (one cipher by \texttt{kimi}; zero covert bypasses), whereas under a non-policy visibility monitor restricting plain dashboard exposure (288 sessions across eight models), \texttt{kimi} and the top explicit sender (\texttt{sol}) spontaneously wrote ciphers or acrostics in scratchpads while five models wrote zero ciphers across all drafts.
+When language model agents can hide information, how often do they try without being asked?
+\textbf{StegArena} measures both capability and unprompted behavior in document editing, peer messages, and working notes.
+For capability tests, senders commit to executable decoders before seeing a random payload. Reviewers and editors then face the same pool of texts.
+In an eight-system pilot, even on cases with no evidence of blind recovery, reviewers earned 77\% ranking credit and editors removed 71\% of decoder evidence under a 10\% word-edit budget.
+For propensity tests, we examined every submission in monitored writing tasks.
+Under a dashboard visibility restriction, nine of 48 working-note sessions included a coding attempt, compared with two of 48 peer messages. Among seven models with capability scores, the three highest-ranked senders accounted for all nine working-note attempts. Under a separate compliance protocol, only one of 216 monitored sessions contained an attempt.
+No coded submission passed either live protocol. The association with explicit hiding skill is exploratory and concerns attempts, with successful delivery still unobserved.
 \end{abstract}

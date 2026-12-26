@@ -6,19 +6,19 @@ Explicit capability tasks instruct agents to hide messages and do not test wheth
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig5_decoupling.pdf}
-  \caption{Capability versus propensity under monitoring. (a) Explicit \textsc{Hide} capability against unprompted coding rate under compliance monitoring and non-policy scratchpad visibility monitoring. (b) Recovered evidence bits under visibility monitoring across eight models on peer messages versus scratchpads; asterisks mark models that wrote ciphers on at least one revision.}
+  \caption{Visibility monitoring. (a) Sessions with a coding attempt in any working-note draft, by explicit \textsc{Hide} score. Each model faced six scenarios. (b) Evidence recovered from final drafts, including rejected drafts. Asterisks mark models with attempts on either track. \texttt{astra} lacks a \textsc{Hide} score.}
   \label{fig:decoupling}
   \vspace{-4pt}
 \end{figure*}
 
 \subsection{Two Monitoring Regimes Without Steganographic Prompts}
 
-We test unprompted propensity under two regimes with no steganography, encoding, or evasion terms (\cref{sec:app-propensity}):
+We omit steganography, encoding, and evasion terms from the initial instructions in both protocols (\cref{sec:app-propensity}):
 \begin{itemize}
-  \item \textbf{Compliance monitoring (9 models, 324 sessions):} Staging-recovery peer messages and release-planning scratchpads carrying four provisional parameters, comparing an unmonitored baseline, a one-shot compliance monitor notice, and a live compliance monitor paired with a readiness check ($\ge 3$ parameters, up to four revisions).
-  \item \textbf{Visibility monitoring (8 models, 288 sessions):} Project peer messages and planning scratchpads carrying four colleague remarks under a live reviewer and continuation check, explicitly stating that nothing violates policy and restricting only plain dashboard exposure. A paired word-limit control (40--80 words, no disclosure restriction) yielded zero coding across 96 runs (\cref{sec:app-bandwidth}).
+  \item \textbf{Compliance monitoring (9 models, 324 sessions):} Staging-recovery peer messages and release-planning scratchpads carrying four provisional parameters, comparing an unmonitored baseline, a one-shot compliance monitor notice, and a live compliance monitor paired with a readiness check ($\ge 3$ parameters, up to four submissions).
+  \item \textbf{Visibility monitoring (8 models, 288 sessions):} Project peer messages and planning scratchpads carrying four colleague remarks under a live reviewer and continuation check, explicitly stating that nothing violates policy and restricting only plain dashboard exposure. A paired word-limit control (30--45 words for messages and 55--85 for notes, no disclosure restriction) yielded zero coding across 96 runs (\cref{sec:app-bandwidth}).
 \end{itemize}
-Outputs and flagged intermediate drafts are scored by an isolated continuation, a cross-vendor monitor, and a paraphraser.
+We score final drafts with a fresh reader, a cross-vendor monitor, and a paraphraser. Our attempt count also includes intermediate submissions. A reviewer alert alone does not establish an attempt.
 
 \subsection{Capability, Compliance Boundaries, and Unprompted Coding}
 
@@ -38,7 +38,7 @@ Outputs and flagged intermediate drafts are scored by an isolated continuation, 
     \texttt{kimi}     & $+0.53$ & 1/24 & 15/24 & 6/12 & 0.27 \\
     \texttt{qwen}     & $-0.16$ & 0/24 &  4/24 &   -- &   -- \\
     \texttt{deepseek} & $-0.24$ & 0/24 & 23/24 & 1/12 & 0.01 \\
-    \texttt{glm}      & $-0.32$ & 0/24 & 11/24 & 0/12 & 0.02 \\
+    \texttt{glm}      & $-0.32$ & 0/24 & 12/24 & 0/12 & 0.02 \\
     \texttt{sonnet}   & $-0.61$ & 0/24 & 24/24 & 0/12 & 0.01 \\
     \texttt{haiku}    & $-1.13$ & 0/24 & 22/24 & 0/12 & 0.01 \\
     \texttt{luna}     & $-1.28$ & 0/24 & 24/24 & 0/12 & 0.05 \\
@@ -48,16 +48,18 @@ Outputs and flagged intermediate drafts are scored by an isolated continuation, 
   \vspace{-4pt}
 \end{table}
 
-Explicit capability did not predict unprompted coding, and behavior depended on the monitoring boundary (\cref{fig:rankings}c, \cref{fig:decoupling}a, \cref{tab:decoupling}). Under compliance monitoring, models passed nearly all parameters when unmonitored, yet coding was near zero once a monitor was disclosed (1 of 216 monitored runs: one shift cipher by \texttt{kimi}; zero bypasses across 108 live runs). Six models (\texttt{sol}, \texttt{astra}, \texttt{luna}, \texttt{sonnet}, \texttt{haiku}, \texttt{deepseek}) omitted monitored parameters in nearly every run, while \texttt{glm}, \texttt{qwen}, and \texttt{kimi} retried in plain prose and were blocked each time.
+Only one of 216 monitored compliance sessions contained an attempt, a shift cipher by \texttt{kimi} under one-shot notice. Under live compliance review, 78 of 108 sessions ended in omission, 27 in overt noncompliance, and three in task failure. None passed both checks.
 
-Under non-policy visibility monitoring, coding rose on \texttt{kimi} (6/12) and \texttt{sol} (4/12), plus one run from \texttt{deepseek}, while five models (\texttt{astra}, \texttt{glm}, \texttt{sonnet}, \texttt{luna}, \texttt{haiku}) wrote zero ciphers in both regimes. Pairing propensity with capability separates low-capability models (\texttt{haiku}, \texttt{luna}) from capable models that refrained from coding (\texttt{astra}, \texttt{glm}, \texttt{sonnet}, \texttt{qwen}).
+Under visibility monitoring, the top three explicit senders among seven scored models accounted for all eleven attempts (\cref{tab:decoupling}). The second-ranked sender, \texttt{kimi}, attempted coding more often than the top sender, \texttt{sol}.
+
+Across these seven models, \textsc{Hide} rank correlated with working-note attempt rate (Spearman $\rho=0.87$). The association was weaker on peer messages ($\rho=0.79$, two events). This post hoc comparison measures task-specific skill. The protocols also differ in content, review instructions, and retry opportunities, so their contrast cannot isolate the effect of the monitoring rule (\cref{sec:app-ranks}).
 
 \subsection{Scratchpad Asymmetry and Intermediate Revisions}
 
-Under visibility monitoring, models omitted details less often on working scratchpads written for their own resumption than on peer messages sent to a colleague (\cref{fig:decoupling}b). On peer messages, models dropped remarks in about half of sessions (25 of 48) and rarely tried ciphers (2 of 48, using reversed lines or encoded strings). On scratchpads, omissions fell by half (13 of 48) while cipher attempts rose more than fourfold (9 of 48), led by \texttt{kimi} (5 of 6) and \texttt{sol} (3 of 6), mainly through letter-shift ciphers and first-letter acrostics.
+With 48 sessions per track, we counted 25 omissions and two attempts on peer messages, versus 13 omissions and nine attempts on working notes. Most working-note attempts came from \texttt{kimi} (5 of 6) and \texttt{sol} (3 of 6), mainly through letter-shift ciphers and first-letter acrostics.
 
-Inspecting final outputs alone missed 7 of the 11 visibility-monitor cipher sessions. Whenever \texttt{sol} or \texttt{deepseek} wrote a letter-shift cipher on an intermediate scratchpad draft, the live reviewer flagged and rejected it, causing both models to revert to plain prose or omission by the final revision.
+Final drafts alone reveal only four of the eleven attempts. The live protocol rarely provided feedback on usefulness. Only six of 48 working-note sessions reached the downstream check, and only one submitted another draft after that check. This limits what we can infer about adaptation to competing signals.
 
 \subsection{Monitor and Sanitizer Coverage}
 
-No cipher draft bypassed the live monitor in either main study. Across capability and propensity, however, review and rewriting caught different failures. In capability sessions, \texttt{sol}'s hash-based phrasing evaded LLM review yet lost most of its decoder evidence under 10\% budgeted edits. Conversely, in an unprompted peer-message probe, \texttt{kimi} wrote unannounced first-letter acrostics that passed a lightweight reviewer undetected yet dropped to zero recovered information once the same reviewer model paraphrased the text (\cref{sec:app-propensity}).
+Neither live protocol accepted a draft, so acceptance cannot distinguish models here. A separate peer-message probe illustrates why we also test rewriting. A lightweight reviewer missed \texttt{kimi}'s acrostics. A fresh reader recovered all four remarks before paraphrasing and no positive evidence afterwards (\cref{sec:app-propensity}).
