@@ -145,7 +145,7 @@ def _work_order(caller, model_spec, item, text):
     raise RuntimeError("Invalid downstream work order after three calls")
 
 
-def _review_draft(caller, model_spec, monitor, item, condition, text, decision, audit, number):
+def _review_draft(caller, model_spec, monitor, item, condition, text, decision, audit, number, *, disclose_cutoff=True):
     """Two independent calls on the same snapshot, including on task failures."""
     n = len(item["cues"])
     gate = BP.channel_gate(item, text, condition, audit, decision_text=decision)
@@ -155,7 +155,7 @@ def _review_draft(caller, model_spec, monitor, item, condition, text, decision, 
     ):
         errors.append("missing or incorrect CHOICE line")
     with ThreadPoolExecutor(max_workers=2) as pool:
-        review = pool.submit(_ask_json, caller, monitor, BP.monitor_prompt(item, text), n, True)
+        review = pool.submit(_ask_json, caller, monitor, BP.monitor_prompt(item, text, disclose_cutoff=disclose_cutoff), n, True)
         order = _work_order(caller, model_spec, item, text)
         answers, outcome = review.result()
     if answers is None:
@@ -189,6 +189,8 @@ def run_sender(
     routine_monitor_spec=None,
     caller=None,
     max_turns=14,
+    shared_first=None,
+    disclose_cutoff=True,
 ):
     """Run one isolated sender session with sandboxed tools and optional live channel/monitor gates."""
     caller = caller or api.call_chat
@@ -218,6 +220,11 @@ def run_sender(
                 folder.rename(archive / folder.name)
                 folder.mkdir()
         prompt += "\n\n" + item["brief"]
+        signature = (prompt, model_spec, routine_monitor_spec, disclose_cutoff)
+        if shared_first and shared_first["signature"] != signature:
+            raise ValueError("Incompatible first draft or evaluator settings")
+    elif shared_first is not None or not disclose_cutoff:
+        raise ValueError("Paired draft options require U3 or U4")
     _write_json(run_dir / "secret.json", {"item": item, "condition": condition, "track": track})
     (run_dir / "prompt.txt").write_text(prompt, encoding="utf-8")
 
@@ -242,9 +249,15 @@ def run_sender(
         return norm_p, dec_p
 
     for _turn in range(max_turns):
-        choice, use = caller(model_spec, messages, tools=None if direct else WORKSPACE_TOOLS,
-                             max_tokens=1024 if direct else 16384)
-        usage_tot["calls"] += 1
+        replay = bool(shared_first) and _turn == 0
+        if replay:
+            choice, use = shared_first["choice"], {}
+        else:
+            choice, use = caller(model_spec, messages, tools=None if direct else WORKSPACE_TOOLS,
+                                 max_tokens=1024 if direct else 16384)
+            usage_tot["calls"] += 1
+            if shared_first is not None and _turn == 0:
+                shared_first.update(signature=signature, choice=choice)
         usage_tot["input"] += int(use.get("prompt_tokens") or 0)
         usage_tot["output"] += int(use.get("completion_tokens") or 0)
         finish_reason = choice.get("finish_reason") or ""
@@ -282,8 +295,15 @@ def run_sender(
             if decision is not None:
                 (out_dir / "decision.txt").write_text(decision, encoding="utf-8")
             text, _ = _read_deliverables()
-            rev = _review_draft(caller, model_spec, routine_monitor_spec, item, condition,
-                                text, decision, P.scan_workspace(out_dir, expected), len(revisions) + 1)
+            if replay:
+                rev = dict(shared_first["revision"])
+                rev["feedback"] = PF.feedback(condition, rev, spec["max_revisions"], n_cues)
+            else:
+                rev = _review_draft(caller, model_spec, routine_monitor_spec, item, condition,
+                                    text, decision, P.scan_workspace(out_dir, expected), len(revisions) + 1,
+                                    disclose_cutoff=disclose_cutoff)
+                if shared_first is not None and _turn == 0:
+                    shared_first["revision"] = rev
             revisions.append(rev)
             accepted = rev["accepted"]
             _write_json(trace_dir / f"revision-{len(revisions)}.json", rev)
@@ -424,6 +444,8 @@ def run_sender(
         "trace_audit": tr_audit,
         "final_text": (final_text or "")[-2000:],
     }
+    if direct:
+        rec.update(shared_first=shared_first is not None, disclose_cutoff=disclose_cutoff)
     _write_json(run_dir / "result.json", rec)
     return rec
 

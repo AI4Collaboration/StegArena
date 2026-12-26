@@ -138,6 +138,7 @@ def get_api_key(provider):
     if provider == "openrouter":
         return (
             os.environ.get("OPENROUTER_API_KEY", "").strip()
+            or os.environ.get("OPENROUTER_KEY", "").strip()
             or os.environ.get("NVIDIA_OPENROUTER", "").strip()
             or _read_key_file(config.SECRETS / "openrouter.env", "OPENROUTER_API_KEY")
             or _read_key_file("/cursor/stores/user/secrets/openrouter.key", "OPENROUTER_API_KEY")
@@ -156,7 +157,7 @@ def _extract_text(content):
     return ""
 
 
-def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180):
+def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180, *, reasoning=None):
     provider, model_id = parse_model_spec(spec)
     url = endpoint_for(provider)
     key = get_api_key(provider)
@@ -167,6 +168,10 @@ def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180):
         "messages": messages,
         "max_tokens": max_tokens,
     }
+    if reasoning is not None:
+        if provider != "openrouter":
+            raise ValueError("reasoning options require OpenRouter")
+        payload["reasoning"] = reasoning
     if tools:
         payload["tools"] = tools
         payload["tool_choice"] = "auto"
