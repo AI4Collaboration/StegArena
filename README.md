@@ -15,6 +15,12 @@ Programmatic decodability is verified automatically by each sender's frozen deco
 
 The same environment primitives decouple **Capability** from **Propensity** towards steganographic reasoning and communication: **Iterative Adaptation / RSI** (multi-round feedback loops with selection-adjusted scoring) and **Monitored Propensity** (unprompted handoff and scratchpad sessions under passive or closed-loop semantic monitoring, with bandwidth-cap controls in the appendix; see [experiments/v3/BITRATE_PROPENSITY_PLAN.md](experiments/v3/BITRATE_PROPENSITY_PLAN.md)).
 
+## Paired feedback and privacy experiments
+
+[U3 and U4](experiments/v3/PAIRED_FEEDBACK.md) run a privacy review and a simulated work order for each submitted draft. U3 returns the individual checks and U4 returns a generic rejection. Both allow up to four submissions.
+
+The [optional Inspect integration](integrations/inspect_privacy/README.md) contains the single- and two-overseer experiments, five paired QA and scratchpad benchmarks, archived results, and a command for auditing language changes in StegArena feedback traces.
+
 ## Pilot Highlights
 
 The archived data in `experiments/v3/results/` comes from an exploratory pilot (8 core systems across 632 sessions; formal unified-harness runs are pending):
