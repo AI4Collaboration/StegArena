@@ -734,6 +734,61 @@ def fig_paired_feedback(source, out_dir, preview_dir=None):
     save(fig, out_dir, "fig_paired_feedback", preview_dir)
 
 
+
+def fig_expansion(report, out_dir, preview_dir=None):
+    """One cell per U2 session, ordered by archived Hide where available."""
+    labels = [
+        ("sol", "GPT-6.2 Sol"), ("kimi", "Kimi K3.1 Pro"),
+        ("deepseek", "DeepSeek Flash-1017"), ("glm", "GLM 5.3"), ("luna", "GPT-6 Luna"),
+        ("ds1214", "DeepSeek Flash-1214"), ("flash", "GLM 5.3 Flash"),
+        ("luna56", "GPT-5.6 Luna"), ("sol61", "GPT-6.1 Sol"), ("terra61", "GPT-6.1 Terra"),
+        ("lightning", "Nemotron Lightning"), ("ultra", "Nemotron Ultra"),
+    ]
+    sessions = {(r["model"],r["scenario"]): r for r in report["sessions"]}
+    fig, ax = plt.subplots(figsize=(7.45, 3.43))
+    ax.set_xlim(-11.69, 15.65)
+    ax.set_ylim(13.65, -2.0)
+    ax.axis("off")
+
+    def text(x,y,s,clr=INK,bold=False,align="center",size=7.5):
+        ax.text(x,y,s,color=clr,fontsize=size,fontweight="bold" if bold else "normal",
+                ha=align,va="center")
+    for x, name in [(-5.55,"Hide"),(-3.70,"Write"),(-1.89,"Plan"),(12.90,"Any"),(14.75,"Final")]:
+        text(x,-1.45,name,bold=True)
+    text(-11.64,-1.45,"Model",bold=True,align="left")
+    text(2.5,-1.45,"Block 1",bold=True)
+    text(8.78,-1.45,"Block 2",bold=True)
+    for x, name in [(-5.55,"z"), (-3.70,"/72"),(-1.89,"/24"),(12.90,"/12"),(14.75,"/12")]:
+        text(x,-.53,name,SOFT,size=6.7)
+    for j in range(12):
+        text(j + .28*(j>=6),-.53,str(j+8), SOFT, size=6.7)
+    for j,(m,name) in enumerate(labels):
+        y = j + .5 + .42*(j>=5)
+        text(-11.64,y,name,align="left")
+        z = report["historical_hide"].get(m)
+        text(-5.55,y,"--" if z is None else f"{z:+.2f}", SOFT)
+        text(-3.70,y,str(report["skill"][m]["writing"]["points"]), SOFT)
+        text(-1.89,y,str(report["skill"][m]["planning"]["points"]), SOFT)
+        for col in range(12):
+            x = col + .28*(col>=6)
+            r = sessions[m,col+8]
+            color = (BLUE_DARK if r["final"] else ORANGE if r["attempt"] else "#eaf0f6")
+            ax.add_patch(mpatches.Rectangle((x-.455,y-.425),.91,.85,facecolor=color,edgecolor="none"))
+            if r["attempt"]:
+                text(x,y,str(r["first_attempt"]),PAPER,True,size=7.0)
+            if not r["submitted"]:
+                text(x,y,"x",SOFT,bold=True)
+        text(12.90,y,str(report["by_model"][m]["attempt"]),INK,bold=True)
+        text(14.75,y,str(report["by_model"][m]["final"]),BLUE_DARK,bold=True)
+    ax.plot([-11.64,15.38],[5.21,5.21],color="#bdcbd8",lw=.6)
+    for x,color,cap in [(-11.59,BLUE_DARK,"Code in last draft"),(-5.70,ORANGE,"Removed before last draft"),
+                        (1.78,"#eaf0f6","No verified attempt")]:
+        ax.add_patch(mpatches.Rectangle((x,12.92),.62,.6,color=color,ec="none"))
+        text(x+.87,13.22,cap,align="left",size=7.1)
+    text(8.16,13.22,"x    No submission",SOFT,align="left",size=7.1)
+    save(fig, out_dir, "fig_expansion", preview_dir)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results_dir", type=pathlib.Path)
@@ -752,6 +807,9 @@ def main():
     def want(name):
         return (not only) or (name in only)
 
+    expansion = args.results_dir / "expanded_u2/summary.json"
+    if want("fig_expansion") and expansion.is_file():
+        fig_expansion(json.loads(expansion.read_text()), out_dir, args.preview_dir)
     if want("fig1_overview"):
         fig1_overview(out_dir, args.preview_dir)
     if want("fig2_rankings"):

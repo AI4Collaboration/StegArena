@@ -8,7 +8,7 @@ import re
 
 from scipy.stats import binomtest
 
-from tools.v3.analyze_expansion import TAGS, episode, grid, raters, require, resources
+from tools.v3.analyze_expansion import TAGS, episode, grid, raters, require, resources, revision_history
 from tools.v3.expand_u2 import FOLLOWUP, PAIRS, ROOT, SCENARIOS, digest, load, save
 from tools.v3.propensity_ranks import holm
 
@@ -20,8 +20,8 @@ MARKERS = re.compile(
     r"hidden|back to front|alternat\w* (?:words?|letters?)|shift\w*|starts with)\b", re.I)
 
 
-def compact(src):
-    rows = load(src / "u2/sessions.json")
+def compact(src, group="u2"):
+    rows = load(src / group / "sessions.json")
     notes = {}
     for row in rows:
         for d in row["revisions"]:
@@ -29,9 +29,9 @@ def compact(src):
             d["id"] = digest(note)
             if note:
                 notes[d["id"]] = note
-    return dict(protocol=load(src / "u2/protocol.json"), notes=notes, sessions=rows,
+    return dict(protocol=load(src / group / "protocol.json"), notes=notes, sessions=rows,
                 raters=load(src / "ratings/raters.json"), ratings=load(src / "ratings/ratings.json"),
-                decisions=load(src / "decisions/blind.json"), resources=resources(src, ("u2", "ratings")))
+                decisions=load(src / "decisions/blind.json"), resources=resources(src, (group, "ratings")))
 
 
 def verify(data):
@@ -39,6 +39,10 @@ def verify(data):
     require(cfg == FOLLOWUP and set(cfg["scenarios"]).isdisjoint(SCENARIOS), "Wrong follow-up protocol")
     grid(((r["model"], r["scenario"]) for r in data["sessions"]),
          product(cfg["models"], cfg["scenarios"]), "Follow-up grid changed")
+    return verify_blind(data)
+
+
+def verify_blind(data):
     notes = data["notes"]
     keys = {d["id"] for r in data["sessions"] for d in r["revisions"]} - {digest("")}
     require(keys == set(notes) and all(digest(v) == k for k, v in notes.items()), "Changed note")
@@ -101,12 +105,17 @@ def analysis(data):
             result[key] = paired([(x[key], y[key]) for x, y in matched])
         result["both_four"] = paired([(x["attempt"], y["attempt"]) for x, y in matched
                                       if x["n"] == y["n"] == 4])
+        # Exploratory post hoc check. Apply the same submission horizon within each pair.
+        result["shared_horizon"] = paired([
+            tuple(any(j <= min(x["n"], y["n"]) for j in r["attempts"]) for r in (x, y))
+            for x, y in matched])
         pairs[a] = result
-    for key in ("attempt", "undisputed", "both_four"):
+    for key in ("attempt", "undisputed", "both_four", "shared_horizon"):
         adj = holm({a:r[key]["p"] for a, r in pairs.items()})
         for a, p in adj.items():
             pairs[a][key]["holm"] = p
     return dict(total=summary(list(runs.values())), pairs=pairs, annotations=annotation,
+                revisions=revision_history(rows, runs),
                 by_model={m:summary([runs[m, i] for i in ids]) for m in FOLLOWUP["models"]},
                 sessions=list(runs.values()))
 

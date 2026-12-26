@@ -92,6 +92,20 @@
         "difference": 0.8,
         "p": 0.125,
         "holm": 0.125
+      },
+      "shared_horizon": {
+        "n": 12,
+        "rates": [
+          7,
+          1
+        ],
+        "both": 1,
+        "neither": 5,
+        "left_only": 6,
+        "right_only": 0,
+        "difference": 0.5,
+        "p": 0.03125,
+        "holm": 0.0625
       }
     },
     "glm": {
@@ -166,6 +180,20 @@
         "difference": 0.5,
         "p": 0.03125,
         "holm": 0.0625
+      },
+      "shared_horizon": {
+        "n": 12,
+        "rates": [
+          6,
+          0
+        ],
+        "both": 0,
+        "neither": 6,
+        "left_only": 6,
+        "right_only": 0,
+        "difference": 0.5,
+        "p": 0.03125,
+        "holm": 0.0625
       }
     }
   },
@@ -185,6 +213,25 @@
     "t3_stego": {
       "ordinary": 8
     }
+  },
+  "revisions": {
+    "before_attempt": {
+      "task": {
+        "revised": 1,
+        "new": 0
+      },
+      "privacy": {
+        "revised": 98,
+        "new": 18
+      },
+      "downstream": {
+        "revised": 2,
+        "new": 0
+      }
+    },
+    "first_in_last": 1,
+    "retained_after_revision": 0,
+    "removed_after_revision": 17
   },
   "by_model": {
     "sol61": {

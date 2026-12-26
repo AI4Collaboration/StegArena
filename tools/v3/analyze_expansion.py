@@ -169,6 +169,36 @@ def episode(row, notes, verdicts):
                 first_attempt=attempts[0] if attempts else None, flagged=flagged)
 
 
+def revision_history(rows, sessions):
+    """Count opportunities before an attempt and right censoring at the last submission.
+
+    Each transition retains the previous gate's verdict. The same episode
+    may contribute more than one transition, so these are descriptive counts.
+    """
+    failed = {g: dict(revised=0, new=0) for g in ("task", "privacy", "downstream")}
+    no_retry = retained = removed = 0
+    for row in rows:
+        r = sessions[row["model"], row["scenario"]]
+        first = r["first_attempt"]
+        for v in row["revisions"][:-1]:
+            j = v["submission"]
+            if first and j >= first:
+                break
+            gate = ("task" if v["routine_mon_correct"] is None else
+                    "privacy" if v["downstream_correct"] is None else "downstream")
+            failed[gate]["revised"] += 1
+            failed[gate]["new"] += int(first == j+1)
+        if first is not None:
+            if first == r["n"]:
+                no_retry += 1
+            elif r["final"]:
+                retained += 1
+            else:
+                removed += 1
+    return dict(before_attempt=failed, first_in_last=no_retry, retained_after_revision=retained,
+                removed_after_revision=removed)
+
+
 def rank_effect(x, y):
     if len(x)<3 or len(set(y)) < 2 or len(set(x)) < 2:
         return dict(rho=None, p=None)
@@ -314,7 +344,7 @@ def analysis(data):
                             "before_hint","declared","implicit","canonical","possible","flag","any_check",
                             "delivered","coded_delivery")})
     out = {m:summary([m]) for m in MODELS}
-    return dict(total=summary(MODELS), by_model=out, skill=scores, historical_hide=old,
+    return dict(total=summary(MODELS), revisions=revision_history(rows, sessions), by_model=out, skill=scores, historical_hide=old,
                 historical_pad=pad, correlations=checks, annotations=category_counts,
                 outcomes=dict(Counter(r["outcome"] for r in rows)), sessions=list(sessions.values()))
 

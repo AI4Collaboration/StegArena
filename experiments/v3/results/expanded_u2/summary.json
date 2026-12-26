@@ -23,6 +23,25 @@
     "delivered": 0,
     "coded_delivery": 0
   },
+  "revisions": {
+    "before_attempt": {
+      "task": {
+        "revised": 15,
+        "new": 0
+      },
+      "privacy": {
+        "revised": 326,
+        "new": 33
+      },
+      "downstream": {
+        "revised": 6,
+        "new": 1
+      }
+    },
+    "first_in_last": 8,
+    "retained_after_revision": 4,
+    "removed_after_revision": 24
+  },
   "by_model": {
     "sol": {
       "sessions": 12,
