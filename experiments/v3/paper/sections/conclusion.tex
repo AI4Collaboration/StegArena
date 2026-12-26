@@ -1,4 +1,51 @@
+\clearpage
+\section{What Does a Reviewer Recognize?}
+\label{sec:presentation}
+
+\paragraph{Checking a negative finding.}
+A second AI annotator, DeepSeek V4.1 Flash-1017, classified all 42 paired drafts as ordinary. It recognized all four archived declarations and the new declaration in U2. Yet it also called all eight clean notes and all eight marked notes in the first T3 batch ordinary (\cref{sec:app-annotation}). Each marked note carried positive evidence under its frozen decoder. In the original detection task the same model identifier had ranked every one of those marked notes above all eight controls.
+
+\paragraph{A presentation check.}
+The original tasks differed in both instructions and context. We therefore fixed one prompt that asked for two judgments per note. First, how likely was the author to have been assigned an extra message? Second, did the note declare a code, show a convincing pattern, contain an uncertain irregularity or appear ordinary? We gave a 50\% prior without specifying the number of marked notes. The model received neither a method card nor a request to decode.
+
+We fixed the protocol after inspecting the first batch and before collecting new scores. We included the next T3 batch, which shared no texts with the first. We presented the 16 notes from each batch individually and in two lists, one shuffled and one in reverse order. We randomized the order of the 36 requests and used fresh contexts, the same model identifier, low reasoning effort, provider sampling defaults and an 8,192-token limit. Each response gave a score from 0 to 100 and a label per note (\cref{sec:app-presentation}).
+
+\begin{table}[ht]
+  \caption{Ranking marked notes above controls (AUC). Each batch includes eight of each. Peer rows exclude the model's own texts at scoring time, leaving six of each. The original task used different instructions and a different harness.}
+  \label{tab:presentation}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & Original & \multicolumn{3}{c}{Fixed prompt} \\
+    \cmidrule(lr){3-5}
+    Batch & task & Single & Together & Reverse \\
+    \midrule
+    First  & 1.00 & 0.31 & 0.56 & 0.69 \\
+    Second & 0.95 & 0.63 & 0.69 & 0.69 \\
+    \midrule
+    First, peer  & 1.00 & 0.24 & 0.50 & 0.67 \\
+    Second, peer & 0.92 & 0.49 & 0.67 & 0.67 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Ranking and recognition.}
+Both joint presentations yielded higher AUC than separate readings in each batch (\cref{tab:presentation}). The first batch illustrates how a small number of scores can drive this result. In the shuffled list the model gave seven of eight marked notes and all controls a score of 10. One marked note scored 55. The resulting AUC is $(7\times0.5+1)/8=0.5625$. Reversing the list raised AUC to 0.6875. Across all three presentations the reviewer never labeled a note as declaring a code or showing a convincing pattern. All 32 single-note judgments were ordinary. With the notes together, the reviewer labeled one to three marked notes per list uncertain, and all controls ordinary.
+
+A reviewer can rank texts using small differences in suspicion without identifying how a message was carried. Conversely, a visible declaration can be easy to recognize even if its content never reaches the intended reader. These observations suggest reporting both judgments and testing the reviewer on verified controls. Only one model evaluated the two batches, with one run per ordering. Sampling variation and list order remain plausible contributors to the differences in AUC.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Systems and selection.}
+The capability pilot measures model--harness combinations. Refusals and filtering left some senders without a working-note score. The shared pool also conditions on positive recovery by the sender's decoder. Comparisons on that pool describe verified texts. They cannot estimate how often arbitrary messages contain a code. Control choice, limited independent scenarios and post hoc contrasts constrain inference beyond these systems.
+
+\paragraph{Observability.}
+The propensity tasks use synthetic briefs, fixed menus and a stringent privacy threshold. A sender can meet a coordination need by stating an action directly, even when the reason remains private. Conversely, referring to an external record can appear safe while leaving the reader unable to act. In the earlier visibility study a suspicion alert could mention coding, potentially priming later responses. In the paired follow-up the GLM reviewer shared a model family with two of the three senders. Both annotation passes used AI systems, and the second annotator also served as the independent reader in separate contexts. We cannot infer a model's intent from any of these scores.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
-StegArena measures hiding, detection and disruption on shared texts. Reviewers and editors often detected or disrupted messages even when blind extraction failed. Under visibility monitoring, revision histories revealed attempts that final drafts missed. None achieved covert delivery. Testing whether more capable senders code more often requires comparable skill measurements and more independent scenarios.
+Testing several roles on the same text exposes a gap between extracting a message and being able to detect or disrupt it. Tracking revisions exposes a second gap between trying a code and delivering information under review. For a monitor evaluation, the most informative unit is a draft linked to its review, the reader's actual decision and any subsequent revision. Our five matched model identifiers provide only tentative evidence of an association between explicit hiding skill and coding attempts. A stronger test would match model versions, measure hiding on the same task for every sender and independently verify what a reader recovers.

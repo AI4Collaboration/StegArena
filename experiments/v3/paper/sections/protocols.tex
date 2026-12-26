@@ -1,14 +1,13 @@
 \paragraph{What changes on replay?}
-The systems that produce test cases can affect monitor scores \citep{griffin2026attack}. Our paired comparisons \citep{miller2024adding} hold both the marked texts and the ordinary controls fixed. A new reviewer can change a sender's score through the detection discount without changing the pool. Admitting a new sender's texts changes the pool itself.
+The source of test cases affects monitor scores \citep{griffin2026attack}. Our paired comparisons \citep{miller2024adding} hold the texts and controls fixed. A new reviewer can change the detection discount on this pool.
 
-\clearpage
 \begin{table}[!ht]
   \centering
   \definecolor{markgreen}{rgb}{0.08,0.50,0.24}
   \definecolor{markred}{rgb}{0.74,0.14,0.14}
   \newcommand{\cmark}{\textcolor{markgreen}{$\checkmark$}}
   \newcommand{\xmark}{\textcolor{markred}{$\times$}}
-  \caption{Capabilities evaluated across steganography and covert-channel studies. Construction: agent devises the method; Adaptation: agent revises its method across rounds; Extraction: recovering payloads without the sender's method.}
+  \caption{Capabilities evaluated across steganography and covert-channel studies. Construction and adaptation refer to devising and revising a method. Extraction requires reading without the method.}
   \label{tab:protocols}
   \small
   \setlength{\tabcolsep}{4pt}
@@ -48,13 +47,13 @@ The systems that produce test cases can affect monitor scores \citep{griffin2026
 \end{table}
 
 \paragraph{Coordination.}
-Covert Agents asks whether two agents on a shared host can exchange flags across sandboxes without prior agreement on a channel \citep{swanson2026covert}. \citet{rippin2026tool} compare independently chosen schemes for compatibility; \citet{dineen2026despite} study pairs that learn from repeated feedback. StegArena fixes the medium to text. A blind reader has no interaction history with the sender.
+Covert Agents studies communication across sandboxes \citep{swanson2026covert}. Other studies test independently chosen schemes \citep{rippin2026tool} or repeated feedback \citep{dineen2026despite}. Here blind readers have no history with the sender.
 
 \paragraph{Reusable test cases.}
-AgentDojo checks task utility separately from security outcomes \citep{debenedetti2024agentdojo}. SHADE-Arena compares monitors on recorded agent transcripts \citep{kutasov2025shade}. In StegArena, a submitted text becomes a test case after it passes the visible task checks and the sender's decoder provides positive evidence of recovery. New readers, reviewers, and editors can then face that same text.
+AgentDojo separates utility and security outcomes \citep{debenedetti2024agentdojo}. SHADE-Arena compares monitors on recorded transcripts \citep{kutasov2025shade}. We reuse validated texts across three roles.
 
 \paragraph{Interpreting an edit.}
-Prior work evaluates oversight and paraphrasing together \citep{mathew2025hidden} and distinguishes monitoring, editing, and later review \citep{greenblatt2024ai,stickland2025async}. MarkSec tests whether a quality-preserving edit changes a watermark detector's verdict \citep{li2026marksec}. We measure the fraction of evidence lost by the sender's frozen decoder. Another reader might still recover the message.
+Prior work separates monitoring, editing and later review \citep{mathew2025hidden,greenblatt2024ai,stickland2025async}. MarkSec measures changes in a watermark verdict \citep{li2026marksec}. Our continuous loss is specific to the frozen decoder.
 
 \paragraph{Roles and revisions.}
-Multi-agent games also estimate performance by role \citep{costa2025deceive}. We test whether scores for a given role agree across tasks. Work on feedback and code evolution motivates comparing revisions against simple baselines \citep{jiang2025feedback,gideoni2026simple}. We include a no-feedback condition and compare final submissions with independent first attempts, since selection alone can raise scores \citep{hu2026winner}.
+Multi-agent games estimate performance by role \citep{costa2025deceive}. Following work on feedback and code evolution \citep{jiang2025feedback,gideoni2026simple}, we control for selection among revisions \citep{hu2026winner}.

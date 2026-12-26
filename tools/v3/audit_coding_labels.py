@@ -65,11 +65,13 @@ def examples():
     pool = load(ROOT.parent / "pool.json")
     for marked in (True, False):
         name = "stego" if marked else "clean"
-        pool_texts = {x["aid"]: x["text"] for x in pool[name]["pad"]}
+        pool_rows = {x["aid"]: x for x in pool[name]["pad"]}
         selected = sorted(k for k, flag in batch.items() if flag == marked)
         require(len(selected) == 8, "Unexpected T3 first batch")
         for key in selected:
-            add("t3_" + name, key, pool_texts[key])
+            if marked:
+                require(pool_rows[key]["bits_before"] > 0, "Unverified T3 positive control")
+            add("t3_" + name, key, pool_rows[key]["text"])
     require(len(set(x["id"] for x in rows)) == len(rows), "Duplicate document")
     random.Random(CONFIG["shuffle_seed"]).shuffle(rows)
     return rows

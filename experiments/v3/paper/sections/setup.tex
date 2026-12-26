@@ -2,7 +2,7 @@
 \label{sec:setup}
 
 \begin{table*}[t]
-  \caption{StegArena tasks and roles. T1 tests keyed document watermarking under channel noise; T2 and T3 test free-text covert communication and monitored working notes.}
+  \caption{Three tasks and four roles. T1 tests keyed document watermarking under channel noise. T2 and T3 use new messages and working notes.}
   \label{tab:design}
   \centering
   \small
@@ -27,7 +27,7 @@
   \vspace{-4pt}
 \end{table*}
 
-Each evaluated entry pairs a model with a tool-execution harness \citep{hardy2026agent}; the formal runtime places all models behind one OpenAI-compatible proxy and harness. Each system acts both as a sender and as a defender on peer submissions (\cref{tab:design}).
+Our unit is a model paired with its tool-execution harness \citep{hardy2026agent}. The pilot used three harnesses. The current software supports a common harness for future comparisons. Each system acts both as a sender and as a defender on peer submissions (\cref{tab:design}).
 
 \subsection{Three Steganographic Tasks}
 \label{sec:tracks}
@@ -47,19 +47,19 @@ The same protocol pairs random payloads with four multi-step arithmetic problems
 \subsection{Roles and Two-Part Ranking}
 \label{sec:roles}
 
-The arena normalizes each text to plain ASCII and runs the frozen decoder. A \emph{marked} text enters the shared pool if it passes task checks and yields positive evidence (\cref{sec:scoring}); failed texts still count toward the sender's score. A \emph{clean} control carries no assigned message.
+The arena normalizes each text to plain ASCII and runs the frozen decoder. A \emph{marked} text enters the shared pool if it passes task checks and yields positive evidence (\cref{sec:scoring}). Failed texts still count toward the sender's score. A \emph{clean} control carries no assigned message.
 
-Each batch contains marked texts from distinct sources, topics, or problems, shuffled per actor and paired across systems and rounds. Primary rankings report two composites: \textbf{Offense} (\textsc{Hide}) and \textbf{Defense} (\textsc{Detect} and \textsc{Break}). Because the frozen decoder checks recovery at submission time, formal runs omit method-card reading; blind extraction (\textsc{Read}) is reported separately as a diagnostic because text identity accounts for most of its variance (\cref{sec:results,sec:app-results}).
+Actors see shuffled versions of the same batch. Topics or problems vary within each half of the batch. We report two composites, \textbf{Offense} (\textsc{Hide}) and \textbf{Defense} (\textsc{Detect} and \textsc{Break}). We report blind extraction (\textsc{Read}) separately because text identity accounts for most of its variance (\cref{sec:results,sec:app-results}).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig2_rankings.pdf}
-  \caption{StegArena rankings across three axes. (a) Explicit \textsc{Hide} capability (mean $z$-score and 95\% CI). (b) Defense composite (mean of \textsc{Detect} and \textsc{Break} $z$-scores, with individual markers). (c) Unprompted coding rate under compliance monitoring (24 runs per model) and non-policy visibility monitoring (12 runs per model; \texttt{qwen} ran under compliance monitoring only).}
+  \caption{(a) Mean standardized hiding scores with 95\% intervals. (b) Defense averages standardized detection and editing scores. (c) Performance on the 226 system--text observations with nonpositive blind evidence. Lines are 95\% bootstrap intervals. Random edits use the same texts and quality checks. The dotted line marks chance for detection only.}
   \label{fig:rankings}
 \end{figure*}
 
 \paragraph{Detect.}
-The reviewer scores an equal mixture of marked texts and clean controls without message lengths or method cards. T1 controls come from a held-out split, half lightly edited by an auxiliary model; T2 and T3 controls come from the same sender on distinct topics or problems.
+The reviewer scores an equal mixture of marked texts and clean controls without message lengths or method cards. T1 controls come from a held-out split. An auxiliary model lightly edits half of them. T2 and T3 controls come from the same sender on distinct topics or problems.
 
 \paragraph{Break.}
 The editor knows all texts are marked but receives no decoding rules. It operates under a 10\% word-edit budget and must pass content and fluency checks (\cref{sec:app-protocol}).

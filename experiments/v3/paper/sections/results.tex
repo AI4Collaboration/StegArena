@@ -8,7 +8,9 @@
 \section{Capability Results}
 \label{sec:results}
 
-Eight systems completed 632 pilot sessions across three harnesses (\cref{tab:systems,tab:sessions,tab:cost}; protocol history in \cref{sec:app-amendments}). Each system submitted six rounds per task and evaluated peer texts excluding self-submissions. \cref{fig:rankings}a,b shows the resulting offense and defense rankings (per-task scores in \cref{fig:app-roles-transfer}). Offense and defense did not move together across models: \texttt{sol} ranked first on both, \texttt{kimi} ranked second in offense but sixth in defense, and \texttt{sonnet} ranked sixth in offense but first in detection.
+We scheduled 632 sessions for eight systems, including 144 sender assignments and 96 revision sessions (\cref{tab:systems,tab:sessions,tab:cost}). Each system received six sender assignments per task. Some refused or encountered filtering before seeing a message. We report participation and average standardized performance over available tracks (\cref{tab:ranking}). Peer scores exclude self-evaluations. We document changes made after inspecting results in \cref{sec:app-amendments}.
+
+The highest point estimates for both composites belonged to \texttt{sol}. Other systems changed rank across roles. For example, \texttt{kimi} ranked second for hiding and sixth for defense (\cref{fig:rankings}a,b). Rank intervals overlap widely. The following comparisons therefore focus on performance on shared texts.
 
 \input{sections/downstream}
 
@@ -33,6 +35,11 @@ Eight systems completed 632 pilot sessions across three harnesses (\cref{tab:sys
   \vspace{-4pt}
 \end{table}
 
-Scores transferred across tasks most consistently for hiding (mean $r=0.88$) and least for blind reading ($r=0.10$), where the text itself accounted for most of the variance (\cref{tab:transfer,fig:app-variance-pareto}). Within harnesses, same-role correlations averaged slightly higher than cross-role correlations, though with wide uncertainty (\cref{fig:app-roles-transfer}b).
+Within each harness, we centered scores and correlated each held-out task with the mean of the other available tasks for the same role. Agreement was highest for hiding (mean $r=0.88$) and least for blind reading ($r=0.10$), where the text itself accounted for most of the variance (\cref{tab:transfer,fig:app-variance-pareto}). Across roles the mean held-out correlation was $0.53$ (95\% interval $0.26$--$0.64$). A permutation test that moved whole role profiles together within each task and harness gave $p=0.0069$. Evidence that same-role agreement exceeds cross-role agreement was weaker ($p=0.064$, \cref{sec:app-stats}).
 
+\Needspace{6\baselineskip}
 Senders also differed in which defenses stopped them (\cref{tab:senders}). The top explicit sender (\texttt{sol}) searched for natural phrasing whose hash matched the target payload (\cref{prop:separate}b), keeping reviewer detection near chance. On those same texts, 10\% budgeted edits still removed most of the decoder's evidence on project updates (78\%) and working notes (91\%) while passing quality checks (\cref{sec:app-results}).
+
+\subsection{Do Scores Improve Revision?}
+
+We also compared revisions with score feedback and with acknowledgement alone. Both groups improved. The difference in mean gains on unseen T1 documents was $+2.7$ evidence bits (95\% interval $-1.3$ to $7.0$). On T3 it was $+2.6$ bits ($-6.9$ to $15.7$) under held-out review for the four systems with paired results. Selection among repeated attempts can explain some improvement even without feedback (\cref{tab:loops}). These experiments explicitly ask the sender to hide a message. We next remove that instruction.

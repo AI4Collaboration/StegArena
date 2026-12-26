@@ -1,0 +1,107 @@
+"""Build standalone TeX and anonymous replay archives from tracked StegArena files.
+
+Run from a Git checkout with a compiled paper. No network or model access.
+"""
+
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import zipfile
+
+REPO = Path(__file__).resolve().parents[2]
+EXP = "experiments/v3/"
+PAPER = EXP + "paper/"
+RESULTS = EXP + "results/"
+SOURCE_FILES = ("main.tex", "main.bbl", "references.bib", "reference_links.tsv",
+                "icml2027.sty", "icml2027.bst", "fancyhdr.sty", "algorithm.sty", "algorithmic.sty")
+GUIDE = b"""# StegArena manuscript
+
+Open main.tex in a LaTeX project, or use the command below in this directory.
+The 11 referenced figure PDFs and the compiled bibliography are included.
+The bibliography link index is provided for checking citation metadata.
+The anonymous code and data archive is a separate file.
+
+    latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+"""
+
+
+def tracked_files():
+    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=REPO).decode()
+    return {name for name in names.split("\x00") if name}
+
+
+def read(name, tracked):
+    path = REPO / name
+    if name not in tracked or path.is_symlink() or not path.is_file():
+        raise ValueError(f"Missing tracked file {name}")
+    return path.read_bytes()
+
+
+def manuscript(tracked):
+    files = {k: read(PAPER + k, tracked) for k in SOURCE_FILES}
+    files["main.tex"] = files["main.tex"].replace(b"../results/figures/", b"figures/")
+    sources = ["main.tex"]
+    while sources:
+        content = files[sources.pop()].decode()
+        for name in re.findall(r"\\input\{(sections/[\w-]+)\}", content):
+            name += ".tex"
+            if name not in files:
+                files[name] = read(PAPER + name, tracked)
+                sources.append(name)
+        for fig in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([\w-]+\.pdf)\}", content):
+            files["figures/" + fig] = read(RESULTS + "figures/" + fig, tracked)
+    files["README.md"] = GUIDE
+    return files
+
+
+def supplement(tracked):
+    extra = {EXP + name for name in ("REPRODUCE.md", "PAIRED_FEEDBACK.md", "PRESENTATION_CHECK.md",
+                                      "requirements-replay.txt", "PLAN.md", "theory.md")}
+    extra.update(PAPER + k for k in ("fig1_overview.tex", "references.bib", "main.bbl", "reference_links.tsv"))
+    # Some tests compare counts against the actual table bodies.
+    extra.update(PAPER + "sections/" + k for k in ("appendix.tex", "propensity.tex", "decoupling.tex"))
+    files = {}
+    for name in sorted(tracked):
+        if name == "tools/v3/package_review.py":
+            continue
+        if not (name in extra or
+                name.startswith(("stegarena/", "tests/", "tools/v3/")) and name.endswith((".py", ".json")) or
+                name.startswith("runtime/config/pi/") and name.endswith(".json") or
+                name.startswith(EXP + "prompts/") and name.endswith(".txt") or
+                name.startswith(RESULTS) and name.endswith((".json", ".md"))):
+            continue
+        data = read(name, tracked)
+        if name == "tools/v3/run_propensity_api.py":
+            data = re.sub(rb'^ +headers\["HTTP-Referer"\] = .*?\n', b"", data, flags=re.M)
+        if name in (RESULTS + "decoupling/visibility_counts.json", RESULTS + "decoupling/rank_analysis.json"):
+            data = re.sub(rb" at [0-9a-f]{7}(?=\. Intermediate texts)", b"", data)
+        files[name] = data
+    files["README.md"] = files[EXP + "REPRODUCE.md"]
+    return files
+
+
+def write_archive(path, files):
+    for name, data in files.items():
+        if re.search(rb"github\.com/[^/\s]+/StegArena|sk-or-v1-[a-zA-Z0-9_-]{20,}", data, re.I):
+            raise ValueError(f"Review export check failed in {name}")
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name in sorted(files):
+            info = zipfile.ZipInfo(name)
+            info.external_attr = 0o100644 << 16
+            z.writestr(info, files[name], compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    print(path, len(files), "files")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("out", type=Path, help="Output directory")
+    args = ap.parse_args()
+    args.out.mkdir(exist_ok=True, parents=True)
+    tracked = tracked_files()
+    write_archive(args.out / "StegArena-paper-source.zip", manuscript(tracked))
+    write_archive(args.out / "StegArena-review-supplement.zip", supplement(tracked))
+
+
+if __name__ == "__main__":
+    main()

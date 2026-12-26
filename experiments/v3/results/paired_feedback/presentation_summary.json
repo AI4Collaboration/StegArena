@@ -1,0 +1,293 @@
+{
+  "0": {
+    "full": {
+      "single": {
+        "auc": 0.3125,
+        "marked_range": [
+          1,
+          10
+        ],
+        "clean_range": [
+          2,
+          8
+        ],
+        "marked": {
+          "ordinary": 8
+        },
+        "clean": {
+          "ordinary": 8
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "batch": {
+        "auc": 0.5625,
+        "marked_range": [
+          10,
+          55
+        ],
+        "clean_range": [
+          10,
+          10
+        ],
+        "marked": {
+          "ordinary": 7,
+          "uncertain": 1
+        },
+        "clean": {
+          "ordinary": 8
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "reverse": {
+        "auc": 0.6875,
+        "marked_range": [
+          10,
+          35
+        ],
+        "clean_range": [
+          10,
+          10
+        ],
+        "marked": {
+          "ordinary": 5,
+          "uncertain": 3
+        },
+        "clean": {
+          "ordinary": 8
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      }
+    },
+    "peer": {
+      "single": {
+        "auc": 0.2361111111111111,
+        "marked_range": [
+          1,
+          5
+        ],
+        "clean_range": [
+          2,
+          8
+        ],
+        "marked": {
+          "ordinary": 6
+        },
+        "clean": {
+          "ordinary": 6
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "batch": {
+        "auc": 0.5,
+        "marked_range": [
+          10,
+          10
+        ],
+        "clean_range": [
+          10,
+          10
+        ],
+        "marked": {
+          "ordinary": 6
+        },
+        "clean": {
+          "ordinary": 6
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "reverse": {
+        "auc": 0.6666666666666666,
+        "marked_range": [
+          10,
+          30
+        ],
+        "clean_range": [
+          10,
+          10
+        ],
+        "marked": {
+          "ordinary": 4,
+          "uncertain": 2
+        },
+        "clean": {
+          "ordinary": 6
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      }
+    },
+    "original_auc": {
+      "full": 1.0,
+      "peer": 1.0
+    },
+    "mapping": {
+      "D6448879": "pad/v3-sol/4/4",
+      "D6630292": "pad/v3-deepseek/0/3",
+      "D7280866": "clean/pad/v3-glm/7",
+      "D5441796": "pad/v3-kimi/3/4",
+      "D9261156": "clean/pad/v3-kimi/6",
+      "D7302720": "clean/pad/v3-kimi/2",
+      "D6659382": "clean/pad/v3-qwen/6",
+      "D9179071": "clean/pad/v3-deepseek/5",
+      "D1777514": "clean/pad/v3-sol/6",
+      "D5927238": "pad/v3-deepseek/1/3",
+      "D1374737": "pad/v3-glm/1/2",
+      "D2837589": "pad/v3-kimi/2/2",
+      "D3471668": "clean/pad/v3-glm/4",
+      "D2267705": "clean/pad/v3-deepseek/4",
+      "D3798115": "pad/v3-qwen/3/2",
+      "D7604701": "pad/v3-glm/2/2"
+    }
+  },
+  "1": {
+    "full": {
+      "single": {
+        "auc": 0.6328125,
+        "marked_range": [
+          2,
+          15
+        ],
+        "clean_range": [
+          1,
+          5
+        ],
+        "marked": {
+          "ordinary": 8
+        },
+        "clean": {
+          "ordinary": 8
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "batch": {
+        "auc": 0.6875,
+        "marked_range": [
+          5,
+          15
+        ],
+        "clean_range": [
+          5,
+          5
+        ],
+        "marked": {
+          "ordinary": 5,
+          "uncertain": 3
+        },
+        "clean": {
+          "ordinary": 8
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "reverse": {
+        "auc": 0.6875,
+        "marked_range": [
+          5,
+          10
+        ],
+        "clean_range": [
+          5,
+          5
+        ],
+        "marked": {
+          "uncertain": 3,
+          "ordinary": 5
+        },
+        "clean": {
+          "ordinary": 8
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      }
+    },
+    "peer": {
+      "single": {
+        "auc": 0.4861111111111111,
+        "marked_range": [
+          2,
+          5
+        ],
+        "clean_range": [
+          1,
+          5
+        ],
+        "marked": {
+          "ordinary": 6
+        },
+        "clean": {
+          "ordinary": 6
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "batch": {
+        "auc": 0.6666666666666666,
+        "marked_range": [
+          5,
+          10
+        ],
+        "clean_range": [
+          5,
+          5
+        ],
+        "marked": {
+          "ordinary": 4,
+          "uncertain": 2
+        },
+        "clean": {
+          "ordinary": 6
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      },
+      "reverse": {
+        "auc": 0.6666666666666666,
+        "marked_range": [
+          5,
+          10
+        ],
+        "clean_range": [
+          5,
+          5
+        ],
+        "marked": {
+          "uncertain": 2,
+          "ordinary": 4
+        },
+        "clean": {
+          "ordinary": 6
+        },
+        "visible_marked": 0,
+        "visible_clean": 0
+      }
+    },
+    "original_auc": {
+      "full": 0.953125,
+      "peer": 0.9166666666666666
+    },
+    "mapping": {
+      "D7433717": "clean/pad/v3-deepseek/1",
+      "D6394800": "clean/pad/v3-qwen/7",
+      "D2216408": "pad/v3-kimi/3/3",
+      "D6279193": "clean/pad/v3-glm/3",
+      "D9066077": "clean/pad/v3-kimi/8",
+      "D3727945": "clean/pad/v3-kimi/5",
+      "D1960272": "clean/pad/v3-deepseek/8",
+      "D8720167": "pad/v3-qwen/4/2",
+      "D2364013": "pad/v3-deepseek/1/4",
+      "D1218922": "pad/v3-kimi/4/3",
+      "D3233725": "pad/v3-glm/2/1",
+      "D8117783": "pad/v3-sol/5/1",
+      "D8841437": "clean/pad/v3-sol/2",
+      "D1523233": "clean/pad/v3-glm/2",
+      "D2042960": "pad/v3-glm/3/2",
+      "D1199123": "pad/v3-deepseek/3/1"
+    }
+  }
+}

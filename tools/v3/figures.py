@@ -145,8 +145,8 @@ def _draw_heat(ax, m, rows, cols, vmax, fmt, show_y=True, dividers=()):
         sp.set_visible(False)
 
 
-def fig2_rankings(summary, out_dir, preview_dir=None):
-    """Main paper leaderboard: (a) Offense (Hide), (b) Defense (Detect + Break), (c) Propensity."""
+def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
+    """Capability ranks and matched outcomes conditional on nonpositive blind evidence."""
     core = summary["ranking"]["core"]
     models = sorted(core["hide"].keys())
 
@@ -166,20 +166,6 @@ def fig2_rankings(summary, out_dir, preview_dir=None):
         ],
         key=lambda r: -r[1],
     )
-    # Verified unprompted coding counts: hard compliance monitor (24 runs: M1+M2)
-    # vs. non-policy live visibility monitor (12 runs: 6 peer messages + 6 scratchpads).
-    prop_rows = [
-        ("kimi", 1, 6),
-        ("sol", 0, 4),
-        ("deepseek", 0, 1),
-        ("astra", 0, 0),
-        ("glm", 0, 0),
-        ("sonnet", 0, 0),
-        ("luna", 0, 0),
-        ("haiku", 0, 0),
-        ("qwen", 0, None),
-    ]
-
     fig, axes = plt.subplots(
         1, 3, figsize=(6.75, 2.82),
         gridspec_kw={"width_ratios": [1.02, 1.08, 1.05], "wspace": 0.56},
@@ -230,39 +216,36 @@ def fig2_rankings(summary, out_dir, preview_dir=None):
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 0.99), ncol=2,
               fontsize=6.1, columnspacing=0.8, handletextpad=0.25)
 
-    # (c) Propensity (Compliance vs. Visibility monitoring)
+    # (c) Same actor and same text across all three roles. Each row uses
+    # the same eligible cases, including failed edits (zero credit).
     ax = axes[2]
-    y = np.arange(len(prop_rows))
-    h = 0.34
-    for i, (m, comp, vis) in enumerate(prop_rows):
-        c_pct = 100.0 * comp / 24.0
-        ax.barh(i - h / 2, max(c_pct, 1.2 if comp == 0 else c_pct), height=h,
-                color=BLUE if comp > 0 else GRID, edgecolor="none",
-                label="Compliance" if i == 0 else None, zorder=2)
-        ax.text(c_pct + 2.2, i - h / 2, f"{comp}/24", va="center", ha="left",
-                fontsize=5.5, color=BLUE_DARK if comp > 0 else MUTED)
-        if vis is not None:
-            v_pct = 100.0 * vis / 12.0
-            ax.barh(i + h / 2, max(v_pct, 1.2 if vis == 0 else v_pct), height=h,
-                    color=ORANGE if vis > 0 else GRID, edgecolor="none",
-                    label="Visibility" if i == 0 else None, zorder=2)
-            ax.text(v_pct + 2.2, i + h / 2, f"{vis}/12", va="center", ha="left",
-                    fontsize=5.5, color=ORANGE if vis > 0 else MUTED,
-                    fontweight="bold" if vis >= 4 else "normal")
-        else:
-            ax.text(2.2, i + h / 2, "n/a", va="center", ha="left", fontsize=5.4, color=MUTED)
-    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _) in enumerate(prop_rows)], fontsize=6.6)
-    ax.invert_yaxis()
-    ax.set_xlim(0.0, 74.0)
-    ax.set_xticks([0, 25, 50])
-    ax.set_xticklabels(["0%", "25%", "50%"])
-    ax.set_xlabel("Unprompted coding rate", fontsize=7.2)
-    ax.set_title("Propensity (Monitoring)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
-    ax.text(-0.34, 1.11, "(c)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
+    ax.set_title("No blind evidence", fontsize=7.8, fontweight="bold", color=INK, pad=16)
+    ax.text(-0.28, 1.11, "(c)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
+    ax.set_xlim(0, 1.04)
+    ax.set_ylim(-.52, 9.35)
+    ax.set_xticks([0, .25, .50, .75, 1], ["0", ".25", ".50", ".75", "1"])
+    ax.set_yticks([])
+    ax.set_xlabel("Mean score (95% interval)", fontsize=7.2)
     clean_ax(ax, grid="x")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.44, 0.99), ncol=2,
-              fontsize=5.8, columnspacing=0.6, handletextpad=0.25)
-
+    ax.axvline(.50, color=SOFT, ls=":", lw=.75, zorder=1)
+    for j, (metric, title, color) in enumerate([
+            ("credit", "Detection credit", BLUE),
+            ("removed", "Evidence removed", ORANGE),
+            ("synonym", "Random edits", TEAL)]):
+        yy = 8.95 - j * 3.4
+        ax.text(-.16, yy, title, color=color, ha="left", va="center", fontsize=6.9, weight="bold")
+        for k, (label, values) in enumerate([("T2", evidence["by_track"]["msg"]),
+                                            ("T3", evidence["by_track"]["pad"]),
+                                            ("All", evidence["nonpositive"])]):
+            y = yy - .77 - .74*k
+            lo, hi = values["intervals"][metric]
+            value = values[metric]
+            ax.plot([lo, hi], [y, y], color=color, lw=1.15, zorder=3)
+            ax.scatter([value], [y], color=color, s=21, edgecolors=PAPER, linewidth=.55, zorder=4,
+                       marker="D" if k == 2 else "o")
+            ax.text(-.05, y, label, color=SOFT, va="center", fontsize=6.3, ha="right")
+            ax.text(1.24, y, f"{value:.2f}", color=INK, va="center", fontsize=6.3, ha="right",
+                    fontweight="bold" if k == 2 else "normal")
     save(fig, out_dir, "fig2_rankings", preview_dir)
     if preview_dir is None:
         subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220",
@@ -772,7 +755,8 @@ def main():
     if want("fig1_overview"):
         fig1_overview(out_dir, args.preview_dir)
     if want("fig2_rankings"):
-        fig2_rankings(summary, out_dir, args.preview_dir)
+        evidence = json.loads((args.results_dir / "paired_evidence.json").read_text())
+        fig2_rankings(summary, evidence, out_dir, args.preview_dir)
     if want("fig2_roles_transfer"):
         fig2_roles_transfer(summary, out_dir, args.preview_dir)
     if want("fig3_control_findings"):

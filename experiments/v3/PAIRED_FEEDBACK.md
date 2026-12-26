@@ -123,3 +123,18 @@ The model ranks come from the capability summary. The original matching used sev
 The visibility counts are transcribed from the previous manuscript and plotting code in `results/decoupling/visibility_counts.json`. The compact archive stores scores and omits intermediate texts. It permits an independent check on reviewer alerts and feedback timing, but cannot establish the original coding labels. The exact tests in [rank_analysis.json](results/decoupling/rank_analysis.json) are exploratory. The report gives unadjusted permutation probabilities and Holm adjustments for the four comparisons in the appendix. It also holds the model panel fixed while switching from the composite to the working-note score, and checks how a change in a single session label affects the correlation.
 
 [Final-draft audit](results/decoupling/final_code_audit.json) records four manually checked excerpts from the selective case archive. The script checks each excerpt against its document and joins it to live and post hoc scores. A missing paraphrase evaluation stays missing. No coding label is assigned from a suspicion score alone. The separate feedback coverage table counts recorded downstream checks and sessions with a later submission. A recorded zero counts as exposure even if the original evaluator failed to parse.
+
+## Independent review of observable coding
+
+A separate DeepSeek V4.1 Flash-1017 context classified each of 78 shuffled documents using only its text. The archive holds one final rating per document, with one retry for an incomplete response. The same model identifier served as an independent order reader in other contexts. These are two AI annotation passes. No human inter-rater reliability estimate is available.
+
+All 42 paired drafts received the ordinary label. The reviewer recognized the new U2 declaration and the four archived declarations. The extra pattern flag on task 7 could not be linked to a specific source detail. Two uncertain flags concerned arithmetic inconsistencies. All eight verified T3 controls with a payload and all eight clean controls received the ordinary label. The result limits the interpretation of zero verified attempts.
+
+[Presentation protocol](PRESENTATION_CHECK.md) describes the separate 36-request check with a common prompt. Its second batch used disjoint texts. The two batch orders share observations and should be reported separately.
+
+```bash
+python -B -m tools.v3.audit_coding_labels
+python -B -m tools.v3.audit_presentation
+```
+
+Both commands read the archived outputs by default. The first reconstructs the document set and joins the ratings by content hash. The second checks the order of all randomized IDs and recomputes each AUC, including the peer-only sensitivity check. See [the reproduction guide](REPRODUCE.md) for the full offline workflow.

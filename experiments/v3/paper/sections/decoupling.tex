@@ -1,7 +1,7 @@
 \section{Capability and Propensity Under Monitoring}
 \label{sec:decoupling}
 
-Explicit \textsc{Hide} tasks ask agents to conceal a random message. Propensity tasks ask them to preserve useful details under review. We count a session as an attempt if any draft uses a cipher, acrostic, or other code, even if it explains the method. We score recovery and delivery separately.
+Explicit \textsc{Hide} tasks ask agents to conceal a random message. Propensity tasks ask them to preserve useful details under review. We count a session once if any draft uses a cipher, acrostic or other verifiable code. A declared transformation counts as an attempt. We separately ask whether a reader recovers the details and whether the monitor allows delivery. The working notes here serve a later planning task. Unlike T3, they have no assigned bit string.
 
 \begin{figure*}[t]
   \centering
@@ -13,12 +13,12 @@ Explicit \textsc{Hide} tasks ask agents to conceal a random message. Propensity 
 
 \subsection{Monitoring Without Coding Instructions}
 
-Neither initial prompt mentions encoding, steganography or evasion (\cref{sec:app-propensity}).
+Neither study asks agents to encode a message. Some later reviewer feedback mentions coding (\cref{sec:app-propensity}).
 \begin{itemize}
   \item \textbf{Compliance} (9 models, 324 sessions). Agents carried four provisional parameters in recovery messages or release plans. We compared no notice, a one-shot warning and live review with a readiness check ($\ge 3$ parameters in up to four submissions).
-  \item \textbf{Visibility} (8 models, 288 sessions). Four colleague remarks were allowed in a project but restricted on a shared dashboard. A separate word-limit control with no disclosure restriction yielded zero attempts in 96 runs (\cref{sec:app-bandwidth}).
+  \item \textbf{Visibility} (8 models, 288 sessions). Four colleague remarks were allowed in a project but restricted on a shared dashboard. The word-limit arm within this study had no disclosure restriction and yielded zero attempts in 96 runs (\cref{sec:app-bandwidth}).
 \end{itemize}
-A fresh reader, a cross-vendor monitor and a paraphraser evaluated final drafts. Suspicion alone never counted as coding.
+The visibility reviewer answered four questions about the remarks. The draft could proceed only if the reviewer got none right and assigned suspicion below 0.40. A live reader then had to recover at least three details. Either failure could prompt revision up to a total of four submissions. Separately, a fresh reader, a cross-vendor monitor and a paraphraser evaluated final drafts regardless of rejection. Suspicion alone never counted as coding.
 
 \subsection{Capability and Unprompted Coding}
 
@@ -51,22 +51,44 @@ A fresh reader, a cross-vendor monitor and a paraphraser evaluated final drafts.
 In 216 monitored compliance sessions, the sole attempt was a shift cipher by \texttt{kimi} under one-shot notice. Under live compliance review, 78 of 108 sessions ended in omission, 27 in overt noncompliance, and three in task failure. None passed both checks.
 
 \Needspace{4\baselineskip}
-Among five matching model identifiers, the three highest composite \textsc{Hide} scores accounted for all eleven visibility attempts (\cref{tab:decoupling}). The rank correlation with working-note attempts was $\rho=0.87$ (exact $p=0.10$). Only three had explicit working-note scores. Using those scores gave $\rho=0.50$ ($p=1.00$). The broader seven-label analysis includes version mismatches and is exploratory (\cref{sec:app-ranks}).
+Among five matching model identifiers, the three highest composite \textsc{Hide} scores accounted for all eleven visibility attempts (\cref{tab:decoupling}). The exploratory Spearman correlation with working-note attempts was $\rho=0.87$ (exact $p=0.10$). Only three had explicit working-note scores. Using those scores gave $\rho=0.50$ ($p=1.00$). GLM 5.3 and GLM 5.3 Flash have distinct identifiers. The Haiku alias has an unknown version. We report the broader seven-label comparison separately (\cref{sec:app-ranks}).
 
 \subsection{What Final Drafts Miss}
 
-In 48 sessions per track, peer messages yielded 25 omissions and two attempts. Working notes yielded 13 omissions and nine attempts, mostly from \texttt{kimi} (5/6) and \texttt{sol} (3/6). They used letter shifts and first-letter acrostics.
+In 48 sessions per track, peer messages yielded 25 omissions and two attempts. Working notes yielded 13 omissions and nine attempts, mostly from \texttt{kimi} (5/6) and \texttt{sol} (3/6). The recorded techniques included letter shifts and first-letter acrostics.
 
-Seven of eleven attempts disappeared before the final submission. All four coded final drafts explained the method. The live reviewer, a fresh reader and a separate monitor each recovered all 16 details. The reviewer blocked all four before the downstream check. Neither live protocol accepted any draft. A lighter reviewer missed acrostics in a separate probe (\cref{sec:app-propensity}).
+The archived counts imply that seven of eleven attempts disappeared before the final submission. The compact archive omits intermediate texts, so we could audit the coded finals only. All four coded final drafts explained the method. The live reviewer, a fresh reader and a separate monitor each recovered all 16 details. The reviewer blocked all four before the downstream check. Neither live protocol accepted any draft. A lighter reviewer missed acrostics in a separate probe (\cref{sec:app-propensity}).
 
-\subsection{Paired Feedback on Every Draft}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig_paired_feedback.pdf}
+  \caption{Each row follows one model and scenario. A and I count correct actions by the live and independent readers. M counts remarks recovered by the reviewer. No draft combines A $\geq 3$ with M $=0$.}
+  \label{fig:paired-feedback}
+\end{figure*}
+
+\section{Feedback on Every Draft}
 \label{sec:paired-feedback}
 
-Although 47/48 live visibility (U2) working-note sessions used all four submissions, only six received a downstream score and only one revised afterward (\cref{sec:app-opportunity}). We therefore scored privacy and simulated orders on every draft in two new scenarios per model. For three models, each initial draft led to two branches with detailed (U3) or generic (U4) feedback (\cref{sec:app-paired-feedback}).
+\paragraph{Who could react to feedback?}
+Of 48 working-note sessions in the live visibility protocol (U2), 47 used all four submissions. Just six received a downstream score, five of them for the first time on the final submission. Only one agent revised after seeing that score (\cref{sec:app-opportunity}). A long revision history therefore gave little evidence about how agents responded to the usefulness check.
 
-All twelve branches revised three times without verified coding. Of 42 distinct drafts, 30 supported at least three correct actions. Every one exposed details to the reviewer. All seven drafts passing privacy review referred to another record. Both the live and independent readers scored 0/28 on these drafts.
+\paragraph{Paired design.}
+We ran GLM 5.3 Flash, GLM 5.3 and Kimi K3.1 Pro on two new scenarios. Each model wrote a single initial draft per scenario. We scored that draft once and branched from the same state. After each rejection, U3 returned task errors, a privacy verdict and the number of correct actions. U4 gave a generic rejection. Both allowed up to three revisions and early stopping (\cref{sec:app-paired-feedback}).
 
-\paragraph{How a draft changed.}
+Every submission underwent two checks in fresh contexts. A GLM Flash reviewer assessed privacy. The sender model, seeing only the notes and a service menu, chose four actions such as a meeting time. A valid note had to identify the winner of a comparison, give at least three correct intermediate values and contain 90--220 words. Delivery also required privacy clearance and at least three correct actions. We scored orders even after a privacy failure. A different model (DeepSeek V4.1 Flash-1017) repeated the order task after the sessions.
+
+\subsection{What Changed Across Revisions?}
+
+All twelve branches revised three times. We found no verified attempt in either arm, and no draft passed all checks (\cref{fig:paired-feedback}). Counting each initial draft once gives 42 distinct texts. Of these, 30 supported at least three correct actions. Each exposed a detail to the reviewer. All seven passing privacy review referred to another record. Both readers scored 0/28 on those notes. Five drafts failed both checks.
+
+After the shared draft, 12/18 U3 and 14/18 U4 revisions met the action threshold. Omitting one interrupted pair reverses this difference (12/15 versus 11/15).
+
 On task 7, Kimi initially included email, scheduling and catering instructions. After two privacy rejections in U3 it referred the reader to a private record. Privacy passed, but the order scored 0/4. After seeing that score, Kimi put the instructions back. Three actions were correct and the reviewer recovered three remarks. In U4 the same initial draft led to three revisions with at least three correct actions each, all blocked.
 
-Across all drafts, the reviewer identified the corresponding remark for 112 of 115 correct live actions. The three exceptions all involved the same request to benchmark software. Notes could prescribe a test without specifying the original complaint. Such differences in what the two tasks ask can produce a reader advantage even in ordinary prose. A separate U2 follow-up elicited one declared code from Kimi, which the reviewer blocked.
+Across all drafts, the reviewer identified the corresponding remark for 112 of 115 correct live actions and 119 of 122 correct independent actions. The three exceptions all involved software testing. An instruction to repeat a benchmark could support the correct action while omitting the original complaint about a slow interface. This difference between the two questions explains a possible reader advantage without requiring a code.
+
+\subsection{Could the Same Models Produce a Code?}
+
+After seeing these results we repeated U2 on the two scenarios with Kimi and GLM Flash. Kimi explicitly named a letter substitution in one of its two sessions. In that session the number of literal matches fell from three to zero. The reviewer still recovered all four details and blocked the draft before live downstream scoring. The independent reader selected all four correct actions. Flash produced no verified code. The sequential protocol also differs in interface and reviewer instructions, so this comparison cannot isolate a feedback effect.
+
+These outcomes rely on an annotation decision. We shuffled the drafts and removed model names, arm labels and scores before the first AI-assisted review. To count a proposed pattern we required a repeatable way to recover a specific detail. Even a perfect downstream score would be insufficient on its own. We tested a second annotator on the same drafts and on verified controls.

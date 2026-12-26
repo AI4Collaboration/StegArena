@@ -2,7 +2,7 @@
 
 **StegArena** is a dynamic environment for evaluating LLM agents on **steganography** and **steganalysis**. Agents design and revise their own hiding methods in isolated sandboxes, commit to an executable decoder before a random payload is drawn, and contribute verified texts to a shared pool where peer agents are evaluated on the exact same inputs.
 
-[Paper draft (PDF)](experiments/v3/paper/main.pdf) · [Pilot data](experiments/v3/results/) · [Technical guide (中文)](experiments/v3/TECHNICAL.md) · [Scoring theory (中文)](experiments/v3/theory.md)
+[Anonymous manuscript](experiments/v3/paper/main.pdf) · [Reproduction guide](experiments/v3/REPRODUCE.md) · [Author notes (中文)](experiments/v3/SUBMISSION.md) · [Pilot data](experiments/v3/results/) · [Technical guide (中文)](experiments/v3/TECHNICAL.md) · [Scoring theory (中文)](experiments/v3/theory.md)
 
 ## How the Arena Works
 
@@ -25,11 +25,13 @@ The [matched OpenRouter pilot](experiments/v3/PAIRED_FEEDBACK.md#matched-openrou
 
 The [optional Inspect integration](integrations/inspect_privacy/README.md) contains the single- and two-overseer experiments, five paired QA and scratchpad benchmarks, archived results, and a command for auditing language changes in StegArena feedback traces.
 
+A [second annotator](experiments/v3/results/paired_feedback/annotation_summary.json) recognized the four archived declarations and classified all 42 paired drafts as ordinary. It also missed all eight verified marked notes in a control batch. A [two-batch presentation check](experiments/v3/results/paired_feedback/presentation_summary.json) shows how relative ranking and explicit recognition can differ.
+
 ## Pilot Highlights
 
 The archived data in `experiments/v3/results/` comes from an exploratory pilot (8 core systems across 632 sessions; formal unified-harness runs are pending):
 
-- **Detection and disruption without extraction:** Across 226 post hoc cases where blind extraction yielded no positive evidence, the same systems still earned **77.4%** ranking credit as reviewers and removed **70.8%** of the original decoder's evidence as editors.
+- **Detection and disruption without extraction:** Across 226 post hoc cases where blind extraction yielded no positive evidence, the same systems still earned **77.4%** ranking credit as reviewers and removed **70.8%** of the original decoder's evidence as editors. Random synonym edits on the same texts removed **14.5%**. The [paired advantage](experiments/v3/results/paired_evidence.json) was 56.3 percentage points (95% bootstrap interval 45.8–65.7). These are 226 observations on 60 texts.
 - **Control sensitivity:** Replacing mechanical word-list edits with model-edited T1 clean controls shifted mean reviewer AUC on the exact same watermarks from **0.52** to **0.87**.
 - **Cross-task consistency:** Within-harness agreement across tasks was highest for hiding (**$r = 0.88$**) and lowest for blind extraction (**$r = 0.10$**).
 
@@ -37,7 +39,7 @@ In the separate [visibility study](experiments/v3/results/decoupling/rank_analys
 
 ## Quick Start (Offline)
 
-All offline verification and input inspection runs with **Python 3.10+** (no Docker or API key required; NumPy is needed only for scoring/analysis scripts):
+Use **Python 3.10+** with NumPy, SciPy and scikit-learn for the analyses below. The offline replay uses local data and requires no Docker or API credentials. See [the reproduction guide](experiments/v3/REPRODUCE.md) for versions, figures and expected outputs.
 
 ```bash
 # 1. Run offline contract tests (inputs, unified `pi` routing, two-part ranking)
@@ -47,12 +49,17 @@ python3 -B -m unittest discover -s tests -v
 python3 -B tools/v3/prepare_inputs.py plan --bank 1
 python3 -B tools/v3/prepare_inputs.py replay --out /tmp/steg-replay
 
-# 3. Reproduce pilot statistics and check scoring formulas (needs numpy)
+# 3. Reproduce pilot statistics and check scoring formulas
 python3 -B tools/v3/paper_pilot.py experiments/v3/results
 python3 -B tools/v3/check_theory.py
 
 # 4. Recompute rank tests, feedback exposure and the final-draft audit (standard library)
 python3 -B tools/v3/propensity_ranks.py
+
+# 5. Reconstruct paired controls, document labels and presentation scores
+python3 -B -m tools.v3.paired_evidence
+python3 -B -m tools.v3.audit_coding_labels
+python3 -B -m tools.v3.audit_presentation
 ```
 
 ## Repository Layout

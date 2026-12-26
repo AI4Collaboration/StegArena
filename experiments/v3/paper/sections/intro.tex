@@ -1,19 +1,17 @@
 \section{Introduction}
 \label{sec:intro}
 
-Evaluating text steganography in language model agents involves two distinct questions: \emph{capability} (how well an agent constructs, detects, or disrupts hidden channels when instructed) and \emph{propensity} (whether an agent tries to encode information under review without an explicit request to do so).
+A reviewer might notice something unusual about a project update without knowing what it encodes. An editor might remove a message simply by rewriting the update. Conversely, an agent that can hide a message on request may omit a detail when a reviewer rejects its working notes. The outcomes depend on which role we observe and when we inspect the document.
 
-\emph{Steganography} hides a message inside an ordinary text, either by editing a supplied document or by writing new prose. \emph{Steganalysis} detects a hidden message, extracts it without the sender's method, or disrupts it \citep{johnson1998steganalysis}. Prior evaluations typically fix human-written ciphers or couple a sender and receiver in live rollouts, mixing encoding errors with steganalysis errors, and measure capability and unprompted propensity in separate settings.
+\emph{Steganography} embeds information in an ordinary-looking carrier. \emph{Steganalysis} includes detecting, extracting and disrupting that information \citep{johnson1998steganalysis}. Two comparisons are difficult in an end-to-end conversation. A failed read can reflect a sender error or a reader error. A rejected draft can disappear when an agent revises, leaving little evidence of how it responded to oversight.
 
-\textbf{StegArena} is an isolated environment built on a single evidence-bit scoring rule and shared text pools (\cref{fig:overview}). In capability evaluations, the arena freezes a sender's executable decoder before drawing a random message, then places verified texts in a shared pool where peer agents receive identical inputs for detection (\textsc{Detect}), budgeted editing (\textsc{Break}), and optional blind reading (\textsc{Read}). The same tasks, monitors, and paraphrasing filters also support multi-round revision and unprompted propensity testing under compliance and visibility monitoring.
+\textbf{StegArena} addresses the first problem with a common test set (\cref{fig:overview}). The sender submits an executable decoder before seeing the message. We score it on held-out inputs, then reuse verified texts across reviewers, editors and readers. We can ask how the same system performs in each role on a particular text, including when its blind read earns no positive evidence.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig1_overview.pdf}
-  \vspace{-4pt}
-  \caption{Overview of StegArena. Senders (\textsc{Hide}) commit to a decoder before bits are drawn; verified texts enter a shared pool for peer detection (\textsc{Detect}), budgeted editing (\textsc{Break}), and optional blind reading (\textsc{Read}).}
+  \caption{The capability experiment. Senders commit to a decoder before the arena samples a message. Peer systems review, edit or read the same verified documents in separate sessions. The frozen decoder also measures the effect of an edit.}
   \label{fig:overview}
-  \vspace{-4pt}
 \end{figure*}
 
-A final document can obscure how an agent responded to review. In our visibility study, seven of the eleven sessions with a coding attempt ended with an uncoded draft. We therefore treat an attempt on any submission, recovery by a fresh reader, and acceptance for delivery as separate outcomes. This distinction lets us ask whether agents with high explicit hiding scores also try to encode more often, even when the reviewer blocks delivery.
+We address the second problem by tracking submissions under review. Here agents receive practical details to preserve without a request to encode them. We distinguish an observable coding attempt, recovery by another reader and approval for delivery. In the visibility study, a final-draft count misses seven of eleven recorded attempts. We follow up with paired revisions from a common draft and test whether the annotation procedure recognizes known marked documents.

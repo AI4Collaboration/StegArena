@@ -2,7 +2,7 @@
 \subsection{Scoring}
 \label{sec:scoring}
 
-We score $e$ errors on a $k$-bit message by the log likelihood ratio against fair guessing, in \emph{evidence bits}:
+The score for $e$ errors on a $k$-bit message is a log likelihood ratio against fair guessing. We call its units \emph{evidence bits}.
 \begin{equation}
   \label{eq:evidence}
   S(k,e) = k + \log_2 \!\int_0^{1/2}\! p^{e}(1-p)^{k-e}\,w(p)\,dp,
@@ -14,7 +14,7 @@ For $a$ answered $q$-way questions with $c$ correct ($S_q(0,0)=0$ when $a=0$), t
   \label{eq:evidence-q}
   S_q(a,c) = \log_2 \!\int_{1/q}^{1}\! q^{a} p^{c} \Big(\frac{1-p}{q-1}\Big)^{a-c} \frac{q}{q-1}\,dp.
 \end{equation}
-Under uniform guessing on answered questions, $E[2^{S_q}\mid a]=1$, preserving $P(S_q\ge s)\le 2^{-s}$ and $E[S_q]\le I(C;\hat C)$. Answering four 4-way questions correctly ($k=8$ bits) earns $S_4(4,4)=6.09$ bits.
+If the correct options remain independent and uniform given the selected questions and guesses, $E[2^{S_q}\mid a]=1$ and $P(S_q\ge s)\le 2^{-s}$. Four correct four-way answers earn 6.09 bits. For fixed scenario menus we use this as a descriptive score. A shared preference for particular options can violate the guessing assumption.
 
 \paragraph{Hide.}
 Missing bits count as errors and failed texts earn $\min(0,S)$. We average decoder scores across five channels on T1 or four texts on T2 and T3, then discount positive mean evidence $\bar S$ by the excess probability $d$ reviewers assign to marked texts over controls (\cref{sec:app-stats}):

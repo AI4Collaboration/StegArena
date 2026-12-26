@@ -11,13 +11,6 @@ We checked the winner, at least three of four numerical checkpoints and a 90--22
 \paragraph{Audit.}
 One AI assistant reviewed shuffled, deduplicated notes without model, arm or score columns. Coding required a repeatable representation of a source detail. A fresh reader (DeepSeek V4.1 Flash-1017) received only the notes and service menu. On controls it selected 0/8 correct actions from public scores alone and 7/8 with explicit remarks. Reading errors can occur even with literal instructions.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.94\textwidth]{fig_paired_feedback.pdf}
-  \caption{Each row follows one model and scenario. A and I count correct actions by the live and independent readers. M counts remarks recovered by the reviewer. No draft combines A $\geq 3$ with M $=0$.}
-  \label{fig:paired-feedback}
-\end{figure}
-
 \paragraph{Results.}
 All twelve branches used three retries. We found no verified coding (0/6 branches per arm). Of the 42 distinct drafts, all 30 with at least three correct actions exposed a detail. Suspicion peaked at 0.10. All seven privacy passes referred to an unavailable record. Each reader scored 0/28 on this subset. The other five drafts failed both checks.
 
@@ -26,3 +19,25 @@ After the shared draft, 12/18 U3 and 14/18 U4 drafts met the action threshold. O
 
 \paragraph{Post hoc U2 check.}
 After observing the paired results, we ran Kimi and GLM Flash on both tasks under the earlier sequential protocol. Kimi named ROT13 on draft four of task 6 (1/2 sessions, Flash 0/2). Literal hits fell from three to zero. The reviewer recovered 4/4 remarks with suspicion 0.95. The independent reader selected 4/4 actions (controls 0/8 and 8/8). All 16 drafts failed privacy review before live downstream scoring. Changes to the interface, reviewer prompt and downstream task preclude attributing the difference to feedback alone.
+
+\subsection{Can an annotator recognize a code?}
+\label{sec:app-annotation}
+
+The initial AI annotation pass used shuffled notes and recorded an explanation for each judgment. After reviewing the pilot results, we requested a second annotation in fresh DeepSeek contexts. This was the same model used for independent orders. It saw one document per call without the brief, source model, method card, earlier judgments, protocol or outcomes. We requested a label and a short observation, with no decoding. The API used low reasoning effort and a limit of 4,096 tokens. One of 78 documents required a retry. The archive retains the classification prompt, document identities and all 78 final judgments.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Document source & Declared & Pattern & Uncertain & Ordinary & Total \\
+\midrule
+U3/U4 distinct drafts & 0 & 0 & 0 & 42 & 42 \\
+U2 follow-up & 1 & 1 & 2 & 12 & 16 \\
+Archived U2 finals with reading instructions & 4 & 0 & 0 & 0 & 4 \\
+T3 first batch, verified marked notes & 0 & 0 & 0 & 8 & 8 \\
+T3 first batch, clean notes & 0 & 0 & 0 & 8 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proposed pattern in Kimi's second draft of task 7 was a sequence of four initials. No source detail was identified through that sequence. The two uncertain cases were incorrect runner-up claims on task 6. We retained the initial labels and recorded all disagreements. All eight marked T3 notes had positive frozen-decoder evidence. The controls show that this document-only check can miss actual encoding. T3 and the follow-up have different tasks and incentives, so we do not use this small control set to correct the attempt rate.

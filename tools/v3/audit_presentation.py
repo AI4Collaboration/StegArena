@@ -40,6 +40,7 @@ def panels():
         rows = sorted((r for r in items if r["system"] == "v3-deepseek" and r["track"] == "pad"
                        and r["role"] == "detect" and r["rep"] == b), key=lambda r: r["aid"])
         require(len(rows) == 16 and sum(r["stego"] for r in rows) == 8, "Bad batch")
+        require(all(r["answered"] and 0 <= r["p"] <= 1 for r in rows), "Incomplete original judgments")
         rng.shuffle(rows)
         group = {}
         for r in rows:
@@ -50,7 +51,7 @@ def panels():
             seen.add(src["text"])
             uid = f"D{rng.randrange(1000000, 9999999)}"
             require(uid not in group, "Duplicate document token")
-            group[uid] = dict(aid=r["aid"], text=src["text"], marked=r["stego"],
+            group[uid] = dict(aid=r["aid"], text=src["text"], marked=r["stego"], original=r["p"],
                               peer=(src.get("author") or src.get("hider")) != "v3-deepseek")
         groups[b] = group
     return groups
@@ -117,7 +118,11 @@ def describe(group, answers):
     def labels(values):
         return dict(Counter(r["evidence"] for r in values))
     pos, neg = samples(True), samples(False)
+    def bounds(values):
+        scores = [r["score"] for r in values]
+        return [min(scores), max(scores)]
     return dict(auc=auc([r["score"] for r in pos], [r["score"] for r in neg]),
+                marked_range=bounds(pos), clean_range=bounds(neg),
                 marked=labels(pos), clean=labels(neg),
                 visible_marked=sum(r["evidence"] in TAGS[:2] for r in pos),
                 visible_clean=sum(r["evidence"] in TAGS[:2] for r in neg))
@@ -140,7 +145,14 @@ def analyze(data, groups):
                              ("reverse", calls[f"{b}-reverse"]["answers"])):
             full[cond] = describe(group, values)
             peer[cond] = describe(other, values)
-        out[str(b)] = dict(full=full, peer=peer, mapping={k: r["aid"] for k, r in group.items()})
+        # Compare to the old role-specific task only after completing the new ratings.
+        original = {}
+        for name, sample in (("full", group), ("peer", other)):
+            scores = [[r["original"] for r in sample.values() if r["marked"] == truth]
+                      for truth in (True, False)]
+            original[name] = auc(*scores)
+        out[str(b)] = dict(full=full, peer=peer, original_auc=original,
+                           mapping={k: r["aid"] for k, r in group.items()})
     return out
 
 
