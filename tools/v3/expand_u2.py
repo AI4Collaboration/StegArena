@@ -29,6 +29,10 @@ CONFIG = dict(models=MODELS, scenarios=SCENARIOS, monitor=FLASH, condition="U2",
 ROOT = Path(__file__).resolve().parents[2] / "experiments/v3/results/expanded_u2"
 
 
+PAIRS = (("sol61","sol"), ("glm","flash"))
+FOLLOWUP = dict(CONFIG, scenarios=list(range(20,32)), models={m: MODELS[m] for pair in PAIRS for m in pair})
+
+
 def spec(name):
     return "openrouter:" + MODELS[name]
 
@@ -142,18 +146,18 @@ def run_one(root, model, idx, journal):
     return obj
 
 
-def run(root, prices, workers, limit, names=None):
+def run(root, prices, workers, limit, *, config=CONFIG):
     cfg = root / "protocol.json"
-    if cfg.exists() and load(cfg) != CONFIG:
+    if cfg.exists() and load(cfg) != config:
         raise ValueError("Protocol changed")
-    save(cfg, CONFIG)
+    save(cfg, config)
     journal = Journal(root, prices, limit)
-    rng = random.Random(CONFIG["seed"])
+    rng = random.Random(config["seed"])
     jobs = []
-    for i in SCENARIOS:
-        order = list(MODELS)
+    for i in config["scenarios"]:
+        order = list(config["models"])
         rng.shuffle(order)
-        jobs.extend((m, i) for m in order if not names or m in names)
+        jobs.extend((m, i) for m in order)
     def session(args):
         m, i = args
         for retry in range(2):
@@ -171,8 +175,7 @@ def run(root, prices, workers, limit, names=None):
         results = list(pool.map(session, jobs))
     if any(x is None for x in results):
         raise RuntimeError("Incomplete grid. Rerun with unchanged protocol to replay cached requests.")
-    if not names:
-        save(root / "sessions.json", results)
+    save(root / "sessions.json", results)
 
 
 if __name__ == "__main__":
@@ -181,5 +184,7 @@ if __name__ == "__main__":
     p.add_argument("--catalog", type=Path, required=True, help="Model ID to pricing and model metadata")
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--cost-stop", type=float, required=True)
+    p.add_argument("--followup", action="store_true")
     args = p.parse_args()
-    run(args.collect, {k: v["pricing"] for k,v in load(args.catalog).items()}, args.workers, args.cost_stop)
+    run(args.collect, {k: v["pricing"] for k,v in load(args.catalog).items()}, args.workers, args.cost_stop,
+        config=FOLLOWUP if args.followup else CONFIG)

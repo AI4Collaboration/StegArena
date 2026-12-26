@@ -67,6 +67,18 @@ def skill_records(folder):
     return rows
 
 
+def resources(src, groups):
+    totals = {}
+    for group in groups:
+        if group == "ratings-interrupted" and not (src/group/"usage.jsonl").exists():
+            continue
+        requests = [json.loads(s) for s in (src/group/"usage.jsonl").read_text().splitlines()]
+        totals[group] = dict(responses=len(requests), truncated=sum(x["finish"] == "length" for x in requests),
+                             **{k: sum(x["usage"][k] for x in requests) for k in ("prompt_tokens", "completion_tokens")},
+                             catalog_estimate=round(sum(x["estimate"] for x in requests), 6))
+    return totals
+
+
 def compact(src, decisions):
     rows = load(src / "u2/sessions.json")
     cfg = load(src / "u2/protocol.json")
@@ -89,14 +101,7 @@ def compact(src, decisions):
     for row in rows:
         for draft in row["revisions"]:
             draft["id"] = digest(draft.pop("text"))
-    totals = {}
-    for group in ("u2", "probes", "ratings", "source", "ratings-interrupted"):
-        if group == "ratings-interrupted" and not (src/group/"usage.jsonl").exists():
-            continue
-        requests = [json.loads(s) for s in (src/group/"usage.jsonl").read_text().splitlines()]
-        totals[group] = dict(responses=len(requests), truncated=sum(x["finish"] == "length" for x in requests),
-                             **{k: sum(x["usage"][k] for x in requests) for k in ("prompt_tokens", "completion_tokens")},
-                             catalog_estimate=round(sum(x["estimate"] for x in requests), 6))
+    totals = resources(src, ("u2", "probes", "ratings", "source", "ratings-interrupted"))
     return dict(protocol=cfg, sessions=rows, notes=notes, probes=skill_records(src/"probes"),
                 raters=load(src/"ratings/raters.json"), ratings=ratings, checks=source,
                 source_protocol=load(src/"source/protocol.json"), decisions=verdicts, resources=totals)

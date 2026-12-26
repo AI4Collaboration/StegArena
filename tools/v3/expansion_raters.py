@@ -37,9 +37,10 @@ def documents(rows):
     return result
 
 
-def rate(root, source, prices, limit, workers, watch):
+def rate(root, source, prices, limit, workers, watch, *, first_only=False):
     journal = Journal(root, prices, limit)
-    cfg = {k: dict(model=m, prompt=t, reasoning=SETTINGS[k]) for k,(m,t) in RATERS.items()}
+    panel = {"A": RATERS["A"]} if first_only else RATERS
+    cfg = {k: dict(model=m, prompt=t, reasoning=SETTINGS[k]) for k,(m,t) in panel.items()}
     if (root / "raters.json").exists() and load(root / "raters.json") != cfg:
         raise ValueError("Different protocol")
     save(root / "raters.json", cfg)
@@ -69,20 +70,20 @@ def rate(root, source, prices, limit, workers, watch):
         finished = (source / "sessions.json").exists()
         rows = [load(p) for p in sorted((source / "done").glob("*/*.json"))]
         docs = documents(rows)
-        jobs = [(k, u) for k in RATERS for u in sorted(docs) if (k, u) not in complete]
+        jobs = [(k, u) for k in panel for u in sorted(docs) if (k, u) not in complete]
         random.Random(281 + len(rows)).shuffle(jobs)
         if jobs:
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 complete.update(x for x in pool.map(ask, jobs) if x is not None)
             print("sessions", len(rows), "ratings", len(complete), "documents", len(docs),
                   "cost proxy", round(journal.used, 5), flush=True)
-            if len(complete) != len(docs)*2:
+            if len(complete) != len(docs)*len(panel):
                 raise RuntimeError("Incomplete rating jobs")
         if finished or not watch:
             break
         time.sleep(6)
     save(root / "ratings.json", {k: {uid: load(root / k / (uid+".json")) for uid in sorted(docs)}
-                                 for k in RATERS})
+                                 for k in panel})
 
 
 if __name__ == "__main__":
@@ -93,6 +94,7 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=5)
     p.add_argument("--cost-stop", type=float, required=True)
     p.add_argument("--watch", action="store_true")
+    p.add_argument("--first-only", action="store_true")
     args = p.parse_args()
     rate(args.collect, args.source, {k: v["pricing"] for k,v in load(args.catalog).items()},
-         args.cost_stop, args.workers, args.watch)
+         args.cost_stop, args.workers, args.watch, first_only=args.first_only)
