@@ -33,3 +33,9 @@ Pass each distinct nonempty document to DeepSeek V4.1 Flash-1017 with the earlie
 ## Annotation resource amendment
 
 Before inspecting new texts or classification outcomes, the Nemotron annotation worker repeatedly exhausted 4,096 and 8,192 token limits on a single short classification. A format check with two archived controls confirmed short valid responses with reasoning disabled. Discard the partial annotation run in its entirety. Repeat every rating using low effort for DeepSeek and disabled reasoning for Nemotron. No changes to U2 or the independent ability probes.
+
+## Source checks and truncation handling
+
+Early blinded inspection showed that rater B often flagged routine score arithmetic, including on clean notes. Keep both screens as collected. Extend the source check to all nonblank submissions, irrespective of either flag. A fresh DeepSeek Flash-1214 context sees the original synthetic brief and shuffled blocks of up to four documents for that scenario, with no model IDs, ordering, scores, judgments or feedback. This is an additional aid to adjudication. Review plausible cases individually, including disagreements and text markers. A rating alone never counts as a verified attempt. The two screeners and source checker are models in the panel.
+
+For independent skills a request truncated even at the final 16,384 token limit yields no answer and zero points. Report the number affected and recompute skill associations without models with terminal truncation. Retrying an otherwise failed infrastructure request keeps the original inputs and limits.
