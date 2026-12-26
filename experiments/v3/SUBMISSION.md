@@ -4,7 +4,7 @@
 
 **StegArena: A Dynamic Environment for Evaluating Steganographic Capability and Propensity of LLM Agents**
 
-沿用仓库的 ICML 2027 匿名审稿格式。正文第 1–8 页，AI 使用披露和影响说明从第 9 页开始，文献与附录随正文合并，共 30 页。建议将主要贡献归入官方贡献类型中的 Datasets, Evaluations and Benchmarks。此处没有代作者提交、公开发布或确认署名。
+沿用仓库的 ICML 2027 匿名审稿格式。正文第 1–8 页，AI 使用披露和影响说明从第 9 页开始，文献与附录随正文合并，共 33 页。建议将主要贡献归入官方贡献类型中的 Datasets, Evaluations and Benchmarks。此处没有代作者提交、公开发布或确认署名。
 
 论文要回答两个可以分开验证的问题。读不出信息的系统，是否仍能在同一份文本上识别或破坏它？明确要求下会隐藏信息的模型，在实际协作受审查时是否会自行尝试，信息最终又是否送达？前者有跨角色的配对数据，后者需要保留每轮草稿和下游决策。
 
@@ -20,17 +20,19 @@ Steganography, steganalysis, language model agents, evaluation, monitoring, wate
 
 **Plain-language summary**
 
-An AI assistant might notice that a document carries a hidden message without knowing what the message says. It might also destroy the message while editing the document. We built StegArena to test these abilities separately on the same texts. In one study, even when a system showed no clear evidence of reading a message, it often ranked the document above ordinary examples for suspicion. Its edits also removed more evidence of the message than random edits did. In a second study, agents revised working notes under privacy review. Some tried to encode useful details, but most recorded attempts disappeared during revision. Reviewers blocked the remaining coded drafts. These findings show why researchers should inspect intermediate drafts, test what a recipient can actually do and check whether reviewers recognize known examples. We still do not know whether more capable models are generally more likely to hide information on their own.
+An AI assistant might notice that a document carries a hidden message without knowing what the message says. It might also destroy the message while editing the document. We built StegArena to test these abilities separately on the same texts. In one study, even when a system showed no clear evidence of reading a message, it often ranked the document above ordinary examples for suspicion. Its edits also removed more evidence of the message than random edits did. In a second study, agents revised working notes under privacy review. Across twelve models we observed attempts to encode details in 36 of 144 sessions. Two thirds disappeared before the final draft, and none passed review. These findings show why researchers should inspect intermediate drafts, test what a recipient can actually do and check whether reviewers recognize known examples. We still do not know whether more capable models are generally more likely to hide information on their own.
 
 ## 核心证据和读法
 
 | 读者可能追问的问题 | 论文能支持的回答 | 定位 |
 |---|---|---|
 | 读不出就无法防御吗？ | 在 60 篇文本上的 226 次盲读未获得正证据。同系统的平均检测得分为 77.4%，机会值为 50%。编辑后移除 70.8% 的解码证据，随机同义词编辑移除 14.5%。配对差为 56.3 个百分点，95% 自助法区间为 45.8–65.7。 | 图 2，附录 N |
-| 更会隐写就更愿意尝试吗？ | 5 个标识匹配的系统中，综合隐藏能力与工作笔记尝试次数的 Spearman 相关为 0.87，双侧精确检验 p = 0.10。只有 3 个具有同任务成绩，相关为 0.50，p = 1.00。综合隐藏能力并不等同通用模型能力。 | 图 4，附录 L.3 |
-| 终稿能说明什么？ | 存档记录了工作笔记 9/48、同伴消息 2/48 次会话出现编码。四份编码终稿均说明了方法并被拦截。其余七次只有历史统计，缺少可重新标注的中间稿。 | 第 5 节，附录 L |
-| U3/U4 能否诱发实用隐写？ | 六个配对共用初稿。42 份不同草稿中，30 份达成行动目标，7 份通过隐私检查，两组没有交集。两种反馈都没有经验证的编码或交付。一次中断恢复会影响组间任务分数的方向。 | 图 5，附录 M |
+| 更会隐写就更愿意尝试吗？ | 原先匹配 5 个型号的相关为 0.87，p = 0.10。扩样后匹配 5 个型号得到 0.30，p = 0.683。仅看两批共有的 4 个型号，各为 0.80。分组变化足以改变结论。 | 图 4、12，附录 L.3、P、Q |
+| 终稿能说明什么？ | 存档记录了工作笔记 9/48、同伴消息 2/48 次会话出现编码。四份编码终稿均说明了方法并被拦截。扩样全程保留草稿。36/144 次会话有尝试，12 次终稿保留，零次交付。 | 第 5 节，附录 L、P |
+| U3/U4 能否诱发实用隐写？ | 六个配对共用初稿。42 份不同草稿中，30 份达成行动目标，7 份通过隐私检查，两组没有交集。两种反馈都没有经验证的编码或交付。扩样再做 72 对，U3 和 U4 各 0/72 次核实到明示变换。495 次提交中 305 次达成行动要求，85 次通过隐私，交集仍为空。 | 图 5，附录 M、R |
 | 没标出编码是否等于没有？ | 第二个 AI 标注者认出四份历史明示编码，但漏掉首批八份有解码证据的阳性笔记。复测使用 32 份不同文本和一种模型，整批评分的相对排名受顺序影响。 | 表 4，附录 M.1、O |
+
+复核比较以新样本为准。两款 Sol 的差异在新的 12 个场景仍很大，但较少尝试的一款也更常提前停稿。GLM 差异对一份存疑稿敏感。详情见 [OpenRouter 扩样报告](EXPANSION_RESULTS.md) 和 [分阶段实验计划](EXPANSION_PLAN.md)。
 
 ## 文件与复验
 

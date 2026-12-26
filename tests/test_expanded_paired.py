@@ -59,3 +59,41 @@ class MatchedCollector(unittest.TestCase):
             self.assertNotEqual(a["feedback"], b["feedback"])
             self.assertEqual(a["text"], b["text"])
             self.assertEqual(a["work_order"], b["work_order"])
+
+
+class PairedReplay(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = load(ROOT / "observations.json")
+
+    def test_paired_replay_and_ties(self):
+        x = report.analysis(self.data)
+        self.assertEqual(x, load(ROOT / "summary.json"))
+        self.assertTrue(set(PROTOCOL["scenarios"]).isdisjoint(SCENARIOS + FOLLOWUP["scenarios"]))
+        self.assertEqual(x["pooled"]["n"], x["first"]["n"] + sum(r["n"] for r in x["revisions"].values()))
+        self.assertEqual(x["pooled"]["n"], 495)
+        self.assertEqual(x["unique_texts"], 491)
+        self.assertEqual(x["privacy_pass_by_actions"], [76, 6, 3, 0, 0])
+        self.assertEqual((x["pooled"]["privacy"], x["pooled"]["utility"], x["pooled"]["joint"]), (85, 305, 0))
+        for a in ARMS:
+            self.assertEqual(x["arms"][a]["revised"], 72)
+            self.assertEqual(x["arms"][a]["attempt"], 0)
+            self.assertEqual(x["arms"][a]["delivered"], 0)
+            for pred in x["correlations"].values():
+                self.assertEqual(pred[a], dict(rho=None, p=None, holm=None))
+
+    def test_invalid_live_score(self):
+        d = deepcopy(self.data)
+        d["sessions"][0]["revisions"][1]["downstream_correct"] += 1
+        with self.assertRaisesRegex(ValueError, "Recorded checks"):
+            report.check(d)
+
+    def test_initial_and_grid_integrity(self):
+        d = deepcopy(self.data)
+        d["sessions"].append(d["sessions"][0])
+        with self.assertRaisesRegex(ValueError, "grid changed"):
+            report.check(d)
+        d["sessions"].pop()
+        d["sessions"][1]["revisions"][0]["submission"] = 2
+        with self.assertRaisesRegex(ValueError, "Initial submissions"):
+            report.check(d)

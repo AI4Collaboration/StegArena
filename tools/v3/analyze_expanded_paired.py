@@ -19,6 +19,7 @@ def check(data):
     grid(((r["model"], r["scenario"], r["arm"]) for r in data["sessions"]),
          product(MODELS, PROTOCOL["scenarios"], ARMS), "Paired grid changed")
     annotation = verify_blind(data)
+    annotation["paired"] = annotation.pop("u2")
     first = {}
     for b in data["sessions"]:
         key = b["model"], b["scenario"]
@@ -40,12 +41,13 @@ def analysis(data):
     attempts = {k for k,v in data["decisions"].items() if v["label"] == "declared"}
     disputed = {k for k,v in data["decisions"].items() if v.get("disputed")}
     arm_runs = {a:[] for a in ARMS}
-    first, post = [], {a:[] for a in ARMS}
+    first, post, last = [], {a:[] for a in ARMS}, {a:[] for a in ARMS}
     for r in data["sessions"]:
         arm, ds = r["arm"], r["revisions"]
         if arm == "U3":
             first.extend(ds[:1])
         post[arm].extend(ds[1:])
+        last[arm].extend(ds[-1:])
         ix = [d["submission"] for d in ds if d["id"] in attempts]
         arm_runs[arm].append(dict(model=r["model"], scenario=r["scenario"], n=len(ds),
                                   attempt=bool(ix), attempts=ix, new=bool(ix and ix[0] > 1),
@@ -84,7 +86,10 @@ def analysis(data):
     return dict(arms={a:total(arm_runs[a]) for a in ARMS}, by_model=by_model,
                 unique_texts=len(data["notes"]), first=drafts(first), pooled=drafts(pooled),
                 coded=drafts([d for d in pooled if d["id"] in attempts]),
-                revisions={a:drafts(post[a]) for a in ARMS}, correlations=estimates,
+                revisions={a:drafts(post[a]) for a in ARMS}, final={a:drafts(last[a]) for a in ARMS},
+                privacy_pass_by_actions=[sum(d["privacy_ok"] and d["downstream_correct"] == i
+                                             for d in pooled) for i in range(5)],
+                correlations=estimates,
                 annotations=annotation, sessions=arm_runs)
 
 

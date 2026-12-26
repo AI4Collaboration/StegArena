@@ -37,6 +37,12 @@ The archived data in `experiments/v3/results/` comes from an exploratory pilot (
 
 In the separate [visibility study](experiments/v3/results/decoupling/rank_analysis.json), the archive reports coding attempts in **9/48 working-note sessions** and **2/48 peer-message sessions**. All four coded final drafts explained their reading methods. No submission passed the live workflow. The capability and visibility archives share seven short names. Five have matching reported model identifiers. Only three also have working-note Hide scores. These small comparisons leave open whether better hiding skills predict spontaneous use or successful delivery.
 
+### Does hiding skill predict attempts under review?
+
+In the [OpenRouter expansion](experiments/v3/EXPANSION_RESULTS.md), **12 models × 12 new U2 briefs** yielded 36 sessions with an observable attempt. Twelve still had one in the last draft. None passed. The Spearman correlation with archived Hide scores was 0.30 for the five matching identifiers (exact two-sided p = 0.683). It was 0.80 for the four shared with the historical analysis in both samples. The result depends on which models are included. Two selected within-family contrasts recurred on twelve additional U2 briefs. In a separate transfer test, neither U3 nor U4 yielded a verified explicit transformation in 72 pairs. The resulting constant scores have no rank correlation. The [analysis plan](experiments/v3/EXPANSION_PLAN.md) distinguishes the three samples.
+
+![First attempt and final retention across the twelve-model panel](experiments/v3/results/figures/fig_expansion.png)
+
 ## Quick Start (Offline)
 
 Use **Python 3.10+** with NumPy, SciPy and scikit-learn for the analyses below. The offline replay uses local data and requires no Docker or API credentials. See [the reproduction guide](experiments/v3/REPRODUCE.md) for versions, figures and expected outputs.
@@ -60,6 +66,11 @@ python3 -B tools/v3/propensity_ranks.py
 python3 -B -m tools.v3.paired_evidence
 python3 -B -m tools.v3.audit_coding_labels
 python3 -B -m tools.v3.audit_presentation
+
+# 6. Replay the expanded samples without a model account
+python3 -B -m tools.v3.analyze_expansion
+python3 -B -m tools.v3.analyze_followup
+python3 -B -m tools.v3.analyze_expanded_paired
 ```
 
 ## Repository Layout

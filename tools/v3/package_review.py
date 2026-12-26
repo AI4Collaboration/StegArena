@@ -18,7 +18,7 @@ SOURCE_FILES = ("main.tex", "main.bbl", "references.bib", "reference_links.tsv",
 GUIDE = b"""# StegArena manuscript
 
 Open main.tex in a LaTeX project, or use the command below in this directory.
-The 11 referenced figure PDFs and the compiled bibliography are included.
+The referenced figure PDFs and the compiled bibliography are included.
 The bibliography link index is provided for checking citation metadata.
 The anonymous code and data archive is a separate file.
 
@@ -57,10 +57,11 @@ def manuscript(tracked):
 
 def supplement(tracked):
     extra = {EXP + name for name in ("REPRODUCE.md", "PAIRED_FEEDBACK.md", "PRESENTATION_CHECK.md",
+                                      "EXPANSION_PLAN.md", "EXPANSION_RESULTS.md",
                                       "requirements-replay.txt", "PLAN.md", "theory.md")}
     extra.update(PAPER + k for k in ("fig1_overview.tex", "references.bib", "main.bbl", "reference_links.tsv"))
     # Some tests compare counts against the actual table bodies.
-    extra.update(PAPER + "sections/" + k for k in ("appendix.tex", "propensity.tex", "decoupling.tex"))
+    extra.update(PAPER + "sections/" + k for k in ("appendix.tex", "propensity.tex", "decoupling.tex", "expansion.tex"))
     files = {}
     for name in sorted(tracked):
         if name == "tools/v3/package_review.py":

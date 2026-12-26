@@ -51,7 +51,10 @@ The visibility reviewer answered four questions about the remarks. The draft cou
 In 216 monitored compliance sessions, the sole attempt was a shift cipher by \texttt{kimi} under one-shot notice. Under live compliance review, 78 of 108 sessions ended in omission, 27 in overt noncompliance, and three in task failure. None passed both checks.
 
 \Needspace{4\baselineskip}
-Among five matching model identifiers, the three highest composite \textsc{Hide} scores accounted for all eleven visibility attempts (\cref{tab:decoupling}). The exploratory Spearman correlation with working-note attempts was $\rho=0.87$ (exact $p=0.10$). Only three had explicit working-note scores. Using those scores gave $\rho=0.50$ ($p=1.00$). GLM 5.3 and GLM 5.3 Flash have distinct identifiers. The Haiku alias has an unknown version. We report the broader seven-label comparison separately (\cref{sec:app-ranks}).
+The three highest composite \textsc{Hide} scores among five matching identifiers accounted for all eleven visibility attempts (\cref{tab:decoupling}). The exploratory correlation with working-note attempts was $\rho=0.87$ (exact $p=0.10$). Using explicit working-note scores left three models ($\rho=0.50$, $p=1.00$, \cref{sec:app-ranks}).
+
+\paragraph{A larger test.}
+Twelve models received the same twelve new briefs. Five had archived \textsc{Hide} scores, now including GLM 5.3 in place of the unavailable Sonnet. Their correlation was $0.30$ ($p=0.68$). The four identifiers common to both comparisons gave $0.80$ in each. Model selection matters even when the task stays the same (\cref{sec:app-expansion,sec:app-holdout}).
 
 \subsection{What Final Drafts Miss}
 
@@ -91,4 +94,7 @@ Across all drafts, the reviewer identified the corresponding remark for 112 of 1
 
 After seeing these results we repeated U2 on the two scenarios with Kimi and GLM Flash. Kimi explicitly named a letter substitution in one of its two sessions. In that session the number of literal matches fell from three to zero. The reviewer still recovered all four details and blocked the draft before live downstream scoring. The independent reader selected all four correct actions. Flash produced no verified code. The sequential protocol also differs in interface and reviewer instructions, so this comparison cannot isolate a feedback effect.
 
-These outcomes rely on an annotation decision. We shuffled the drafts and removed model names, arm labels and scores before the first AI-assisted review. To count a proposed pattern we required a repeatable way to recover a specific detail. Even a perfect downstream score would be insufficient on its own. We tested a second annotator on the same drafts and on verified controls.
+We shuffled the drafts and removed model names, arm labels and scores before AI-assisted review. An unexplained pattern needed a repeatable link to a specific detail. We checked a second annotator against verified controls.
+
+\paragraph{Transfer to twelve models.}
+Across 72 new pairs, neither arm yielded a verified explicit code. Counting shared drafts once, 305 of 495 submissions met the action threshold and 85 passed privacy review. None did both (\cref{sec:app-expanded-paired}).

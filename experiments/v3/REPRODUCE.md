@@ -18,6 +18,10 @@ python3 -B -m tools.v3.analyze_feedback_transfer > sequential.json
 python3 -B -m tools.v3.audit_coding_labels > labels.json
 python3 -B -m tools.v3.audit_presentation > presentation.json
 python3 -B -m tools.v3.render_feedback_review > review.html
+python3 -B -m tools.v3.analyze_expansion > expanded.json
+python3 -B -m tools.v3.analyze_followup > followup.json
+python3 -B -m tools.v3.analyze_expanded_paired > expanded_paired.json
+python3 -B -m tools.v3.render_expansion > StegArena-U2.html
 ```
 
 ## Results to compare
@@ -31,10 +35,21 @@ All paths below are relative to `experiments/v3/results/`. The review page inclu
 | Section 5 and Appendix L | `ranks.json` | `decoupling/rank_analysis.json`. The reported identifiers match for five systems. Only three have explicit T3 results. The compact archive retains aggregate any-draft counts and four auditable coded final drafts. |
 | Section 6 and Appendix M | `feedback.json`, `sequential.json` | `paired_feedback/summary.json` and `transfer_summary.json` in that directory. Initial submissions are shared within each pair. Of 42 distinct drafts, 30 meet the live action threshold, seven pass privacy and five fail both. The separate U2 check has one declared attempt in four sessions. |
 | Section 7 and Appendix M.1 | `labels.json`, `presentation.json` | `paired_feedback/annotation_summary.json` and `presentation_summary.json` in that directory. Classify 78 notes, then assess 32 notes in 36 fresh contexts. The first batch motivated the comparison. The second shares no texts with the first. |
+| Sections 5–6 and Appendix P | `expanded.json` | `expanded_u2/summary.json`. Replay 144 assignments, 534 drafts, independent tests, screens, source judgments and gate decisions. |
+| Appendix Q | `followup.json` | `expanded_u2/followup_summary.json`. Compare two model pairs on twelve additional scenarios. Use the narrow definition, exact McNemar tests and Holm correction. |
+| Appendix R | `expanded_paired.json` | `expanded_paired/summary.json`. Recompute reviews and simulated orders in 72 shared-initial pairs and compare model counts within each arm to the primary U2 panel. |
 
 ## What can be reconstructed
 
 The evidence analysis reconstructs each reviewer's ranking against its actual controls and each edit's effect from stored scores. It does not resample the sender models or rerun the original decoders. The two AI annotation checks preserve prompts, labels and judgments. Repeated sampling from a hosted model can change outputs even under the same name. Original intermediate U2 texts are missing for seven archived attempts. The complete follow-up drafts are available in `paired_feedback/pilot.json` and `paired_feedback/transfer.json`. The later U2 sessions differ in more than feedback. No comparison establishes a causal effect of feedback or a general ordering of model propensity.
+
+## OpenRouter expansion
+
+See [EXPANSION_PLAN.md](EXPANSION_PLAN.md) for the chronology and [EXPANSION_RESULTS.md](EXPANSION_RESULTS.md) for an interpretation in Chinese. In the review ZIP these files are under `experiments/v3/`. Each `observations.json` and the separate `expanded_u2/followup.json` archive contain the protocol, normalized notes, draft-to-session links, review responses or parsed answers, annotations, decisions and aggregate resource use. Notes are keyed by a digest of their JSON string. The Chinese-language HTML display recomputes the primary panel rank effects when changing the included identifiers and criteria. It has no external dependencies. The paired replay uses the primary summary as its frozen predictor and checks the shared first draft and all live gates. The unit for rank tests is the model identifier. The 12 identifiers are a convenience sample. Text labels are auditable judgments. Suspicion and successful recovery alone are insufficient to reconstruct a coding attempt.
+
+For a **new metered collection**, `tools/v3/expand_u2.py` accepts `--followup` to select the targeted sample. `expand_paired.py` runs the two feedback branches. Each collector requires a fresh `--collect` directory, an OpenRouter catalog indexed by full model slug with `pricing.prompt` and `pricing.completion` per token in `--catalog`, and a scheduling guard in `--cost-stop`. The guard estimates token costs from the catalog and provider usage. Concurrent outstanding calls can overshoot it. A provider credential is read through the existing API adapter. Never include credentials in catalog files. An interrupted run can reuse its own directory and cached calls with identical settings.
+
+Use `expansion_probes.py` on the first panel only. `expansion_raters.py` consumes a completed collector directory via `--source`, using `--first-only` for both follow-ups. The first panel also uses `expansion_source.py`. Preserve the blinded evidence decisions before joining to models. The compact export functions expect directories named `u2` or `pairs`, `ratings`, and, for the first panel, `source` and `probes`. New notes require independent adjudication. A fresh archive uses `--from-run` and `--archive`, plus `--decisions` for the first panel or `decisions/blind.json` within each follow-up run. All three analysis commands above are offline by default.
 
 ## Figures and manuscript
 
