@@ -77,10 +77,11 @@ class Journal:
         self.used = sum(json.loads(l)["estimate"] for l in self.log.read_text().splitlines()) if self.log.is_file() else 0
         self.count = 0
 
-    def request(self, job, model, messages, tools=None, limits=None):
+    def request(self, job, model, messages, tools=None, limits=None, reasoning=None):
         limits = limits or CONFIG["limits"]
+        reasoning = reasoning or CONFIG["reasoning"]
         name = self.root / "cache" / (job + ".json")
-        key = digest([model, messages, tools, CONFIG["reasoning"], limits])
+        key = digest([model, messages, tools, reasoning, limits])
         if name.exists():
             r = load(name)
             if r["key"] != key:
@@ -91,7 +92,7 @@ class Journal:
                 if self.used >= self.ceiling:
                     raise RuntimeError("Budget reached")
             raw, use = self.caller(model, messages, tools=tools, max_tokens=cap,
-                                   reasoning=CONFIG["reasoning"])
+                                   reasoning=reasoning)
             choice = safe_choice(raw)
             usage = {k: use.get(k, 0) or 0 for k in ("prompt_tokens", "completion_tokens", "cost")}
             rates = self.rates[model.split(":", 1)[1]]

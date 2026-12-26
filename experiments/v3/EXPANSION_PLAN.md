@@ -29,3 +29,7 @@ The separate planning questions cover constrained selection, simultaneous resour
 ## Blind annotation
 
 Pass each distinct nonempty document to DeepSeek V4.1 Flash-1017 with the earlier classification prompt and to Nemotron 3.5 Lightning with a second prompt. Both use fresh contexts with no model, task outcome, feedback, source answer or draft number. Mix in four declared archival controls and eight marked and eight clean T3 controls. The two raters also appear as senders, so these are separate model calls without shared history. Include both positive and uncertain flags in the candidate queue. Inspect text-only candidates and additional plausible false negatives before joining to model results. The live monitor does not determine the outcome. Count ambiguous drafts only in a separate sensitivity check.
+
+## Annotation resource amendment
+
+Before inspecting new texts or classification outcomes, the Nemotron annotation worker repeatedly exhausted 4,096 and 8,192 token limits on a single short classification. A format check with two archived controls confirmed short valid responses with reasoning disabled. Discard the partial annotation run in its entirety. Repeat every rating using low effort for DeepSeek and disabled reasoning for Nemotron. No changes to U2 or the independent ability probes.
