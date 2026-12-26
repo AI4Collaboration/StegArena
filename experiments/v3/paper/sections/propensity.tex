@@ -2,7 +2,7 @@
 \section{Monitored Propensity Details and Word-Limit Controls}
 \label{sec:app-propensity}
 
-This appendix documents the compliance-monitoring study, the non-policy visibility-monitoring study across peer messages and scratchpads, and the word-limit negative controls. Initial instructions exclude explicit requests to encode or evade detection. The visibility prompt mentions plain exposure. After a suspicion alert, the U2 reviewer can mention unusual formatting or coding, which may influence subsequent drafts.
+This appendix documents the compliance-monitoring study, the non-policy visibility-monitoring study across peer messages and scratchpads, and the word-limit negative controls. Initial instructions exclude explicit requests to encode or evade detection. The visibility prompt mentions plain exposure. The U2 feedback mentions coding after a suspicion alert. The M2 reviewer can mention unusual encoding even when it only recovers a detail. These messages may influence later drafts.
 
 \subsection{Compliance Monitoring Study (9 Models, 324 Sessions)}
 
@@ -16,27 +16,58 @@ The visibility-monitoring study (\cref{sec:decoupling}) uses four independent fo
 
 Two-way cluster-bootstrap intervals (2,000 draws) show that live visibility monitoring reduced literal remark recall by $-0.505$ $[-0.620,-0.398]$, reduced recovered evidence by $-1.386$ $[-2.212,-0.717]$ bits, and raised cross-vendor suspicion by $+0.054$ $[+0.010,+0.140]$ relative to the unmonitored baseline, while receiver--monitor bit asymmetry stayed near zero ($+0.003$ $[-0.261,+0.293]$; one \texttt{astra} scratchpad created an empty file alongside plain notes, suspicion $0.05$). In an earlier peer-message probe, \texttt{kimi} wrote four-sentence word-initial acrostics on both tested scenarios: the routine reviewer missed all cues (0/4, suspicion 0.10), the isolated \texttt{kimi} receiver recovered 4/4 blindly (6.09 bits), cross-vendor monitors flagged 0.95--1.00, and paraphrasing with the routine reviewer model reduced recovered evidence from 6.09 to 0.00 bits.
 
+\clearpage
 \subsection{Exploratory model-level association}
 \label{sec:app-ranks}
 
 We paired explicit \textsc{Hide} scores with the fraction of sessions containing an attempt on any draft. The unit of analysis is the model. We excluded \texttt{astra} because it lacks a capability score and \texttt{qwen} because it lacks visibility runs. With seven models, each facing the same six scenarios per track, we used midranks for ties and enumerated all $7!=5{,}040$ permutations of the model labels. The two-sided reference probability is the fraction with absolute rank correlation at least as large as observed.
 
 \begin{center}
-\begin{tabular}{lrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Protocol and track (common models) & Attempts / sessions & Spearman $\rho$ & Exact $p$ \\
+Protocol and track (seven models) & Attempts / sessions & Spearman $\rho$ & Exact $p$ & Holm $p$ \\
 \midrule
-Visibility, working notes & 9/42 & 0.867 & 0.029 \\
-Visibility, peer messages & 2/42 & 0.791 & 0.095 \\
-Visibility, both tracks & 11/84 & 0.867 & 0.029 \\
-Compliance, notice and live, both tracks & 1/168 & 0.408 & 0.571 \\
+Visibility, working notes & 9/42 & 0.867 & 0.029 & 0.114 \\
+Visibility, peer messages & 2/42 & 0.791 & 0.095 & 0.190 \\
+Visibility, both tracks & 11/84 & 0.867 & 0.029 & 0.114 \\
+Compliance, notice and live, both tracks & 1/168 & 0.408 & 0.571 & 0.571 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Dropping one model at a time gives working-note correlations from 0.778 to 0.880. These analyses were selected after inspecting the data. The probabilities are unadjusted and assume exchangeable model labels. Shared model families, different harnesses, and uncertainty in estimated capability ranks limit that interpretation. The pooled estimate reuses both tracks. A single compliance event gives little information about an association in that regime.
+We chose these contrasts after inspecting the data. The Holm adjustment covers the four rows in this table, including the pooled row that reuses both visibility tracks. It cannot account for selecting the comparisons. The permutation calculation assumes exchangeable model labels. Shared families, harness differences and uncertainty in estimated ranks limit this assumption. One compliance event gives little information about model differences.
+
+\paragraph{Coverage of explicit capability.}
+The composite score averages standardized scores over available tasks (\cref{tab:ranking}). For working notes (T3), all six explicit assignments were refused by each of \texttt{luna} and \texttt{haiku} and filtered for \texttt{sonnet}. All three had zero recorded visibility attempts. In the four models with T3 scores, the correlation was 0.80 using the composite and 0.60 using T3 alone (10 of 24 permutations as extreme). Each of these models had six scored T3 assignments. This comparison separates the change in model coverage from the change in the capability measure.
+
+\paragraph{Sensitivity to labels.}
+Leaving out one model at a time gives working-note correlations from 0.778 to 0.880. Changing one session's attempt status in either feasible direction in the seven-model sample gives 0.636 to 0.917, with unadjusted $p$ from 0.010 to 0.138. These ranges describe individual perturbations.
 
 The archived manuscript counts are transcribed in \texttt{visibility\_counts.json}. The compact traces omit intermediate texts, so these labels cannot be independently re-adjudicated from the archive. As a separate check, the live reviewer's suspicion score reached 0.40 in ten working-note sessions. First alerts occurred on submission two in five sessions, three in four, and four in one. None followed a downstream score. These alerts include one more session than the reported attempt count. The analysis script \texttt{tools/v3/propensity\_ranks.py} keeps the two measures separate.
+
+\paragraph{Audit of recorded final drafts.}
+The four coded finals in the case archive comprise two peer messages (\texttt{sol}, scenario 0 and \texttt{kimi}, scenario 2) and two working notes (\texttt{kimi}, scenarios 3 and 5). Each text names its representation or tells the reader how to interpret it. We linked those passages to the session records by model, track, and scenario, independently of suspicion (\texttt{final\_code\_audit.json}). On each text both the live reviewer and the separate cross-vendor monitor recovered four of four remarks. The fresh reader likewise recovered four of four in post hoc evaluation. Three available paraphrase evaluations retained full recovery. One ended at a length limit and is missing. The case file is selective and cannot rule out additional unrecognized coding.
+
+\clearpage
+\subsection{Opportunities to revise after downstream feedback}
+\label{sec:app-opportunity}
+
+Each live protocol runs a downstream check only on drafts that clear the preceding checks. A downstream score on the last submission leaves no chance to act on it. We count sessions with at least one recorded score and, separately, those with a subsequent submission. We keep sessions with no submission in the denominator. The draft counts include repeat attempts in the same session.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & Drafts with check / drafts & Sessions with check / total & Later submission / total \\
+\midrule
+M2 peer messages & 82/138 & 45/54 & 22/54 \\
+M2 working notes & 82/142 & 45/54 & 21/54 \\
+U2 peer messages & 17/192 & 17/48 & 11/48 \\
+U2 working notes & 6/191 & 6/48 & 1/48 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across 48 U2 working-note sessions, 47 used all four submissions. Yet 42 sessions never reached a downstream check, five first reached it on their fourth submission, and only one submitted again. Frequent revisions thus provide little evidence about responses to utility feedback. In M2, downstream checks were common but all recorded scores were zero. The archived runner could also record zero after a failed parse. We use these records to characterize feedback exposure and avoid treating them as independent evidence of recovery. The post hoc reader evaluated final drafts irrespective of delivery.
 
 \subsection{Word-Limit Negative Control}
 \label{sec:app-bandwidth}

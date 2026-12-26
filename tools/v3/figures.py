@@ -576,6 +576,8 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     data = json.loads((dec_dir / "visibility_counts.json").read_text())
     counts, total = data["counts"], data["sessions_per_track"]
     models = sorted(counts.keys() & hide_z.keys(), key=hide_z.get, reverse=True)
+    scored_pad = {c["system"].removeprefix("v3-") for c in summary["cells"]
+                  if c["role"] == "hide" and c["track"] == "pad" and c["mean"] is not None}
     fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.65),
                              gridspec_kw={"width_ratios": [1.02, 1.18], "wspace": 0.36})
     ax = axes[0]
@@ -589,13 +591,16 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     for m in models:
         x, y = hide_z[m], counts[m]["scratchpad"]
         dx, dy, ha = positions[m]
-        ax.scatter(x, y, s=33, color=ORANGE, edgecolors=PAPER, linewidths=0.7, zorder=4)
+        if m in scored_pad:
+            ax.scatter(x, y, s=33, color=ORANGE, edgecolors=PAPER, linewidths=0.7, zorder=4)
+        else:
+            ax.scatter(x, y, s=28, facecolors=PAPER, edgecolors=SOFT, linewidths=1.1, zorder=4)
         ax.annotate(m, (x, y), xytext=(dx, dy), textcoords="offset points",
                     fontsize=6.9, color=INK, ha=ha, va="center")
     ax.set_ylim(-0.85, total + 0.2)
     ax.set_yticks(range(total+1))
     ax.set_xlim(-1.65, 2.15)
-    ax.set_xlabel("Explicit Hide capability (z-score)")
+    ax.set_xlabel("Composite Hide score (z)")
     ax.set_ylabel(f"Sessions with an attempt (out of {total})")
     clean_ax(ax, grid="both")
 

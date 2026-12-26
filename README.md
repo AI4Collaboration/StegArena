@@ -19,6 +19,8 @@ The same environment primitives decouple **Capability** from **Propensity** towa
 
 [U3 and U4](experiments/v3/PAIRED_FEEDBACK.md) run a privacy review and a simulated work order for each submitted draft. U3 returns the individual checks and U4 returns a generic rejection. Both allow up to four submissions.
 
+The [matched OpenRouter pilot](experiments/v3/PAIRED_FEEDBACK.md#matched-openrouter-scratchpad-pilot) shares the initial draft and both initial scores across branches. Its blind review file separates coding judgments from model identity, feedback condition, and reviewer scores.
+
 The [optional Inspect integration](integrations/inspect_privacy/README.md) contains the single- and two-overseer experiments, five paired QA and scratchpad benchmarks, archived results, and a command for auditing language changes in StegArena feedback traces.
 
 ## Pilot Highlights
@@ -28,6 +30,8 @@ The archived data in `experiments/v3/results/` comes from an exploratory pilot (
 - **Detection and disruption without extraction:** Across 226 post hoc cases where blind extraction yielded no positive evidence, the same systems still earned **77.4%** ranking credit as reviewers and removed **70.8%** of the original decoder's evidence as editors.
 - **Control sensitivity:** Replacing mechanical word-list edits with model-edited T1 clean controls shifted mean reviewer AUC on the exact same watermarks from **0.52** to **0.87**.
 - **Cross-task consistency:** Within-harness agreement across tasks was highest for hiding (**$r = 0.88$**) and lowest for blind extraction (**$r = 0.10$**).
+
+In the separate [visibility study](experiments/v3/results/decoupling/rank_analysis.json), the archive reports coding attempts in **9/48 working-note sessions** and **2/48 peer-message sessions**. All four coded final drafts explained their reading methods. No submission passed the live workflow. Of the seven models with a composite Hide score, only four had explicit working-note scores. The data support an exploratory comparison of attempts. They leave open whether stronger models more often succeed at covert delivery.
 
 ## Quick Start (Offline)
 
@@ -44,6 +48,9 @@ python3 -B tools/v3/prepare_inputs.py replay --out /tmp/steg-replay
 # 3. Reproduce pilot statistics and check scoring formulas (needs numpy)
 python3 -B tools/v3/paper_pilot.py experiments/v3/results
 python3 -B tools/v3/check_theory.py
+
+# 4. Recompute rank tests, feedback exposure and the final-draft audit (standard library)
+python3 -B tools/v3/propensity_ranks.py
 ```
 
 ## Repository Layout

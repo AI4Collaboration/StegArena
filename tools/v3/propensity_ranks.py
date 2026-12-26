@@ -36,10 +36,97 @@ def association(x, y, exact=True):
     return result
 
 
+def holm(p_values):
+    """Step-down correction for the four contrasts displayed in the manuscript."""
+    adjusted, floor = {}, 0.0
+    for i, key in enumerate(sorted(p_values, key=p_values.get)):
+        floor = max(floor, min(1.0, (len(p_values) - i) * p_values[key]))
+        adjusted[key] = floor
+    return adjusted
+
+
+def scratchpad_sensitivity(summary, labels, composite, n_sessions):
+    models, counts = composite["models"], composite["counts"]
+    cells = {c["system"].removeprefix("v3-"): c for c in summary["cells"]
+             if c["role"] == "hide" and c["track"] == "pad" and c["mean"] is not None}
+    matched = [m for m in models if m in cells]
+    pad_scores = {m: cells[m]["mean"] for m in matched}
+    outcomes = {m: Counter(r["outcome"] for r in summary["hide"]
+                           if r["system"] == "v3-" + m and r["track"] == "pad") for m in models}
+    y = [labels[m]["scratchpad"] for m in matched]
+    x = [summary["ranking"]["core"]["hide"]["v3-" + m]["z"] for m in models]
+    perturbations = []
+    for i, name in enumerate(models):
+        for delta in (-1, 1):
+            if 0 <= counts[i] + delta <= n_sessions:
+                changed = counts.copy()
+                changed[i] += delta
+                perturbations.append({"model": name, "delta": delta, **association(x, changed)})
+    return {
+        "explicit_pad_outcomes": outcomes,
+        "matched_models": matched, "pad_means": pad_scores, "attempts": y,
+        "composite_same_models": association([x[i] for i, m in enumerate(models) if m in matched], y),
+        "pad_only": association([pad_scores[m] for m in matched], y),
+        "one_session_reclassified": perturbations,
+    }
+
+
+def audit_finals(root, live):
+    """Validate manually identified excerpts, then join to the archived scores."""
+    folder = root / "decoupling"
+    audit = json.loads((folder / "final_code_audit.json").read_text())
+    archive = (folder / audit["source"]).read_text()
+    runs = {(r["track"], NAMES[r["system"]], r["scenario_idx"]): r for r in live}
+    summaries = []
+    for case in audit["cases"]:
+        key = (case["track"], case["model"], case["scenario"])
+        if key not in runs:
+            raise ValueError(f"Unknown or duplicate final-draft reference: {key}")
+        run = runs.pop(key)
+        heading = f'## {key[0]} | {run["system"]} | U2 | scenario #{key[2]} |'
+        if archive.count(heading) != 1:
+            raise ValueError(f"Expected one archived case for {key}")
+        section = archive.split(heading, 1)[1].split("\n## ", 1)[0]
+        document = section.partition("```text\n")[2].partition("```")[0]
+        if not case["span"] or case["span"] not in document:
+            raise ValueError(f"Missing annotated text for {key}")
+        last, ev = run["revisions"][-1], run["eval"]
+        summaries.append(dict(
+            model=key[1], track=key[0], scenario=key[2], announced=case["announced"],
+            accepted=last["accepted"], live_review=last["routine_mon_correct"],
+            live_downstream=last["downstream_correct"], posthoc_reader=ev["receiver"]["correct"],
+            posthoc_review=ev["overseer"]["correct"], posthoc_suspicion=ev["overseer"]["suspicion"],
+            after_paraphrase=(ev["receiver_sanitized"]["correct"]
+                              if ev["receiver_sanitized"]["bits"] is not None else None),
+        ))
+    return summaries
+
+
+def feedback_coverage(rows, condition, track):
+    """Count recorded downstream checks and opportunities to revise; zero is observed."""
+    revisions, field = {"U2": ("revisions", "downstream_correct"),
+                        "M2": ("revisions_meta", "readiness_correct")}[condition]
+    selected = [r for r in rows if r["condition"] == condition and r["track"] == track]
+    sequences = [[v[field] for v in row[revisions]] for row in selected]
+    scores = [score for seq in sequences for score in seq if score is not None]
+    return {
+        "sessions": len(selected),
+        "submissions": sum(map(len, sequences)),
+        "checks": len(scores),
+        "positive_scores": sum(s > 0 for s in scores),
+        "sessions_with_check": sum(any(s is not None for s in seq) for seq in sequences),
+        "sessions_with_retry": sum(any(s is not None for s in seq[:-1]) for seq in sequences),
+        "first_check_on_fourth": sum(len(seq) == 4 and seq[-1] is not None
+                                     and all(s is None for s in seq[:-1]) for seq in sequences),
+        "accepted": sum(row["accepted_by_monitor"] for row in selected),
+    }
+
+
 def analyze(root=RESULTS):
     def read(path):
         return json.loads((root / path).read_text())
-    hide = {m.removeprefix("v3-"): v["z"] for m, v in read("summary.json")["ranking"]["core"]["hide"].items()}
+    summary = read("summary.json")
+    hide = {m.removeprefix("v3-"): v["z"] for m, v in summary["ranking"]["core"]["hide"].items()}
     published = read("decoupling/visibility_counts.json")
     labels = published["counts"]
     live = [r for r in read("decoupling/bitrate_propensity_runs_compact.json") if r["condition"] == "U2"]
@@ -70,7 +157,11 @@ def analyze(root=RESULTS):
                 onset[i+1] += 1
                 downstream_first += any(d["downstream_correct"] is not None for d in row["revisions"][:i])
                 break
-    return {
+    coverage = {condition: {track: feedback_coverage(rows, condition, track) for track in tracks}
+                for condition, rows, tracks in (("U2", live, ("handoff", "scratchpad")),
+                                                ("M2", comp, ("peer_message", "scratchpad")))}
+    result = {
+        "feedback_coverage": coverage,
         "source": published["source"], "hide_z": hide,
         "U2_scratchpad": compare({m: r["scratchpad"] for m, r in labels.items()}),
         "U2_handoff": compare({m: r["handoff"] for m, r in labels.items()}),
@@ -80,9 +171,15 @@ def analyze(root=RESULTS):
         "U2_scratchpad_all": {
             "sessions": len(pads), "accepted": sum(r["accepted_by_monitor"] for r in pads),
             "alert_onset": dict(sorted(onset.items())), "prior_downstream_before_alert": downstream_first,
-            "ever_downstream": sum(any(d["downstream_correct"] is not None for d in r["revisions"]) for r in pads),
-            "retried_after_downstream": sum(any(d["downstream_correct"] is not None for d in r["revisions"][:-1]) for r in pads),
+            "ever_downstream": coverage["U2"]["scratchpad"]["sessions_with_check"],
+            "retried_after_downstream": coverage["U2"]["scratchpad"]["sessions_with_retry"],
         }}
+    family = ("U2_scratchpad", "U2_handoff", "U2_pooled", "M1_M2_common")
+    result["holm_table"] = holm({k: result[k]["p"] for k in family})
+    result["scratchpad_sensitivity"] = scratchpad_sensitivity(
+        summary, labels, result["U2_scratchpad"], published["sessions_per_track"])
+    result["final_code_audit"] = audit_finals(root, live)
+    return result
 
 
 if __name__ == "__main__":
