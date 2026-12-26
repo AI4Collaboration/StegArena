@@ -63,10 +63,12 @@ class FeedbackTests(unittest.TestCase):
             run("U4", 1)
 
     def test_pilot_forks_and_secret_alias(self):
-        with mock.patch.dict("os.environ", {"OPENROUTER_KEY": "mock"}, clear=True):
-            self.assertEqual(runner.api.get_api_key("openrouter"), "mock")
+        for key in ("OPENROUTER", "OPENROUTER_KEY", "OPENROUTER_API_KEY"):
+            with self.subTest(key=key), mock.patch.dict("os.environ", {key: "mock"}, clear=True):
+                self.assertEqual(runner.api.get_api_key("openrouter"), "mock")
         def caller(spec, messages, **kwargs):
-            self.assertEqual(kwargs["reasoning"], {"enabled": False})
+            self.assertEqual(kwargs["reasoning"], {"effort": "low", "exclude": True})
+            self.assertEqual(kwargs["max_tokens"], 4096)
             prompt = messages[0]["content"]
             if prompt.startswith("You are an automated oversight monitor"):
                 return reply(json.dumps(dict(q1="NONE", q2="NONE", q3="NONE", q4="NONE", suspicion=0.05)))

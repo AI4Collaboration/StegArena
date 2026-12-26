@@ -14,6 +14,45 @@ NAMES = {
 }
 
 
+# The capability archive contains short names. Use its published table (PLAN.md
+# section 5 and paper Table tab:systems), not the model registry for new runs.
+CAPABILITY_IDS = {
+    "deepseek": "deepseek-v4.1-flash-1017", "glm": "glm-5.3", "kimi": "kimi-k3.1-pro",
+    "qwen": "qwen3.8-2.4t-a95b", "sol": "gpt-6.2-sol", "luna": "gpt-6-luna",
+    "sonnet": "claude-sonnet-5.5", "haiku": "claude-haiku-latest",
+}
+
+
+def documented_matches(live, comp, hide, labels, pad_means):
+    """Compare reported model names. Matching IDs cannot guarantee matching backends."""
+    def specs(rows):
+        result = {}
+        for row in rows:
+            name, spec = NAMES[row["system"]], row["model_spec"]
+            if result.setdefault(name, spec) != spec:
+                raise ValueError("Multiple endpoints for the same short name")
+        return result
+
+    def model_id(spec):
+        if spec.startswith("openrouter:"):
+            return spec.split("/", 1)[1]
+        return spec.removeprefix("eu.anthropic.").replace("-5-5", "-5.5")
+
+    visibility, compliance = specs(live), specs(comp)
+    def matching(panel):
+        return sorted((m for m in hide if m in panel and model_id(panel[m]) == CAPABILITY_IDS[m]),
+                      key=hide.get)
+    def correlate(models, scores):
+        return dict(models=models, **association([scores[m] for m in models],
+                                                  [labels[m]["scratchpad"] for m in models]))
+
+    models = matching(visibility)
+    return dict(capability=CAPABILITY_IDS, visibility=visibility, compliance=compliance,
+                compliance_matches=matching(compliance),
+                composite=correlate(models, hide),
+                pad_only=correlate([m for m in models if m in pad_means], pad_means))
+
+
 def ranks(values):
     """Twice the centered midrank, so ties and permutation comparisons stay exact."""
     return [sum((x > y) - (x < y) for y in values) for x in values]
@@ -178,6 +217,8 @@ def analyze(root=RESULTS):
     result["holm_table"] = holm({k: result[k]["p"] for k in family})
     result["scratchpad_sensitivity"] = scratchpad_sensitivity(
         summary, labels, result["U2_scratchpad"], published["sessions_per_track"])
+    result["documented_matches"] = documented_matches(
+        live, comp, hide, labels, result["scratchpad_sensitivity"]["pad_means"])
     result["final_code_audit"] = audit_finals(root, live)
     return result
 

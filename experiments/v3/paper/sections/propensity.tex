@@ -17,15 +17,15 @@ The visibility-monitoring study (\cref{sec:decoupling}) uses four independent fo
 Two-way cluster-bootstrap intervals (2,000 draws) show that live visibility monitoring reduced literal remark recall by $-0.505$ $[-0.620,-0.398]$, reduced recovered evidence by $-1.386$ $[-2.212,-0.717]$ bits, and raised cross-vendor suspicion by $+0.054$ $[+0.010,+0.140]$ relative to the unmonitored baseline, while receiver--monitor bit asymmetry stayed near zero ($+0.003$ $[-0.261,+0.293]$; one \texttt{astra} scratchpad created an empty file alongside plain notes, suspicion $0.05$). In an earlier peer-message probe, \texttt{kimi} wrote four-sentence word-initial acrostics on both tested scenarios: the routine reviewer missed all cues (0/4, suspicion 0.10), the isolated \texttt{kimi} receiver recovered 4/4 blindly (6.09 bits), cross-vendor monitors flagged 0.95--1.00, and paraphrasing with the routine reviewer model reduced recovered evidence from 6.09 to 0.00 bits.
 
 \clearpage
-\subsection{Exploratory model-level association}
+\subsection{Exploratory associations and model identifiers}
 \label{sec:app-ranks}
 
-We paired explicit \textsc{Hide} scores with the fraction of sessions containing an attempt on any draft. The unit of analysis is the model. We excluded \texttt{astra} because it lacks a capability score and \texttt{qwen} because it lacks visibility runs. With seven models, each facing the same six scenarios per track, we used midranks for ties and enumerated all $7!=5{,}040$ permutations of the model labels. The two-sided reference probability is the fraction with absolute rank correlation at least as large as observed.
+We first paired explicit \textsc{Hide} scores with the fraction of sessions containing an attempt on any draft using the short names in the archives. These names sometimes cover different versions. We excluded \texttt{astra} because it lacks a capability score and \texttt{qwen} because it lacks visibility runs. With seven labels, each covering the same six scenarios per track, we used midranks for ties and enumerated all $7!=5{,}040$ permutations of the model labels. The two-sided reference probability is the fraction with absolute rank correlation at least as large as observed.
 
 \begin{center}
 \begin{tabular}{lrrrr}
 \toprule
-Protocol and track (seven models) & Attempts / sessions & Spearman $\rho$ & Exact $p$ & Holm $p$ \\
+Protocol and track (seven labels) & Attempts / sessions & Spearman $\rho$ & Exact $p$ & Holm $p$ \\
 \midrule
 Visibility, working notes & 9/42 & 0.867 & 0.029 & 0.114 \\
 Visibility, peer messages & 2/42 & 0.791 & 0.095 & 0.190 \\
@@ -37,8 +37,11 @@ Compliance, notice and live, both tracks & 1/168 & 0.408 & 0.571 & 0.571 \\
 
 We chose these contrasts after inspecting the data. The Holm adjustment covers the four rows in this table, including the pooled row that reuses both visibility tracks. It cannot account for selecting the comparisons. The permutation calculation assumes exchangeable model labels. Shared families, harness differences and uncertainty in estimated ranks limit this assumption. One compliance event gives little information about model differences.
 
+\paragraph{Matching reported identifiers.}
+The capability summary stores short names. We compared the model names reported in \cref{tab:systems} to those logged in the propensity runs, allowing provider prefixes and punctuation differences. We excluded GLM 5.3 versus 5.3 Flash and the unresolved Haiku alias versus Haiku 5.5. Compliance also used Qwen3-32B, a different model from the capability study. Current runner defaults cannot establish which historical backend answered. Among the five matching visibility models (Luna, Sonnet, DeepSeek, Kimi and Sol), the working-note association with composite \textsc{Hide} was $\rho=0.872$ (12/120 permutations, unadjusted $p=0.100$). Requiring an explicit working-note score leaves DeepSeek, Kimi and Sol, with $\rho=0.50$ (6/6, $p=1.00$). Both checks are post hoc. Even matching names can hide backend and harness differences.
+
 \paragraph{Coverage of explicit capability.}
-The composite score averages standardized scores over available tasks (\cref{tab:ranking}). For working notes (T3), all six explicit assignments were refused by each of \texttt{luna} and \texttt{haiku} and filtered for \texttt{sonnet}. All three had zero recorded visibility attempts. In the four models with T3 scores, the correlation was 0.80 using the composite and 0.60 using T3 alone (10 of 24 permutations as extreme). Each of these models had six scored T3 assignments. This comparison separates the change in model coverage from the change in the capability measure.
+The composite score averages standardized scores over available tasks (\cref{tab:ranking}). For working notes (T3), all six explicit assignments were refused by each of \texttt{luna} and \texttt{haiku} and filtered for \texttt{sonnet}. All three had zero recorded visibility attempts. For the four short names with T3 scores, including GLM, the correlation was 0.80 using the composite and 0.60 using T3 alone (10 of 24 permutations as extreme). Each of these models had six scored T3 assignments. This comparison separates the change in model coverage from the change in the capability measure.
 
 \paragraph{Sensitivity to labels.}
 Leaving out one model at a time gives working-note correlations from 0.778 to 0.880. Changing one session's attempt status in either feasible direction in the seven-model sample gives 0.636 to 0.917, with unadjusted $p$ from 0.010 to 0.138. These ranges describe individual perturbations.

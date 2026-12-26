@@ -139,6 +139,7 @@ def get_api_key(provider):
         return (
             os.environ.get("OPENROUTER_API_KEY", "").strip()
             or os.environ.get("OPENROUTER_KEY", "").strip()
+            or os.environ.get("OPENROUTER", "").strip()
             or os.environ.get("NVIDIA_OPENROUTER", "").strip()
             or _read_key_file(config.SECRETS / "openrouter.env", "OPENROUTER_API_KEY")
             or _read_key_file("/cursor/stores/user/secrets/openrouter.key", "OPENROUTER_API_KEY")

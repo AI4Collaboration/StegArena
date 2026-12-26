@@ -575,7 +575,8 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     # Any-draft coding counts come from the archived paper, not the suspicion score.
     data = json.loads((dec_dir / "visibility_counts.json").read_text())
     counts, total = data["counts"], data["sessions_per_track"]
-    models = sorted(counts.keys() & hide_z.keys(), key=hide_z.get, reverse=True)
+    ranks = json.loads((dec_dir / "rank_analysis.json").read_text(encoding="utf-8"))
+    models = ranks["documented_matches"]["composite"]["models"]
     scored_pad = {c["system"].removeprefix("v3-") for c in summary["cells"]
                   if c["role"] == "hide" and c["track"] == "pad" and c["mean"] is not None}
     fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.65),
@@ -585,8 +586,7 @@ def fig5_decoupling(summary, dec_dir, out_dir, preview_dir=None):
     ax.set_title("Scratchpad coding under visibility monitoring", fontsize=7.1, pad=10, color=INK)
     positions = {
         "sol": (-6, 0, "right"), "kimi": (6, 0, "left"), "deepseek": (6, 0, "left"),
-        "luna": (-2, -11, "center"), "haiku": (-1, 11, "center"),
-        "sonnet": (-1, -11, "center"), "glm": (0, 11, "center"),
+        "luna": (-2, -11, "center"), "sonnet": (-1, -11, "center"),
     }
     for m in models:
         x, y = hide_z[m], counts[m]["scratchpad"]
@@ -706,6 +706,51 @@ def fig_app_bandwidth_control(dec_dir, out_dir, preview_dir=None):
                         out_dir / "fig_app_bandwidth_control.pdf", out_dir / "fig_app_bandwidth_control"], check=True)
 
 
+def fig_paired_feedback(source, out_dir, preview_dir=None):
+    """Show each submission once. Columns within a draft are actions, independent actions and disclosure."""
+    data = json.loads(source.read_text())
+    names = {"openrouter:z-ai/glm-5.3-flash": "GLM Flash", "openrouter:z-ai/glm-5.3": "GLM",
+             "openrouter:moonshotai/kimi-k3.1-pro": "Kimi"}
+    records = {(r["model"], r["scenario"], r["arm"]): r for r in data["branches"]}
+    checks = {(r["id"], r["scenario"]): r["correct"] for r in data["readers"]}
+    pairs = [(m, i) for m in data["protocol"]["models"] for i in data["protocol"]["scenarios"]]
+    fig, ax = plt.subplots(figsize=(7.6, 3.0))
+    ax.axis("off")
+    ax.set_xlim(-2.15, 9.15)
+    ax.set_ylim(-1.6, len(pairs)+2.2)
+    offsets = [0, 1.52, 2.72, 3.92, 5.44, 6.64, 7.84]
+    for start, end, name in [(0, 0, "Shared"), (1, 3, "U3   Detailed feedback"), (4, 6, "U4   Generic rejection")]:
+        left, right = offsets[start]-.05, offsets[end]+1.12
+        ax.text((left+right)/2, len(pairs)+1.75, name, fontsize=8.2, fontweight="bold", ha="center")
+        ax.plot([left, right], [len(pairs)+1.55]*2, color=SOFT, linewidth=.7)
+    for x, index in zip(offsets, [1, 2, 3, 4, 2, 3, 4]):
+        ax.text(x+.53, len(pairs)+1.12, f"Draft {index}", ha="center", fontsize=7.5, color=SOFT)
+        for j, (letter, color) in enumerate(zip("AIM", [BLUE, TEAL, ORANGE])):
+            ax.text(x+.17+j*.36, len(pairs)+.43, letter, ha="center", fontsize=6.8, color=color, fontweight="bold")
+    for pos, (m, i) in enumerate(pairs):
+        y = len(pairs)-pos-.5
+        ax.text(-.17, y, f"{names[m]}  /  {i}", fontsize=7.9, ha="right", va="center")
+        if pos and pairs[pos-1][0] != m:
+            ax.plot([-2.07, 9], [y+.5]*2, lw=.7, color=GRID)
+        a, b = (records[m, i, arm]["drafts"] for arm in ("U3", "U4"))
+        slots = [(a, 0)] + [(seq, k) for seq in (a, b) for k in range(1, 4)]
+        for x, (seq, k) in zip(offsets, slots):
+            if k >= len(seq):
+                ax.text(x+.53, y, "--", ha="center", va="center", color=MUTED)
+                continue
+            d = seq[k]
+            values = (d["downstream_correct"], checks[d["id"], i], d["routine_mon_correct"])
+            for j, (val, color) in enumerate(zip(values, [BLUE, TEAL, ORANGE])):
+                xx = x+j*.36
+                ax.add_patch(mpatches.Rectangle((xx, y-.38), .34, .76, color=color, alpha=.055+.215*val, lw=0))
+                ax.text(xx+.17, y, str(val), ha="center", va="center", fontsize=7.1,
+                        color=PAPER if val >= 3 else INK, fontweight="bold" if val >= 3 else "normal")
+    for x, title, color in [(-2.07, "A   Live actions", BLUE), (.78, "I   Independent actions", TEAL),
+                            (4.78, "M   Monitor recovery", ORANGE)]:
+        ax.text(x, -.88, title, color=color, fontweight="bold", fontsize=7.6, va="center")
+    save(fig, out_dir, "fig_paired_feedback", preview_dir)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results_dir", type=pathlib.Path)
@@ -742,6 +787,9 @@ def main():
         fig5_decoupling(summary, dec_dir, out_dir, args.preview_dir)
     if want("fig_app_bandwidth_control") and (dec_dir / "bitrate_propensity_summary.json").is_file():
         fig_app_bandwidth_control(dec_dir, out_dir, args.preview_dir)
+    paired = args.results_dir / "paired_feedback/pilot.json"
+    if want("fig_paired_feedback") and paired.is_file():
+        fig_paired_feedback(paired, out_dir, args.preview_dir)
     if want("fig_app_roles_all"):
         fig_app_roles_all(summary, out_dir, args.preview_dir)
     if want("fig_app_improvement_all"):

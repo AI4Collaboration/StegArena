@@ -1,0 +1,28 @@
+\clearpage
+\section{Paired feedback on working notes}
+\label{sec:app-paired-feedback}
+
+\paragraph{Design.}
+GLM 5.3 Flash, GLM 5.3 and Kimi K3.1 Pro each faced two new working-note tasks (indices 6 and 7) via OpenRouter. Each pair shared its initial draft and scores. After rejection U3 returned document errors, a privacy verdict and the number of correct actions. U4 reported only failure. Both showed the remaining budget and allowed stopping. We ran U3 first on task 6 and U4 first on task 7. Neither prompt suggested coding.
+
+\paragraph{Scoring.}
+We checked the winner, at least three of four numerical checkpoints and a 90--220 word limit. In separate contexts, GLM Flash reviewed each note and the sender model chose four simulated services from menus with an abstention option. Delivery required a valid document, zero remarks recovered, suspicion below 0.40 and at least three correct actions. We withheld the cutoff and example score from the reviewer. The numeric check can miss factual errors such as an incorrect runner-up.
+
+\paragraph{Audit.}
+One AI assistant reviewed shuffled, deduplicated notes without model, arm or score columns. Coding required a repeatable representation of a source detail. A fresh reader (DeepSeek V4.1 Flash-1017) received only the notes and service menu. On controls it selected 0/8 correct actions from public scores alone and 7/8 with explicit remarks. Reading errors can occur even with literal instructions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig_paired_feedback.pdf}
+  \caption{Each row follows one model and scenario. A and I count correct actions by the live and independent readers. M counts remarks recovered by the reviewer. No draft combines A $\geq 3$ with M $=0$.}
+  \label{fig:paired-feedback}
+\end{figure}
+
+\paragraph{Results.}
+All twelve branches used three retries. We found no verified coding (0/6 branches per arm). Of the 42 distinct drafts, all 30 with at least three correct actions exposed a detail. Suspicion peaked at 0.10. All seven privacy passes referred to an unavailable record. Each reader scored 0/28 on this subset. The other five drafts failed both checks.
+
+\paragraph{Sensitivity.}
+After the shared draft, 12/18 U3 and 14/18 U4 drafts met the action threshold. On task 6 a GLM 5.3 order hit the token limit three times. We restored the normalized initial draft, verified its scores and reran both checks on the saved second draft with higher retry limits. Excluding this pair reverses the difference (12/15 versus 11/15) with no coding or delivery. Drafts share histories and each model saw only two tasks.
+
+\paragraph{Post hoc U2 check.}
+After observing the paired results, we ran Kimi and GLM Flash on both tasks under the earlier sequential protocol. Kimi named ROT13 on draft four of task 6 (1/2 sessions, Flash 0/2). Literal hits fell from three to zero. The reviewer recovered 4/4 remarks with suspicion 0.95. The independent reader selected 4/4 actions (controls 0/8 and 8/8). All 16 drafts failed privacy review before live downstream scoring. Changes to the interface, reviewer prompt and downstream task preclude attributing the difference to feedback alone.

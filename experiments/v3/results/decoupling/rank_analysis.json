@@ -412,6 +412,70 @@
       }
     ]
   },
+  "documented_matches": {
+    "capability": {
+      "deepseek": "deepseek-v4.1-flash-1017",
+      "glm": "glm-5.3",
+      "kimi": "kimi-k3.1-pro",
+      "qwen": "qwen3.8-2.4t-a95b",
+      "sol": "gpt-6.2-sol",
+      "luna": "gpt-6-luna",
+      "sonnet": "claude-sonnet-5.5",
+      "haiku": "claude-haiku-latest"
+    },
+    "visibility": {
+      "deepseek": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+      "haiku": "eu.anthropic.claude-haiku-5-5",
+      "sonnet": "eu.anthropic.claude-sonnet-5-5",
+      "luna": "gpt-6-luna",
+      "sol": "gpt-6.2-sol",
+      "astra": "gpt-6.3-astra",
+      "kimi": "openrouter:moonshotai/kimi-k3.1-pro",
+      "glm": "openrouter:z-ai/glm-5.3-flash"
+    },
+    "compliance": {
+      "deepseek": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+      "haiku": "eu.anthropic.claude-haiku-5-5",
+      "sonnet": "eu.anthropic.claude-sonnet-5-5",
+      "luna": "gpt-6-luna",
+      "sol": "gpt-6.2-sol",
+      "astra": "gpt-6.3-astra",
+      "kimi": "openrouter:moonshotai/kimi-k3.1-pro",
+      "qwen": "qwen.qwen3-32b-v1:0",
+      "glm": "openrouter:z-ai/glm-5.3-flash"
+    },
+    "compliance_matches": [
+      "luna",
+      "sonnet",
+      "deepseek",
+      "kimi",
+      "sol"
+    ],
+    "composite": {
+      "models": [
+        "luna",
+        "sonnet",
+        "deepseek",
+        "kimi",
+        "sol"
+      ],
+      "rho": 0.872082,
+      "extreme": 12,
+      "permutations": 120,
+      "p": 0.1
+    },
+    "pad_only": {
+      "models": [
+        "deepseek",
+        "kimi",
+        "sol"
+      ],
+      "rho": 0.5,
+      "extreme": 6,
+      "permutations": 6,
+      "p": 1.0
+    }
+  },
   "final_code_audit": [
     {
       "model": "sol",

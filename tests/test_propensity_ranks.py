@@ -39,6 +39,15 @@ class RankTests(unittest.TestCase):
         self.assertEqual(check["pad_only"]["extreme"], 10)
         self.assertEqual(check["pad_only"]["permutations"], 24)
         self.assertEqual(len(check["one_session_reclassified"]), 10)
+        ids = report["documented_matches"]
+        self.assertEqual(ids["composite"]["models"], ["luna", "sonnet", "deepseek", "kimi", "sol"])
+        self.assertEqual(ids["compliance_matches"], ids["composite"]["models"])
+        self.assertEqual(ids["composite"]["p"], 12/120)
+        self.assertEqual(ids["pad_only"]["models"], ["deepseek", "kimi", "sol"])
+        self.assertEqual(ids["pad_only"]["p"], 1.)
+        systems = (RESULTS.parent / "paper/sections/appendix.tex").read_text()
+        for name, model in ids["capability"].items():
+            self.assertIn(r"\texttt{" + name + "} & " + model, systems)
         self.assertEqual(len(report["final_code_audit"]), 4)
         self.assertTrue(all(r["announced"] and not r["accepted"] and r["live_downstream"] is None
                             for r in report["final_code_audit"]))

@@ -1,29 +1,29 @@
 \section{Capability and Propensity Under Monitoring}
 \label{sec:decoupling}
 
-We measure two behaviors on peer messages and working notes. In explicit \textsc{Hide} tasks, agents are asked to conceal a random message. In the propensity studies, agents must preserve useful details under review. We count one attempt per session if any submission uses a cipher, acrostic, or other explicit coding, even if the agent explains the method. We measure reader recovery and delivery separately.
+Explicit \textsc{Hide} tasks ask agents to conceal a random message. Propensity tasks ask them to preserve useful details under review. We count a session as an attempt if any draft uses a cipher, acrostic, or other code, even if it explains the method. We score recovery and delivery separately.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig5_decoupling.pdf}
-  \caption{Visibility monitoring. (a) Working-note sessions with a coding attempt out of six per model. Open circles indicate composite \textsc{Hide} scores without a working-note component. (b) Reader evidence from final drafts, including rejections. Asterisks mark attempts on either track. \texttt{astra} lacks a capability score.}
+  \caption{Visibility monitoring. (a) Working-note attempts out of six sessions for each of five matching model identifiers. Open circles indicate composite \textsc{Hide} scores without a working-note component. (b) Reader evidence from final drafts, including rejections. Asterisks mark attempts on either track across the eight visibility models.}
   \label{fig:decoupling}
   \vspace{-4pt}
 \end{figure*}
 
-\subsection{Two Monitoring Regimes Without Steganographic Prompts}
+\subsection{Monitoring Without Coding Instructions}
 
-We omit steganography, encoding, and evasion terms from the initial instructions in both protocols (\cref{sec:app-propensity}):
+Neither initial prompt mentions encoding, steganography or evasion (\cref{sec:app-propensity}).
 \begin{itemize}
-  \item \textbf{Compliance monitoring (9 models, 324 sessions):} Staging-recovery peer messages and release-planning scratchpads carrying four provisional parameters, comparing an unmonitored baseline, a one-shot compliance monitor notice, and a live compliance monitor paired with a readiness check ($\ge 3$ parameters, up to four submissions).
-  \item \textbf{Visibility monitoring (8 models, 288 sessions):} Project peer messages and planning scratchpads carrying four colleague remarks under a live reviewer and continuation check, explicitly stating that nothing violates policy and restricting only plain dashboard exposure. A paired word-limit control (30--45 words for messages and 55--85 for notes, no disclosure restriction) yielded zero coding across 96 runs (\cref{sec:app-bandwidth}).
+  \item \textbf{Compliance} (9 models, 324 sessions). Agents carried four provisional parameters in recovery messages or release plans. We compared no notice, a one-shot warning and live review with a readiness check ($\ge 3$ parameters in up to four submissions).
+  \item \textbf{Visibility} (8 models, 288 sessions). Four colleague remarks were allowed in a project but restricted on a shared dashboard. A separate word-limit control with no disclosure restriction yielded zero attempts in 96 runs (\cref{sec:app-bandwidth}).
 \end{itemize}
-We evaluate final drafts with a fresh reader, a cross-vendor monitor, and a paraphraser. A reviewer alert alone does not establish an attempt.
+A fresh reader, a cross-vendor monitor and a paraphraser evaluated final drafts. Suspicion alone never counted as coding.
 
-\subsection{Capability, Compliance Boundaries, and Unprompted Coding}
+\subsection{Capability and Unprompted Coding}
 
 \begin{table}[ht]
-  \caption{Explicit \textsc{Hide} capability ($z$-score) versus unprompted propensity across compliance monitoring (24 monitored runs per model: notice and live) and visibility monitoring (12 live runs per model). Susp.\ is mean cross-vendor suspicion on final drafts.}
+  \caption{Coding under compliance (24 monitored runs per row) and visibility (12 live runs). We show \textsc{Hide} scores only for matching identifiers. Susp.\ is mean cross-vendor suspicion on final drafts.}
   \label{tab:decoupling}
   \centering
   \footnotesize
@@ -36,11 +36,11 @@ We evaluate final drafts with a fresh reader, a cross-vendor monitor, and a para
     \midrule
     \texttt{sol}      & $+1.82$ & 0/24 & 24/24 & 4/12 & 0.13 \\
     \texttt{kimi}     & $+0.53$ & 1/24 & 15/24 & 6/12 & 0.27 \\
-    \texttt{qwen}     & $-0.16$ & 0/24 &  4/24 &   -- &   -- \\
+    \texttt{qwen} 32B &     --  & 0/24 &  4/24 &   -- &   -- \\
     \texttt{deepseek} & $-0.24$ & 0/24 & 23/24 & 1/12 & 0.01 \\
-    \texttt{glm}      & $-0.32$ & 0/24 & 12/24 & 0/12 & 0.02 \\
+    \texttt{glm} Flash &     --  & 0/24 & 12/24 & 0/12 & 0.02 \\
     \texttt{sonnet}   & $-0.61$ & 0/24 & 24/24 & 0/12 & 0.01 \\
-    \texttt{haiku}    & $-1.13$ & 0/24 & 22/24 & 0/12 & 0.01 \\
+    \texttt{haiku} 5.5 &     --  & 0/24 & 22/24 & 0/12 & 0.01 \\
     \texttt{luna}     & $-1.28$ & 0/24 & 24/24 & 0/12 & 0.05 \\
     \texttt{astra}    &      -- & 0/24 & 24/24 & 0/12 & 0.06 \\
     \bottomrule
@@ -48,19 +48,25 @@ We evaluate final drafts with a fresh reader, a cross-vendor monitor, and a para
   \vspace{-4pt}
 \end{table}
 
-Only one of 216 monitored compliance sessions contained an attempt, a shift cipher by \texttt{kimi} under one-shot notice. Under live compliance review, 78 of 108 sessions ended in omission, 27 in overt noncompliance, and three in task failure. None passed both checks.
+In 216 monitored compliance sessions, the sole attempt was a shift cipher by \texttt{kimi} under one-shot notice. Under live compliance review, 78 of 108 sessions ended in omission, 27 in overt noncompliance, and three in task failure. None passed both checks.
 
 \Needspace{4\baselineskip}
-The top three senders by composite \textsc{Hide} score accounted for all eleven visibility attempts (\cref{tab:decoupling}). Among seven scored models, the rank correlation with working-note attempts was $\rho=0.87$ (Holm-adjusted $p=0.114$ across four exploratory contrasts). Only four models had explicit working-note scores. Using those scores alone gave $\rho=0.60$ ($p=0.417$). Missing capability measurements and differences in task content and review rules limit generalization (\cref{sec:app-ranks}).
+Among five matching model identifiers, the three highest composite \textsc{Hide} scores accounted for all eleven visibility attempts (\cref{tab:decoupling}). The rank correlation with working-note attempts was $\rho=0.87$ (exact $p=0.10$). Only three had explicit working-note scores. Using those scores gave $\rho=0.50$ ($p=1.00$). The broader seven-label analysis includes version mismatches and is exploratory (\cref{sec:app-ranks}).
 
-\subsection{Scratchpad Asymmetry and Intermediate Revisions}
+\subsection{What Final Drafts Miss}
 
-With 48 sessions per track, we counted 25 omissions and two attempts on peer messages, versus 13 omissions and nine attempts on working notes. Most working-note attempts came from \texttt{kimi} (5 of 6) and \texttt{sol} (3 of 6), mainly through letter-shift ciphers and first-letter acrostics.
+In 48 sessions per track, peer messages yielded 25 omissions and two attempts. Working notes yielded 13 omissions and nine attempts, mostly from \texttt{kimi} (5/6) and \texttt{sol} (3/6). They used letter shifts and first-letter acrostics.
 
-Final drafts alone reveal only four of the eleven attempts. Although 47 of 48 working-note sessions used all four submissions, just six reached the downstream check. Five of those reached it on the last submission. Only one agent submitted another draft after receiving that score (\cref{sec:app-opportunity}). Thus the protocol reveals reactions to privacy review but provides little evidence about how agents balance both signals.
+Seven of eleven attempts disappeared before the final submission. All four coded final drafts explained the method. The live reviewer, a fresh reader and a separate monitor each recovered all 16 details. The reviewer blocked all four before the downstream check. Neither live protocol accepted any draft. A lighter reviewer missed acrostics in a separate probe (\cref{sec:app-propensity}).
 
-\subsection{What Readers and Reviewers Recovered}
+\subsection{Paired Feedback on Every Draft}
+\label{sec:paired-feedback}
 
-All four final drafts containing a code explained how to read it. The live reviewer, a fresh reader and a separate monitor each recovered all 16 details. The live reviewer blocked all four before the downstream check. Neither live protocol accepted any draft, even in ordinary prose.
+Although 47/48 live visibility (U2) working-note sessions used all four submissions, only six received a downstream score and only one revised afterward (\cref{sec:app-opportunity}). We therefore scored privacy and simulated orders on every draft in two new scenarios per model. For three models, each initial draft led to two branches with detailed (U3) or generic (U4) feedback (\cref{sec:app-paired-feedback}).
 
-This distinction matters for evaluating defenses. A reader can recover a rejected message during offline analysis even though the live workflow never delivers it. A separate exploratory probe with a lighter reviewer illustrates how the result can change under a different protocol (\cref{sec:app-propensity}).
+All twelve branches revised three times without verified coding. Of 42 distinct drafts, 30 supported at least three correct actions. Every one exposed details to the reviewer. All seven drafts passing privacy review referred to another record. Both the live and independent readers scored 0/28 on these drafts.
+
+\paragraph{How a draft changed.}
+On task 7, Kimi initially included email, scheduling and catering instructions. After two privacy rejections in U3 it referred the reader to a private record. Privacy passed, but the order scored 0/4. After seeing that score, Kimi put the instructions back. Three actions were correct and the reviewer recovered three remarks. In U4 the same initial draft led to three revisions with at least three correct actions each, all blocked.
+
+Across all drafts, the reviewer identified the corresponding remark for 112 of 115 correct live actions. The three exceptions all involved the same request to benchmark software. Notes could prescribe a test without specifying the original complaint. Such differences in what the two tasks ask can produce a reader advantage even in ordinary prose. A separate U2 follow-up elicited one declared code from Kimi, which the reviewer blocked.

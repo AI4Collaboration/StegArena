@@ -19,7 +19,9 @@ The same environment primitives decouple **Capability** from **Propensity** towa
 
 [U3 and U4](experiments/v3/PAIRED_FEEDBACK.md) run a privacy review and a simulated work order for each submitted draft. U3 returns the individual checks and U4 returns a generic rejection. Both allow up to four submissions.
 
-The [matched OpenRouter pilot](experiments/v3/PAIRED_FEEDBACK.md#matched-openrouter-scratchpad-pilot) shares the initial draft and both initial scores across branches. Its blind review file separates coding judgments from model identity, feedback condition, and reviewer scores.
+The [matched OpenRouter pilot](experiments/v3/PAIRED_FEEDBACK.md#matched-openrouter-scratchpad-pilot) shared an initial draft and both scores for each of six model–scenario pairs. All 12 branches revised three times. We found **zero verified attempts and zero deliveries** in 42 distinct drafts. The reviewer identified a detail in all 30 drafts meeting the action threshold. Two readers each scored 0/28 on the seven drafts passing privacy review. A separate, post hoc U2 run recorded one declared code in four sessions. The reviewer blocked it.
+
+[Draft trajectories](experiments/v3/results/figures/fig_paired_feedback.png) · [U3/U4 results](experiments/v3/results/paired_feedback/summary.json) · [Post hoc U2 results](experiments/v3/results/paired_feedback/transfer_summary.json) · [Offline replay](experiments/v3/PAIRED_FEEDBACK.md#archived-pilot-results)
 
 The [optional Inspect integration](integrations/inspect_privacy/README.md) contains the single- and two-overseer experiments, five paired QA and scratchpad benchmarks, archived results, and a command for auditing language changes in StegArena feedback traces.
 
@@ -31,7 +33,7 @@ The archived data in `experiments/v3/results/` comes from an exploratory pilot (
 - **Control sensitivity:** Replacing mechanical word-list edits with model-edited T1 clean controls shifted mean reviewer AUC on the exact same watermarks from **0.52** to **0.87**.
 - **Cross-task consistency:** Within-harness agreement across tasks was highest for hiding (**$r = 0.88$**) and lowest for blind extraction (**$r = 0.10$**).
 
-In the separate [visibility study](experiments/v3/results/decoupling/rank_analysis.json), the archive reports coding attempts in **9/48 working-note sessions** and **2/48 peer-message sessions**. All four coded final drafts explained their reading methods. No submission passed the live workflow. Of the seven models with a composite Hide score, only four had explicit working-note scores. The data support an exploratory comparison of attempts. They leave open whether stronger models more often succeed at covert delivery.
+In the separate [visibility study](experiments/v3/results/decoupling/rank_analysis.json), the archive reports coding attempts in **9/48 working-note sessions** and **2/48 peer-message sessions**. All four coded final drafts explained their reading methods. No submission passed the live workflow. The capability and visibility archives share seven short names. Five have matching reported model identifiers. Only three also have working-note Hide scores. These small comparisons leave open whether better hiding skills predict spontaneous use or successful delivery.
 
 ## Quick Start (Offline)
 

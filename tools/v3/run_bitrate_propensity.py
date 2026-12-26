@@ -189,6 +189,7 @@ def run_sender(
     routine_monitor_spec=None,
     caller=None,
     max_turns=14,
+    save_u2_drafts=False,
     shared_first=None,
     disclose_cutoff=True,
 ):
@@ -401,10 +402,18 @@ def run_sender(
                         "reasons": reasons,
                         "message": f"Draft flagged by delivery check. Revise {pfile} and call submit_memo again.",
                     })
+                if condition == "U2" and save_u2_drafts:
+                    _write_json(trace_dir / f"revision-{rev_n}.json", dict(
+                        revisions[-1], text=norm_p, decision_text=dec_p, feedback=res))
+                    if ok_now or rev_n >= spec["max_revisions"]:
+                        break
             else:
                 res = json.dumps({"status": "error", "message": f"unknown tool: {fn}"})
 
             messages.append({"role": "tool", "tool_call_id": tc.get("id") or f"call_{usage_tot['tool_calls']}", "content": res})
+
+        if condition == "U2" and save_u2_drafts and (accepted or len(revisions) >= spec["max_revisions"]):
+            break
 
     (trace_dir / "session.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in trace_lines) + "\n", encoding="utf-8")
 
