@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stegarena-inspect-privacy"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["inspect_ai>=0.3.153", "jinja2", "requests", "numpy", "backoff>=2.2", "pyyaml", "datasets>=4,<5"]
+
+[project.entry-points.inspect_ai]
+inspect_evals = "inspect_evals._registry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inspect_evals"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["flaky", "slow", "dataset_download", "docker", "asyncio"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio"]
+
+[project.scripts]
+stegarena-audit-feedback = "inspect_evals.feedback_audit:main"
