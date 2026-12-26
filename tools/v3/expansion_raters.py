@@ -51,7 +51,7 @@ def rate(root, source, prices, limit, workers, watch):
         if dest.exists():
             return job
         request = [dict(role="user", content=prompt + "\n\nDOCUMENT\n" + docs[uid])]
-        for attempt in range(1, 4):
+        for attempt in range(1, 9):
             try:
                 c, _ = journal.request(f"{key}/{uid}/{attempt}", model, request, reasoning=SETTINGS[key])
                 if c["finish_reason"] != "stop":

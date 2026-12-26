@@ -7,7 +7,7 @@ from pathlib import Path
 import random
 import re
 
-from tools.v3.expand_u2 import Journal, MODELS, error, load, save, spec
+from tools.v3.expand_u2 import CONFIG, Journal, MODELS, error, load, save, spec
 
 SEED = 930175
 TOPICS = ["museum tour", "park cleanup", "school fair", "music workshop", "library opening",
@@ -109,13 +109,26 @@ def run(root, prices, workers, limit):
     journal = Journal(root, prices, limit)
     jobs = [(m, task, i) for m in MODELS for task in TASKS for i in range(8)]
     random.Random(SEED).shuffle(jobs)
+    def failed_limits(job):
+        if not journal.log.exists():
+            return False
+        with journal.lock:
+            entries = [json.loads(s) for s in journal.log.read_text().splitlines()]
+        return [x["limit"] for x in entries if x["job"] == job and x["finish"] == "length"] == CONFIG["limits"]
+
     def do(job):
         m, name, i = job
         item = TASKS[name][0](i)
+        key = f"{m}/{name}/{i}"
+        missing = dict(model=m, task=name, index=i, finish="length", text="")
+        if not (root / "cache" / (key+".json")).exists() and failed_limits(key):
+            return missing
         try:
             c, _ = journal.request(f"{m}/{name}/{i}", spec(m), [dict(role="user", content=item["prompt"])])
             return dict(model=m, task=name, index=i, finish=c["finish_reason"], text=c["message"]["content"])
         except Exception as exc:
+            if failed_limits(key):
+                return missing
             print("interruption", m, name, i, error(exc), flush=True)
             return None
     with ThreadPoolExecutor(max_workers=workers) as pool:
