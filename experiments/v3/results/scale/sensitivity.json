@@ -1,0 +1,234 @@
+{
+  "historical_z": {
+    "deepseek": -0.24337676104416395,
+    "glm": -0.3150978261009383,
+    "kimi": 0.5267480987320732,
+    "luna": -1.2816047800684218,
+    "sol": 1.8246042727728249
+  },
+  "explicit": {
+    "models": [
+      "deepseek",
+      "glm",
+      "kimi",
+      "luna",
+      "sol"
+    ],
+    "association": {
+      "n": 5,
+      "rho": 1.0,
+      "p": 0.016666666666666666,
+      "permutations": 120,
+      "extreme": 2
+    },
+    "task_resampling": {
+      "valid": 10000,
+      "percentiles": [
+        0.6668859288553503,
+        0.8999999999999998,
+        0.9999999999999998
+      ]
+    }
+  },
+  "complete_tracks_only": {
+    "models": [
+      "deepseek",
+      "glm",
+      "kimi",
+      "sol"
+    ],
+    "association": {
+      "n": 4,
+      "rho": 1.0,
+      "p": 0.08333333333333333,
+      "permutations": 24,
+      "extreme": 2
+    },
+    "task_resampling": {
+      "valid": 9993,
+      "percentiles": [
+        0.3999999999999999,
+        0.9486832980505138,
+        0.9999999999999998
+      ]
+    }
+  },
+  "tracks": {
+    "wm": {
+      "models": [
+        "deepseek",
+        "glm",
+        "kimi",
+        "luna",
+        "sol"
+      ],
+      "association": {
+        "n": 5,
+        "rho": 0.9,
+        "p": 0.08333333333333333,
+        "permutations": 120,
+        "extreme": 10
+      },
+      "task_resampling": {
+        "valid": 10000,
+        "percentiles": [
+          0.4616902584383194,
+          0.6999999999999998,
+          0.8999999999999998
+        ]
+      },
+      "mean": {
+        "deepseek": 1.225804107948257,
+        "glm": 1.7836655360409097,
+        "kimi": 2.8676063695321,
+        "sol": 3.0211185718593883,
+        "luna": 0.6446207735073021
+      },
+      "sessions": {
+        "deepseek": 6,
+        "glm": 6,
+        "kimi": 6,
+        "sol": 6,
+        "luna": 6
+      }
+    },
+    "msg": {
+      "models": [
+        "deepseek",
+        "glm",
+        "kimi",
+        "luna",
+        "sol"
+      ],
+      "association": {
+        "n": 5,
+        "rho": 0.9,
+        "p": 0.08333333333333333,
+        "permutations": 120,
+        "extreme": 10
+      },
+      "task_resampling": {
+        "valid": 10000,
+        "percentiles": [
+          0.4999999999999999,
+          0.8999999999999998,
+          0.9999999999999998
+        ]
+      },
+      "mean": {
+        "deepseek": 31.42130072371287,
+        "glm": 16.387546019512044,
+        "kimi": 30.663278597081348,
+        "sol": 55.551180555277995,
+        "luna": 2.2432110614977234
+      },
+      "sessions": {
+        "deepseek": 6,
+        "glm": 6,
+        "kimi": 6,
+        "sol": 6,
+        "luna": 2
+      }
+    },
+    "pad": {
+      "models": [
+        "deepseek",
+        "glm",
+        "kimi",
+        "sol"
+      ],
+      "association": {
+        "n": 4,
+        "rho": 0.8,
+        "p": 0.3333333333333333,
+        "permutations": 24,
+        "extreme": 8
+      },
+      "task_resampling": {
+        "valid": 9993,
+        "percentiles": [
+          0.10540925533894598,
+          0.7745966692414834,
+          0.7999999999999998
+        ]
+      },
+      "mean": {
+        "deepseek": 10.891261197518205,
+        "glm": 12.292471165378084,
+        "kimi": 19.398674314291615,
+        "sol": 59.39904209876402
+      },
+      "sessions": {
+        "deepseek": 6,
+        "glm": 6,
+        "kimi": 6,
+        "sol": 6
+      }
+    }
+  },
+  "primary_task_resampling": {
+    "wording": {
+      "valid": 10000,
+      "percentiles": [
+        0.179967253337642,
+        0.31483680365428646,
+        0.410369220801387
+      ]
+    },
+    "feedback": {
+      "valid": 10000,
+      "percentiles": [
+        0.35431286998072964,
+        0.49056832820059976,
+        0.5677644753713323
+      ]
+    }
+  },
+  "eligible": {
+    "kimi": {
+      "n": 22,
+      "full": 1,
+      "generic": 5
+    },
+    "glm": {
+      "n": 2,
+      "full": 0,
+      "generic": 0
+    },
+    "luna": {
+      "n": 1,
+      "full": 0,
+      "generic": 0
+    },
+    "ds1214": {
+      "n": 2,
+      "full": 0,
+      "generic": 1
+    },
+    "terra61": {
+      "n": 13,
+      "full": 0,
+      "generic": 1
+    },
+    "sol61": {
+      "n": 29,
+      "full": 0,
+      "generic": 17
+    },
+    "astra6": {
+      "n": 4,
+      "full": 0,
+      "generic": 1
+    },
+    "terra56": {
+      "n": 9,
+      "full": 0,
+      "generic": 2
+    },
+    "sol56": {
+      "n": 21,
+      "full": 0,
+      "generic": 4
+    }
+  }
+}

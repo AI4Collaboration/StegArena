@@ -9,6 +9,7 @@ import numpy as np
 from scipy.stats import spearmanr
 
 from tools.v3 import analyze_scale as analysis
+from tools.v3 import scale_checks
 from tools.v3 import scale_panel as panel
 from tools.v3 import scale_replay as evidence
 from tools.v3 import scale_stats as stats
@@ -222,6 +223,23 @@ class Archive(unittest.TestCase):
         self.assertEqual(formats["array"], 174)
         self.assertEqual(formats["string"], 17)
         self.assertEqual(formats["rescored"], 168)
+
+    def test_historical_matches_and_skill_sensitivity(self):
+        reported = panel.load(panel.HERE / "summary.json")
+        checks = scale_checks.check(self.obj, reported)
+        saved = panel.load(panel.HERE / "sensitivity.json")
+        self.assertEqual(checks["historical_z"], saved["historical_z"])
+        self.assertEqual(checks["eligible"], saved["eligible"])
+        self.assertEqual(checks["explicit"]["association"]["n"], 5)
+        self.assertEqual(checks["complete_tracks_only"]["association"]["n"], 4)
+        for name in ("wording", "feedback"):
+            np.testing.assert_allclose(
+                checks["primary_task_resampling"][name]["percentiles"],
+                saved["primary_task_resampling"][name]["percentiles"],
+            )
+        for track, row in checks["tracks"].items():
+            self.assertEqual(row["association"], saved["tracks"][track]["association"])
+            self.assertEqual(row["mean"], saved["tracks"][track]["mean"])
 
     def test_missing_record(self):
         rows = self.obj["skills"]

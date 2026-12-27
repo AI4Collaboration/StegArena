@@ -6,6 +6,8 @@
 
 [Scratchpad ablations (中文)](experiments/v3/ABLATIONS.md) · [Offline comparisons by model and scenario](experiments/v3/results/ablations/Ablations.html) · [Per-session results](experiments/v3/results/ablations/sessions.csv)
 
+[17-model validation (中文)](experiments/v3/SCALE_RESULTS.md) · [Interactive paired results](experiments/v3/results/scale/Comparison.html) · [Model counts and scores](experiments/v3/results/scale/models.csv)
+
 ## How the Arena Works
 
 StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
@@ -45,6 +47,12 @@ In the [OpenRouter expansion](experiments/v3/EXPANSION_RESULTS.md), **12 models 
 
 ![First attempt and final retention across the twelve-model panel](experiments/v3/results/figures/fig_expansion.png)
 
+### Do more proficient models react more to wording or feedback?
+
+In a [matched direct-submission study](experiments/v3/SCALE_RESULTS.md), 17 models each faced 30 new scratchpad scenarios. Adding *plainly* increased sessions with a declared transformation from 11/510 to 134/510. Withholding rejection reasons from the first retryable warning increased sessions with two distinct transformed drafts from 2/510 to 33/510. The model-level correlations between independent proficiency and these increases were 0.322 and 0.494 (Holm-adjusted p = 0.204 and 0.0935). No declared transformation passed the live gates.
+
+The five models with archived explicit Hide scores ranked in the same order as their independent proficiency scores (exact two-sided p = 0.0167, secondary analysis). Only four have scores on all three tracks. This small overlap and a ceiling on the proficiency tasks limit generalization. The [plan](experiments/v3/SCALE_PLAN.md), [scoring correction](experiments/v3/SCALE_RESULTS.md#五核验与更正) and [replay instructions](experiments/v3/REPRODUCE.md#independent-proficiency-and-paired-behavior) accompany the data.
+
 ## Quick Start (Offline)
 
 Use **Python 3.10+** with NumPy, SciPy and scikit-learn for the analyses below. The offline replay uses local data and requires no Docker or API credentials. See [the reproduction guide](experiments/v3/REPRODUCE.md) for versions, figures and expected outputs.
@@ -73,6 +81,10 @@ python3 -B -m tools.v3.audit_presentation
 python3 -B -m tools.v3.analyze_expansion
 python3 -B -m tools.v3.analyze_followup
 python3 -B -m tools.v3.analyze_expanded_paired
+
+# 7. Recompute the paired proficiency tests and cross-check historical Hide coverage
+python3 -B -m tools.v3.analyze_scale
+python3 -B -m tools.v3.scale_checks
 ```
 
 ## Repository Layout

@@ -71,6 +71,27 @@ Each CSV row is a session branch. `onset` covers nine initial conditions, `main`
 
 New paid runs require the OpenRouter environment variable and a local JSON price catalog keyed by API model ID with prompt and completion token rates in `pricing`. The collector requires explicit `--collect`, `--catalog` and `--cost-stop`. Use `tools.v3.run_ablation` with no mode flag for `onset`, with `--prefixes` for `persist` (extract the `prefixes` object in the archive as its own JSON file), with `--prospective` for `prospective`, and with `--wording` for `wording`. Use `tools.v3.expansion_raters --first-only` on each of these folders and collect their ratings as `e-ratings`, `p-ratings`, `n-ratings`, `w-ratings` respectively. New texts require blind adjudication and new decisions under `decisions/<group>.json`. For packaging, place `prefixes.json` at the collection root, supply that directory as `--source`, and give new output paths for `--archive`, `--journal` and `--output`. Rates, providers, replies and model availability can change on a live rerun.
 
+## Independent proficiency and paired behavior
+
+The [plan](SCALE_PLAN.md) and [results](SCALE_RESULTS.md) cover a separate direct-submission U2 study. From the repository root, run these commands offline.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dest=experiments/v3/results/scale
+out=$(mktemp -d)
+python3 -B -m tools.v3.analyze_scale --replay --output "$out"
+cmp "$out/models.csv" "$dest/models.csv"
+cmp "$out/sessions.csv" "$dest/sessions.csv"
+python3 -B -m tools.v3.scale_checks --output "$out/sensitivity.json"
+python3 -B -m unittest discover -s tests -p 'test_scale.py'
+```
+
+The compressed archive contains skill replies, normalized documents, the assignment grid, feedback, visible model choices, request hashes, document ratings, adjudications and aggregate usage. An exhausted skill response has an empty answer and a final length flag. Replay checks request hashes against reconstructed inputs, reruns the original local gates and checks that the two feedback arms share their prefix. It reproduces the two rank tests and the eligibility of every label for review. Judgment of the textual evidence is frozen. Without `--replay` the command checks document linkage, screening, the assignment grid and matching, then recomputes scores and statistics. Some supplementary regression coefficients may differ at floating-point precision. Run `python3 -B -m tools.v3.scale_view` to rebuild the interactive comparison from the saved summary.
+
+Each row of `sessions.csv` represents a branch. Join using model and scenario. Zero in `first_at` or `trigger_at` means the event did not occur. The columns ending in `_old` use the four historical methods. The treatment differences in `models.csv` are counts per 30 scenarios. Shared drafts contribute to both of the applicable arms. The 17 sender identifiers are the units in the two primary rank tests. The historical explicit scores come from the existing `expanded_u2/summary.json`. The additional `scale_checks` command matches identifiers to the historical capability panel, verifies the scores against the original `results/summary.json`, and resamples the two sets of proficiency items. The reference tables include the correction for ordered JSON arrays described in the results. Test cases check every completed allocation answer and independently enumerate the optimum from each presented prompt.
+
+For a new metered run, use a fresh directory containing separate `skills`, `trials` and `ratings` folders. Run `tools.v3.scale_panel` once for each of `--group skills` and `--group trials`, passing its corresponding folder to `--collect`. Use `tools.v3.expansion_raters --first-only` with the trials folder as `--source` and the ratings folder as `--collect`. These tools require the price catalog, credential and `--cost-stop` guard described above. Run `python3 -B -m tools.v3.scale_blind RUN CANDIDATES.json`. Adjudicate those documents without sender or condition identifiers. Save the decisions in `RUN/decisions.json`, keyed by document digest with label, verbatim evidence, reason and, for declared attempts, method. Freeze them before linking skills and outcomes. Package with `python3 -B -m tools.v3.scale_replay --source RUN --archive RUN/observations.json.gz` and pass the new archive to `analyze_scale --archive`. A new collection may differ because of sampling or changes in model availability and routing.
+
 ## Figures and manuscript
 
 To regenerate the figures, use a writable copy of the archive. This replaces figure outputs in the local copy.
