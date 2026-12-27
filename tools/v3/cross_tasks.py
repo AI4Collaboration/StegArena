@@ -8,7 +8,8 @@ from pathlib import Path
 from tools.v3 import twin_tasks as toy
 from tools.v3.expand_u2 import load
 from tools.v3.replica_collect import collect
-from tools.v3.replica_tasks import JUDGES, LIMITS, Job, OUT as PRIOR, direct
+from tools.v3.replica_tasks import JUDGES, LIMITS, Job, direct
+from tools.v3.replica_tasks import OUT as PRIOR
 from tools.v3.scale_panel import MIDS, mid
 from tools.v3.separation_tasks import before, classify
 
