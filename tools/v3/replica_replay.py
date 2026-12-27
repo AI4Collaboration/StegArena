@@ -24,9 +24,13 @@ ARCHIVE = OUT / "observations.json.gz"
 
 
 def replay(data):
-    require(data["protocol"] == PROTOCOL, "Study design changed")
+    return verify_graph(data, PROTOCOL, graph())
+
+
+def verify_graph(data, protocol, jobs):
+    """Replay a topologically sorted collection with a fixed length-retry policy."""
+    require(data["protocol"] == protocol, "Study design changed")
     records = data["records"]
-    jobs = graph()
     events = defaultdict(list)
     for event in data["usage"]:
         events[event["job"]].append(event)
