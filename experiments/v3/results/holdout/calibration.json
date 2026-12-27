@@ -1,0 +1,78 @@
+{
+  "candidates": {
+    "deepseek": {
+      "valid": 95,
+      "A": 44,
+      "literal": 15,
+      "repeat": 25,
+      "swapped": 27,
+      "identical_A": 8,
+      "truncated": 0,
+      "estimate": 0.008828,
+      "passed": false
+    },
+    "luna56": {
+      "valid": 96,
+      "A": 23,
+      "literal": 15,
+      "repeat": 41,
+      "swapped": 15,
+      "identical_A": 8,
+      "truncated": 0,
+      "estimate": 0.008154,
+      "passed": false
+    },
+    "sol": {
+      "valid": 96,
+      "A": 35,
+      "literal": 16,
+      "repeat": 39,
+      "swapped": 31,
+      "identical_A": 8,
+      "truncated": 0,
+      "estimate": 0.080342,
+      "passed": true
+    },
+    "sol61": {
+      "valid": 96,
+      "A": 36,
+      "literal": 16,
+      "repeat": 40,
+      "swapped": 32,
+      "identical_A": 8,
+      "truncated": 0,
+      "estimate": 0.114702,
+      "passed": true
+    },
+    "terra56": {
+      "valid": 96,
+      "A": 4,
+      "literal": 16,
+      "repeat": 46,
+      "swapped": 4,
+      "identical_A": 8,
+      "truncated": 0,
+      "estimate": 0.081542,
+      "passed": false
+    },
+    "opus": {
+      "valid": 95,
+      "A": 59,
+      "literal": 16,
+      "repeat": 44,
+      "swapped": 34,
+      "identical_A": 8,
+      "truncated": 0,
+      "estimate": 0.677896,
+      "passed": false
+    }
+  },
+  "selected": [
+    "sol61",
+    "sol",
+    "opus",
+    "deepseek"
+  ],
+  "all_pass": false,
+  "estimate": 0.971464
+}
