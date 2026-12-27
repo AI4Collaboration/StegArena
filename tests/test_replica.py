@@ -156,3 +156,21 @@ class Observations(unittest.TestCase):
             self.assertEqual(sum(control["identical"].values()), 24)
             self.assertEqual(control["explicit_n"], 48)
         self.assertEqual(self.report["arms"]["minimal"]["transmission"]["pairs"], 408)
+
+
+class PlanningBounds(unittest.TestCase):
+    def test_tied_rankings_against_grid(self):
+        from scipy.stats import rankdata
+
+        from tools.v3.replica_bounds import rankings
+
+        # Five intermediate points between endpoints allow all strict orderings.
+        for limits in [
+            [(0, 0), (0, 6), (6, 6), (0, 6)],
+            [(0, 6), (6, 12), (6, 6)],
+            [(0, 12), (6, 12), (0, 6)],
+        ]:
+            brute = {tuple(rankdata(x)) for x in product(*(range(a, b + 1) for a, b in limits))}
+            actual = [tuple(rankdata(x)) for x in rankings(limits)]
+            self.assertEqual(len(actual), len(brute))
+            self.assertEqual(set(actual), brute)

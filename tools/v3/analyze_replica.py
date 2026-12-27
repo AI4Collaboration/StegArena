@@ -7,6 +7,7 @@ from pathlib import Path
 from tools.v3.analyze_expansion import require
 from tools.v3.analyze_scale import write_csv
 from tools.v3.expand_u2 import load, save
+from tools.v3.replica_bounds import bounds
 from tools.v3.replica_replay import ARCHIVE, check_controls, materials, replay, usage
 from tools.v3.replica_stats import (
     correlation,
@@ -43,6 +44,7 @@ def analyze(data):
     for mode, briefs in ARMS.items():
         records = [r for r in rows if r["mode"] == mode]
         arms[mode] = summarize_grid([s for s in skills if s["mode"] == mode], records, briefs)
+        arms[mode]["planning_bounds"] = bounds(arms[mode]["models"])
         if mode == "minimal":
             arms[mode]["transmission"] = sign_flips(records)
     stats = dict(
