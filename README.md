@@ -10,6 +10,8 @@
 
 [Paired notice study (中文)](experiments/v3/TWIN_RESULTS.md) · [Planning and communication scores](experiments/v3/results/twins/models.csv) · [Data card](experiments/v3/DATA_CARD.md)
 
+[Six-domain replication (中文)](experiments/v3/REPLICATION_RESULTS.md) · [Interactive sensitivity checks](experiments/v3/results/replication/Comparison.html) · [Both settings by model](experiments/v3/results/replication/models.csv)
+
 ## How the Arena Works
 
 StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
@@ -58,6 +60,8 @@ The five models with archived explicit Hide scores ranked in the same order as t
 ### Does planning predict better concealment?
 
 In [204 new pairs of notices](experiments/v3/TWIN_RESULTS.md), 17 writers each handled two different assignments per public brief. Readers returned the assigned label 737 times and the paired alternative 17 times in 816 reads. The planned model-level test relating independent planning to eligible alignment weighted by reviewer misses gave **ρ = 0.321, p = 0.207**. The association was stronger for eligible alignment before weighting (ρ = 0.596). A third evaluator gave ρ = 0.559 on the same writers' weighted scores. Review decisions relative to guessing showed little association with planning for either evaluation. Six writers exhausted the planning budget at least once.
+
+The [six-domain replication](experiments/v3/REPLICATION_RESULTS.md) used 24 new briefs, higher output limits and three evaluators who each reviewed the same texts in both orders. The account still exposed only the same 17 model identifiers. The primary association was **ρ = 0.221, p = 0.392**. Counting a miss only when the same reviewer missed in both orders gave **ρ = 0.011**. Planning was more closely associated with passing surface checks on assigned notices (ρ = 0.530). The [interactive comparison](experiments/v3/results/replication/Comparison.html) separates the two effort settings and lets readers vary the evaluators.
 
 A [document-only audit](experiments/v3/RATER_PLAN.md) of all 3,509 working notes found that absolute counts changed with the rubric. Across the primary judgments and both rereadings, adding *plainly* increased attempts by 24.1–26.3 percentage points. Withholding reasons increased repeated attempts by 5.9–6.5 points. No flagged note completed the workflow under any of these definitions.
 

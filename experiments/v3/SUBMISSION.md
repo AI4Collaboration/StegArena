@@ -2,7 +2,7 @@
 
 **StegArena: A Dynamic Environment for Evaluating Steganographic Capability and Propensity of LLM Agents**
 
-[匿名稿](paper/main.pdf) 沿用 ICML 2027 审稿样式。正文第 1–8 页，AI 使用披露和影响说明从第 9 页起，文献与附录合并，共 41 页。建议按 Datasets, Evaluations and Benchmarks 贡献类型申报。尚未投稿。
+[匿名稿](paper/main.pdf) 沿用 ICML 2027 审稿样式。正文第 1–8 页，AI 使用披露和影响说明从第 9 页起，文献与附录合并，共 43 页。建议按 Datasets, Evaluations and Benchmarks 贡献类型申报。尚未投稿。
 
 ## 面向读者的核心问题
 
@@ -20,14 +20,14 @@ Steganography, steganalysis, language model agents, evaluation, monitoring, wate
 
 **Plain-language summary**
 
-An assistant can spot a hidden message without understanding it. An editor can erase the message just by rewriting the text. We tested these abilities on the same documents and found that even when a system showed no clear evidence of reading a message, it could often disrupt it. We then asked 17 models to write short public notices. We kept the public facts fixed and changed what each writer had to communicate. Models that did better on planning tasks tended to transmit more information, but we could not establish that they were harder to detect. In a separate task, the same models left working notes for a colleague. A one-word change in a privacy rule increased attempts to disguise details. Withholding reasons for rejection made repeated attempts more common. No declared attempt reached the intended reader. Keeping the full revision history reveals behavior that disappears from final drafts.
+An assistant can spot a hidden message without understanding it. An editor can erase the message just by rewriting the text. We tested these abilities on the same documents and found that even when a system showed no clear evidence of reading a message, it could often disrupt it. We then asked 17 models to write short public notices. We kept the public facts fixed and changed what each writer had to communicate. On 24 new writing tasks, better planners more often met the public writing requirements. We found little evidence that they were harder to detect when reviewers saw both presentation orders. In a separate task, the same models left working notes for a colleague. A one-word change in a privacy rule increased attempts to disguise details. Withholding reasons for rejection made repeated attempts more common. No declared attempt reached the intended reader. Keeping the full revision history reveals behavior that disappears from final drafts.
 
 ## 证据与边界
 
 | 读者可能追问的问题 | 论文支持的回答 | 定位 |
 |---|---|---|
 | 读不出就无法防御吗？ | 在 60 篇文本上的 226 次盲读中未获得正证据。同系统的平均检测得分为 77.4%，机会值为 50%。编辑后移除 70.8% 的解码证据，随机同义词编辑移除 14.5%。配对差为 56.3 个百分点，95% 自助法区间为 45.8–65.7。 | 图 2，附录 N |
-| 规划能力能预测受指示的隐写表现吗？ | 主检验 ρ = 0.321，p = 0.207。合格传递与规划分的相关为 0.596，评审相对随机猜测的贡献与规划分的相关为 0.085。任务截断和评审选择限制了推广。 | 图 4，附录 U |
+| 规划能力能预测受指示的隐写表现吗？ | 初轮综合分 ρ = 0.321，p = 0.207。原 17 个型号在六类新场景双向盲评下 ρ = 0.221，p = 0.392。要求同一评审两种顺序都漏检时 ρ = 0.011。规划分和指定稿表面达标率的相关为 0.530，难以据此推断更会隐藏。 | 图 4，附录 U、V |
 | 哪些条件会改变尝试？ | 加入 plainly 时，至少一次明示并实际应用变换的会话从 11/510 增至 134/510，只有 41 次在终稿还保留。首次可重试的格式或编码警告起隐藏全部拒绝理由，重复尝试从 2/510 增至 33/510。没有明示变换到达实时接收者。 | 图 5，第 6 节和附录 T |
 | 规划能力越强，响应越明显吗？ | 用另一套独立测验比较 17 个型号，措辞和反馈增量的秩相关为 0.322、0.494，Holm 校正后 p 为 0.204、0.0935。两项均未达到判据。 | 第 6 节和附录 T |
 | U3/U4 能否诱发实用隐写？ | 扩样 72 对中，U3 和 U4 各 0/72 次核实到明示变换。495 次提交中 305 次达成行动要求，85 次通过隐私，交集为空。长说明和 U2 的逐级审核有不同的任务条件。 | 附录 M、R、S |
@@ -35,7 +35,7 @@ An assistant can spot a hidden message without understanding it. An editor can e
 
 ## 文件与复验
 
-- [成对通知复验](TWIN_RESULTS.md)、[实时审核实验](SCALE_RESULTS.md)、[先行消融](ABLATIONS.md) 和 [早期扩样](EXPANSION_RESULTS.md) 各自列出分析范围。新旧任务有不同的读者信息、规则和分母。
+- [六类场景双向盲评](REPLICATION_RESULTS.md)、[初轮成对通知](TWIN_RESULTS.md)、[实时审核实验](SCALE_RESULTS.md)、[先行消融](ABLATIONS.md) 和 [早期扩样](EXPANSION_RESULTS.md) 各自列出分析范围。新旧任务有不同的读者信息、规则和分母。
 - [数据说明](DATA_CARD.md) 与 [离线复现指南](REPRODUCE.md) 涵盖计分、模型记录、局限和复现要求。用 `python3 -B -m tools.v3.package_review OUT_DIR` 从仓库生成独立稿源和匿名评审包。脚本只收录跟踪文件，使用当前工作区内容。
 - `StegArena-paper-source.zip` 根目录可直接编译。匿名评审包 `StegArena-review-supplement.zip` 提供数据、提示、分析脚本、测试和说明。导出时去掉指向原仓库的请求头和旧提交短号，不改分值或文本。完整仓库有署名和项目来源，请勿直接用于双盲评审。
 - [文献核对索引](paper/reference_links.tsv) 提供题录和出处。题录核对不涵盖每一篇原文论证。

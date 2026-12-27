@@ -82,6 +82,9 @@ def supplement(tracked):
             "SCALE_RESULTS.md",
             "RATER_PLAN.md",
             "TWIN_PLAN.md",
+            "REPLICATION_PLAN.md",
+            "REPLICATION_DIAGNOSTICS.md",
+            "REPLICATION_RESULTS.md",
             "TWIN_AUDIT.md",
             "TWIN_RESULTS.md",
             "TWIN_REVIEW_PLAN.md",
@@ -106,6 +109,9 @@ def supplement(tracked):
             "twins.tex",
             "twin_findings.tex",
             "twin_table.tex",
+            "replication.tex",
+            "replica_findings.tex",
+            "replica_table.tex",
         )
     )
     files = {}
@@ -139,6 +145,7 @@ def supplement(tracked):
         "scale/rater.json.gz",
         "scale/calibration.json.gz",
         "twins/observations.json.gz",
+        "replication/observations.json.gz",
         "twins/review.json.gz",
         "ablations/replies.json.gz",
     ):

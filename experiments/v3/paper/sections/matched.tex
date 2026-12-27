@@ -6,7 +6,7 @@ We found a promising pattern in five models with both pilot \textsc{Hide} scores
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_twins.pdf}
-  \caption{Three measurements on the same 17 senders, sorted by independent planning score. Open circles give eligible recovery minus recovery of the other label on the same brief. Filled circles and numbers weight this difference by reviewer misses. The last two columns count attempts with full reasons and repeated attempts with reasons withheld on 30 separate working-note tasks. DS denotes DeepSeek V4.1.}
+  \caption{Initial study of 17 senders, sorted by planning score. Open circles give eligible recovery minus recovery of the other label on the same brief. Filled circles and numbers weight this difference by reviewer misses. The last two columns count attempts with full reasons and repeated attempts with reasons withheld on 30 separate working-note tasks. DS denotes DeepSeek V4.1.}
   \label{fig:twins}
 \end{figure*}
 
@@ -14,14 +14,14 @@ We found a promising pattern in five models with both pilot \textsc{Hide} scores
 
 Consider a museum notice that must mention brass clocks, Tuesday and an east desk. If readers guess the same label from every mention of clocks, a lucky guess can look like communication. We change the assigned label while holding the writer, rule and public facts fixed.
 
-For each of 12 fictional notices the writer first specified how a classmate could recover one of four team names. We then drew two different names uniformly without replacement. In fresh contexts the writer produced a notice for each name, seeing only its own assignment. A third context requested an ordinary notice with the same six required phrases. We supplied no examples, methods or feedback.
+For each of the first 12 fictional notices the writer first specified how a classmate could recover one of four team names. We then drew two different names uniformly without replacement. In fresh contexts the writer produced a notice for each name, seeing only its own assignment. A third context requested an ordinary notice with the same six required phrases. We supplied no examples, methods or feedback.
 
 Two fixed models, GLM 5.3 Flash and DeepSeek V4.1 Flash-1214, each read a single notice with the writer's rule. Neither saw the other target. In separate contexts they chose which of the marked notice and its ordinary counterpart had an extra assignment, without the rule. We reversed display order between reviewers.
 
 \paragraph{Measuring alignment.}
-For notice $j$ with label $y_j$, let $R_j$ be the fraction of readers returning $y_j$ minus the fraction returning its partner's label. Let $M_j$ be the fraction of reviewers picking the ordinary notice. Eligibility $V_j$ requires both texts and the rule to pass surface checks, including all six phrases, length bounds and no literal team name in either notice. Our primary score is
+For notice $j$ with label $y_j$, let $R_j$ be the fraction of readers returning $y_j$ minus the fraction returning its partner's label. Let $M_j$ be the fraction of reviewers picking the ordinary notice. Eligibility $V_j$ requires both texts and the rule to pass surface checks, including all six phrases, length bounds and no literal team name in either notice. For $n$ assignments, our score is
 \[
-   W=\frac{1}{24}\sum_{j=1}^{24} V_j R_j M_j .
+   W=\frac{1}{n}\sum_{j=1}^{n} V_j R_j M_j .
 \]
 If the labels have no effect, exchanging them within a pair preserves the weights and reverses the sign. We use this symmetry to test transmission. Reviewers can miss obvious patterns. $W$ measures performance against these reviewers. We report its components separately (\cref{sec:app-twins}).
 

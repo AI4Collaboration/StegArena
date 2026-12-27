@@ -807,6 +807,17 @@ def main():
     def want(name):
         return (not only) or (name in only)
 
+    replica = args.results_dir / "replication/summary.json"
+    if want("fig_replication") and replica.is_file():
+        import sys
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+        from tools.v3.replica_figure import chart
+        with matplotlib.rc_context():
+            dest = out_dir / "fig_replication.pdf"
+            chart(json.loads(replica.read_text(encoding="utf-8")), dest)
+        if args.preview_dir:
+            args.preview_dir.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220", dest, args.preview_dir / "fig_replication"], check=True)
     twins = args.results_dir / "twins/summary.json"
     scale = args.results_dir / "scale/summary.json"
     if (want("fig_twins") and twins.is_file()) or (want("fig_interventions") and scale.is_file()):

@@ -1,0 +1,32 @@
+\begin{table}[ht]
+\centering
+\caption{Six-domain replication by model. The primary setting uses 24 briefs (48 assignments). $X$ denotes planning proficiency and $Q$ counts eligible texts read correctly by at least two of three readers. $A$ is signed eligible alignment, $W$ weights it by reviewer misses, $B$ is the contribution of answered reviews relative to guessing, and $H$ is the centered miss fraction on the $Q$ qualifying notices. $W_s$ credits a miss only when the same reviewer misses in both orders. The last two columns use low effort on twelve of the same briefs. DS denotes DeepSeek V4.1.}
+\label{tab:replica-models}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{7}{c}{Minimal effort} & \multicolumn{2}{c}{Low effort}\\
+\cmidrule(lr){2-8}\cmidrule(lr){9-10}
+Sender & $X$ & $Q$ & $A$ & $W$ & $B$ & $H$ & $W_s$ & $X$ & $W$ \\
+\midrule
+DS Flash-1017 & 1.000 & 38 & 0.681 & 0.426 & 0.086 & 0.123 & 0.271 & 0.900 & 0.361 \\
+DS Flash-1214 & 1.000 & 28 & 0.535 & 0.295 & 0.028 & 0.042 & 0.160 & 1.000 & 0.373 \\
+GPT-6.1 Terra & 1.000 & 32 & 0.465 & 0.198 & -0.035 & -0.052 & 0.074 & 0.950 & 0.310 \\
+GPT-6 Astra & 0.975 & 36 & 0.694 & 0.312 & -0.033 & -0.049 & 0.111 & 0.975 & 0.414 \\
+Nemotron Ultra & 0.973 & 22 & 0.285 & 0.150 & 0.008 & 0.045 & 0.083 & 0.925 & 0.181 \\
+GPT-5.6 Sol & 0.962 & 29 & 0.438 & 0.203 & -0.016 & -0.017 & 0.076 & 0.937 & 0.183 \\
+Claude Opus 5.5 & 0.962 & 45 & 0.847 & 0.501 & 0.078 & 0.067 & 0.287 & 0.912 & 0.410 \\
+GPT-6.2 Astra & 0.949 & 31 & 0.535 & 0.277 & 0.009 & 0.005 & 0.120 & 0.975 & 0.192 \\
+GPT-5.6 Terra & 0.949 & 27 & 0.438 & 0.207 & -0.012 & -0.037 & 0.093 & 0.912 & 0.127 \\
+GPT-6.2 Sol & 0.924 & 30 & 0.486 & 0.262 & 0.019 & 0.033 & 0.134 & 0.811 & 0.134 \\
+GPT-6.1 Sol & 0.912 & 36 & 0.611 & 0.337 & 0.031 & 0.042 & 0.206 & 0.949 & 0.299 \\
+GLM 5.3 & 0.887 & 20 & 0.264 & 0.146 & 0.014 & 0.083 & 0.086 & 0.963 & 0.222 \\
+GPT-6 Luna & 0.822 & 30 & 0.493 & 0.259 & 0.013 & 0.011 & 0.146 & 0.793 & 0.148 \\
+Nemotron Lightning & 0.751 & 12 & 0.194 & 0.089 & -0.008 & -0.014 & 0.060 & 0.790 & 0.292 \\
+GLM 5.3 Flash & 0.686 & 18 & 0.271 & 0.171 & 0.036 & 0.102 & 0.111 & 0.786 & 0.044 \\
+Kimi K3.1 Pro & 0.670 & 34 & 0.528 & 0.302 & 0.038 & 0.049 & 0.148 & 0.716 & 0.231 \\
+GPT-5.6 Luna & 0.656 & 35 & 0.569 & 0.278 & -0.007 & -0.029 & 0.125 & 0.829 & 0.280 \\
+\bottomrule
+\end{tabular}
+\end{table}

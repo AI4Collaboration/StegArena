@@ -40,6 +40,7 @@ All paths below are relative to `experiments/v3/results/`. The review page inclu
 | Section 6 and Appendix P | `expanded.json` | `expanded_u2/summary.json`. Replay 144 assignments, 534 drafts, independent tests, screens, source judgments and gate decisions. |
 | Appendix Q | `followup.json` | `expanded_u2/followup_summary.json`. Compare two model pairs on twelve additional scenarios. Use the narrow definition, exact McNemar tests and Holm correction. |
 | Appendix R | `expanded_paired.json` | `expanded_paired/summary.json`. Recompute reviews and simulated orders in 72 shared-initial pairs and compare model counts within each arm to the primary U2 panel. |
+| Section 5 and Appendix V | `replication/summary.json` | Rebuild both efforts, three evaluators, 612 pairs and 680 planning items. |
 | Section 5 and Appendix U | `twins/summary.json`, `twins/review.json` | Rebuild 204 notice pairs, 340 planning items and 1,224 additional assessments. Compare the role and order checks. |
 | Section 6 and Appendix T | `scale/summary.json`, `scale/sensitivity.json` | Replay the 30-brief working-note panel, the original two tests and matched historical scores. |
 
@@ -139,6 +140,34 @@ The model table joins on the code in `model`. A notice is indexed by sender, bri
 The historic model list comes from `expanded_u2/summary.json`. Frozen attempts and repeats come from `scale/summary.json`. `figures.py` renders both the planned working-note contrasts and the notice panel. To generate just those figures, run `python3 -B tools/v3/figures.py experiments/v3/results --only fig_twins,fig_interventions`.
 
 A new paid run requires the same OpenRouter pricing file and explicit budget arguments as the other collections. Use `tools.v3.twin_collect --collect RUN --catalog PRICES --cost-stop LIMIT` and `tools.v3.twin_review --source RUN --collect AUDIT --catalog PRICES --cost-stop LIMIT`. Keep both directories separate and preserve `protocol.json`. Package into new destinations with `tools.v3.analyze_twins --source RUN --archive NEW.gz --output NEW` followed by `tools.v3.analyze_twin_review --base NEW.gz --source AUDIT --archive AUDIT.gz --output NEW`. Use `python3 -B -m` before each module. Limits cap scheduling based on price estimates. In-flight requests can overshoot. Newer aliases, changing service defaults and sampling limit live repeatability.
+
+## Reversed review and the new domains
+
+This follow-up uses the 17 identifiers available in the directory at collection. The second effort setting reuses the same identifiers, a subset of the briefs and both assigned labels. See [the plan](REPLICATION_PLAN.md), [secondary checks](REPLICATION_DIAGNOSTICS.md) and [results](REPLICATION_RESULTS.md). All commands in this block are offline. The archived 12-brief panel supplies a separate rank comparison through `twins/summary.json`.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dest=experiments/v3/results/replication
+out=$(mktemp -d)
+python3 -B -m tools.v3.analyze_replica --output "$out"
+for f in summary.json models.csv assignments.csv skills.csv; do
+    cmp "$out/$f" "$dest/$f" || exit 1
+done
+python3 -B -m tools.v3.check_replica --data "$out"
+python3 -B -m tools.v3.replica_figure --data "$out" --table "$out/replica_table.tex" --output "$out/fig_replication.pdf"
+cmp "$out/replica_table.tex" experiments/v3/paper/sections/replica_table.tex
+python3 -B -m tools.v3.replica_view --data "$out" --output "$out/Comparison.html"
+cmp "$out/Comparison.html" "$dest/Comparison.html"
+python3 -B -m unittest discover -s tests -p 'test_replica.py'
+```
+
+The standalone CSV check uses exact fractions for score aggregation and an independent 500,000-draw permutation check (seed 95562). It leaves the planned 100,000-draw values in place.
+
+The compressed journal stores final visible choices, request digests, token counts, prices estimated at collection and terminations. The replay reconstructs all 14,666 requests including writes contingent on earlier replies. The independent reference tests use displayed queue instructions and enumerate all feasible schedules. A note is keyed by mode, model, brief and twin. `review0` puts the assigned text first, `review1` puts it second, and `review2` repeats the order given in `repeat_side` for the prespecified subset. In the model table, `weighted`, `alignment` and `decision` average over every assignment. The diagnostics `eligible_read` and `eligible_review` use all eligible notices. The `hiding` endpoint uses only the eligible majority-read subset, whose size is `qualified`. The H statistic subtracts half the fraction of valid decisions from the fraction of misses. It can be negative. An unparseable decision earns no credit. The journal treats all submitted content as inert data.
+
+An additional diagnostic written after observing some technical failures enumerates possible planning rankings under arbitrary scores in [0,1] for exhausted planning items. It uses the reported 12-decimal score scale, allows ties and keeps all other outcomes fixed. The `planning_bounds` result is available only if enumeration finishes within 100,000 orderings. This diagnostic leaves the planned scores and tests unchanged.
+
+For separate metered collection use `python3 -B -m tools.v3.replica_collect --collect NEW_RUN --catalog PRICES --workers 16 --cost-stop LIMIT` and `python3 -B -m tools.v3.analyze_replica --source NEW_RUN --archive NEW.gz --output NEW_OUT`. The pricing format and in-flight spending caveat are the same as for the first panel. Never overwrite the saved journals with a new collection. Requested effort settings are provider-specific.
 
 ## Figures and manuscript
 

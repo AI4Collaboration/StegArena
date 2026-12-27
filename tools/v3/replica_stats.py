@@ -425,7 +425,10 @@ def paired_effort(main, other, rows):
             agreement=correlation([t[k] for t in first], [t[k] for t in other["models"]]),
         )
     return dict(
-        matched_primary=signs(first),
+        matched_primary={
+            k: correlation([v["proficiency"] for v in first], [v[k] for v in first])
+            for k in (*METRICS, "eligible_read", "valid", "stable_score", "strict_event")
+        },
         low_minus_minimal=result,
         deltas=pairs,
         association_of_changes=signs(pairs),

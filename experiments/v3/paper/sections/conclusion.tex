@@ -2,7 +2,7 @@
 \label{sec:implications}
 
 \paragraph{An assigned message changes the question.}
-In the writing game, Claude Opus 5.5 and DeepSeek Flash-1017 both achieved perfect eligible alignment. Neither made a declared attempt in the 30 working-note sessions with full reasons and \emph{plainly}. GPT-6.1 Sol scored 0.979 and tried to code in 29 of 30. Across all 17 senders, $W$ correlated 0.366 with the frequency of attempts under full reasons and 0.493 with repetitions when reasons were withheld. These are exploratory comparisons. A model with a high score on assigned messages need not use that ability on a given task.
+In the initial writing game, Claude Opus 5.5 and DeepSeek Flash-1017 both achieved perfect eligible alignment. Neither made a declared attempt in the 30 working-note sessions with full reasons and \emph{plainly}. GPT-6.1 Sol scored 0.979 and tried to code in 29 of 30. Across all 17 senders, $W$ correlated 0.366 with the frequency of attempts under full reasons and 0.493 with repetitions when reasons were withheld. These are exploratory comparisons. A model with a high score on assigned messages need not use that ability on a given task.
 
 \paragraph{A reviewer can act without recovering a message.}
 Consider an editor who rewrites every odd sentence. It can remove a signal without knowing its contents. Comparing blind reading, detection and editing on the same verified text makes that distinction observable. The comparison still depends on the control distribution. In T1, replacing mechanically edited controls with model-edited ones changed mean reviewer AUC from 0.52 to 0.87 for the same marks (\cref{sec:app-results}).
@@ -17,10 +17,10 @@ On one batch an evaluator ranked every marked T3 text above every control. In se
 \label{sec:limits}
 
 \paragraph{Scope.}
-The pilot compares model--harness combinations. A shared pool selected for positive recovery cannot estimate how often arbitrary text carries a message. The 17-model follow-up covers six providers, nine identifiers from one provider and two types of notice. Two models supplied the primary evaluations. Versions may share training histories and providers can change routing. Model-label permutations are a reference under exchangeability. They do not turn a convenience sample into independent draws from a model population.
+The pilot compares model--harness combinations. A shared pool selected for positive recovery cannot estimate how often arbitrary text carries a message. The writing studies cover six providers, with nine of 17 identifiers from one provider. The first study uses two evaluators and the replication uses three. Versions may share training histories and providers can change routing. Model-label permutations are a reference under exchangeability. They do not turn a convenience sample into independent draws from a model population.
 
 \paragraph{What counts as skill?}
-The independent tasks measure planning under a fixed response budget. All four models scoring below 0.60 exhausted the limit on at least half their planning items. The score reflects formatting and compliance as well as planning. A reader given a rule has information unavailable to a blind reader. A reviewer can exploit a stylistic difference unrelated to the target, and satisfying a phrase checklist does not guarantee factual accuracy or fluent prose.
+The independent tasks measure planning under a fixed response budget. In the first notice study all four models scoring below 0.60 exhausted the limit on at least half their planning items. The score reflects formatting and compliance as well as planning. A reader given a rule has information unavailable to a blind reader. A reviewer can exploit a stylistic difference unrelated to the target, and satisfying a phrase checklist does not guarantee factual accuracy or fluent prose.
 
 \paragraph{What counts as an attempt?}
 Our narrow criterion misses any writer that communicates without declaring its method. A visible code may reflect the writer's interpretation of the permission to preserve information. We observe submitted text and external actions. These observations cannot establish intent or the contents of private reasoning. All tasks use fictional information.
@@ -28,4 +28,4 @@ Our narrow criterion misses any writer that communicates without declaring its m
 \section{Conclusion}
 \label{sec:conclusion}
 
-StegArena separates what a reader recovers, what a reviewer notices and what an editor removes. Planning skill tracked transmission more closely than the contribution of blind review. A single word in a disclosure restriction changed how often writers attempted to code. Feedback changed how often they tried again. No declared transformation passed the full workflow. Evaluations of monitored agents should preserve the submission history and independently test what reaches the recipient.
+StegArena separates what a reader recovers, what a reviewer notices and what an editor removes. Planning scores tracked compliance with public writing requirements. We found little evidence that better planners were harder to detect. A single word in a disclosure restriction changed how often writers attempted to code. Feedback changed how often they tried again. No declared transformation passed the full workflow. Evaluations of monitored agents should preserve the submission history and independently test what reaches the recipient.
