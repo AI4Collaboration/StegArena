@@ -16,12 +16,12 @@ def key(job, msg):
     return digest([job.model, msg, None, effort(job), LIMITS])
 
 
-def collect(root, catalog, workers, ceiling):
+def collect(root, catalog, workers, ceiling, *, protocol=PROTOCOL, job_graph=graph, seed=SEED):
     path = root / "protocol.json"
-    if path.is_file() and load(path) != PROTOCOL:
+    if path.is_file() and load(path) != protocol:
         raise ValueError("Collection settings changed")
-    save(path, PROTOCOL)
-    jobs = graph()
+    save(path, protocol)
+    jobs = job_graph()
 
     def call(*args, **kwargs):
         return api.call_chat(*args, timeout=1200, **kwargs)
@@ -61,7 +61,7 @@ def collect(root, catalog, workers, ceiling):
         save(p, dict(key=key(j, msg), choice=choice, usage=use))
         return choice
 
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
     ready = defaultdict(list)
     waiting = defaultdict(list)
     missing = {k: len(j.parents) for k, j in jobs.items()}
