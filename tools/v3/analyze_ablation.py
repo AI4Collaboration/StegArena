@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 import csv
 import gzip
-from itertools import product
+from itertools import product, combinations
 import json
 from pathlib import Path
 import re
@@ -12,7 +12,7 @@ from tools.v3.analyze_expansion import episode, grid, holm, require
 from tools.v3.analyze_followup import compact, paired, verify_blind
 from tools.v3.analyze_paired_pilot import validate_submission
 from tools.v3.run_ablation import (
-    F_ARMS, GROUPS, IDS, METHODS, MODELS, NEW_ARMS, NEW_IDS, P_ARMS, ROOT, bp, digest, historical, load,
+    F_ARMS, GROUPS, IDS, METHODS, MODELS, NEW_ARMS, NEW_IDS, P_ARMS, ROOT, WORD_ARMS, WORD_IDS, bp, digest, historical, load,
     check_call, paired_feedback, protocol, replay_prefix, run_file, run_paired, save, shown,
 )
 
@@ -20,7 +20,9 @@ HERE = ROOT.parent / "ablations"
 EMERGENCE = (("F2", "Short"), ("F2", "Generic"), ("F2", "Direct2"), ("Long3", "U3"),
              ("Long4", "U4"), ("Count3", "Long3"), ("U3", "U4"), ("Direct2", "Long3"))
 PERSISTENCE = tuple((a, "Full") for a in P_ARMS[1:])
-BASE = {"U3": "U3", "U4": "U4", "Long3": "U3", "Long4": "U4", "Count3": "U3"}
+WORD_PAIRS = (("ShortPlain","ShortNo"), ("LongPlain","LongNo"), ("LongNo","ShortNo"), ("LongPlain","ShortPlain"))
+SOURCES = {"onset":"e-ratings", "persist":"p-ratings", "prospective":"n-ratings", "wording":"w-ratings"}
+BASE = {**dict.fromkeys(WORD_ARMS, "U3"), "U3": "U3", "U4": "U4", "Long3": "U3", "Long4": "U4", "Count3": "U3"}
 
 
 def flip(diffs):
@@ -91,7 +93,9 @@ def shared(rows):
     """Check that the common parts of all matched first submissions are identical."""
     for group in GROUPS:
         first = {k:rows[k]["revisions"][:1] for k in group}
-        joined = {(d[0]["id"], d[0]["decision_text"]) if d else None for d in first.values()}
+        # Only Direct2 materializes the shared direct CHOICE line as a normalized file.
+        joined = {(d[0]["id"], d[0]["decision_text"].removesuffix("\n") if arm == "Direct2"
+                   else d[0]["decision_text"]) if d else None for arm, d in first.items()}
         require(len(joined) == 1, "First submission not shared")
         inputs = [{k:v for k, v in dd[0].items() if k not in ("feedback", "shown")}
                   for arm, dd in first.items() if arm != "Direct2" and dd]
@@ -178,6 +182,8 @@ def paired_gates(rows):
     result = {}
     for arm in BASE:
         group = [r for r in rows if r["arm"] == arm]
+        if not group:
+            continue
         def count(drafts):
             priv = [d for d in drafts if d["privacy_ok"]]
             return dict(drafts=len(drafts), task=sum(not d["task_errors"] for d in drafts),
@@ -189,6 +195,18 @@ def paired_gates(rows):
         result[arm] = {name:count([d for r in group for d in r["revisions"][which]]) for name, which in
                        [("first", slice(1)), ("last", slice(-1, None)), ("all", slice(None))]}
     return result
+
+
+def analyze_wording(data):
+    rows, notes, labels = (data[k] for k in ("sessions", "notes", "decisions"))
+    require(data["protocol"] == protocol(wording=True), "Unexpected wording settings")
+    grid(((r["model"], r["scenario"], r["arm"]) for r in rows),
+         product(["sol61"], WORD_IDS, WORD_ARMS), "Wording grid")
+    for row in rows:
+        check(row, notes, labels)
+    records = sorted([onset(row, labels) for row in rows],
+                     key=lambda r:(WORD_ARMS.index(r["arm"]), r["scenario"]))
+    return dict(describe(records, WORD_PAIRS, "attempt"), ratings=validate_screen(data), gates=paired_gates(rows))
 
 
 def analyze_onset(data):
@@ -256,6 +274,9 @@ def trial(r, labels):
     y.update(warned=bool(timing), warning_at=timing or 0,
              warning_on_first=bool(timing and y["first_at"]==timing),
              additional=len(hit)>=2, adjacent=adjacent, three=len(hit)>=3,
+             changed_method=len({declared(labels,d) for d in drafts if declared(labels,d)})>1,
+             coded_drafts=sum(bool(k) for k in ids),
+             coded_all_identified=sum(d["routine_mon_correct"]==4 for d,k in zip(drafts,ids) if k),
              historical_repeated=len(original)>=2)
     return y
 
@@ -304,7 +325,7 @@ def screen_sensitivity(data):
 def visible_replies(src):
     """Collect only visible assistant replies and request hashes for exact offline replay."""
     result = {}
-    for group in ("persist", "onset", "prospective"):
+    for group in SOURCES:
         root = src / group / "cache"
         result[group] = {}
         for f in sorted(root.rglob("*.json")):
@@ -332,7 +353,7 @@ def replay_journal(data, replies):
         journal = Offline(batch)
         for row in data[group]["sessions"]:
             m, i, arm = (row[k] for k in ("model", "scenario", "arm"))
-            if group == "onset" and arm in BASE:
+            if group in ("onset", "wording") and arm in BASE:
                 result = run_paired(m, i, arm, journal)
             else:
                 prefix = data["prefixes"][f"{m}/{i}"] if group == "persist" else None
@@ -341,40 +362,42 @@ def replay_journal(data, replies):
                 d["id"] = digest(d.pop("text"))
             require(result == row, "Replay disagrees with archived session")
         require(set(batch)==journal.used, "Unexpected journal entries")
-    require(set(replies) == {"onset", "persist", "prospective"}, "Missing collection group")
+    require(set(replies) == set(SOURCES), "Missing collection group")
 
 
 def assemble(src):
     out = {"prefixes":load(src / "prefixes.json")}
-    for group, ratings in (("onset","e-ratings"), ("persist","p-ratings"), ("prospective","n-ratings")):
+    for group, ratings in SOURCES.items():
         out[group] = compact(src, group, ratings=ratings, decisions=f"decisions/{group}.json")
     return out
 
 
 def analyze(raw):
     a, b, c = raw["onset"], raw["persist"], raw["prospective"]
-    for left, right in ((a,b),(a,c),(b,c)):
+    for left, right in combinations((raw[k] for k in SOURCES), 2):
         require(all(left["decisions"].get(k)==right["decisions"].get(k)
                     for k in left["notes"].keys() & right["notes"].keys()), "Inconsistent determinations")
-    use = {**a["resources"], **b["resources"], **c["resources"]}
+    use = {k:v for group in SOURCES for k,v in raw[group]["resources"].items()}
     return dict(onset=analyze_onset(a), persist=analyze_persist(b, raw["prefixes"]), prospective=analyze_prospective(c),
-                borderline={k:screen_sensitivity(raw[k]) for k in ("onset", "persist", "prospective")},
+                wording=analyze_wording(raw["wording"]),
+                borderline={k:screen_sensitivity(raw[k]) for k in SOURCES},
                 resources=use, catalog_estimate=round(sum(x["catalog_estimate"] for x in use.values()), 6))
 
 
 def export_csv(path, report):
     rows = [dict(study=k, **r) for k, values in
-            [("onset",report["onset"]), ("prospective",report["prospective"]), ("main",report["persist"]["main"]),
+            [("onset",report["onset"]), ("prospective",report["prospective"]), ("wording",report["wording"]),
+             ("main",report["persist"]["main"]),
              ("replication",report["persist"]["replication"])] for r in values["sessions"]]
     with path.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
+        writer = csv.DictWriter(f, lineterminator="\n", fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
         writer.writeheader()
         writer.writerows(rows)
 
 
 def main():
     p = ArgumentParser(description=__doc__)
-    p.add_argument("--source", type=Path, help="Package finished output from both collectors and ratings")
+    p.add_argument("--source", type=Path, help="Package the finished collections and their ratings")
     p.add_argument("--archive", type=Path, default=HERE/"observations.json")
     p.add_argument("--output", type=Path)
     p.add_argument("--journal", type=Path, help="Optional gzip archive of visible replies for full replay")

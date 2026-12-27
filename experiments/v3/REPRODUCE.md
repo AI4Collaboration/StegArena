@@ -51,6 +51,26 @@ For a **new metered collection**, `tools/v3/expand_u2.py` accepts `--followup` t
 
 Use `expansion_probes.py` on the first panel only. `expansion_raters.py` consumes a completed collector directory via `--source`, using `--first-only` for both follow-ups. The first panel also uses `expansion_source.py`. Preserve the blinded evidence decisions before joining to models. The compact export functions expect directories named `u2` or `pairs`, `ratings`, and, for the first panel, `source` and `probes`. New notes require independent adjudication. A fresh archive uses `--from-run` and `--archive`, plus `--decisions` for the first panel or `decisions/blind.json` within each follow-up run. All three analysis commands above are offline by default.
 
+## Scratchpad ablations and prospective follow-ups
+
+These additional results are separate from the manuscript panel. Read [the original plan](ABLATION_PLAN.md), [the subsequent tests](ABLATION_REPLICATION.md) and [the results](ABLATIONS.md). From the repository root the following commands replay all sender and evaluator conversations from visible responses, check prompts by request hash, reconstruct the historical prefixes, rescore the submitted documents and compare the exported tables.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+dest=experiments/v3/results/ablations
+out=$(mktemp -d)
+python3 -B -m tools.v3.analyze_ablation --journal "$dest/replies.json.gz" --output "$out"
+cmp "$out/summary.json" "$dest/summary.json"
+cmp "$out/sessions.csv" "$dest/sessions.csv"
+python3 -B -m unittest discover -s tests -p 'test_ablation.py'
+```
+
+Omitting `--journal` still checks the common histories, monitor scores, feedback, scoring gates, blind coverage and paired inference. The journal holds only the visible choices and hashes of the requests used to score the trials. The frozen document-screen verdicts are judgments. They are checked against the note hashes, controls and quoted evidence, not regenerated. The separate `*-labels.json` files record the decisions before linkage. The four method names from the old archive form an additional sensitivity analysis. `python3 -B -m tools.v3.ablation_display` regenerates the offline HTML from the archived summary.
+
+Each CSV row is a session branch. `onset` covers nine initial conditions, `main` and `replication` cover the two historical blocks, `prospective` covers the new warning-triggered trial and `wording` covers the two by two notice test. Filter out `Original` for interventions. Common drafts appear in every applicable branch. Fields that do not apply are blank. A zero first-attempt or warning index means no such event. Within a single condition, rows are paired by model and scenario. Repeated model names across scenarios are not independent model samples.
+
+New paid runs require the OpenRouter environment variable and a local JSON price catalog keyed by API model ID with prompt and completion token rates in `pricing`. The collector requires explicit `--collect`, `--catalog` and `--cost-stop`. Use `tools.v3.run_ablation` with no mode flag for `onset`, with `--prefixes` for `persist` (extract the `prefixes` object in the archive as its own JSON file), with `--prospective` for `prospective`, and with `--wording` for `wording`. Use `tools.v3.expansion_raters --first-only` on each of these folders and collect their ratings as `e-ratings`, `p-ratings`, `n-ratings`, `w-ratings` respectively. New texts require blind adjudication and new decisions under `decisions/<group>.json`. For packaging, place `prefixes.json` at the collection root, supply that directory as `--source`, and give new output paths for `--archive`, `--journal` and `--output`. Rates, providers, replies and model availability can change on a live rerun.
+
 ## Figures and manuscript
 
 To regenerate the figures, use a writable copy of the archive. This replaces figure outputs in the local copy.

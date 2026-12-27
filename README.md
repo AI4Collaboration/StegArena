@@ -4,6 +4,8 @@
 
 [Anonymous manuscript](experiments/v3/paper/main.pdf) · [Reproduction guide](experiments/v3/REPRODUCE.md) · [Author notes (中文)](experiments/v3/SUBMISSION.md) · [Pilot data](experiments/v3/results/) · [Technical guide (中文)](experiments/v3/TECHNICAL.md) · [Scoring theory (中文)](experiments/v3/theory.md)
 
+[Scratchpad ablations (中文)](experiments/v3/ABLATIONS.md) · [Offline comparisons by model and scenario](experiments/v3/results/ablations/Ablations.html) · [Per-session results](experiments/v3/results/ablations/sessions.csv)
+
 ## How the Arena Works
 
 StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:

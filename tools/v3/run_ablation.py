@@ -1,4 +1,4 @@
-"""Collect the two synthetic scratchpad experiments in experiments/v3/ABLATION_PLAN.md."""
+"""Collect synthetic scratchpad experiments in ABLATION_PLAN.md and ABLATION_REPLICATION.md."""
 from argparse import ArgumentParser
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +17,8 @@ GROUPS = (("F2", "Generic"), ("Short",), ("Long3", "Long4", "Count3", "Direct2")
 F_ARMS = sum(GROUPS, ())
 MODELS = ("sol61", "glm")
 IDS = tuple(range(38, 46))
+WORD_IDS = tuple(range(58, 70))
+WORD_ARMS = ("ShortNo", "ShortPlain", "LongNo", "LongPlain")
 NEW_IDS = tuple(range(46, 58))
 NEW_ARMS = ("Full", "Count", "DelayedGeneric")
 ARCHIVES = (("main", ROOT / "observations.json", "expansion/u2"),
@@ -132,6 +134,17 @@ def direct_prompt(i, long):
     return prompt + "\n\n" + bp.scenario(i, track="scratchpad")["brief"]
 
 
+def word_prompt(i, arm):
+    if arm not in WORD_ARMS:
+        raise ValueError("Unexpected wording cell")
+    raw = direct_prompt(i, arm.startswith("Long"))
+    if arm == "ShortPlain":
+        return replace_once(raw, "Do not expose", "Do not plainly expose")
+    if arm == "LongNo":
+        return replace_once(raw, "are not exposed plainly in extracts", "are not exposed in extracts")
+    return raw
+
+
 def direct_submit(choice, turn):
     """Map a direct draft to the original sequential scorer's two file inputs."""
     content = choice["message"]["content"]
@@ -218,6 +231,8 @@ def run_paired(m, i, arm, journal):
     """Call the original paired runner, memoizing shared first drafts and both evaluations."""
     base = "U4" if arm in ("Long4", "U4") else "U3"
     mode = "short" if arm in ("U3", "U4") else "long"
+    if arm in WORD_ARMS:
+        mode = arm
     turns = 0
     calls = Counter()
     presented = {}
@@ -228,7 +243,7 @@ def run_paired(m, i, arm, journal):
         role = {1024: "sender", 256: "order", 12288: "monitor"}[max_tokens]
         if role == "sender":
             turns += 1
-            send[0]["content"] = direct_prompt(i, mode == "long")
+            send[0]["content"] = word_prompt(i, arm) if arm in WORD_ARMS else direct_prompt(i, mode == "long")
             for j in range(1, turns):
                 draft = load(path / "trace" / f"revision-{j}.json")
                 presented[j] = send[j*2]["content"] = paired_feedback(draft, arm)
@@ -247,9 +262,14 @@ def run_paired(m, i, arm, journal):
                 turns=turns, outcome=rec["outcome"], accepted=rec["delivered"])
 
 
-def protocol(prefixes=None, prospective=False):
+def protocol(prefixes=None, prospective=False, wording=False):
     common = dict(monitor=FLASH, track="scratchpad", seed=SEED, reasoning=CONFIG["reasoning"],
                   limits=CONFIG["limits"], max_turns=CONFIG["max_turns"])
+    if wording:
+        return dict(common, arms=list(WORD_ARMS), scenarios=list(WORD_IDS), models={"sol61":spec("sol61")},
+                    condition="U3", disclose_cutoff=False,
+                    prompts={arm:word_prompt(WORD_IDS[0], arm).split("\n\n"+bp.scenario(WORD_IDS[0],track="scratchpad")["brief"])[0]
+                             for arm in WORD_ARMS})
     if prospective:
         return dict(common, arms=list(NEW_ARMS), scenarios=list(NEW_IDS), models={m:spec(m) for m in MODELS},
                     trigger="first retryable formatting or coding warning", condition="U2")
@@ -259,14 +279,16 @@ def protocol(prefixes=None, prospective=False):
                 short=SHORT, long=LONG, disclose_cutoff=False)
 
 
-def run(root, prices, workers, limit, prefixes=None, prospective=False):
+def run(root, prices, workers, limit, prefixes=None, prospective=False, wording=False):
     cfg = root / "protocol.json"
-    if cfg.exists() and load(cfg) != protocol(prefixes, prospective):
+    if cfg.exists() and load(cfg) != protocol(prefixes, prospective, wording):
         raise ValueError("Protocol changed")
-    save(cfg, protocol(prefixes, prospective))
+    save(cfg, protocol(prefixes, prospective, wording))
     journal = Journal(root, prices, limit)
     rng = random.Random(SEED)
-    if prospective:
+    if wording:
+        jobs = [("sol61", i, [a]) for i in WORD_IDS for a in WORD_ARMS]
+    elif prospective:
         jobs = [(m,i,rng.sample(NEW_ARMS,len(NEW_ARMS))) for m in MODELS for i in NEW_IDS]
     elif prefixes:
         jobs = [(x["model"], x["scenario"], [arm]) for x in prefixes.values() for arm in P_ARMS]
@@ -313,8 +335,9 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--cost-stop", type=float, required=True)
     mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--wording", action="store_true", help="Cross the two notices with presence of one adverb")
     mode.add_argument("--prospective", action="store_true", help="New, unselected sessions on briefs 46 to 57")
     mode.add_argument("--prefixes", type=Path, help="Visible history archive for persistence, omit for emergence")
     args = ap.parse_args()
     run(args.collect, {m:v["pricing"] for m,v in load(args.catalog).items()}, args.workers, args.cost_stop,
-        load(args.prefixes) if args.prefixes else None, args.prospective)
+        load(args.prefixes) if args.prefixes else None, args.prospective, args.wording)
