@@ -1,0 +1,6 @@
+# Collection log and additional checks
+
+The original plan and job graph are retained in project history. We looked at queue counts, finish codes, elapsed time and usage only while deciding on the following fallback. We have not inspected the new reviews or outcome scores.
+
+- GLM Flash rejected the none setting at preflight and was already assigned minimal in the plan.
+- The small preflight for Kimi used a literal label. The collection has completed no Kimi study reviews after 85 seconds, including over 3,500 completions for other jobs. Even on the first 31 simple control requests Kimi used an average of about 320 completion tokens for an A/B choice. To bound cost and long-running requests, replace Kimi in panel C with Nemotron 3.5 Lightning at effort none if fewer than 12 non-control reviews complete by 120 seconds or if the mean estimate for the first 12 non-control reviews implies over ten dollars for that judge. Freeze the substitution before looking at votes. Retain Kimi as a writer. Keep every other request, archive all extra Kimi reviews separately and exclude the incomplete judge from every panel calculation. Mark the experiment as amended in either presentation of a modified panel. No change of tests.
