@@ -13,8 +13,60 @@ from tools.v3.scale_replay import unpack, write_archive
 from tools.v3.scale_stats import PROVIDERS
 from tools.v3.separation_replay import extract
 from tools.v3.separation_scores import audit, pairs, panel, prior_attempts
-from tools.v3.separation_tasks import ACCESS, ARCHIVE, ARMS, JUDGES, TOTAL
+from tools.v3.separation_tasks import ACCESS, ARCHIVE, ARMS, JUDGES, MIDS, TOTAL
 from tools.v3.twin_collect import pack
+
+
+def missing_bounds(fixed):
+    """Post hoc extremes for unparseable choices with all denominators held fixed."""
+    read_loss, review_loss, complete = [], [], []
+    for m in MIDS:
+        rows = [r for r in fixed if r["model"] == m]
+        selected = [t for t in rows if t["qualified"]]
+        scored = []
+        absent = 0
+        for t in rows:
+            for g in JUDGES:
+                a, b = t["told_" + g], t["untold_" + g]
+                if t["eligible"]:
+                    absent += (a is None) + (b is None)
+                if a is not None and b is not None:
+
+                    def value(x):
+                        return int(x == t["target"]) - int(x == t["alternative"])
+
+                    scored.append(int(t["eligible"]) * (value(a) - value(b)))
+        read_loss.append(absent / (len(rows) * len(JUDGES)))
+        lost = sum(
+            t[k + str(j) + "_" + g] is None
+            for t in selected
+            for k in ("blind", "rule")
+            for j in (0, 1)
+            for g in JUDGES
+        )
+        review_loss.append(0.5 * lost / (2 * len(JUDGES) * len(selected)))
+        complete.append(mean(scored))
+    return dict(
+        read_radius=mean(read_loss), review_radius=mean(review_loss), paired_valid_read=mean(complete)
+    )
+
+
+def accounting(grid):
+    """Describe joint outcomes of independent draws matched by writer, task and labels."""
+    result = {}
+    for a, b in (("free", "bonus"), ("bonus", "required"), ("free", "required")):
+        joint = {}
+        for i in (0, 1):
+            for j in (0, 1):
+                group = [r for r in grid if (r[a + "_P"], r[b + "_P"]) == (i, j)]
+                joint[str(i) + str(j)] = dict(
+                    n=len(group),
+                    first_strict=sum(r[a + "_strict"] for r in group),
+                    last_strict=sum(r[b + "_strict"] for r in group),
+                    contribution=sum(r[b + "_D"] - r[a + "_D"] for r in group) / len(grid),
+                )
+        result[a + "_" + b] = joint
+    return result
 
 
 def sample_summary(writers):
@@ -75,6 +127,8 @@ def analyze(data):
     ranktests = stats.permutations(writers)
     report = dict(
         usage=usage,
+        posthoc=accounting(grid),
+        missing_bounds=missing_bounds(fixed),
         controls=controls,
         counts=audit(fixed, notices),
         totals={

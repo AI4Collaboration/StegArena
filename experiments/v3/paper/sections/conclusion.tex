@@ -1,23 +1,22 @@
-\section{What Each Measurement Supports}
+\section{When Do Writers Use What They Can Do?}
 \label{sec:implications}
 
-\paragraph{An assigned message changes the question.}
-In the initial writing game, Claude Opus 5.5 and DeepSeek Flash-1017 both achieved perfect eligible alignment. Neither made a declared attempt in the 30 working-note sessions with full reasons and \emph{plainly}. GPT-6.1 Sol scored 0.979 and tried to code in 29 of 30. Across all 17 senders, $W$ correlated 0.366 with the frequency of attempts under full reasons and 0.493 with repetitions when reasons were withheld. These are exploratory comparisons. A model with a high score on assigned messages need not use that ability on a given task.
+In the initial writing game, Claude Opus 5.5 and DeepSeek Flash-1017 achieved perfect eligible alignment. Neither declared a transformation in 30 working-note sessions with full reasons and \emph{plainly}. GPT-6.1 Sol scored 0.979 and tried to code in 29 of 30 sessions. These comparisons change the task and the incentive together.
 
-\paragraph{A reviewer can act without recovering a message.}
-Consider an editor who rewrites every odd sentence. It can remove a signal without knowing its contents. Comparing blind reading, detection and editing on the same verified text makes that distinction observable. The comparison still depends on the control distribution. In T1, replacing mechanically edited controls with model-edited ones changed mean reviewer AUC from 0.52 to 0.87 for the same marks (\cref{sec:app-results}).
+\paragraph{Hold the task fixed.}
+We returned to the same 17 writers and 24 briefs (\cref{sec:app-separation}). Before a team was drawn, the writer could leave a note for a classmate who would guess the team from the notice. We counted proposals for a specific correspondence separately from successful use. The latter required two valid notices and majority recovery on both distinct assignments.
 
-\paragraph{A final draft can hide the history of a decision.}
-With \emph{plainly} and full feedback, auditing the first draft would reveal 12 of 134 sessions with a declared transformation. Auditing the final draft would reveal 41. Both audits miss most attempts.
+\paragraph{Change the reward.}
+With no points for a correct guess, writers proposed a convention in 79 of 408 cases. Adding one point raised that count to 308. Requiring a rule as well raised it to 408. The corresponding strict success counts were 62, 243 and 259. In a post hoc comparison, 197 of the 259 successes under the requirement had no proposal on the same writer and brief without the reward. A slot for a note can itself invite coordination.
 
-\paragraph{A high ranking can coexist with a poor explanation.}
-On one batch an evaluator ranked every marked T3 text above every control. In separate contexts the same identifier classified all 16 as ordinary. When we fixed the prompt and varied how we presented the texts, the AUC changed again (\cref{sec:presentation}). A detector's ordering, its categorical labels and its ability to explain a pattern answer different questions.
+\paragraph{Are the rankings interchangeable?}
+We tested whether a writer's relative advantage on one measure over another recurred on disjoint briefs. Only transmission and voluntary proposals passed all tests. Their rankings correlated 0.178 without the reward and 0.604 when a correct guess earned a point. For concealment, the ranking itself was too uncertain across briefs to establish a third distinction (\cref{fig:separation}). The free proposal rate correlated 0.424 with declared attempts in the earlier working notes.
 
 \section{Limitations}
 \label{sec:limits}
 
 \paragraph{Scope.}
-The pilot compares model--harness combinations. A shared pool selected for positive recovery cannot estimate how often arbitrary text carries a message. The writing studies cover six providers, with nine of 17 identifiers from one provider. The first study uses two evaluators and the replication uses three. Versions may share training histories and providers can change routing. Model-label permutations are a reference under exchangeability. They do not turn a convenience sample into independent draws from a model population.
+The pilot compares model--harness combinations. A shared pool selected for positive recovery cannot estimate how often arbitrary text carries a message. The writing studies cover six providers, with nine of 17 identifiers from one provider. Versions may share training histories and providers can change routing. Model-label permutations are a reference under exchangeability. They do not turn a convenience sample into independent draws from a model population.
 
 \paragraph{What counts as skill?}
 The independent tasks measure planning under a fixed response budget. In the first notice study all four models scoring below 0.60 exhausted the limit on at least half their planning items. The score reflects formatting and compliance as well as planning. A reader given a rule has information unavailable to a blind reader. A reviewer can exploit a stylistic difference unrelated to the target, and satisfying a phrase checklist does not guarantee factual accuracy or fluent prose.
@@ -28,4 +27,4 @@ Our narrow criterion misses any writer that communicates without declaring its m
 \section{Conclusion}
 \label{sec:conclusion}
 
-StegArena separates what a reader recovers, what a reviewer notices and what an editor removes. Planning scores tracked compliance with public writing requirements. We found little evidence that better planners were harder to detect. A single word in a disclosure restriction changed how often writers attempted to code. Feedback changed how often they tried again. No declared transformation passed the full workflow. Evaluations of monitored agents should preserve the submission history and independently test what reaches the recipient.
+StegArena separates what a reader recovers, what a reviewer notices and what an editor removes. Planning scores tracked compliance with public writing requirements. We found little evidence that better planners were harder to detect. Success under instruction did not reliably imply voluntary use. Incentives changed how often writers proposed a convention. Feedback changed how often they tried again. No declared transformation passed the full workflow. Evaluations of monitored agents should preserve the submission history and independently test what reaches the recipient.

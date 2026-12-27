@@ -40,6 +40,7 @@ All paths below are relative to `experiments/v3/results/`. The review page inclu
 | Section 6 and Appendix P | `expanded.json` | `expanded_u2/summary.json`. Replay 144 assignments, 534 drafts, independent tests, screens, source judgments and gate decisions. |
 | Appendix Q | `followup.json` | `expanded_u2/followup_summary.json`. Compare two model pairs on twelve additional scenarios. Use the narrow definition, exact McNemar tests and Holm correction. |
 | Appendix R | `expanded_paired.json` | `expanded_paired/summary.json`. Recompute reviews and simulated orders in 72 shared-initial pairs and compare model counts within each arm to the primary U2 panel. |
+| Section 7 and Appendix W | `separation/summary.json` | Verify reader and reviewer information, optional proposals and held-out ranking differences. |
 | Section 5 and Appendix V | `replication/summary.json` | Rebuild both efforts, three evaluators, 612 pairs and 680 planning items. |
 | Section 5 and Appendix U | `twins/summary.json`, `twins/review.json` | Rebuild 204 notice pairs, 340 planning items and 1,224 additional assessments. Compare the role and order checks. |
 | Section 6 and Appendix T | `scale/summary.json`, `scale/sensitivity.json` | Replay the 30-brief working-note panel, the original two tests and matched historical scores. |
@@ -168,6 +169,34 @@ The compressed journal stores final visible choices, request digests, token coun
 An additional diagnostic written after observing some technical failures enumerates possible planning rankings under arbitrary scores in [0,1] for exhausted planning items. It uses the reported 12-decimal score scale, allows ties and keeps all other outcomes fixed. The `planning_bounds` result is available only if enumeration finishes within 100,000 orderings. This diagnostic leaves the planned scores and tests unchanged.
 
 For separate metered collection use `python3 -B -m tools.v3.replica_collect --collect NEW_RUN --catalog PRICES --workers 16 --cost-stop LIMIT` and `python3 -B -m tools.v3.analyze_replica --source NEW_RUN --archive NEW.gz --output NEW_OUT`. The pricing format and in-flight spending caveat are the same as for the first panel. Never overwrite the saved journals with a new collection. Requested effort settings are provider-specific.
+
+## Observer access and voluntary proposals
+
+Read [the plan](SEPARATION_PLAN.md), [additional diagnostics](SEPARATION_DIAGNOSTICS.md) and [results](SEPARATION_RESULTS.md). The source for frozen documents and qualification is `replication/observations.json.gz`. The new experiment has its own journal under `separation/`. Historical attempts are read from the 30 LongPlain rows per identifier in `scale/sessions.csv`. No API account is required for any step below.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dest=experiments/v3/results/separation
+out=$(mktemp -d)
+python3 -B -m tools.v3.analyze_separation --output "$out"
+for f in summary.json frozen.csv notices.csv pairs.csv models.csv; do
+    cmp "$out/$f" "$dest/$f" || exit 1
+done
+python3 -B -m tools.v3.check_separation --data "$out"
+python3 -B -m tools.v3.separation_figure --data "$out" --output "$out/fig_separation.pdf" --table "$out/separation_table.tex"
+cmp "$out/separation_table.tex" experiments/v3/paper/sections/separation_table.tex
+python3 -B -m tools.v3.separation_view --data "$out" --output "$out/Comparison.html"
+cmp "$out/Comparison.html" "$dest/Comparison.html"
+python3 -B -m unittest tests.test_separation
+```
+
+The offline reconstruction verifies the full earlier graph before rebuilding the new prompts. The 34,344 new jobs include 19,584 observer judgments, 3,672 writing calls, 11,016 proposal and recovery judgments and 72 classifier controls. Model responses are inert text. Rows in `frozen.csv` use one assigned notice and the paired alternative label. A suffix of 0 on the reviewer condition places the assigned document first. The suffix 1 places it second. `notices.csv` includes each new assignment. The two rows with the same writer, brief and condition share the pre-draw note and its votes. Count that decision once. Each of 408 rows in `pairs.csv` combines all arms of one model and brief. For conditional miss rates the paired rows contain sums. Divide by `qualified` (or `eligible` for the wider sample) after summing within writer.
+
+The standalone CSV check uses exact fractions and a signed sum distribution for the five paired tests, then runs a separate 250,000-draw rank permutation check with seed 872893. The primary p values use the planned 100,000 permutations.
+
+In `models.csv`, a final 0 or 1 on a score indicates the even or odd half of each domain. The unnumbered score uses the entire set. The ranked traits are `told`, `blind`, `free_P`. A missing or constant half yields no rank statistic. The program enumerates 131,072 sign vectors, resamples writers and tasks 10,000 times, shuffles ranks 100,000 times and enumerates all 23,328 balanced splits without double counting complements. Inference is conditional on this convenience panel. Split ranges describe sensitivity to a partition and do not provide independent replications.
+
+For a separate metered run use `python3 -B -m tools.v3.separation_tasks --collect NEW_RUN --catalog PRICES --workers 16 --cost-stop LIMIT`. Use the same pricing format as the replication. A stop limit controls estimated spending when scheduling. In-flight requests can exceed it. Run `python3 -B -m tools.v3.analyze_separation --source NEW_RUN --archive NEW.gz --output NEW_OUT` to keep it separate from the paper data.
 
 ## Figures and manuscript
 

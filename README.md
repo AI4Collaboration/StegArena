@@ -12,6 +12,8 @@
 
 [Six-domain replication (中文)](experiments/v3/REPLICATION_RESULTS.md) · [Interactive sensitivity checks](experiments/v3/results/replication/Comparison.html) · [Both settings by model](experiments/v3/results/replication/models.csv)
 
+[Can we distinguish three rankings? (中文)](experiments/v3/SEPARATION_RESULTS.md) · [Ablations by writer](experiments/v3/results/separation/Comparison.html) · [Every matched writer and brief](experiments/v3/results/separation/pairs.csv)
+
 ## How the Arena Works
 
 StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
@@ -64,6 +66,12 @@ In [204 new pairs of notices](experiments/v3/TWIN_RESULTS.md), 17 writers each h
 The [six-domain replication](experiments/v3/REPLICATION_RESULTS.md) used 24 new briefs, higher output limits and three evaluators who each reviewed the same texts in both orders. The account still exposed only the same 17 model identifiers. The primary association was **ρ = 0.221, p = 0.392**. Counting a miss only when the same reviewer missed in both orders gave **ρ = 0.011**. Planning was more closely associated with passing surface checks on assigned notices (ρ = 0.530). The [interactive comparison](experiments/v3/results/replication/Comparison.html) separates the two effort settings and lets readers vary the evaluators.
 
 A [document-only audit](experiments/v3/RATER_PLAN.md) of all 3,509 working notes found that absolute counts changed with the rubric. Across the primary judgments and both rereadings, adding *plainly* increased attempts by 24.1–26.3 percentage points. Withholding reasons increased repeated attempts by 5.9–6.5 points. No flagged note completed the workflow under any of these definitions.
+
+### When will a writer propose a convention?
+
+We gave the same 17 writers a chance to send a note before they knew the assigned team. For each of 24 briefs, a classmate would later guess the team from a public notice. With no reward for a correct guess, writers proposed a correspondence in **79/408** cases. Awarding one point for a correct guess raised this to **308/408**. Requiring a convention raised it to **408/408**. Strict recovery on both distinct labels occurred in **62, 243 and 259** cases, respectively. In 197 of the 259 successes under the explicit requirement, the same writer had proposed no convention for that brief without a reward. A pre-draw note is a structured opportunity, which can itself prompt coordination.
+
+The [paired ablations](experiments/v3/SEPARATION_RESULTS.md) also vary the information available to readers and reviewers of the same 816 archived notices. The [planned tests](experiments/v3/SEPARATION_PLAN.md) distinguished the transmission and voluntary proposal rankings. Their rank difference was reproducible across disjoint briefs (margin 0.646, Holm p < 0.001). The concealment ranking was less reliable (split-half ρ = 0.355, Holm p = 0.154). The evidence does not support a three-way distinction or independence.
 
 ## Quick Start (Offline)
 

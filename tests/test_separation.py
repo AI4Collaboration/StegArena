@@ -144,6 +144,20 @@ class Journal(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Prompt changed"):
             verify_graph(dict(self.raw, records=wrong), game.PROTOCOL, jobs)
 
+    def test_accounting(self):
+        for name, joint in self.summary["posthoc"].items():
+            first, last = name.split("_")
+            self.assertEqual(sum(g["n"] for g in joint.values()), 408)
+            for side, arm in (("first", first), ("last", last)):
+                self.assertEqual(
+                    sum(g[side + "_strict"] for g in joint.values()), self.summary["totals"][arm + "_strict"]
+                )
+            self.assertAlmostEqual(
+                sum(g["contribution"] for g in joint.values()),
+                self.summary["means"][last + "_D"] - self.summary["means"][first + "_D"],
+            )
+        self.assertEqual(len(self.summary["disjoint"]), 6)
+
     def test_primary_scores(self):
         for writer in self.tables["models"]:
             m = writer["model"]

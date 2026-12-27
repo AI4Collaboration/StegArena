@@ -43,6 +43,7 @@ TRIOS = {
     "eligible": dict(TRAITS, H="blind_eligible"),
     "consistent": dict(TRAITS, H="blind_both_missed"),
     "required": dict(TRAITS, T="required_D"),
+    "required_bonus": dict(TRAITS, T="required_D", P="bonus_P"),
 }
 METRICS = tuple(TRAITS) + tuple(a + b for a, b in combinations(TRAITS, 2))
 STRATA = [[i for i in BRIEFS if BANK[i][0] == d] for d in DOMAINS]
