@@ -27,7 +27,7 @@ def replay(data):
     return verify_graph(data, PROTOCOL, graph())
 
 
-def verify_graph(data, protocol, jobs):
+def verify_graph(data, protocol, jobs, *, limits=LIMITS):
     """Replay a topologically sorted collection with a fixed length-retry policy."""
     require(data["protocol"] == protocol, "Study design changed")
     records = data["records"]
@@ -40,7 +40,7 @@ def verify_graph(data, protocol, jobs):
     first = set()
     for k, j in jobs.items():
         rec = records[k]
-        require(rec["key"] == key(j, messages(j, observed)), f"Prompt changed {k}")
+        require(rec["key"] == key(j, messages(j, observed), limits), f"Prompt changed {k}")
         c = rec["choice"]
         require(
             set(c) == {"message", "finish_reason"} and set(c["message"]) == {"content"},
@@ -48,13 +48,13 @@ def verify_graph(data, protocol, jobs):
         )
         history = events[k]
         require(all(e["model"] == j.model for e in history), "Model changed")
-        require([e["limit"] for e in history] == LIMITS[: len(history)], "Incorrect cap progression")
+        require([e["limit"] for e in history] == limits[: len(history)], "Incorrect cap progression")
         require(all(e["finish"] == "length" for e in history[:-1]), "Repeated a completed answer")
         require(history[-1]["finish"] == c["finish_reason"], "Termination mismatch")
         if history[0]["finish"] == "length":
             first.add(k)
         if c["finish_reason"] == "length":
-            require(len(history) == len(LIMITS) and not c["message"]["content"], "Skipped escalation")
+            require(len(history) == len(limits) and not c["message"]["content"], "Skipped escalation")
             terminal.add(k)
         observed[k] = c["message"]["content"] if c["finish_reason"] == "stop" else ""
     return observed, first, terminal
