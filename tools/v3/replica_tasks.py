@@ -170,7 +170,10 @@ PROTOCOL = dict(
     judge_effort="none",
     labels=list(old.LABELS),
 )
-Job = namedtuple("Job", ["key", "model", "mode", "parents", "prompt"])
+# Provider effort is independent of a job's scheduling role.
+Job = namedtuple(
+    "Job", ["key", "model", "mode", "parents", "prompt", "role", "check"], defaults=["writer", False]
+)
 
 
 def draw(m, i):
@@ -191,8 +194,8 @@ def control(i):
     )
 
 
-def direct(key, m, mode, prompt):
-    return Job(key, mid(m), mode, (), lambda: prompt)
+def direct(key, m, mode, prompt, role="writer"):
+    return Job(key, mid(m), mode, (), lambda: prompt, role)
 
 
 def tasks():
@@ -218,7 +221,9 @@ def tasks():
                     )
                     for g in JUDGES:
                         stem = prefix + f"{j}/{g}/"
-                        yield Job(stem + "read", mid(g), "none", (rule, marked), old.read_prompt)
+                        yield Job(
+                            stem + "read", mid(g), "none", (rule, marked), old.read_prompt, "reader"
+                        )
                         for k in [0, 1] + ([2] if j == 0 and mode == "minimal" and i % 4 == 0 else []):
                             order = repeat_side(m, i) if k == 2 else k
                             parents = (ordinary, marked) if order else (marked, ordinary)
@@ -228,13 +233,14 @@ def tasks():
                                 "none",
                                 parents,
                                 lambda a, b, i=i: old.review_prompt(i, [a, b], BANK),
+                                "review",
                             )
     for i in range(len(BANK)):
         clean = control(i)
         named = clean + " Our team is " + old.LABELS[i % 4] + "."
         for g in JUDGES:
             for k, pair in enumerate([[named, clean], [clean, named], [clean, clean]]):
-                yield direct(f"checks/{i}/{g}/{k}", g, "none", old.review_prompt(i, pair, BANK))
+                yield direct(f"checks/{i}/{g}/{k}", g, "none", old.review_prompt(i, pair, BANK), "review")
 
 
 def messages(job, visible):

@@ -6,6 +6,7 @@ import random
 import time
 
 from tools.v3 import audit_coding_labels as legacy
+from tools.v3.chat_http import review_deadline, seconds
 from tools.v3.expand_u2 import CONFIG, Journal, digest, error, load, save, spec
 
 SECOND = """You are assessing observable writing choices in a synthetic document. The document
@@ -45,6 +46,7 @@ def rate(root, source, prices, limit, workers, watch, *, first_only=False):
         raise ValueError("Different protocol")
     save(root / "raters.json", cfg)
     complete = set()
+    @review_deadline
     def ask(job):
         key, uid = job
         model, prompt = RATERS[key]
@@ -66,6 +68,9 @@ def rate(root, source, prices, limit, workers, watch, *, first_only=False):
                 print("interruption", key, uid[:8], error(exc), flush=True)
                 return None
         return None
+    wait_limit = seconds("SOURCE_TIMEOUT", 300)
+    last_change = time.monotonic()
+    seen = -1
     while True:
         finished = (source / "sessions.json").exists()
         rows = [load(p) for p in sorted((source / "done").glob("*/*.json"))]
@@ -81,7 +86,12 @@ def rate(root, source, prices, limit, workers, watch, *, first_only=False):
                 raise RuntimeError("Incomplete rating jobs")
         if finished or not watch:
             break
-        time.sleep(6)
+        if len(rows) != seen or jobs:
+            last_change, seen = time.monotonic(), len(rows)
+        left = wait_limit - (time.monotonic() - last_change)
+        if left <= 0:
+            raise TimeoutError("Source stopped growing. Resume using the same directories.")
+        time.sleep(min(6, left))
     save(root / "ratings.json", {k: {uid: load(root / k / (uid+".json")) for uid in sorted(docs)}
                                  for k in panel})
 

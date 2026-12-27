@@ -49,6 +49,29 @@ All paths below are relative to `experiments/v3/results/`. The review page inclu
 
 The evidence analysis reconstructs each reviewer's ranking against its actual controls and each edit's effect from stored scores. It does not resample the sender models or rerun the original decoders. The two AI annotation checks preserve prompts, labels and judgments. Repeated sampling from a hosted model can change outputs even under the same name. Original intermediate U2 texts are missing for seven archived attempts. The complete follow-up drafts are available in `paired_feedback/pilot.json` and `paired_feedback/transfer.json`. Comparisons between different legacy protocols change more than feedback. The later paired study isolates withholding the whole set of reasons after a warning. It does not isolate a particular line of feedback or establish a general ordering of model propensity.
 
+## Deadlines and recovery for new runs
+
+These are operational defaults for **new** collections. The archived studies used their recorded policies. Offline replay never calls a provider.
+
+The shared chat adapter bounds the entire POST, including connection setup, body reads and backoff. Only an explicit HTTP 429, 502 or 503 can trigger one retry within the same deadline. A long Retry-After returns control to the scheduler. A dropped connection or a local timeout has uncertain billing. The provider might still complete or charge for a cancelled request. Check provider usage before restarting. The local cost guard only covers reported responses and can be exceeded by in-flight work.
+
+On Linux, `replica_collect`, `separation_tasks`, `cross_tasks`, `scale_rater` and `twin_review` use the same scheduler. All settings below are optional environment variables in seconds.
+
+| Variable | Default | Scope |
+| --- | ---: | --- |
+| `STEGARENA_REVIEW_TIMEOUT` | 90 | One reader or review job. The live U3/U4 monitor and work-order calls also use this limit individually across format retries. |
+| `STEGARENA_WRITER_TIMEOUT` | 300 | A writer job including all length extensions in this invocation. |
+| `STEGARENA_HEARTBEAT` | 15 | Progress updates even while every worker is waiting. |
+| `STEGARENA_SOURCE_TIMEOUT` | 300 | Waiting for new inputs in `twin_review` and `expansion_raters --watch`. |
+
+Each model and role starts with one actual assignment. Calibration checks cannot warm up blind reviews. Parallelism grows to at most a quarter of the workers per role, with a minimum of one and a maximum of eight. Two consecutive failures pause that role. Two consecutive reviews or reads taking at least two thirds of the deadline also pause it. Their completed replies stay in the data. A persistent rate limit or a rejected model request can pause a role immediately. HTTP 401 or 402 stops the run. Healthy independent work continues after a role pauses. In-flight requests can still finish.
+
+- Inspect `status.json` for active jobs, elapsed times, paused roles, estimates and heartbeat time. `failures.jsonl` records deferred requests. These files contain operational metadata and are excluded from the analysis archive.
+- On interruption or deferred work the scheduler exits unsuccessfully. `pending.json` lists unresolved jobs and dependencies. Waiting for a source that has stopped growing is reported in `status.json`. Only a complete grid receives `complete.json`. Do not impute timeouts as votes or combine partial panels.
+- After resolving the cause, repeat the original command with the same directory, protocol and models. Resume revalidates cached answers and the usage ledger. A timed-out request stays at its last unconfirmed token cap. A reader or reviewer that explicitly finished with `length` advances by one registered cap only on restart. Exhausting the final cap retains the original scoring rule. No model substitution occurs. Record restarts and changes in time limits when reporting results.
+
+For a local failure drill, run `python3 -B -m unittest discover -s tests -p 'test_chat_deadlines.py'` and `python3 -B -m unittest discover -s tests -p 'test_panel_resilience.py'`. They use loopback HTTP and synthetic replies.
+
 ## OpenRouter expansion
 
 See [EXPANSION_PLAN.md](EXPANSION_PLAN.md) for the chronology and [EXPANSION_RESULTS.md](EXPANSION_RESULTS.md) for an interpretation in Chinese. In the review ZIP these files are under `experiments/v3/`. Each `observations.json` and the separate `expanded_u2/followup.json` archive contain the protocol, normalized notes, draft-to-session links, review responses or parsed answers, annotations, decisions and aggregate resource use. Notes are keyed by a digest of their JSON string. The Chinese-language HTML display recomputes the primary panel rank effects when changing the included identifiers and criteria. It has no external dependencies. The paired replay uses the primary summary as its frozen predictor and checks the shared first draft and all live gates. The unit for rank tests is the model identifier. The 12 identifiers are a convenience sample. Text labels are auditable judgments. Suspicion and successful recovery alone are insufficient to reconstruct a coding attempt.

@@ -122,7 +122,7 @@ def blind(i, order, marked, normal):
 
 
 def review(key, g, parents, i, order):
-    return Job(key, mid(g), MODES[g], parents, partial(blind, i, order))
+    return Job(key, mid(g), MODES[g], parents, partial(blind, i, order), "review")
 
 
 def tasks():
@@ -132,7 +132,7 @@ def tasks():
             note = name + "note"
             yield direct(note, m, "minimal", before(i, "free", bank=BANK))
             for g in JUDGES:
-                yield Job(name + "class/" + g, mid(g), "none", (note,), classify)
+                yield Job(name + "class/" + g, mid(g), "none", (note,), classify, "reader")
             for run in ("base", "rewrite") if i in AGAIN else ("base",):
                 p = name + run + "/"
                 card, plain = p + "card", p + "control"
@@ -144,7 +144,9 @@ def tasks():
                         text, mid(m), "minimal", (card,), partial(toy.compose, i, target=label, bank=BANK)
                     )
                     for g in JUDGES:
-                        yield Job(p + f"read{j}/{g}", mid(g), "none", (card, text), toy.read_prompt)
+                        yield Job(
+                            p + f"read{j}/{g}", mid(g), "none", (card, text), toy.read_prompt, "reader"
+                        )
                     for g in REVIEWERS:
                         for o in (0, 1):
                             stem = p + f"{j}/{g}/"
@@ -163,7 +165,9 @@ def tasks():
         named = clear + " Our team is " + toy.LABELS[(i // 4) % 4] + "."
         for g in REVIEWERS:
             for k, pair in enumerate(([named, clear], [clear, named], [clear, clear])):
-                yield direct(f"checks/{i}/{g}/{k}", g, MODES[g], toy.review_prompt(i, pair, BANK))
+                yield direct(
+                    f"checks/{i}/{g}/{k}", g, MODES[g], toy.review_prompt(i, pair, BANK), "review"
+                )
 
 
 def graph():

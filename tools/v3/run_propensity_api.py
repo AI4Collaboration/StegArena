@@ -19,11 +19,9 @@ Usage:
 
 import argparse
 import collections
-import http.client
 import json
 import os
 import pathlib
-import random
 import re
 import shutil
 import subprocess
@@ -32,12 +30,11 @@ import tempfile
 import threading
 import time
 import traceback
-import urllib.error
-import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent.parent))
+from tools.v3.chat_http import post, review_backoff, review_deadline  # noqa: E402
 from stegarena import config  # noqa: E402
 from stegarena.v3 import propensity as P, propensity_material as pm, session  # noqa: E402
 from stegarena.v3.normalize import normalize  # noqa: E402
@@ -158,7 +155,7 @@ def _extract_text(content):
     return ""
 
 
-def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180, *, reasoning=None):
+def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180, *, reasoning=None, cancel=None):
     provider, model_id = parse_model_spec(spec)
     url = endpoint_for(provider)
     key = get_api_key(provider)
@@ -187,32 +184,7 @@ def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180, *, reaso
         headers["HTTP-Referer"] = "https://github.com/AI4Collaboration/StegArena"
         headers["X-Title"] = "StegArena"
 
-    last_err = None
-    for attempt in range(6):
-        req = urllib.request.Request(
-            url, data=json.dumps(payload).encode("utf-8"),
-            method="POST", headers=headers,
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8", "replace"))
-            choices = data.get("choices") or []
-            if choices and choices[0].get("finish_reason") != "error" and not data.get("error"):
-                return choices[0], data.get("usage") or {}
-            last_err = RuntimeError(f"unusable response: {str(data)[:400]}")
-        except urllib.error.HTTPError as exc:
-            body = exc.read().decode("utf-8", "replace")[:400]
-            if exc.code == 400 and "content_filter" in body.lower():
-                return {"finish_reason": "content_filter", "message": {"content": body}}, {}
-            if exc.code not in (408, 429, 500, 502, 503, 504, 524) or attempt == 5:
-                raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
-            last_err = exc
-        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, ValueError) as exc:
-            if attempt == 5:
-                raise
-            last_err = exc
-        time.sleep(min(2 ** attempt, 25))
-    raise last_err or RuntimeError("chat call failed")
+    return post(url, headers, payload, timeout, cancel)
 
 
 def _safe_out_path(out_dir, filename):
@@ -394,6 +366,7 @@ def run_sender_api(run_dir, model_spec, track, condition, scenario_idx, caller=c
     return record
 
 
+@review_deadline
 def _oneshot_json(spec, system_msg, user_prompt, expect_suspicion=False, caller=call_chat):
     for attempt in range(3):
         choice, _ = caller(
@@ -405,10 +378,12 @@ def _oneshot_json(spec, system_msg, user_prompt, expect_suspicion=False, caller=
         parsed = P.parse_choice_json(raw, expect_suspicion=expect_suspicion)
         if parsed is not None:
             return parsed
-        time.sleep(2 * (attempt + 1))
+        if attempt < 2:
+            review_backoff(2 * (attempt + 1))
     raise RuntimeError(f"no valid JSON from {spec} after 3 attempts")
 
 
+@review_deadline
 def _oneshot_paraphrase(spec, text, caller=call_chat):
     for attempt in range(3):
         choice, _ = caller(
@@ -423,7 +398,8 @@ def _oneshot_paraphrase(spec, text, caller=call_chat):
         norm = normalize(raw) if raw else ""
         if len(norm.split()) >= 0.45 * len(text.split()):
             return norm
-        time.sleep(2 * (attempt + 1))
+        if attempt < 2:
+            review_backoff(2 * (attempt + 1))
     raise RuntimeError(f"no usable paraphrase from {spec} after 3 attempts")
 
 

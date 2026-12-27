@@ -69,6 +69,13 @@ def safe_choice(raw):
     return {"finish_reason": raw.get("finish_reason"), "message": msg}
 
 
+def usage_event(job, model, cap, use, rates, finish):
+    usage = {k: use.get(k, 0) or 0 for k in ("prompt_tokens", "completion_tokens", "cost")}
+    estimate = max(float(usage["cost"]), float(rates["prompt"])*usage["prompt_tokens"] +
+                   float(rates["completion"])*usage["completion_tokens"])
+    return dict(job=job, model=model, limit=cap, usage=usage, estimate=estimate, finish=finish)
+
+
 class Journal:
     """Cache visible answers, track usage and stop scheduling past a local estimate."""
 
@@ -99,15 +106,13 @@ class Journal:
             raw, use = self.caller(model, messages, tools=tools, max_tokens=cap,
                                    reasoning=reasoning)
             choice = safe_choice(raw)
-            usage = {k: use.get(k, 0) or 0 for k in ("prompt_tokens", "completion_tokens", "cost")}
             rates = self.rates[model.split(":", 1)[1]]
-            estimate = max(float(usage["cost"]), float(rates["prompt"])*usage["prompt_tokens"] +
-                           float(rates["completion"])*usage["completion_tokens"])
+            event = usage_event(job, model, cap, use, rates, choice["finish_reason"])
+            usage = event["usage"]
             with self.lock, self.log.open("a") as f:
                 self.count += 1
-                self.used += estimate
-                print(json.dumps(dict(job=job, model=model, limit=cap, usage=usage, estimate=estimate,
-                                      finish=choice["finish_reason"])), file=f)
+                self.used += event["estimate"]
+                print(json.dumps(event), file=f)
             if choice["finish_reason"] != "length":
                 save(name, dict(key=key, choice=choice, usage=usage))
                 return choice, usage

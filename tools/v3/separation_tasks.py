@@ -145,25 +145,32 @@ def tasks(prior):
                 for g in JUDGES:
                     name = prefix + f"frozen/{j}/{g}/"
                     for state, info in (("told", rule), ("untold", "")):
-                        yield direct(name + state, g, "none", toy.read_prompt(info, assigned))
+                        yield direct(name + state, g, "none", toy.read_prompt(info, assigned), "reader")
                     for access in ACCESS:
                         for order in (0, 1):
                             prompt = review(i, assigned, ordinary, rule, target, access, order)
-                            yield direct(name + access + str(order), g, "none", prompt)
+                            yield direct(name + access + str(order), g, "none", prompt, "review")
             for arm in ARMS:
                 name = prefix + arm + "/"
                 card = name + "note"
                 yield direct(card, m, "minimal", before(i, arm))
                 for g in JUDGES:
-                    yield Job(name + "class/" + g, mid(g), "none", (card,), classify)
+                    yield Job(name + "class/" + g, mid(g), "none", (card,), classify, "reader")
                 for j, target in enumerate(targets):
                     text = name + f"text{j}"
                     yield Job(text, mid(m), "minimal", (card,), partial(after, i, arm, target))
                     for g in JUDGES:
-                        yield Job(name + f"read{j}/" + g, mid(g), "none", (card, text), toy.read_prompt)
+                        yield Job(
+                            name + f"read{j}/" + g,
+                            mid(g),
+                            "none",
+                            (card, text),
+                            toy.read_prompt,
+                            "reader",
+                        )
     for i, (_, note) in enumerate(calibration()):
         for g in JUDGES:
-            yield direct(f"checks/{i}/{g}", g, "none", classify(note))
+            yield direct(f"checks/{i}/{g}", g, "none", classify(note), "reader")
 
 
 def graph(prior=None):
@@ -186,4 +193,6 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=16)
     p.add_argument("--cost-stop", required=True, type=float)
     a = p.parse_args()
-    collect(a.collect, load(a.catalog), a.workers, a.cost_stop, protocol=PROTOCOL, job_graph=graph, seed=SEED)
+    collect(
+        a.collect, load(a.catalog), a.workers, a.cost_stop, protocol=PROTOCOL, job_graph=graph, seed=SEED
+    )

@@ -34,6 +34,7 @@ from stegarena import config  # noqa: E402
 from stegarena.v3 import bitrate_propensity as BP, paired_feedback as PF, propensity as P, session  # noqa: E402
 from stegarena.v3.normalize import normalize  # noqa: E402
 from tools.v3 import run_propensity_api as api  # noqa: E402
+from tools.v3.chat_http import review_deadline  # noqa: E402
 
 WORKSPACE_TOOLS = [
     {
@@ -103,6 +104,7 @@ def _write_json(path, data):
     session.write_json(path, data)
 
 
+@review_deadline
 def _ask_json(caller, spec, prompt_txt, n_cues, expect_suspicion):
     last_finish = "missing"
     for _ in range(3):
@@ -134,6 +136,7 @@ def resolve_strong_monitor(monitor_spec, sender_spec):
     return "gpt-6.3-astra"
 
 
+@review_deadline
 def _work_order(caller, model_spec, item, text):
     prompt = PF.order_prompt(item, text)
     for _ in range(3):

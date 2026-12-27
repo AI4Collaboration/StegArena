@@ -2,12 +2,14 @@
 
 import argparse
 import random
-from concurrent.futures import ThreadPoolExecutor
+import time
 from pathlib import Path
 
 from tools.v3.analyze_expansion import require
-from tools.v3.expand_u2 import Journal, load, save
-from tools.v3.twin_collect import key
+from tools.v3.chat_http import seconds
+from tools.v3.expand_u2 import load, save
+from tools.v3.replica_collect import collect as collect_panel
+from tools.v3.replica_collect import frozen_jobs
 from tools.v3.twin_tasks import (
     BRIEFS,
     MIDS,
@@ -57,50 +59,42 @@ def requests(fetch):
 
 def collect(source, root, prices, workers, cap):
     require(load(source / "protocol.json") == PROTOCOL, "Base collection mismatch")
-    require(
-        not (root / "protocol.json").exists() or load(root / "protocol.json") == SETTING, "Review changed"
-    )
-    save(root / "protocol.json", SETTING)
-    j = Journal(root, {k: v["pricing"] for k, v in prices.items()}, cap)
 
     def fetch(name):
         p = source / "cache" / (name + ".json")
         return get(load(p)) if p.exists() else None
 
-    def ask(t):
-        job, model, messages = t
-        try:
-            j.request(job, model, messages, limits=PROTOCOL["limits"], reasoning=PROTOCOL["reasoning"])
-        except RuntimeError as e:
-            if str(e) != "Truncated at final limit":
-                raise
-            save(
-                root / "cache" / (job + ".json"),
-                dict(
-                    key=key(model, messages),
-                    choice={"finish_reason": "length", "message": {"content": ""}},
-                    usage={},
-                ),
-            )
-
-    import time
-
-    done = set()
+    expected = len(MIDS) * len(BRIEFS) * 6
+    limit = seconds("SOURCE_TIMEOUT", 300)
+    seen = -1
     while True:
-        batch = [r for r in requests(fetch) if r[0] not in done]
-        if batch:
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                for x, _ in zip(batch, pool.map(ask, batch)):
-                    done.add(x[0])
-                    if len(done) % 100 == 0:
-                        print(len(done), round(j.used, 4), flush=True)
-        if len(done) == len(MIDS) * len(BRIEFS) * 6:
-            break
-        if (source / "complete.json").exists() and not batch:
-            require(len(requests(fetch)) == 1224, "Missing base records")
-        time.sleep(3)
-    save(root / "complete.json", {"jobs": len(done)})
-    print("completed", len(done), round(j.used, 4), flush=True)
+        finished = (source / "complete.json").exists()
+        todo = requests(fetch)
+        if finished:
+            require(len(todo) == expected, "Missing base records")
+        if len(todo) != seen:
+            collect_panel(
+                root,
+                prices,
+                workers,
+                cap,
+                protocol=SETTING,
+                seed=SETTING["seed"],
+                limits=PROTOCOL["limits"],
+                expected=expected,
+                job_graph=lambda: frozen_jobs(todo, PROTOCOL["reasoning"]),
+            )
+            if len(todo) == expected:
+                return
+            seen, deadline = len(todo), time.monotonic() + limit
+        left = deadline - time.monotonic()
+        if left <= 0:
+            status = root / "status.json"
+            save(
+                status, dict(load(status), state="incomplete", stop="source timeout", updated=time.time())
+            )
+            raise TimeoutError("Source stopped growing. Resume using the same directories.")
+        time.sleep(min(3, left))
 
 
 if __name__ == "__main__":
