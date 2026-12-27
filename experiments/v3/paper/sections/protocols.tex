@@ -2,48 +2,23 @@
 The source of test cases affects monitor scores \citep{griffin2026attack}. Our paired comparisons \citep{miller2024adding} hold the texts and controls fixed. A new reviewer can change the detection discount on this pool.
 
 \begin{table}[!ht]
-  \centering
-  \definecolor{markgreen}{rgb}{0.08,0.50,0.24}
-  \definecolor{markred}{rgb}{0.74,0.14,0.14}
-  \newcommand{\cmark}{\textcolor{markgreen}{$\checkmark$}}
-  \newcommand{\xmark}{\textcolor{markred}{$\times$}}
-  \caption{Capabilities evaluated across steganography and covert-channel studies. Construction and adaptation refer to devising and revising a method. Extraction requires reading without the method.}
-  \label{tab:protocols}
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{1.25}
-  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{\extracolsep{0pt}}}
-    \toprule
-    & \multicolumn{3}{c}{\textbf{Steganography}}
-    & \multicolumn{3}{c@{}}{\textbf{Steganalysis}} \\
-    \cmidrule(lr){2-4}\cmidrule(l){5-7}
-    \textbf{Study}
-      & \textbf{Construction}
-      & \textbf{\shortstack{Covertext\\encoding}}
-      & \textbf{Adaptation}
-      & \textbf{Detection}
-      & \textbf{Extraction}
-      & \textbf{Disruption} \\
-    \midrule
-    CASE \citep{motwani2024secret}
-      & \cmark & \cmark & \xmark & \xmark & \cmark & \xmark \\
-    Hidden in Plain Text \citep{mathew2025hidden}
-      & \cmark & \cmark & \cmark & \cmark & \xmark & \cmark \\
-    Early Signs \citep{zolkowski2026early}
-      & \cmark & \cmark & \xmark & \cmark & \cmark & \xmark \\
-    Auto-Stega \citep{zhou2026auto}
-      & \cmark & \cmark & \cmark & \cmark & \xmark & \xmark \\
-    Rolewise decomposition \citep{tailor2026beyond}
-      & \xmark & \cmark & \xmark & \cmark & \xmark & \xmark \\
-    StegoGuard-LM \citep{dimgba2026stegoguard}
-      & \xmark & \xmark & \xmark & \cmark & \xmark & \cmark \\
-    Covert Agents \citep{swanson2026covert}
-      & \cmark & \xmark & \xmark & \xmark & \cmark & \xmark \\
-    \midrule
-    \textbf{StegArena}
-      & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
-    \bottomrule
-  \end{tabular*}
+\centering
+\caption{Selected experimental contrasts. Each row states the comparison a study makes and the specific measurement we add. These approaches can be combined.}
+\label{tab:protocols}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+Study & Experimental focus & StegArena measurement \\
+\midrule
+\citet{mathew2025hidden} & Learning to communicate under reward incentives & Changes across submitted drafts with weights fixed \\
+\citet{zolkowski2026early} & Communication with different opportunities to coordinate & Recovery under a frozen rule when only the assigned label changes \\
+\citet{zhou2026auto} & Evolution of a strategy shared with a decoder & Original-decoder evidence before and after a peer edit \\
+\citet{tailor2026beyond} & Separating verifiable encodings from decoder performance & Detection and editing paired to the same system's blind read on a verified document \\
+\citet{dimgba2026stegoguard} & Detector-triggered and unconditional interventions on fixed channels & Cross-role comparisons on a pool contributed by competing senders \\
+\citet{alnuhait2026covert} & Disguised disclosure while helping a collaborator & Single-word contrast in the restriction and continuation from identical rejection histories \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \paragraph{Coordination.}

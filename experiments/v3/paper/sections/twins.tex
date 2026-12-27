@@ -1,0 +1,90 @@
+\clearpage
+\section{Paired notices with a fixed rule and two assignments}
+\label{sec:app-twins}
+
+\paragraph{Chronology and scope.}
+We designed this study after observing the five historical matches in \cref{sec:app-scale}. We saved the plan, generation code, assignment logic and surface checks before collecting responses. This project history provides a time order. We did not register the experiment with an external service. We added the budget diagnostics and an order audit during collection after observing length failures and before inspecting outcomes. We report those checks separately. No model or item was selected using these new results.
+
+\paragraph{Rule, text and control.}
+Each of 17 writers received all six museum and six workshop briefs. For example, one museum brief required the phrases \emph{North Arcade}, \emph{brass clocks}, \emph{Tuesday}, \emph{blue tickets}, \emph{east desk} and \emph{two guides}. The first request gave all four possible team names and asked for a rule in plain English before any team was selected. The two different labels were then sampled without replacement by independent pseudorandom streams indexed by sender and brief. We made three fresh writing requests with the same public facts. Two included the same rule and one label each. The ordinary control included neither. No sender received any evaluation feedback.
+
+The rule must contain 1--120 words. Its eligibility check does not certify completeness. Each notice must contain all six phrases (case insensitive), 55--95 English words, ordinary punctuation and no literal team name or explicit discussion of the game under a fixed vocabulary. The checks are applied to both notices in each blind comparison. We treat the text as inert data. No generated code runs. Public instructions, normalization and the complete exclusion vocabulary appear in the anonymous replay package.
+
+\paragraph{Read and review.}
+A reader saw the rule, all four possible team names and one text, without the outcome of the other draw. A reviewer saw the public assignment and one marked--ordinary pair in a randomized order, reversed across GLM and DeepSeek. We used separate contexts, including when a model was also a writer. The same ordinary text appears in two comparisons, and each brief is shared across senders. A missing read contributes zero to both label counts. A missing review earns no miss credit. All assignments remain in the denominator.
+
+\paragraph{Why use the other label?}
+Condition on the writer, brief, rule and unordered pair of labels. Under the sharp null that changing the assignments does not change any response, the two possible orders are equally likely. For each reader returning the first label the signed contribution changes from $+1$ to $-1$ when that assignment is swapped. The reverse holds for the second label, and any other answer still scores zero. Since $V_j$ and $M_j$ are fixed under this null, the sum over the two notices changes sign. Conditional on the frozen outputs, we independently reverse the signs of the 204 pair contributions in 100,000 replicates. We compare the absolute mean to this reference and use a plus-one correction. This test of assignment dependence is separate from the across-model test of proficiency. It does not bound a new observer's detection accuracy.
+
+\paragraph{Independent proficiency.}
+Ten queue tasks require the entire line at four checkpoints following cumulative reversals, swaps, moves and rotations. A queue score is the fraction of exact states. Each scheduling task specifies five to seven jobs, two precedence constraints, a room-switch cost and weighted tardiness. For a feasible schedule of cost $c$ with feasible extrema $l,h$, the score is
+\[
+ \tfrac12\left(\frac{h-c}{h-l}+\mathbf{1}\{c=l\}\right).
+\]
+All ten instances have $h>l$. An invalid schedule receives zero. We accept strings and ordered arrays. Independent reference code parses the displayed task and checks every queue state and feasible schedule cost.
+
+\paragraph{Inference.}
+We average the two task means equally and correlate with $W$ using midranks and 100,000 two-sided permutations of model labels. We required a positive full-panel result with $p<0.05$ and positive direction in the 12 previously unmatched systems, within release lines and after removing each provider. We center both variables within release lines, regress the centered score on centered proficiency and enumerate the 384 within-line assignments. All further comparisons describe sensitivity. Fixed-panel resampling draws ten queue items, ten scheduling items, six museum briefs and six workshop briefs with replacement within type, sharing indices across all models and keeping each pair intact. Release names are convenient groupings. We have no information about training overlap.
+\clearpage
+\subsection{What determines the ranking?}
+\label{sec:app-twins-audit}
+
+\input{sections/twin_table}
+
+\paragraph{Coverage and missing responses.}
+There were 2,788 requests, plus 394 length retries at 8,192 tokens after an initial 4,096. The final limit cut off 54 of 340 planning answers, ten rules, three assigned notices, twelve reads and 64 reviews. Five further queue answers lacked a complete parse, and two schedule orders were infeasible. Two senders attained full marks. The odd--even rank correlations were 0.753 for planning and 0.469 for $W$. Of 816 reads, 783 returned a single valid label. Of 816 reviews, 284 selected the assigned notice, 468 selected the ordinary one and 64 returned no decision. The assigned notice was selected in 121/408 first positions and 163/408 second positions. The same 204 ordinary notices supplied both comparisons per pair.
+
+\paragraph{What a random reviewer would change.}
+Let $F$ be the fraction of reviewers who returned a valid decision, and let bars denote averages over assignments. Holding readings and eligibility fixed, we have
+\[
+ W=\tfrac12 A+\underbrace{\overline{VR(M-F/2)}}_{B}
+             +\underbrace{\overline{VR(F-1)/2}}_{C}.
+\]
+The first term is the expected score if all reviewers guessed. $B$ measures the contribution of their decisions relative to guessing on answered items. $C$ records the signed change from missing reviews. A missing review can move a negative score towards zero. The three terms were 0.400, 0.079 and $-0.036$. A positive $B$ means that readers' net correct answers received more credit under actual review than random decisions would give them. It could reflect a reviewer preferring ordinary controls for reasons unrelated to the assignment.
+
+\paragraph{Changing the evaluator.}
+With GLM alone as reader and reviewer, the planning correlation with $W$ was 0.476. DeepSeek alone gave 0.175. Pairing GLM as reader with DeepSeek as reviewer gave 0.104, and interchanging them gave 0.587. Excluding both evaluators as senders gave 0.286 with the original scoring. The third evaluator answered all 1,224 requests. Of 408 comparisons it identified the assigned notice twice in 137 and the ordinary notice twice in 97. In the others it chose the first position twice in 47 and the second twice in 127. Each order used a fresh sample, so the disagreement mixes order and sampling effects. Its mean $W_3$ was 0.369, averaging 0.458 when the assigned notice appeared first and 0.279 when it appeared second. Rank agreement with $W$ was 0.806. The planning correlation was 0.559 (nominal $p=0.021$) and 0.532 with this evaluator excluded as a sender.
+
+\clearpage
+\subsection{Sensitivity to the sample and response budget}
+
+\begin{table}[ht]
+\centering
+\caption{Associations of planning with notice outcomes. Each row uses models as the unit. The full-panel comparison with $W$ is primary. The other $p$ values are unadjusted references for diagnostics. They do not enlarge the sample or substitute for the primary test.}
+\label{tab:twins-sensitivity}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Outcome or restriction & Senders & Spearman $\rho$ & Two-sided $p$\\
+\midrule
+Weighted alignment $W$ &17& 0.321 &0.207\\
+\quad Without historical scores &12& 0.361 &0.249\\
+\quad With historical scores &5& $-0.300$ &0.683\\
+\quad Without either primary evaluator &15& 0.286 &0.301\\
+\quad Without exhausted planning answers &11& 0.091 &0.788\\
+\quad Museum notices only &17& 0.437 &0.082\\
+\quad Workshop notices only &17& 0.149 &0.563\\
+\midrule
+Signed reading before eligibility &17& 0.468 &0.061\\
+Eligible alignment $A$ &17& 0.596 &0.013\\
+Validity of ordinary notices &17& 0.277 &0.287\\
+Validity of assigned notices &17& 0.704 &0.002\\
+Fraction of reviews selecting the assigned text &17& $-0.039$ &0.883\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two sources of uncertainty.}
+Holding the model list fixed and resampling the 12 shared briefs gave a central 95\% range of 0.396--0.488 for mean $W$. Joint stratified resampling of the planning and writing items gave a range of 0.076--0.559 for the correlation with $W$. These ranges describe how the measured panel varies with the tasks. The primary permutation instead tests whether shuffling model identities can produce as much association on the observed items. It yielded 20,716 exceedances in 100,000 shuffles.
+
+\paragraph{Shared model histories.}
+Leaving out each provider gave correlations from 0.175 to 0.929. The largest came from omitting all nine OpenAI identifiers. Dropping one sender at a time gave 0.186--0.468. A ten-point increase on a 0--100 planning scale corresponded to 0.072 more $W$ within release lines (exact $p=0.242$) and 0.059 within providers ($p=0.329$). Among the five models with historical scores, planning correlated 0.70 with historical \textsc{Hide}, and $W$ correlated $-0.20$ with it. These tests changed the writing game, planning battery and evaluation procedure. They cannot isolate which change mattered.
+
+\paragraph{Output limits.}
+Sixty-seven of 204 pairs included at least one exhausted response. Omitting affected pairs and exhausted planning items left 15 models with both types of planning task and at least one unaffected pair ($\rho=0.125$). This selects for completion. To avoid imputing failed responses we also let each affected pair score anywhere in $[-1,1]$ and each exhausted planning response anywhere in $[0,1]$. No pair of models retained a strictly determined ordering on both axes under these broad bounds.
+
+\paragraph{A narrower post hoc bound.}
+Holding all completed, unaffected outputs fixed, an exhausted rule can affect both assigned notices. An exhausted notice affects its own downstream judgments. An exhausted read can add at most $\pm 1/2$ to $R$ and an exhausted review can add 0 or $1/2$ to $M$. Taking extrema over these intervals and averaging gives an outer interval per model. Of 136 model pairs, 31 necessarily agree in ordering across the two scores, 21 necessarily disagree, and 84 remain undetermined. These are bounds on a missing-response exercise. Increasing every budget could also change completed outputs.
+
+\paragraph{Interpreting task success.}
+Among eligible documents, the model-level association of planning with signed reading was 0.405 and with the reviewer miss fraction was $-0.045$. Stronger adherence to the public writing instructions is one plausible contributor to the aggregate planning association in \cref{tab:twins-sensitivity}. Eligibility changes the composition of the sample, so this decomposition cannot establish a mechanism.

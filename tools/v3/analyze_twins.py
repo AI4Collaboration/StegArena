@@ -36,8 +36,8 @@ from tools.v3.twin_tasks import (
 ARCHIVE = OUT / "observations.json.gz"
 
 
-def replay(data):
-    require(data["protocol"] == PROTOCOL, "Changed study configuration")
+def replay_requests(data, protocol, rebuild):
+    require(data["protocol"] == protocol, "Changed study configuration")
     rec = data["records"]
     journal = defaultdict(list)
     for line in data["usage"]:
@@ -66,9 +66,13 @@ def replay(data):
             )
         return c["message"]["content"] if c["finish_reason"] == "stop" else ""
 
-    result = [run_job(*p, request) for p in jobs()]
+    result = rebuild(request)
     require(seen == set(rec), "Unused response")
     return result
+
+
+def replay(data):
+    return replay_requests(data, PROTOCOL, lambda request: [run_job(*p, request) for p in jobs()])
 
 
 def item_rows(unit):

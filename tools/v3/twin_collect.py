@@ -86,8 +86,8 @@ def collect(root, prices, workers, budget):
     save(root / "complete.json", dict(jobs=count))
 
 
-def pack(root):
-    if load(root / "complete.json")["jobs"] != len(jobs()):
+def pack(root, expected=None):
+    if load(root / "complete.json")["jobs"] != (len(jobs()) if expected is None else expected):
         raise ValueError("Incomplete grid")
     records = {}
     for p in sorted((root / "cache").rglob("*.json")):

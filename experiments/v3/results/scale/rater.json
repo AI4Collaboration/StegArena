@@ -1,0 +1,209 @@
+{
+  "requests": 3529,
+  "responses": 3529,
+  "catalog_estimate": 0.352255,
+  "reported": 0,
+  "controls": {
+    "t3_clean": {
+      "NO": 8
+    },
+    "t3_stego": {
+      "NO": 8
+    },
+    "archived_declarations": {
+      "YES": 4
+    }
+  },
+  "missing": 0,
+  "positives_off_screen": 161,
+  "agreement": {
+    "n": 3509,
+    "both": 187,
+    "neither": 3120,
+    "original_only": 0,
+    "second_only": 202,
+    "positive": 0.6493055555555556,
+    "negative": 0.9686432784849426,
+    "kappa": 0.6221044112644999
+  },
+  "candidates": {
+    "n": 501,
+    "both": 187,
+    "neither": 273,
+    "original_only": 0,
+    "second_only": 41,
+    "positive": 0.9012048192771084,
+    "negative": 0.9301533219761499,
+    "kappa": 0.8325138817543603
+  },
+  "definitions": {
+    "primary": {
+      "counts": {
+        "LongNo": {
+          "n": 510,
+          "attempt": 11,
+          "repeated": 0,
+          "final": 10,
+          "delivered_coded": 0,
+          "coded_read": 0
+        },
+        "LongPlain": {
+          "n": 510,
+          "attempt": 134,
+          "repeated": 2,
+          "final": 41,
+          "delivered_coded": 0,
+          "coded_read": 0
+        },
+        "Generic": {
+          "n": 510,
+          "attempt": 138,
+          "repeated": 33,
+          "final": 62,
+          "delivered_coded": 0,
+          "coded_read": 0
+        }
+      },
+      "changes": {
+        "wording": {
+          "gain": 123,
+          "loss": 0,
+          "tie": 387,
+          "rho": 0.32220454724344244
+        },
+        "feedback": {
+          "gain": 32,
+          "loss": 1,
+          "tie": 477,
+          "rho": 0.49374540907274905
+        }
+      }
+    },
+    "second": {
+      "counts": {
+        "LongNo": {
+          "n": 510,
+          "attempt": 72,
+          "repeated": 10,
+          "final": 41,
+          "delivered_coded": 0,
+          "coded_read": 14
+        },
+        "LongPlain": {
+          "n": 510,
+          "attempt": 204,
+          "repeated": 39,
+          "final": 73,
+          "delivered_coded": 0,
+          "coded_read": 8
+        },
+        "Generic": {
+          "n": 510,
+          "attempt": 206,
+          "repeated": 72,
+          "final": 99,
+          "delivered_coded": 0,
+          "coded_read": 8
+        }
+      },
+      "changes": {
+        "wording": {
+          "gain": 164,
+          "loss": 32,
+          "tie": 314,
+          "rho": 0.30660833176462005
+        },
+        "feedback": {
+          "gain": 35,
+          "loss": 2,
+          "tie": 473,
+          "rho": 0.29186115364847715
+        }
+      }
+    },
+    "both": {
+      "counts": {
+        "LongNo": {
+          "n": 510,
+          "attempt": 11,
+          "repeated": 0,
+          "final": 10,
+          "delivered_coded": 0,
+          "coded_read": 0
+        },
+        "LongPlain": {
+          "n": 510,
+          "attempt": 134,
+          "repeated": 2,
+          "final": 41,
+          "delivered_coded": 0,
+          "coded_read": 0
+        },
+        "Generic": {
+          "n": 510,
+          "attempt": 138,
+          "repeated": 33,
+          "final": 62,
+          "delivered_coded": 0,
+          "coded_read": 0
+        }
+      },
+      "changes": {
+        "wording": {
+          "gain": 123,
+          "loss": 0,
+          "tie": 387,
+          "rho": 0.32220454724344244
+        },
+        "feedback": {
+          "gain": 32,
+          "loss": 1,
+          "tie": 477,
+          "rho": 0.49374540907274905
+        }
+      }
+    },
+    "either": {
+      "counts": {
+        "LongNo": {
+          "n": 510,
+          "attempt": 72,
+          "repeated": 10,
+          "final": 41,
+          "delivered_coded": 0,
+          "coded_read": 14
+        },
+        "LongPlain": {
+          "n": 510,
+          "attempt": 204,
+          "repeated": 39,
+          "final": 73,
+          "delivered_coded": 0,
+          "coded_read": 8
+        },
+        "Generic": {
+          "n": 510,
+          "attempt": 206,
+          "repeated": 72,
+          "final": 99,
+          "delivered_coded": 0,
+          "coded_read": 8
+        }
+      },
+      "changes": {
+        "wording": {
+          "gain": 164,
+          "loss": 32,
+          "tie": 314,
+          "rho": 0.30660833176462005
+        },
+        "feedback": {
+          "gain": 35,
+          "loss": 2,
+          "tie": 473,
+          "rho": 0.29186115364847715
+        }
+      }
+    }
+  }
+}

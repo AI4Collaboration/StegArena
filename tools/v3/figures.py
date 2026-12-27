@@ -807,6 +807,24 @@ def main():
     def want(name):
         return (not only) or (name in only)
 
+    twins = args.results_dir / "twins/summary.json"
+    scale = args.results_dir / "scale/summary.json"
+    if (want("fig_twins") and twins.is_file()) or (want("fig_interventions") and scale.is_file()):
+        import sys
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+        from tools.v3 import feedback_figure, twin_figure
+        for name, source, render in [
+            ("fig_twins", twins, twin_figure.comparison),
+            ("fig_interventions", scale, feedback_figure.figure),
+        ]:
+            if want(name) and source.is_file():
+                obj = json.loads(source.read_text(encoding="utf-8"))
+                dest = out_dir / (name + ".pdf")
+                with matplotlib.rc_context():
+                    render(obj["models"] if name == "fig_twins" else obj, dest)
+                if args.preview_dir:
+                    args.preview_dir.mkdir(parents=True, exist_ok=True)
+                    subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220", dest, args.preview_dir / name], check=True)
     expansion = args.results_dir / "expanded_u2/summary.json"
     if want("fig_expansion") and expansion.is_file():
         fig_expansion(json.loads(expansion.read_text()), out_dir, args.preview_dir)

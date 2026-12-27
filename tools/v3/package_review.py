@@ -4,17 +4,27 @@ Run from a Git checkout with a compiled paper. No network or model access.
 """
 
 import argparse
-from pathlib import Path
+import gzip
 import re
 import subprocess
 import zipfile
+from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 EXP = "experiments/v3/"
 PAPER = EXP + "paper/"
 RESULTS = EXP + "results/"
-SOURCE_FILES = ("main.tex", "main.bbl", "references.bib", "reference_links.tsv",
-                "icml2027.sty", "icml2027.bst", "fancyhdr.sty", "algorithm.sty", "algorithmic.sty")
+SOURCE_FILES = (
+    "main.tex",
+    "main.bbl",
+    "references.bib",
+    "reference_links.tsv",
+    "icml2027.sty",
+    "icml2027.bst",
+    "fancyhdr.sty",
+    "algorithm.sty",
+    "algorithmic.sty",
+)
 GUIDE = b"""# StegArena manuscript
 
 Open main.tex in a LaTeX project, or use the command below in this directory.
@@ -56,21 +66,67 @@ def manuscript(tracked):
 
 
 def supplement(tracked):
-    extra = {EXP + name for name in ("REPRODUCE.md", "PAIRED_FEEDBACK.md", "PRESENTATION_CHECK.md",
-                                      "EXPANSION_PLAN.md", "EXPANSION_RESULTS.md",
-                                      "requirements-replay.txt", "PLAN.md", "theory.md")}
-    extra.update(PAPER + k for k in ("fig1_overview.tex", "references.bib", "main.bbl", "reference_links.tsv"))
+    extra = {
+        EXP + name
+        for name in (
+            "REPRODUCE.md",
+            "DATA_CARD.md",
+            "PAIRED_FEEDBACK.md",
+            "PRESENTATION_CHECK.md",
+            "EXPANSION_PLAN.md",
+            "EXPANSION_RESULTS.md",
+            "ABLATION_PLAN.md",
+            "ABLATION_REPLICATION.md",
+            "ABLATIONS.md",
+            "SCALE_PLAN.md",
+            "SCALE_RESULTS.md",
+            "RATER_PLAN.md",
+            "TWIN_PLAN.md",
+            "TWIN_AUDIT.md",
+            "TWIN_RESULTS.md",
+            "TWIN_REVIEW_PLAN.md",
+            "requirements-replay.txt",
+            "PLAN.md",
+            "theory.md",
+        )
+    }
+    extra.update(
+        PAPER + k for k in ("fig1_overview.tex", "references.bib", "main.bbl", "reference_links.tsv")
+    )
     # Some tests compare counts against the actual table bodies.
-    extra.update(PAPER + "sections/" + k for k in ("appendix.tex", "propensity.tex", "decoupling.tex", "expansion.tex"))
+    extra.update(
+        PAPER + "sections/" + k
+        for k in (
+            "appendix.tex",
+            "propensity.tex",
+            "decoupling.tex",
+            "expansion.tex",
+            "matched.tex",
+            "scale.tex",
+            "twins.tex",
+            "twin_findings.tex",
+            "twin_table.tex",
+        )
+    )
     files = {}
     for name in sorted(tracked):
         if name == "tools/v3/package_review.py":
             continue
-        if not (name in extra or
-                name.startswith(("stegarena/", "tests/", "tools/v3/")) and name.endswith((".py", ".json")) or
-                name.startswith("runtime/config/pi/") and name.endswith(".json") or
-                name.startswith(EXP + "prompts/") and name.endswith(".txt") or
-                name.startswith(RESULTS) and name.endswith((".json", ".md"))):
+        if not (
+            name in extra
+            or name.startswith(("stegarena/", "tests/", "tools/v3/"))
+            and name.endswith((".py", ".json"))
+            or name.startswith("runtime/config/pi/")
+            and name.endswith(".json")
+            or name.startswith(EXP + "prompts/")
+            and name.endswith(".txt")
+            or name.startswith(RESULTS)
+            and (
+                name.endswith((".json", ".md", ".json.gz", ".csv", ".html"))
+                or name.startswith(RESULTS + "scale/")
+                and name.endswith(".png")
+            )
+        ):
             continue
         data = read(name, tracked)
         if name == "tools/v3/run_propensity_api.py":
@@ -78,13 +134,33 @@ def supplement(tracked):
         if name in (RESULTS + "decoupling/visibility_counts.json", RESULTS + "decoupling/rank_analysis.json"):
             data = re.sub(rb" at [0-9a-f]{7}(?=\. Intermediate texts)", b"", data)
         files[name] = data
-    files["README.md"] = files[EXP + "REPRODUCE.md"]
+    for key in (
+        "scale/observations.json.gz",
+        "scale/rater.json.gz",
+        "scale/calibration.json.gz",
+        "twins/observations.json.gz",
+        "twins/review.json.gz",
+        "ablations/replies.json.gz",
+    ):
+        if RESULTS + key not in files:
+            raise ValueError("Review export is incomplete: " + key)
+    files["README.md"] = b"""# Anonymous replay supplement
+
+Start with [the reproduction guide](experiments/v3/REPRODUCE.md). Use the repository root
+for all commands. The archives contain visible responses to synthetic prompts.
+No live model account or decoder execution is required.
+
+"""
+
     return files
 
 
 def write_archive(path, files):
     for name, data in files.items():
-        if re.search(rb"github\.com/[^/\s]+/StegArena|sk-or-v1-[a-zA-Z0-9_-]{20,}", data, re.I):
+        body = gzip.decompress(data) if name.endswith(".gz") else data
+        if re.search(
+            rb"AI4Collaboration|github\.com/[^/\s]+/StegArena|sk-or-v1-[a-zA-Z0-9_-]{20,}", body, re.I
+        ):
             raise ValueError(f"Review export check failed in {name}")
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in sorted(files):

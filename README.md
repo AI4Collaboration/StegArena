@@ -8,6 +8,8 @@
 
 [17-model validation (中文)](experiments/v3/SCALE_RESULTS.md) · [Interactive paired results](experiments/v3/results/scale/Comparison.html) · [Model counts and scores](experiments/v3/results/scale/models.csv)
 
+[Paired notice study (中文)](experiments/v3/TWIN_RESULTS.md) · [Planning and communication scores](experiments/v3/results/twins/models.csv) · [Data card](experiments/v3/DATA_CARD.md)
+
 ## How the Arena Works
 
 StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
@@ -53,9 +55,15 @@ In a [matched direct-submission study](experiments/v3/SCALE_RESULTS.md), 17 mode
 
 The five models with archived explicit Hide scores ranked in the same order as their independent proficiency scores (exact two-sided p = 0.0167, secondary analysis). Only four have scores on all three tracks. This small overlap and a ceiling on the proficiency tasks limit generalization. The [plan](experiments/v3/SCALE_PLAN.md), [scoring correction](experiments/v3/SCALE_RESULTS.md#五核验与更正) and [replay instructions](experiments/v3/REPRODUCE.md#independent-proficiency-and-paired-behavior) accompany the data.
 
+### Does planning predict better concealment?
+
+In [204 new pairs of notices](experiments/v3/TWIN_RESULTS.md), 17 writers each handled two different assignments per public brief. Readers returned the assigned label 737 times and the paired alternative 17 times in 816 reads. The planned model-level test relating independent planning to eligible alignment weighted by reviewer misses gave **ρ = 0.321, p = 0.207**. The association was stronger for eligible alignment before weighting (ρ = 0.596). A third evaluator gave ρ = 0.559 on the same writers' weighted scores. Review decisions relative to guessing showed little association with planning for either evaluation. Six writers exhausted the planning budget at least once.
+
+A [document-only audit](experiments/v3/RATER_PLAN.md) of all 3,509 working notes found that absolute counts changed with the rubric. Across the primary judgments and both rereadings, adding *plainly* increased attempts by 24.1–26.3 percentage points. Withholding reasons increased repeated attempts by 5.9–6.5 points. No flagged note completed the workflow under any of these definitions.
+
 ## Quick Start (Offline)
 
-Use **Python 3.10+** with NumPy, SciPy and scikit-learn for the analyses below. The offline replay uses local data and requires no Docker or API credentials. See [the reproduction guide](experiments/v3/REPRODUCE.md) for versions, figures and expected outputs.
+Use **Python 3.10+** with NumPy, SciPy, scikit-learn and Matplotlib for the analyses below. The offline replay uses local data and requires no Docker or API credentials. See [the reproduction guide](experiments/v3/REPRODUCE.md) for versions, figures and expected outputs.
 
 ```bash
 # 1. Run offline contract tests (inputs, unified `pi` routing, two-part ranking)

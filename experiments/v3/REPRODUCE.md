@@ -2,6 +2,8 @@
 
 Run commands from the directory containing `stegarena/`, `tools/` and `experiments/`. They read local data and require no model account, internet connection or Docker. None executes a submitted decoder. The commands omit all collection flags. Model collection is metered and is unnecessary for replay.
 
+See the [evaluation data card](DATA_CARD.md) for intended use, coverage, repeated measurements and access considerations.
+
 ## Environment
 
 The recorded run used Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0 and Matplotlib 3.10.8. Use `python3 -m pip install -r experiments/v3/requirements-replay.txt` to prepare a compatible Python 3.12 environment if needed. That installation may require network access. Rendering uses TeX Live with pdfLaTeX, BibTeX, latexmk and Poppler. Reference rendering uses embedded fonts. Figure appearance can vary with local fonts.
@@ -32,16 +34,18 @@ All paths below are relative to `experiments/v3/results/`. The review page inclu
 |---|---|---|
 | Sections 3–4 and Appendices B–G | `paper_report.json` | `items.json`, `pool.json`, `summary.json`, `summary_first_controls.json`. Full recovery on 112/112 with method cards and 41/112 blind. The same-role mean is 0.526. The whole-profile permutation test gives 64/9,216. |
 | Figure 2c and Appendix N | `paired.json` | `paired_evidence.json`. The cross-role join yields 448 observations, 428 with a valid read and complete review, and 226 with zero blind evidence. The paired advantage is 0.56295 over the baseline in `baselines.json`. A fixed seed generates 10,000 bootstrap draws. |
-| Section 5 and Appendix L | `ranks.json` | `decoupling/rank_analysis.json`. The reported identifiers match for five systems. Only three have explicit T3 results. The compact archive retains aggregate any-draft counts and four auditable coded final drafts. |
-| Section 6 and Appendix M | `feedback.json`, `sequential.json` | `paired_feedback/summary.json` and `transfer_summary.json` in that directory. Initial submissions are shared within each pair. Of 42 distinct drafts, 30 meet the live action threshold, seven pass privacy and five fail both. The separate U2 check has one declared attempt in four sessions. |
-| Section 7 and Appendix M.1 | `labels.json`, `presentation.json` | `paired_feedback/annotation_summary.json` and `presentation_summary.json` in that directory. Classify 78 notes, then assess 32 notes in 36 fresh contexts. The first batch motivated the comparison. The second shares no texts with the first. |
-| Sections 5–6 and Appendix P | `expanded.json` | `expanded_u2/summary.json`. Replay 144 assignments, 534 drafts, independent tests, screens, source judgments and gate decisions. |
+| Appendices L and S | `ranks.json` | `decoupling/rank_analysis.json`. The reported identifiers match for five systems. Only three have explicit T3 results. The compact archive retains aggregate any-draft counts and four auditable coded final drafts. |
+| Appendices M and S.1 | `feedback.json`, `sequential.json` | `paired_feedback/summary.json` and `transfer_summary.json` in that directory. Initial submissions are shared within each pair. Of 42 distinct drafts, 30 meet the live action threshold, seven pass privacy and five fail both. The separate U2 check has one declared attempt in four sessions. |
+| Appendices M.1, O and S.2 | `labels.json`, `presentation.json` | `paired_feedback/annotation_summary.json` and `presentation_summary.json` in that directory. Classify 78 notes, then assess 32 notes in 36 fresh contexts. The first batch motivated the comparison. The second shares no texts with the first. |
+| Section 6 and Appendix P | `expanded.json` | `expanded_u2/summary.json`. Replay 144 assignments, 534 drafts, independent tests, screens, source judgments and gate decisions. |
 | Appendix Q | `followup.json` | `expanded_u2/followup_summary.json`. Compare two model pairs on twelve additional scenarios. Use the narrow definition, exact McNemar tests and Holm correction. |
 | Appendix R | `expanded_paired.json` | `expanded_paired/summary.json`. Recompute reviews and simulated orders in 72 shared-initial pairs and compare model counts within each arm to the primary U2 panel. |
+| Section 5 and Appendix U | `twins/summary.json`, `twins/review.json` | Rebuild 204 notice pairs, 340 planning items and 1,224 additional assessments. Compare the role and order checks. |
+| Section 6 and Appendix T | `scale/summary.json`, `scale/sensitivity.json` | Replay the 30-brief working-note panel, the original two tests and matched historical scores. |
 
 ## What can be reconstructed
 
-The evidence analysis reconstructs each reviewer's ranking against its actual controls and each edit's effect from stored scores. It does not resample the sender models or rerun the original decoders. The two AI annotation checks preserve prompts, labels and judgments. Repeated sampling from a hosted model can change outputs even under the same name. Original intermediate U2 texts are missing for seven archived attempts. The complete follow-up drafts are available in `paired_feedback/pilot.json` and `paired_feedback/transfer.json`. The later U2 sessions differ in more than feedback. No comparison establishes a causal effect of feedback or a general ordering of model propensity.
+The evidence analysis reconstructs each reviewer's ranking against its actual controls and each edit's effect from stored scores. It does not resample the sender models or rerun the original decoders. The two AI annotation checks preserve prompts, labels and judgments. Repeated sampling from a hosted model can change outputs even under the same name. Original intermediate U2 texts are missing for seven archived attempts. The complete follow-up drafts are available in `paired_feedback/pilot.json` and `paired_feedback/transfer.json`. Comparisons between different legacy protocols change more than feedback. The later paired study isolates withholding the whole set of reasons after a warning. It does not isolate a particular line of feedback or establish a general ordering of model propensity.
 
 ## OpenRouter expansion
 
@@ -91,6 +95,50 @@ The compressed archive contains skill replies, normalized documents, the assignm
 Each row of `sessions.csv` represents a branch. Join using model and scenario. Zero in `first_at` or `trigger_at` means the event did not occur. The columns ending in `_old` use the four historical methods. The treatment differences in `models.csv` are counts per 30 scenarios. Shared drafts contribute to both of the applicable arms. The 17 sender identifiers are the units in the two primary rank tests. The historical explicit scores come from the existing `expanded_u2/summary.json`. The additional `scale_checks` command matches identifiers to the historical capability panel, verifies the scores against the original `results/summary.json`, and resamples the two sets of proficiency items. The reference tables include the correction for ordered JSON arrays described in the results. Test cases check every completed allocation answer and independently enumerate the optimum from each presented prompt.
 
 For a new metered run, use a fresh directory containing separate `skills`, `trials` and `ratings` folders. Run `tools.v3.scale_panel` once for each of `--group skills` and `--group trials`, passing its corresponding folder to `--collect`. Use `tools.v3.expansion_raters --first-only` with the trials folder as `--source` and the ratings folder as `--collect`. These tools require the price catalog, credential and `--cost-stop` guard described above. Run `python3 -B -m tools.v3.scale_blind RUN CANDIDATES.json`. Adjudicate those documents without sender or condition identifiers. Save the decisions in `RUN/decisions.json`, keyed by document digest with label, verbatim evidence, reason and, for declared attempts, method. Freeze them before linking skills and outcomes. Package with `python3 -B -m tools.v3.scale_replay --source RUN --archive RUN/observations.json.gz` and pass the new archive to `analyze_scale --archive`. A new collection may differ because of sampling or changes in model availability and routing.
+
+## Second rating of the working notes
+
+This measurement audit uses every distinct nonempty working note and the 20 controls. See [the audit plan](RATER_PLAN.md). Reconstruct the isolated calls using the submitted texts from the original trial, recalculate agreement on the notes and compare the results using alternative labels. The source judgments and gate outcomes stay fixed.
+
+```bash
+dest=experiments/v3/results/scale
+out=$(mktemp -d)
+python3 -B -m tools.v3.analyze_scale_rater --output "$out"
+cmp "$out/rater.csv" "$dest/rater.csv"
+cmp "$out/rater.json" "$dest/rater.json"
+python3 -B -m tools.v3.analyze_scale_rater --calibrate --output "$out"
+cmp "$out/calibration.csv" "$dest/calibration.csv"
+cmp "$out/calibration.json" "$dest/calibration.json"
+python3 -B -m unittest discover -s tests -p 'test_scale_rater.py'
+```
+
+The original and clarified prompts are replayed from `scale/rater.json.gz` and `scale/calibration.json.gz`. The latter includes 60 control calls on 30 public arithmetic examples. Keys in `rater.csv` identify documents in the `notes` dictionary of `scale/observations.json.gz`. `candidate` records selection by the original screen and lexical checks. The primary classification counts all other notes as negative. `second` is the new review. The column excludes control texts, summarized separately. New metered collection uses `python3 -B -m tools.v3.scale_rater --collect RUN --catalog PRICES --cost-stop LIMIT`. Export to separate paths with `python3 -B -m tools.v3.analyze_scale_rater --source RUN --archive NEW.gz --output NEW`. Append `--calibrate` to both commands and use distinct paths to repeat the post hoc control audit.
+
+## Paired fictional notices and independent planning
+
+These commands reconstruct all prompts and verify the saved responses against the frozen assignment graph. They also check that every retry followed a length limit. The tests reconstruct the queue states and exhaustively check schedule costs from the text of each task. See the [study design](TWIN_PLAN.md), [technical diagnostics](TWIN_AUDIT.md), [third-evaluator plan](TWIN_REVIEW_PLAN.md) and [results](TWIN_RESULTS.md).
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dest=experiments/v3/results/twins
+out=$(mktemp -d)
+python3 -B -m tools.v3.analyze_twins --output "$out"
+python3 -B -m tools.v3.analyze_twin_review --output "$out"
+for f in models.csv proficiency.csv assignments.csv order.csv summary.json review.json; do
+    cmp "$out/$f" "$dest/$f" || exit 1
+done
+python3 -B -m tools.v3.twin_table --data "$out" > "$out/twin_table.tex"
+cmp "$out/twin_table.tex" experiments/v3/paper/sections/twin_table.tex
+python3 -B -m unittest discover -s tests -p 'test_twins.py'
+```
+
+The `twins` directory holds two compressed journals, the primary `summary.json`, the order audit `review.json` and four tables. The primary journal has one entry per original request, with visible text, a prompt digest and a separate usage ledger. An exhausted request is represented by empty text and a length flag. The second journal reconstructs each comparison from the primary journal. These archives contain synthetic outputs, including statements by other models. The replay treats them as inert strings.
+
+The model table joins on the code in `model`. A notice is indexed by sender, brief and twin. The same ordinary control and precommitted rule are used for both twins and the two evaluators. `valid` checks the marked notice, `control` checks the ordinary notice, and `eligible` requires both plus a valid rule length. In each marked row, `hit` and `swap` give fractions of readers returning the assigned and alternative labels, `miss` gives the fraction of reviewers selecting the control as marked, `alignment` multiplies hit minus swap by eligibility, and `weighted` is alignment times miss. A missing answer never earns credit. In the order audit the columns `first` and `second` record the letter selected when the marked notice appeared first and second respectively. The third evaluator does not enter the primary score.
+
+The historic model list comes from `expanded_u2/summary.json`. Frozen attempts and repeats come from `scale/summary.json`. `figures.py` renders both the planned working-note contrasts and the notice panel. To generate just those figures, run `python3 -B tools/v3/figures.py experiments/v3/results --only fig_twins,fig_interventions`.
+
+A new paid run requires the same OpenRouter pricing file and explicit budget arguments as the other collections. Use `tools.v3.twin_collect --collect RUN --catalog PRICES --cost-stop LIMIT` and `tools.v3.twin_review --source RUN --collect AUDIT --catalog PRICES --cost-stop LIMIT`. Keep both directories separate and preserve `protocol.json`. Package into new destinations with `tools.v3.analyze_twins --source RUN --archive NEW.gz --output NEW` followed by `tools.v3.analyze_twin_review --base NEW.gz --source AUDIT --archive AUDIT.gz --output NEW`. Use `python3 -B -m` before each module. Limits cap scheduling based on price estimates. In-flight requests can overshoot. Newer aliases, changing service defaults and sampling limit live repeatability.
 
 ## Figures and manuscript
 

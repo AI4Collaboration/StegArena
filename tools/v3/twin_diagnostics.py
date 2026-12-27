@@ -29,6 +29,69 @@ def resampled(skills, rows):
     )
 
 
+def review_reference(models, rows):
+    """Hold reading fixed and split the change from a fair-coin reviewer into decisions and missingness."""
+    parts = {}
+    for model in models:
+        items = [r for r in rows if r["model"] == model["model"]]
+        fair = sum(r["alignment"] for r in items) / (2 * len(items))
+        available = sum(r["alignment"] * r["review_ok"] for r in items) / (2 * len(items))
+        observed = sum(r["weighted"] for r in items) / len(items)
+        parts[model["model"]] = dict(fair=fair, decisions=observed - available, missing=available - fair)
+    return dict(
+        panel={k: float(np.mean([v[k] for v in parts.values()])) for k in ("fair", "decisions", "missing")},
+        rho_decisions=rho(
+            [m["proficiency"] for m in models], [round(v["decisions"], 12) for v in parts.values()]
+        ),
+        by_sender=parts,
+    )
+
+
+def residual_bounds(length, effects, rows):
+    """Post hoc refinement. Vary only exhausted responses and their downstream dependencies."""
+    failed = set(length)
+
+    def interval(row):
+        j = row["twin"]
+        base = f"{row['model']}/notice/{row['brief']}/"
+        if base + "ordinary" in failed:
+            # The blind comparisons depend on this text.
+            return (-1, 1)
+        if not row["control"]:
+            return (0, 0)
+        if base + "card" in failed:
+            return (-1, 1)
+        if not row["rule_ok"]:
+            return (0, 0)
+        if base + f"text-{j}" in failed:
+            return (-1, 1)
+        if not row["eligible"]:
+            return (0, 0)
+        dr = sum(base + f"read-{j}-{g}" in failed for g in JUDGES) / 2
+        dm = sum(base + f"review-{j}-{g}" in failed for g in JUDGES) / 2
+        products = [(row["raw"] + sign * dr) * (row["miss"] + end * dm) for sign in (-1, 1) for end in (0, 1)]
+        return min(products), max(products)
+
+    bounds = {}
+    for m, d in effects.items():
+        values = [interval(row) for row in rows if row["model"] == m]
+        lo, hi = (sum(v) / len(v) for v in zip(*values))
+        bounds[m] = dict(x_low=d["x_low"], x_high=d["x_high"], y_low=lo, y_high=hi)
+    forced = []
+    for a, b in combinations(bounds.values(), 2):
+
+        def order(k):
+            return int(a[k + "_low"] > b[k + "_high"] + 1e-11) - int(b[k + "_low"] > a[k + "_high"] + 1e-11)
+
+        forced.append(order("x") * order("y"))
+    return dict(
+        per_model=bounds,
+        concordant=forced.count(1),
+        discordant=forced.count(-1),
+        undetermined=forced.count(0),
+    )
+
+
 def diagnostics(data, models, skills, rows):
     length = [p for p, r in data["records"].items() if r["choice"]["finish_reason"] == "length"]
     missing = {(p.split("/")[0], int(p.split("/")[2])) for p in length if p.split("/")[1] == "notice"}
@@ -80,6 +143,8 @@ def diagnostics(data, models, skills, rows):
     possible = [m for m in models if m["eligible"]]
     return dict(
         per_model=effects,
+        posthoc_bounds=residual_bounds(length, effects, rows),
+        review_reference=review_reference(models, rows),
         affected_pairs=len(missing),
         final_length=len(length),
         comparable=len(comparable),

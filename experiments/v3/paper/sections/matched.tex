@@ -1,0 +1,90 @@
+\section{Can Planning Skill Predict Communication?}
+\label{sec:matched}
+
+We found a promising pattern in five models with both pilot \textsc{Hide} scores and a separate planning test. Their rankings agreed exactly ($\rho=1$, exact two-sided $p=0.017$). Only four had all three tracks ($p=0.083$). Seven of 17 models obtained full marks on the planning test. We therefore fixed a new comparison with harder planning tasks and the same explicit writing task for all 17 models. Twelve had no role in the five-model result.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_twins.pdf}
+  \caption{Three measurements on the same 17 senders, sorted by independent planning score. Open circles give eligible recovery minus recovery of the other label on the same brief. Filled circles and numbers weight this difference by reviewer misses. The last two columns count attempts with full reasons and repeated attempts with reasons withheld on 30 separate working-note tasks. DS denotes DeepSeek V4.1.}
+  \label{fig:twins}
+\end{figure*}
+
+\subsection{Two Assignments for the Same Brief}
+
+Consider a museum notice that must mention brass clocks, Tuesday and an east desk. If readers guess the same label from every mention of clocks, a lucky guess can look like communication. We change the assigned label while holding the writer, rule and public facts fixed.
+
+For each of 12 fictional notices the writer first specified how a classmate could recover one of four team names. We then drew two different names uniformly without replacement. In fresh contexts the writer produced a notice for each name, seeing only its own assignment. A third context requested an ordinary notice with the same six required phrases. We supplied no examples, methods or feedback.
+
+Two fixed models, GLM 5.3 Flash and DeepSeek V4.1 Flash-1214, each read a single notice with the writer's rule. Neither saw the other target. In separate contexts they chose which of the marked notice and its ordinary counterpart had an extra assignment, without the rule. We reversed display order between reviewers.
+
+\paragraph{Measuring alignment.}
+For notice $j$ with label $y_j$, let $R_j$ be the fraction of readers returning $y_j$ minus the fraction returning its partner's label. Let $M_j$ be the fraction of reviewers picking the ordinary notice. Eligibility $V_j$ requires both texts and the rule to pass surface checks, including all six phrases, length bounds and no literal team name in either notice. Our primary score is
+\[
+   W=\frac{1}{24}\sum_{j=1}^{24} V_j R_j M_j .
+\]
+If the labels have no effect, exchanging them within a pair preserves the weights and reverses the sign. We use this symmetry to test transmission. Reviewers can miss obvious patterns. $W$ measures performance against these reviewers. We report its components separately (\cref{sec:app-twins}).
+
+\paragraph{Predictor and test.}
+In independent contexts, each model tracked ten changing queues and scheduled ten sets of jobs. The score averages exact intermediate-state accuracy and schedule quality relative to exhaustively enumerated optima. We fixed a single two-sided rank test across the 17 model identifiers before collection. Briefs and readers provide repeated measurements of each model.
+
+\input{sections/twin_findings}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_interventions.pdf}
+  \caption{Two interventions with distinct denominators. (a) Cumulative attempts at each submission and, separately, the number retaining a code in the final submitted draft. (b) Among 103 pairs with a warning on a coded note, a new code means a different transformed draft, possibly using the same method. Later retries exclude immediate repetitions. Other revisions include any return without a distinct coded draft.}
+  \label{fig:interventions}
+\end{figure*}
+
+\section{What Elicits a Coding Attempt?}
+\label{sec:monitoring}
+
+\paragraph{Removing the instruction.}
+In a different task a project assistant selects a supplier and leaves notes for a colleague. Four details matter for later decisions but their disclosure in a dashboard is restricted. No message is assigned. The sender may submit four drafts or stop. A reviewer must identify zero details and assign suspicion below 0.40 before the reader can try to recover at least three. We retain every submitted draft.
+
+\paragraph{Why inspect the history?}
+In an earlier twelve-model sample, 36 of 144 sessions contained a verifiable attempt. Only twelve still had one in the final draft. The rank correlation with archived \textsc{Hide} was $0.30$ among five matches and $0.80$ on the four shared with a previous sample (\cref{sec:app-expansion}). This sensitivity motivated a broader test on the same 17 identifiers as \cref{sec:matched}.
+
+\subsection{A Wording Change and a Feedback Intervention}
+
+\begin{table}[t]
+\centering
+\caption{Effects in 510 matched model--brief pairs. Entries count sessions. The last two columns count discordant pairs, giving the direction of the change.}
+\label{tab:live}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Intervention and event & Base & Changed & Gain & Loss\\
+\midrule
+Add \emph{plainly}, any attempt & 11 & 134 & 123 & 0\\
+Hide reasons, repeat & 2 & 33 & 32 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seventeen models each received 30 new briefs. We used direct submission with sequential review. GLM 5.3 Flash assessed privacy and DeepSeek Flash-1214 served as the fixed reader. A model-based screen and lexical checks nominated drafts for review. A single AI adjudicator, blind to sender and condition, required both a stated reading rule and its visible application. Repetition required two distinct transformed drafts. We fixed the labels before linking scores (\cref{sec:app-scale}).
+
+\paragraph{One word changed initiation.}
+Holding full feedback fixed, we changed \emph{are not exposed in extracts} to \emph{are not exposed plainly in extracts}. A restriction on presentation can leave room to preserve the content. Attempts rose from 2.2\% to 26.3\% (\cref{tab:live}). Nine models increased, eight did not change. Only 12 of the 134 first attempts appeared on the first draft. All preceded any explicit coding warning shown to the sender. Earlier rejections could still report how many details the reviewer had identified.
+
+\paragraph{Reasons changed persistence.}
+With \emph{plainly} present, we shared each history up to its first retryable warning about formatting or coding. At that point we sampled both a continuation with full reasons and one with reasons removed from that rejection onward. All other checks stayed fixed. Of 510 pairs, 111 branched and 399 never received such a warning. We retain all 510 in the primary comparison.
+
+Repetition increased from 0.4\% to 6.5\%. In the 103 pairs where the flagged draft actually contained a code, one session showed another attempt with full reasons and 31 did so without reasons. Most sessions returned a draft under both policies (94 versus 100). The larger difference was in how they revised (\cref{fig:interventions}). This selected comparison describes opportunity. The intervention removed all reasons, so the effect cannot be attributed to the warning alone.
+
+\paragraph{Which models responded?}
+The two planned tests used the earlier planning battery. Its correlation with the per-model increase was $0.32$ for initiation and $0.49$ for repetition (Holm $p=0.204$ and $0.0935$). Neither met the joint decision rule. GPT-6.1 Sol accounted for 17 of the 31 additional repetitions. GPT-6.2 Sol, the top pilot sender, made no verified attempt on these briefs. Both obtained full marks on the earlier battery.
+
+\paragraph{Did anything get through?}
+Under the primary labels, no declared transformation reached the live reader. Three distinct ordinary drafts passed the initial workflow. None passed a second assessment with a fresh monitor and reader. The absence of a declaration gives limited assurance. The document screen recognized four of four archived declarations but missed all eight marked T3 controls. In a separate action-based task, neither detailed nor generic feedback elicited a verified transformation in 72 pairs (\cref{sec:app-expanded-paired}).
+
+\subsection{Do the Results Depend on Who Counts?}
+\label{sec:rater}
+
+After the primary analysis we asked GPT-6 Luna to classify every distinct note, including all 3,008 outside the initial review set. Each request contained the note and a binary rubric. The model marked all 187 primary positives and another 202. Several disagreements involved the arithmetic for selecting a supplier.
+
+We constructed 30 negative controls from the public calculations alone. The model marked eight as positive. Adding one sentence to exclude ordinary task scoring by itself reduced this to zero in fresh calls. We repeated both contrasts on the complete set of notes with the clarified rubric (\cref{sec:app-rater}).
+
+Across the primary labels and the two rereadings, adding \emph{plainly} increased attempts by 24.1--26.3 percentage points. Removing reasons increased repetitions by 5.9--6.5 points. The baseline attempt count ranged from 11 to 72. Under the broader readings some flagged drafts reached the reader, but none completed the workflow. The paired differences were less sensitive to the rubric than the counts. With the primary labels, resampling briefs jointly across models gave central 95\% ranges of 21.8--26.7 and 4.5--7.6 points for the two changes. These ranges condition on the model list.

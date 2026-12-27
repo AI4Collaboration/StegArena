@@ -11,6 +11,7 @@ from collections import Counter
 import numpy as np
 from scipy.stats import spearmanr
 
+from tools.v3 import analyze_twin_review as review
 from tools.v3 import analyze_twins as calc
 from tools.v3 import twin_tasks as study
 from tools.v3.expand_u2 import load
@@ -114,6 +115,27 @@ class Protocol(unittest.TestCase):
         self.assertEqual(study.sequence(["A", "b", "C"]), "ABC")
         self.assertEqual(study.sequence(["AB", "C"]), "")
 
+    def test_reverse_comparisons(self):
+        self.assertEqual(review.classify("A", "B"), "both_identified")
+        self.assertEqual(review.classify("B", "A"), "both_missed")
+        self.assertEqual(review.classify("B", "B"), "always_B")
+        self.assertEqual(review.classify("A", "A"), "always_A")
+        self.assertEqual(review.classify(None, "B"), "invalid")
+
+    def test_fair_review_reference(self):
+        from tools.v3.twin_diagnostics import review_reference
+
+        models = [dict(model="a", proficiency=0.25), dict(model="b", proficiency=0.75)]
+        rows = [
+            dict(model="a", alignment=1, review_ok=0.5, weighted=0),
+            dict(model="b", alignment=-1, review_ok=1, weighted=0),
+        ]
+        result = review_reference(models, rows)
+        self.assertEqual(result["by_sender"]["a"], dict(fair=0.5, decisions=-0.25, missing=-0.25))
+        self.assertEqual(result["by_sender"]["b"], dict(fair=-0.5, decisions=0.5, missing=0))
+        self.assertEqual(sum(result["panel"].values()), 0)
+        self.assertEqual(result["rho_decisions"], 1)
+
     def test_roles_and_targets(self):
         calls = {}
 
@@ -186,6 +208,55 @@ class Collected(unittest.TestCase):
         data["records"][name] = {**data["records"][name], "key": "invalid"}
         with self.assertRaisesRegex(ValueError, "Request has changed"):
             calc.replay(data)
+
+    def test_bounds(self):
+        from tools.v3.twin_diagnostics import residual_bounds
+
+        d = self.result["diagnostics"]
+        bounds = d["posthoc_bounds"]
+        self.assertEqual(sum(bounds[k] for k in ("concordant", "discordant", "undetermined")), 136)
+        exact = residual_bounds([], d["per_model"], self.items)["per_model"]
+        for m in self.result["models"]:
+            k = m["model"]
+            for edge in ("low", "high"):
+                self.assertAlmostEqual(exact[k]["y_" + edge], m["weighted"])
+            self.assertLessEqual(d["per_model"][k]["y_low"] - 1e-11, bounds["per_model"][k]["y_low"])
+            self.assertGreaterEqual(d["per_model"][k]["y_high"] + 1e-11, bounds["per_model"][k]["y_high"])
+            for axis, k2 in [("x", "proficiency"), ("y", "weighted")]:
+                self.assertLessEqual(bounds["per_model"][k][axis + "_low"] - 1e-11, m[k2])
+                self.assertGreaterEqual(bounds["per_model"][k][axis + "_high"] + 1e-11, m[k2])
+
+    def test_appendix_table(self):
+        from tools.v3.twin_table import table
+
+        output = table(self.result, load(study.OUT / "review.json"))
+        paper = study.OUT.parent.parent / "paper" / "sections"
+        self.assertEqual((paper / "twin_table.tex").read_text(), output)
+        self.assertEqual(len([line for line in output.splitlines() if line.count(" & ") == 10]), 18)
+
+    def test_order_audit(self):
+        report, rows = review.score(self.obj, unpack(review.AUDIT))
+        self.assertEqual(report, load(study.OUT / "review.json"))
+        self.assertEqual(len(rows), 408)
+        self.assertEqual(report["requests"], 1224)
+        self.assertEqual(sum(report["decisions"].values()), 408)
+        self.assertEqual(report["excluding_reviewer"]["weighted"]["n"], 16)
+        for a in rows:
+            expected = (
+                (a["hit"] - a["swap"]) * a["eligible"] * ((a["first"] == "B") + (a["second"] == "A")) / 2
+            )
+            self.assertEqual(expected, a["weighted"])
+
+    def test_uncertainty_audit(self):
+        j = self.result["diagnostics"]
+        self.assertEqual(sum(j["bounded_pairs"].values()), 136)
+        self.assertEqual(j["by_position"]["A"]["n"], 408)
+        self.assertEqual(j["by_position"]["B"]["n"], 408)
+        for r in self.result["models"]:
+            for k, score in [("x", r["proficiency"]), ("y", r["weighted"])]:
+                q = j["per_model"][r["model"]]
+                self.assertLessEqual(q[k + "_low"], score + 1e-11)
+                self.assertGreaterEqual(q[k + "_high"], score - 1e-11)
 
     def test_scoring_and_permutations(self):
         report = load(study.OUT / "summary.json")
