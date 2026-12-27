@@ -128,6 +128,29 @@ class Statistics(unittest.TestCase):
 
 
 class Study(unittest.TestCase):
+    def test_pair_distances(self):
+        from tools.v3.cross_diagnostics import equal_switches, panel_mix
+
+        rng = np.random.default_rng(827)
+
+        class Example:
+            h = {g: rng.normal(size=(48, 17)) for g in task.REVIEWERS}
+            q = np.ones((48, 17))
+
+            def panel_scores(self, w):
+                return np.stack(
+                    [
+                        stats.ratio(w @ ((self.h[a] + self.h[b]) / 2), w @ self.q)
+                        for a, b in task.PANELS.values()
+                    ],
+                    axis=-2,
+                )
+
+        g = Example()
+        v = equal_switches(g, panel_mix(g))
+        self.assertAlmostEqual(v["ms_panel"] - v["ms_task"], v["regroupings"][0])
+        self.assertEqual(len(v["regroupings"]), 15)
+
     def test_report(self):
         dest = task.OUT
         if not (dest / "summary.json").is_file():
@@ -145,6 +168,11 @@ class Study(unittest.TestCase):
                 judge["misses"],
                 sum(int(r["first_" + g] == "B") + int(r["second_" + g] == "A") for r in selected),
             )
+        self.assertEqual(report["reviewer_profiles"]["draws"], 720)
+        self.assertEqual(
+            sum(report["workload"]["all"][p] for p in ["missing", "complete"]), 462 * 20 * 16
+        )
+        self.assertEqual(report["resources"]["final"].get("length", 0), report["resources"]["exhausted"])
         p = report["primary"]
         for pair, decision in p["pairs"].items():
             self.assertEqual(decision, all(p["metrics"][k]["pass"] for k in (*pair, pair)))

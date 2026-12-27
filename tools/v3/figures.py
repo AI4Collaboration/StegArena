@@ -807,13 +807,15 @@ def main():
     def want(name):
         return (not only) or (name in only)
 
-    for name, folder in (("fig_replication", "replication"), ("fig_separation", "separation")):
+    for name, folder in (("fig_replication", "replication"), ("fig_separation", "separation"), ("fig_crossed", "crossed")):
         source = args.results_dir / folder / "summary.json"
         if want(name) and source.is_file():
             import sys
             sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
             if folder == "replication":
                 from tools.v3.replica_figure import chart
+            elif folder == "crossed":
+                from tools.v3.cross_figure import chart
             else:
                 from tools.v3.separation_figure import chart
             with matplotlib.rc_context():

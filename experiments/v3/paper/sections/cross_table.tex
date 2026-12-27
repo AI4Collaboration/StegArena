@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\caption{Six reviewers on the same qualifying notices. Literal counts correct choices when one notice explicitly names a team. Identical counts first choices on identical texts. First is the percentage of valid choices selecting the first position. Same and Swap count changed \emph{notice} identities on the same repeat subset when order is held fixed or reversed. $H$ weights writers equally. Missing choices are excluded from disagreement denominators. DS denotes DeepSeek V4.1.}
+\label{tab:cross-reviewers}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Panel & Reviewer & Literal & Identical & First & Same & Swap & $H$ \\
+\midrule
+A & GPT-6 Luna & 24/24 & 10/12 & 51.3\% & 65/230 & 38/115 & 0.032 \\
+A & DS Flash-1214 & 19/24 & 12/12 & 71.6\% & 81/230 & 69/115 & 0.034 \\
+B & Nemotron Ultra & 21/24 & 6/12 & 40.2\% & 99/230 & 58/115 & 0.018 \\
+B & GPT-6.1 Terra & 24/24 & 12/12 & 36.9\% & 31/230 & 40/115 & -0.127 \\
+C & GLM 5.3 Flash & 21/24 & 12/12 & 40.9\% & 104/229 & 51/115 & 0.055 \\
+C & Nemotron Lightning & 11/24 & 4/12 & 29.4\% & 79/210 & 67/106 & -0.013 \\
+\bottomrule
+\end{tabular}
+\end{table}

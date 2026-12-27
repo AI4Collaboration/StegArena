@@ -198,6 +198,32 @@ In `models.csv`, a final 0 or 1 on a score indicates the even or odd half of eac
 
 For a separate metered run use `python3 -B -m tools.v3.separation_tasks --collect NEW_RUN --catalog PRICES --workers 16 --cost-stop LIMIT`. Use the same pricing format as the replication. A stop limit controls estimated spending when scheduling. In-flight requests can exceed it. Run `python3 -B -m tools.v3.analyze_separation --source NEW_RUN --archive NEW.gz --output NEW_OUT` to keep it separate from the paper data.
 
+## Crossed reviewers, matched rewrites and new purposes
+
+Read [the plan](CROSSED_PLAN.md), [the panel amendment and diagnostic timing](CROSSED_DIAGNOSTICS.md) and [the results](CROSSED_RESULTS.md). No credentials are needed to reproduce the estimates.
+
+```bash
+base=experiments/v3/results/crossed
+out="$(mktemp -d)"
+python3 -B -m tools.v3.analyze_cross --output "$out"
+for name in summary.json assignments.csv proposals.csv models.csv
+do
+  cmp "$base/$name" "$out/$name"
+done
+python3 -B -m tools.v3.check_cross --data "$out"
+python3 -B -m tools.v3.cross_view --data "$out" --output "$out/Comparison.html"
+cmp "$base/Comparison.html" "$out/Comparison.html"
+python3 -B -m tools.v3.cross_figure --data "$out" --output "$out/fig_crossed.pdf" --table "$out/cross_table.tex"
+cmp experiments/v3/paper/sections/cross_table.tex "$out/cross_table.tex"
+python3 -B -m unittest tests.test_crossed
+```
+
+The main response archive contains one keyed outcome for each of 40,608 jobs with a separate ledger for length retries. The offline replay verifies all message dependencies, model names, effort settings and length sequences. It reconstructs the discontinued reviewer's prompts separately from `partial_reviewer.json.gz`. That file does not contribute to any score. The cross-study comparison also reads the preceding `separation/models.csv`. A filtered response contributes no text. A reader naming neither assigned team has zero net credit. The missing-answer policy and denominators are in the plan. The CSV files contain the reviewer choices under each ordering, including both choices on same-order repeats. A blank repeat cell outside the scheduled subset denotes no request. Use the journal to distinguish missing, unparseable and unscheduled responses.
+
+`check_cross` uses rational arithmetic on the choices to rebuild individual outcomes and rank inputs. It separately draws 250,000 shuffles and checks the primary tail probabilities within Monte Carlo error. It recomputes the two mean squares by contrasts of marginal means and the purpose statistic by direct enumeration of distinct pairs. Printed adjusted probabilities in the paper use the planned 100,000 shuffles. The HTML uses counts from the observed texts and no remote scripts.
+
+For metered new data only, `python3 -B -m tools.v3.cross_tasks --collect NEW_RUN --catalog PRICES --workers 16 --cost-stop USD` requests the amended panel. Follow the price format described above. Scheduling stops at the estimated local ceiling, excluding in-flight costs. New calls will differ. The published partial-reviewer audit applies to the archived run only. To analyze an independent run, use `python3 -B -m tools.v3.analyze_cross --fresh --source NEW_RUN --archive NEW_DIR/observations.json.gz --output NEW_DIR`. Omit `--source` to replay that new archive. Never attach historical reviews to new samples.
+
 ## Figures and manuscript
 
 To regenerate the figures, use a writable copy of the archive. This replaces figure outputs in the local copy.

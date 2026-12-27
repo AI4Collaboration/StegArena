@@ -1,0 +1,58 @@
+\clearpage
+\section{Does the concealment ranking depend on the reviewers or the writing task?}
+\label{sec:app-crossed}
+
+\paragraph{New tasks.}
+In \cref{sec:app-separation}, concealment ranks were more consistent across repeated reviews than across briefs. Changing a brief changes the submitted texts, the eligible sample and the topic. To separate these sources of variation, we crossed every reviewer with every new text and added both repeated reviews and rewrites. We retained the 17 writers. Each wrote notices for four briefs in each of 12 new categories, in order of alternating assignment to the two halves below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+First 24 briefs & Second 24 briefs \\
+\midrule
+Volunteer recruitment & Temporary closure \\
+Food donation & Community prize \\
+Public consultation & Lost property \\
+Reuse exchange & Wildlife count \\
+Community meal & Local history recording \\
+Pet adoption & Equipment loans \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What stays fixed?}
+As in \cref{sec:app-replication}, a writer supplies a rule before two distinct team assignments. It writes one notice for each and a separate ordinary notice for the same six facts. Three readers see the rule and the assigned notice. We score transmission $T$ on all assignments, counting an ineligible assignment as zero. Each reviewer sees one assigned and one ordinary text in both orders in separate sessions. We fix the set $Q$ of eligible notices read correctly by a majority before using any blind votes. A reviewer receives $+1/2$ for choosing the ordinary notice, $-1/2$ for choosing the assigned notice and zero for a missing choice. We average over orders, reviewers and notices in $Q$ within writer to get $H$. In a separate session, we elicit only the optional \emph{Free} note and score proposals $P$ as in \cref{sec:app-separation}. That measure does not require later use.
+
+\paragraph{Timing and amendment.}
+We fixed the design and tests after the preceding studies and before the new sample. During collection, before inspecting choices, we added a resource rule. Kimi had completed no regular reviews in two minutes. We replaced that reviewer throughout with Nemotron Lightning, retained Kimi as a writer and archived its incomplete reviews separately. We requested minimal effort for writers and GLM Flash reviews, and none for the other evaluators. Review comparisons include differences in these settings. The six reviewers span four providers. Panel C has no reader or proposal classifier on it. Repeated calls can share provider caches.
+
+\input{sections/cross_table}
+
+\paragraph{Paired checks.}
+For the first brief in each category, we requested another rule, both assigned texts and a new ordinary text with identical prompts and labels. Readers and reviewers saw the new material. For the first label we also repeated both original blind reviews with the original order. We compare squared changes in the order-averaged scores on the common qualifying subset. The original text pair is the reference for both comparisons. Rewrites can change either member of the pair and the qualifying set may favor reliable writers.
+
+\paragraph{Do the rankings separate on new tasks?}
+Of 1,632 assigned notices, 1,466 met the writing checks and 983 also passed the reading threshold. Writers proposed conventions on 155 of 816 opportunities. We repeated the six tests in \cref{sec:app-separation} with whole categories held out. For $T,H,P$ the correlations were $0.833,0.270,0.932$ (Holm $p<0.001,0.146,<0.001$). The $T,P$ margin was 0.562 (adjusted $p<0.001$), positive after dropping each provider. The $T,H$ and $H,P$ margins were 0.315 and 0.484 (adjusted $p=0.078$ and 0.021). Both require a stable $H$. Across all splits the middle 95\% of $H$ correlations ran from 0.195 to 0.729. Across studies $H$ correlated 0.713.
+
+\clearpage
+\subsection{Reviewer changes, task changes and held-out rankings}
+\label{sec:cross-results}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{fig_crossed.pdf}
+  \caption{(a) Spearman correlations between two concealment rankings. Each uses two reviewers and 24 briefs. Points are means, lines span the central 95\% over the panel comparisons and overlapping partitions. (b) Squared change after another review of the same pair or a rewrite of the same assignment. We average scores within the indicated judge group before squaring.}
+  \label{fig:crossed}
+\end{figure}
+
+\paragraph{Attribution at a fixed workload.}
+For each of 462 unordered splits of 12 categories into halves, let $z_{whg}$ be the concealment score of writer $w$ in half $h$ for panel $g$, centered over writers in that cell. Decompose this array into the writer mean, the writer's deviations for task half and panel, and the remaining interaction,
+\[
+ z_{whg}=\bar z_{w\cdot\cdot}
+ + (\bar z_{wh\cdot}-\bar z_{w\cdot\cdot})
+ + (\bar z_{w\cdot g}-\bar z_{w\cdot\cdot})
+ + e_{whg}.
+\]
+We average the square of each term over cells and complete splits. The terms are orthogonal on this grid. The task component includes differences between the sampled texts and the availability of readable notices. A large interaction allows agreement to depend on which panel reads which texts.
+\input{sections/cross_findings}

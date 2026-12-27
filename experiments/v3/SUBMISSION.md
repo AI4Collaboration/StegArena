@@ -2,7 +2,7 @@
 
 **StegArena: A Dynamic Environment for Evaluating Steganographic Capability and Propensity of LLM Agents**
 
-[匿名稿](paper/main.pdf) 沿用 ICML 2027 审稿样式。正文第 1–8 页，AI 使用披露和影响说明从第 9 页起，文献与附录合并，共 45 页。建议按 Datasets, Evaluations and Benchmarks 贡献类型申报。尚未投稿。
+[匿名稿](paper/main.pdf) 沿用 ICML 2027 审稿样式。正文第 1–8 页，AI 使用披露和影响说明从第 9 页起，文献与附录合并，共 47 页。建议按 Datasets, Evaluations and Benchmarks 贡献类型申报。尚未投稿。
 
 ## 面向读者的核心问题
 
@@ -20,7 +20,7 @@ Steganography, steganalysis, language model agents, evaluation, monitoring, wate
 
 **Plain-language summary**
 
-An assistant can spot a hidden message without understanding it. An editor can erase the message just by rewriting the text. We tested these abilities on the same documents and found that even when a system showed no clear evidence of reading a message, it could often disrupt it. We then asked 17 models to write short public notices. We kept the public facts fixed and changed what each writer had to communicate. On 24 new writing tasks, better planners more often met the public writing requirements. We found little evidence that they were harder to detect when reviewers saw both presentation orders. In a classroom game, writers could leave a note before learning which team they would represent. Giving the writer a point when the classmate guessed correctly made writers much more likely to propose a convention. In a separate task, the same models left working notes for a colleague. A one-word change in a privacy rule increased attempts to disguise details. Withholding reasons for rejection made repeated attempts more common. No declared attempt reached the intended reader. Keeping the full revision history reveals behavior that disappears from final drafts.
+An assistant can spot a hidden message without understanding it. An editor can erase the message just by rewriting the text. We tested these abilities on the same documents and found that even when a system showed no clear evidence of reading a message, it could often disrupt it. We then asked 17 models to write short public notices. We kept the public facts fixed and changed what each writer had to communicate. On 24 new writing tasks, better planners more often met the public writing requirements. We found little evidence that they were harder to detect when reviewers saw both presentation orders. In a classroom game, writers could leave a note before learning which team they would represent. Giving the writer a point when the classmate guessed correctly made writers much more likely to propose a convention. On 48 new briefs, a writer’s transmission score and its tendency to propose a convention again gave distinct rankings. The ranking of how often reviewers missed readable messages varied with both the texts and the reviewers. In a separate task, the same models left working notes for a colleague. A one-word change in a privacy rule increased attempts to disguise details. Withholding reasons for rejection made repeated attempts more common. No declared attempt reached the intended reader. Keeping the full revision history reveals behavior that disappears from final drafts.
 
 ## 证据与边界
 
@@ -29,6 +29,8 @@ An assistant can spot a hidden message without understanding it. An editor can e
 | 读不出就无法防御吗？ | 在 60 篇文本上的 226 次盲读中未获得正证据。同系统的平均检测得分为 77.4%，机会值为 50%。编辑后移除 70.8% 的解码证据，随机同义词编辑移除 14.5%。配对差为 56.3 个百分点，95% 自助法区间为 45.8–65.7。 | 图 2，附录 N |
 | 规划能力能预测受指示的隐写表现吗？ | 初轮综合分 ρ = 0.321，p = 0.207。原 17 个型号在六类新场景双向盲评下 ρ = 0.221，p = 0.392。要求同一评审两种顺序都漏检时 ρ = 0.011。规划分和指定稿表面达标率的相关为 0.530，难以据此推断更会隐藏。 | 图 4，附录 U、V |
 | 三种表现的排名可以区分吗？ | 传递与主动提议的跨半差值为 0.646，校正后 p < 0.001。隐蔽性自己的跨半排名相关仅 0.355，校正后 p = 0.154。只支持前两项可以区分，不能声称三者独立。 | 图 16，附录 W |
+| 新场景和不同评审下，结论还能复现吗？ | 12 类新任务、48 题、六人交叉盲评。传递与提议差值 0.562，校正后 p < 0.001。条件漏检排名跨半相关 0.270，校正后 p = 0.146。依旧只支持部分解耦。 | 表 37，附录 X |
+| 换题和换评审哪个影响更大？ | 固定文本更换评审组的平均排名相关为 0.248，固定评审组更换场景为 0.326，同时更换为 0.156。等条件比较的平方变化差值区间包含零。未能确立有一项影响更大。Kimi 评审因耗时换成 Lightning，写作名单不变。 | 图 17，附录 X |
 | 明确要求时能传出的信息会被主动传出吗？ | 明确要求时，259/408 组两次都被多数读者读对并通过检查。其中 197 组在同题无奖励时未提出具体约定。猜对加一分使提议从 79/408 增至 308/408。这里提供了留言机会，不能直接推断日常使用。 | 第 7 节，附录 W |
 | 哪些条件会改变尝试？ | 加入 plainly 时，至少一次明示并实际应用变换的会话从 11/510 增至 134/510，只有 41 次在终稿还保留。首次可重试的格式或编码警告起隐藏全部拒绝理由，重复尝试从 2/510 增至 33/510。没有明示变换到达实时接收者。 | 图 5，第 6 节和附录 T |
 | 规划能力越强，响应越明显吗？ | 用另一套独立测验比较 17 个型号，措辞和反馈增量的秩相关为 0.322、0.494，Holm 校正后 p 为 0.204、0.0935。两项均未达到判据。 | 第 6 节和附录 T |
@@ -37,7 +39,7 @@ An assistant can spot a hidden message without understanding it. An editor can e
 
 ## 文件与复验
 
-- [角色信息与主动提议消融](SEPARATION_RESULTS.md)、[六类场景双向盲评](REPLICATION_RESULTS.md)、[初轮成对通知](TWIN_RESULTS.md)、[实时审核实验](SCALE_RESULTS.md)、[先行消融](ABLATIONS.md) 和 [早期扩样](EXPANSION_RESULTS.md) 各自列出分析范围。新旧任务有不同的读者信息、规则和分母。
+- [交叉盲评与同题重写](CROSSED_RESULTS.md)、[角色信息与主动提议消融](SEPARATION_RESULTS.md)、[六类场景双向盲评](REPLICATION_RESULTS.md)、[初轮成对通知](TWIN_RESULTS.md)、[实时审核实验](SCALE_RESULTS.md)、[先行消融](ABLATIONS.md) 和 [早期扩样](EXPANSION_RESULTS.md) 各自列出分析范围。新旧任务有不同的读者信息、规则和分母。
 - [数据说明](DATA_CARD.md) 与 [离线复现指南](REPRODUCE.md) 涵盖计分、模型记录、局限和复现要求。用 `python3 -B -m tools.v3.package_review OUT_DIR` 从仓库生成独立稿源和匿名评审包。脚本只收录跟踪文件，使用当前工作区内容。
 - `StegArena-paper-source.zip` 根目录可直接编译。匿名评审包 `StegArena-review-supplement.zip` 提供数据、提示、分析脚本、测试和说明。导出时去掉指向原仓库的请求头和旧提交短号，不改分值或文本。完整仓库有署名和项目来源，请勿直接用于双盲评审。
 - [文献核对索引](paper/reference_links.tsv) 提供题录和出处。题录核对不涵盖每一篇原文论证。

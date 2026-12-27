@@ -11,8 +11,13 @@ from tools.v3.analyze_scale import write_csv
 from tools.v3.cross_diagnostics import (
     assignment_repeat,
     concordance,
+    equal_switches,
     panel_mix,
     quality,
+    reviewer_profiles,
+    vote_checks,
+    within_profiles,
+    workload,
 )
 from tools.v3.cross_replay import extract, replay
 from tools.v3.cross_tasks import ARCHIVE, LIMITS, TOTAL, graph, mid
@@ -63,7 +68,11 @@ def verify_partial(observed, extra):
 def summarize(items, notes, short, draws=100000):
     grid = stats.Grid(items, notes)
     eligible = stats.Grid(items, notes, mask="eligible")
+    mixes = panel_mix(grid)
     report = dict(
+        equal_switches=equal_switches(grid, mixes),
+        reviewer_profiles=reviewer_profiles(grid),
+        within=within_profiles(grid),
         quality=quality(items, notes),
         primary=stats.test(grid, draws),
         variation=stats.variation(grid),
@@ -71,7 +80,9 @@ def summarize(items, notes, short, draws=100000):
         splits=stats.splits(grid),
         panels=concordance(grid),
         repeats=assignment_repeat(items),
-        panel_mix=panel_mix(grid),
+        vote_checks=vote_checks(items, notes),
+        workload=workload(grid),
+        panel_mix=mixes,
         prior=stats.old_agreement(grid),
         eligible=dict(
             estimates=stats.estimates(eligible),
@@ -89,7 +100,7 @@ def summarize(items, notes, short, draws=100000):
 
 def analyze(data, extra):
     obs, ext, usage, controls = replay(data)
-    details = verify_partial(obs, extra)
+    details = verify_partial(obs, extra) if extra is not None else None
     items, notes = extract(obs, ext)
     short = stats.Grid(*extract(obs, ext, short=True))
     report, models = summarize(items, notes, short)
@@ -110,9 +121,18 @@ if __name__ == "__main__":
     p.add_argument("--archive", type=Path, default=ARCHIVE)
     p.add_argument("--source", type=Path)
     p.add_argument("--output", type=Path)
+    p.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Analyze a new run without the unrelated partial-reviewer archive",
+    )
     args = p.parse_args()
+    if args.fresh and args.archive.resolve() == ARCHIVE.resolve():
+        p.error("Specify an independent --archive path for a fresh run")
     src = pack(args.source, TOTAL) if args.source else unpack(args.archive)
-    report = analyze(src, unpack(args.archive.with_name("partial_reviewer.json.gz")))
+    report = analyze(
+        src, None if args.fresh else unpack(args.archive.with_name("partial_reviewer.json.gz"))
+    )
     if args.source:
         write_archive(args.archive, src)
     if args.output:

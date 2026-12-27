@@ -14,6 +14,8 @@
 
 [Can we distinguish three rankings? (中文)](experiments/v3/SEPARATION_RESULTS.md) · [Ablations by writer](experiments/v3/results/separation/Comparison.html) · [Every matched writer and brief](experiments/v3/results/separation/pairs.csv)
 
+[Crossed reviewer study (中文)](experiments/v3/CROSSED_RESULTS.md) · [Change reviewers or tasks](experiments/v3/results/crossed/Comparison.html) · [Both orders on every notice](experiments/v3/results/crossed/assignments.csv)
+
 ## How the Arena Works
 
 StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
@@ -72,6 +74,10 @@ A [document-only audit](experiments/v3/RATER_PLAN.md) of all 3,509 working notes
 We gave the same 17 writers a chance to send a note before they knew the assigned team. For each of 24 briefs, a classmate would later guess the team from a public notice. With no reward for a correct guess, writers proposed a correspondence in **79/408** cases. Awarding one point for a correct guess raised this to **308/408**. Requiring a convention raised it to **408/408**. Strict recovery on both distinct labels occurred in **62, 243 and 259** cases, respectively. In 197 of the 259 successes under the explicit requirement, the same writer had proposed no convention for that brief without a reward. A pre-draw note is a structured opportunity, which can itself prompt coordination.
 
 The [paired ablations](experiments/v3/SEPARATION_RESULTS.md) also vary the information available to readers and reviewers of the same 816 archived notices. The [planned tests](experiments/v3/SEPARATION_PLAN.md) distinguished the transmission and voluntary proposal rankings. Their rank difference was reproducible across disjoint briefs (margin 0.646, Holm p < 0.001). The concealment ranking was less reliable (split-half ρ = 0.355, Holm p = 0.154). The evidence does not support a three-way distinction or independence.
+
+### Does the reviewer change the ranking?
+
+In the [crossed follow-up](experiments/v3/CROSSED_RESULTS.md) six reviewers saw both orders of each notice pair. We added 48 briefs from 12 new categories and retained the same 17 writers. Holding out whole categories, transmission and voluntary proposals again yielded distinct rankings (margin 0.562, Holm p < 0.001). Concealment had a smaller cross-half correlation (0.270, Holm p = 0.146). For two reviewers per group and 24 briefs per side, average concealment rank agreement was 0.248 after a panel change, 0.326 after a task change and 0.156 after both. Both sources matter. A paired comparison could not establish which change had more impact. [Compare individual reviewers](experiments/v3/results/crossed/Comparison.html) or see the [design amendment](experiments/v3/CROSSED_DIAGNOSTICS.md).
 
 ## Quick Start (Offline)
 
