@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from itertools import permutations
 from pathlib import Path
 from statistics import mean
 
@@ -35,6 +36,21 @@ def sensitivity(writers):
     )
 
 
+def disjoint(individual):
+    """Rotate three observers over roles. Use only the single-role outcomes."""
+    result = {}
+    for order in permutations(JUDGES):
+        writers = []
+        for i in range(17):
+            record = {}
+            for col, judge in zip(stats.TRAITS.values(), order):
+                for suffix in ("", "0", "1"):
+                    record[col + suffix] = individual[judge][i][col + suffix]
+            writers.append(record)
+        result["/".join(order)] = stats.compare(writers, stats.TRAITS)
+    return result
+
+
 def analyze(data):
     fixed, notices, usage, controls = extract(data)
     attempts = prior_attempts()
@@ -48,8 +64,12 @@ def analyze(data):
     for g in JUDGES:
         cases["omit_" + g] = dict(judges=[x for x in JUDGES if x != g])
         cases["solo_" + g] = dict(judges=[g])
+    individual = {}
     for name, args in cases.items():
-        checks[name] = sensitivity(panel(pairs(fixed, notices, **args), attempts))
+        case = panel(pairs(fixed, notices, **args), attempts)
+        checks[name] = sensitivity(case)
+        if name.startswith("solo_"):
+            individual[name[5:]] = case
     effects = stats.paired_tests(writers)
     intervals = stats.bootstrap(grid)
     ranktests = stats.permutations(writers)
@@ -71,6 +91,7 @@ def analyze(data):
         rewarded_splits=stats.all_splits(grid, stats.TRIOS["rewarded"]),
         historical=stats.links(writers),
         checks=checks,
+        disjoint=disjoint(individual),
         decisions=stats.decisions(effects, intervals, ranktests, checks),
     )
     return report, dict(frozen=fixed, notices=notices, pairs=grid, models=writers)
