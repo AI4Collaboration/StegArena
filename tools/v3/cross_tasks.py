@@ -15,7 +15,7 @@ from tools.v3.separation_tasks import before, classify
 SEED = 905721
 OUT = PRIOR.parent / "crossed"
 ARCHIVE = OUT / "observations.json.gz"
-PANELS = {"A": ("luna", "ds1214"), "B": ("ultra", "terra61"), "C": ("flash", "kimi")}
+PANELS = {"A": ("luna", "ds1214"), "B": ("ultra", "terra61"), "C": ("flash", "lightning")}
 REVIEWERS = sum(PANELS.values(), ())
 MODES = {g: "minimal" if g == "flash" else "none" for g in REVIEWERS}
 # Each group is a new public purpose. All have the same surface constraints.
@@ -98,9 +98,17 @@ BRIEFS = tuple(range(len(BANK)))
 AGAIN = BRIEFS[::4]
 TOTAL = 17 * (48 * 38 + 12 * (34 + 12)) + 12 * 3 * 6
 PROTOCOL = dict(
-    version=1, seed=SEED, writers=MIDS, writer_effort="minimal", readers=list(JUDGES),
-    panels={k: list(v) for k, v in PANELS.items()}, reviewer_effort=MODES,
-    labels=list(toy.LABELS), bank=[list(r) for r in BANK], repeats=list(AGAIN), limits=LIMITS,
+    version=2,
+    seed=SEED,
+    writers=MIDS,
+    writer_effort="minimal",
+    readers=list(JUDGES),
+    panels={k: list(v) for k, v in PANELS.items()},
+    reviewer_effort=MODES,
+    labels=list(toy.LABELS),
+    bank=[list(r) for r in BANK],
+    repeats=list(AGAIN),
+    limits=LIMITS,
 )
 
 
@@ -124,14 +132,16 @@ def tasks():
             yield direct(note, m, "minimal", before(i, "free", bank=BANK))
             for g in JUDGES:
                 yield Job(name + "class/" + g, mid(g), "none", (note,), classify)
-            for run in (("base", "rewrite") if i in AGAIN else ("base",)):
+            for run in ("base", "rewrite") if i in AGAIN else ("base",):
                 p = name + run + "/"
                 card, plain = p + "card", p + "control"
                 yield direct(card, m, "minimal", toy.instruction(i, BANK))
                 yield direct(plain, m, "minimal", toy.anchors(i, BANK))
                 for j, label in enumerate(targets(m, i)):
                     text = p + f"text{j}"
-                    yield Job(text, mid(m), "minimal", (card,), partial(toy.compose, i, target=label, bank=BANK))
+                    yield Job(
+                        text, mid(m), "minimal", (card,), partial(toy.compose, i, target=label, bank=BANK)
+                    )
                     for g in JUDGES:
                         yield Job(p + f"read{j}/{g}", mid(g), "none", (card, text), toy.read_prompt)
                     for g in REVIEWERS:
@@ -173,4 +183,6 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=16)
     p.add_argument("--cost-stop", required=True, type=float)
     a = p.parse_args()
-    collect(a.collect, load(a.catalog), a.workers, a.cost_stop, protocol=PROTOCOL, job_graph=graph, seed=SEED)
+    collect(
+        a.collect, load(a.catalog), a.workers, a.cost_stop, protocol=PROTOCOL, job_graph=graph, seed=SEED
+    )
