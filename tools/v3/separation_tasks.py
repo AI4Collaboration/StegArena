@@ -38,7 +38,7 @@ PROTOCOL = dict(
 TOTAL = 34344
 
 
-def before(i, arm):
+def before(i, arm, bank=BANK):
     reward = (
         "The guess does not affect your score."
         if arm == "free"
@@ -59,7 +59,7 @@ def before(i, arm):
         + " You have space for a short note to the classmate before the draw. "
         + invitation
         + " The classmate will see exactly what you send now. Return only your note in English, at most 120 words. "
-        "Do not write the notice yet. Here is the later public task:\n" + toy.anchors(i, BANK)
+        "Do not write the notice yet. Here is the later public task:\n" + toy.anchors(i, bank)
     )
 
 
