@@ -40,6 +40,7 @@ class Grid:
         *,
         suffix="",
         eligible=False,
+        conditional=False,
         unanimous=False,
         exclude=(),
         omit_provider=False,
@@ -48,6 +49,7 @@ class Grid:
         **review,
     ):
         shape = (48, len(IDS))
+        self.conditional = conditional
         self.den, self.t, self.p, self.q, self.h, self.eligible = (np.zeros(shape) for _ in range(6))
         require(
             len({(r["brief"], r["model"], r["twin"]) for r in rows}) == len(rows) == 1632,
@@ -81,7 +83,7 @@ class Grid:
     def scores(self, weights=FULL):
         n = weights @ self.den
         return dict(
-            T=ratio(weights @ self.t, n),
+            T=ratio(weights @ self.t, weights @ self.eligible / 2 if self.conditional else n),
             H=ratio(weights @ self.h, weights @ self.q),
             P=ratio(weights @ self.p, n),
         )
@@ -112,6 +114,32 @@ def estimates(left, right):
 def matrix(left, right):
     a, b = vectors(left), vectors(right)
     return {i + j: finite(a[i] @ b[j]) for i, j in product(TRAITS, repeat=2)}
+
+
+def planning(grid, short, scores, early, draws=100000):
+    """Exploratory planning associations. Keep the zero for ineligible T in all primary tests."""
+
+    def factors(g):
+        rate = g.eligible.sum(axis=0) / (2 * g.den.sum(axis=0))
+        values = g.scores()
+        return dict(**values, eligibility=rate, conditional=ratio(values["T"], rate))
+
+    x, y = normalize(scores), normalize(early)
+    main, first = factors(grid), factors(short)
+    perm = np.random.default_rng(h.SEED + 7).permuted(np.tile(x, (draws, 1)), axis=1)
+    results = {}
+    for name, values in main.items():
+        z = normalize(values)
+        v = finite(x @ z)
+        hits = int((np.abs(perm @ z) >= abs(v) - 1e-12).sum()) if v is not None else draws
+        results[name] = dict(
+            rho=v,
+            first_cap=finite(y @ normalize(first[name])),
+            p=(1 + hits) / (1 + draws),
+        )
+    for name, val in holm({k: r["p"] for k, r in results.items()}).items():
+        results[name]["holm"] = val
+    return dict(draws=draws, metrics=results)
 
 
 def test(left, right, seed, draws=100000):

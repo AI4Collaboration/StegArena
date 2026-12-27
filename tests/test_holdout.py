@@ -151,6 +151,22 @@ class Diagnostics(unittest.TestCase):
         self.assertEqual(r["within_provider"]["T"]["p"], 1)
         self.assertEqual(r["provider_means"]["T"]["p"], 1 / 720)
 
+    def test_transmission_includes_public_checks(self):
+        shape = (48, 17)
+        grid = object.__new__(stats.Grid)
+        grid.conditional = False
+        grid.den = grid.p = grid.q = grid.h = np.ones(shape)
+        grid.eligible = np.tile(np.linspace(0.2, 2, 17), (48, 1))
+        grid.t = grid.eligible / 2
+        v = np.arange(17)
+        p = stats.planning(grid, grid, v, v, 99)["metrics"]
+        self.assertAlmostEqual(p["T"]["rho"], 1)
+        self.assertAlmostEqual(p["eligibility"]["rho"], 1)
+        self.assertIsNone(p["conditional"]["rho"])
+        self.assertEqual(p["conditional"]["holm"], 1)
+        grid.conditional = True
+        np.testing.assert_allclose(grid.scores()["T"], 1)
+
     def test_all_partitions(self):
         self.assertEqual(stats.SPLITS.shape, (462, 48))
         for w in stats.SPLITS:

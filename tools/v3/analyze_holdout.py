@@ -10,15 +10,24 @@ from tools.v3 import holdout_noise as noise
 from tools.v3 import holdout_replay as replay
 from tools.v3 import holdout_stats as stats
 from tools.v3 import holdout_tasks as h
+from tools.v3 import replica_replay as replica
 from tools.v3.analyze_expansion import require
 from tools.v3.analyze_scale import write_csv
 from tools.v3.expand_u2 import save
 from tools.v3.holdout_stats import Grid
+from tools.v3.replica_stats import battery
 from tools.v3.scale_replay import unpack, write_archive
 from tools.v3.twin_collect import pack
 
 
-def sensitivity(rows, notes, grid, old, short, short_old, complete, complete_old):
+def planning_scores():
+    rows, _ = replica.materials(*replica.replay(unpack(replica.ARCHIVE)))
+    groups = [[r for r in rows if r["model"] == m and r["mode"] == "minimal"] for m in stats.IDS]
+    require(all(len(g) == 20 for g in groups), "Missing planning scores")
+    return [[battery(g, short) for g in groups] for short in (False, True)]
+
+
+def sensitivity(rows, notes, grid, old, short, short_old, complete, complete_old, conditional_old):
     variants = {
         "strict": grid,
         "bridge": Grid(rows, notes, h.BRIDGE),
@@ -27,6 +36,7 @@ def sensitivity(rows, notes, grid, old, short, short_old, complete, complete_old
         "previous_readers": Grid(rows, notes, suffix="_previous"),
         "previous_both": Grid(rows, notes, h.BRIDGE, suffix="_previous"),
         "eligible": Grid(rows, notes, eligible=True),
+        "conditional": Grid(rows, notes, conditional=True),
         "unanimous": Grid(rows, notes, unanimous=True),
         "assigned_first": Grid(rows, notes, order=0),
         "ordinary_first": Grid(rows, notes, order=1),
@@ -40,10 +50,8 @@ def sensitivity(rows, notes, grid, old, short, short_old, complete, complete_old
     }
     for g in h.CORE:
         variants[g] = Grid(rows, notes, (g,))
-    results = {
-        label: stats.summary(v, {"first_cap": short_old, "complete": complete_old}.get(label, old))
-        for label, v in variants.items()
-    }
+    refs = {"first_cap": short_old, "complete": complete_old, "conditional": conditional_old}
+    results = {label: stats.summary(v, refs.get(label, old)) for label, v in variants.items()}
     return variants, results
 
 
@@ -66,7 +74,10 @@ def analyze(data, calibration, *, draws=100000, n=10000):
         *reference, cross_tasks.REVIEWERS, exclude=replay.affected(ext_old, historical=True)
     )
     previous_anchor = Grid(*reference, h.BRIDGE)
-    variants, checksums = sensitivity(rows, notes, grid, old, short, short_old, complete, complete_old)
+    conditional_old = Grid(*reference, cross_tasks.REVIEWERS, conditional=True)
+    variants, checksums = sensitivity(
+        rows, notes, grid, old, short, short_old, complete, complete_old, conditional_old
+    )
     reviewers = {}
     for g in h.REVIEWERS:
         common = [r for r in rows if r["brief"] in h.REPEAT]
@@ -77,6 +88,7 @@ def analyze(data, calibration, *, draws=100000, n=10000):
         resources=usage,
         calibration=screen,
         primary=stats.generalization(grid, old, draws, n),
+        planning=stats.planning(grid, short, *planning_scores(), draws=draws),
         scores=grid.counts(),
         reference=old.counts(),
         sensitivity=checksums,

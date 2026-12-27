@@ -9,7 +9,7 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import rankdata
+from scipy.stats import rankdata, spearmanr
 
 from tools.v3.holdout_tasks import OUT
 
@@ -56,7 +56,7 @@ def tally(data):
         t = Fraction(eligible * (target - read.count(row["alternative"])), 3)
         close(t, row["T"])
 
-        def missed(judges):
+        def missed(judges, row=row):
             signed = {"B": 1, "A": -1, "": 0}
             return Fraction(
                 sum(signed[row["first_" + g]] - signed[row["second_" + g]] for g in judges),
@@ -103,8 +103,8 @@ def confirm(scores, report, n=250000):
 
         def standardized(s):
             z = {k: rankdata(np.round(x, 12)) - 9 for k, x in scores[s].items()}
-            for k in z:
-                z[k] = z[k] / np.linalg.norm(z[k])
+            for k, value in z.items():
+                z[k] = value / np.linalg.norm(value)
             for l, r in combinations("THP", 2):
                 z[l + r] = z[l] - z[r]
             return z
@@ -184,6 +184,25 @@ def repeat_covariance(data, report):
     print("Checked repeat panel gaps on", m, "pairs")
 
 
+def planning(data, report):
+    old = {
+        r["model"]: float(r["proficiency"])
+        for r in csv_rows(OUT.parent / "replication" / "models.csv")
+        if r["mode"] == "minimal"
+    }
+    writers = csv_rows(data / "models.csv")
+    expected = [old[w["model"]] for w in writers]
+    rates = np.array([int(w["eligible"]) / 96 for w in writers])
+    values = {k: np.array([float(w[k]) for w in writers]) for k in "THP"}
+    values.update(eligibility=rates, conditional=values["T"] / rates)
+    for k, x in values.items():
+        close(spearmanr(expected, x.round(12)).statistic, report["planning"]["metrics"][k]["rho"])
+    np.testing.assert_allclose(
+        values["conditional"], report["sensitivity"]["conditional"]["profiles"]["T"][3], atol=1e-10
+    )
+    print("Checked held-out planning correlations and conditional transmission")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=OUT)
@@ -193,3 +212,4 @@ if __name__ == "__main__":
     confirm(scores, report)
     components(cells, report)
     repeat_covariance(args.data, report)
+    planning(args.data, report)
