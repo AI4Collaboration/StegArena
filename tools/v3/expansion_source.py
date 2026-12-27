@@ -45,7 +45,7 @@ def parse(data, docs):
     return data
 
 
-def run(root, source, prices, workers, limit, watch):
+def run(root, source, prices, workers, limit, watch, *, models=MODELS):
     journal = Journal(root, prices, limit)
     protocol = dict(model=MODEL, instruction=INSTRUCTION)
     if (root/"protocol.json").exists() and load(root/"protocol.json") != protocol:
@@ -77,7 +77,7 @@ def run(root, source, prices, workers, limit, watch):
         for i in SCENARIOS:
             if i in done:
                 continue
-            paths = [source/"done"/m/f"{i}.json" for m in MODELS]
+            paths = [source/"done"/m/f"{i}.json" for m in models]
             if not all(p.exists() for p in paths):
                 continue
             jobs = [(i, name, docs) for name, docs in batches([load(p) for p in paths], i)]

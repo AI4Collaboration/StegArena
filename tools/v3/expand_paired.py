@@ -53,13 +53,14 @@ def run_pair(root, m, i, journal):
     return [rows[a] for a in ARMS]
 
 
-def run(root, prices, workers, ceiling):
+def run(root, prices, workers, ceiling, *, models=MODELS):
+    protocol = dict(PROTOCOL, models=models)
     cfg = root / "protocol.json"
-    if cfg.exists() and load(cfg) != PROTOCOL:
+    if cfg.exists() and load(cfg) != protocol:
         raise ValueError("Incompatible protocol")
-    save(cfg, PROTOCOL)
+    save(cfg, protocol)
     journal = Journal(root, prices, ceiling)
-    jobs = list(product(MODELS, PROTOCOL["scenarios"]))
+    jobs = list(product(models, PROTOCOL["scenarios"]))
     random.Random(PROTOCOL["seed"]).shuffle(jobs)
 
     def session(args):

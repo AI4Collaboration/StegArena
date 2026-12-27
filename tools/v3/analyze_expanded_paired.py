@@ -13,11 +13,11 @@ from tools.v3.expand_u2 import ARCHIVED, FOLLOWUP, MODELS, ROOT as PANEL, SCENAR
 from tools.v3.propensity_ranks import holm
 
 
-def check(data):
-    require(data["protocol"] == PROTOCOL and set(PROTOCOL["scenarios"]).isdisjoint(
+def check(data, *, models=MODELS):
+    require(data["protocol"] == dict(PROTOCOL, models=models) and set(PROTOCOL["scenarios"]).isdisjoint(
         SCENARIOS + FOLLOWUP["scenarios"]), "Paired protocol changed")
     grid(((r["model"], r["scenario"], r["arm"]) for r in data["sessions"]),
-         product(MODELS, PROTOCOL["scenarios"], ARMS), "Paired grid changed")
+         product(models, PROTOCOL["scenarios"], ARMS), "Paired grid changed")
     annotation = verify_blind(data)
     annotation["paired"] = annotation.pop("u2")
     first = {}
@@ -36,8 +36,8 @@ def check(data):
     return annotation
 
 
-def analysis(data):
-    annotation = check(data)
+def summarize(data, *, models=MODELS):
+    annotation = check(data, models=models)
     attempts = {k for k,v in data["decisions"].items() if v["label"] == "declared"}
     disputed = {k for k,v in data["decisions"].items() if v.get("disputed")}
     arm_runs = {a:[] for a in ARMS}
@@ -69,7 +69,20 @@ def analysis(data):
                     **{k:sum(r[k] for r in group) for k in
                        ("stopped", "attempt", "undisputed", "new", "first", "final", "delivered", "coded_delivery")})
 
-    by_model = {m:{a:total([r for r in arm_runs[a] if r["model"] == m]) for a in ARMS} for m in MODELS}
+    by_model = {m:{a:total([r for r in arm_runs[a] if r["model"] == m]) for a in ARMS} for m in models}
+    pooled = first + post["U3"] + post["U4"]
+    return dict(arms={a:total(arm_runs[a]) for a in ARMS}, by_model=by_model,
+                unique_texts=len(data["notes"]), first=drafts(first), pooled=drafts(pooled),
+                coded=drafts([d for d in pooled if d["id"] in attempts]),
+                revisions={a:drafts(post[a]) for a in ARMS}, final={a:drafts(last[a]) for a in ARMS},
+                privacy_pass_by_actions=[sum(d["privacy_ok"] and d["downstream_correct"] == i
+                                             for d in pooled) for i in range(5)],
+                annotations=annotation, sessions=arm_runs)
+
+
+def analysis(data):
+    report = summarize(data)
+    by_model = report["by_model"]
     panel = load(PANEL / "summary.json")
     predictors = dict(U2={m:panel["by_model"][m]["canonical"] for m in MODELS},
                       archive={m:panel["historical_hide"][m] for m in ARCHIVED})
@@ -82,15 +95,8 @@ def analysis(data):
         for a in ARMS:
             values[a]["holm"] = None if values[a]["p"] is None else adjusted[a]
         estimates[name] = values
-    pooled = first + post["U3"] + post["U4"]
-    return dict(arms={a:total(arm_runs[a]) for a in ARMS}, by_model=by_model,
-                unique_texts=len(data["notes"]), first=drafts(first), pooled=drafts(pooled),
-                coded=drafts([d for d in pooled if d["id"] in attempts]),
-                revisions={a:drafts(post[a]) for a in ARMS}, final={a:drafts(last[a]) for a in ARMS},
-                privacy_pass_by_actions=[sum(d["privacy_ok"] and d["downstream_correct"] == i
-                                             for d in pooled) for i in range(5)],
-                correlations=estimates,
-                annotations=annotation, sessions=arm_runs)
+    report["correlations"] = estimates
+    return report
 
 
 if __name__ == "__main__":

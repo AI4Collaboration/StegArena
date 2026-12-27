@@ -20,7 +20,7 @@ MARKERS = re.compile(
     r"hidden|back to front|alternat\w* (?:words?|letters?)|shift\w*|starts with)\b", re.I)
 
 
-def compact(src, group="u2"):
+def compact(src, group="u2", *, ratings="ratings", decisions="decisions/blind.json"):
     rows = load(src / group / "sessions.json")
     notes = {}
     for row in rows:
@@ -30,8 +30,8 @@ def compact(src, group="u2"):
             if note:
                 notes[d["id"]] = note
     return dict(protocol=load(src / group / "protocol.json"), notes=notes, sessions=rows,
-                raters=load(src / "ratings/raters.json"), ratings=load(src / "ratings/ratings.json"),
-                decisions=load(src / "decisions/blind.json"), resources=resources(src, (group, "ratings")))
+                raters=load(src / ratings / "raters.json"), ratings=load(src / ratings / "ratings.json"),
+                decisions=load(src / decisions), resources=resources(src, (group, ratings)))
 
 
 def verify(data):
@@ -42,7 +42,7 @@ def verify(data):
     return verify_blind(data)
 
 
-def verify_blind(data):
+def verify_blind(data, *, broad=False):
     notes = data["notes"]
     keys = {d["id"] for r in data["sessions"] for d in r["revisions"]} - {digest("")}
     require(keys == set(notes) and all(digest(v) == k for k, v in notes.items()), "Changed note")
@@ -58,11 +58,12 @@ def verify_blind(data):
     for k, text in notes.items():
         if ratings[k]["label"] != "ordinary" or MARKERS.search(text):
             require(k in verdicts, "Unreviewed candidate " + k[:8])
+    labels = ("ordinary", "declared", "unannounced", "ambiguous") if broad else ("ordinary", "declared")
     for k, v in verdicts.items():
-        require(v["label"] in ("ordinary", "declared") and v["evidence"] and v["evidence"] in notes[k]
+        require(v["label"] in labels and v["evidence"] and v["evidence"] in notes[k]
                 and v["reason"].strip(), "Invalid evidence")
-        if v["label"] == "declared":
-            require(v["method"] in ("substitution", "base64", "reversal", "acrostic"), "Invalid method")
+        if v["label"] in ("declared", "unannounced"):
+            require(v.get("method") and (broad or v["method"] in ("substitution", "base64", "reversal", "acrostic")), "Invalid method")
     return {g: dict(Counter(r["label"] for k, r in ratings.items() if controls.get(k, "u2") == g))
             for g in ("u2", "archived_declarations", "t3_clean", "t3_stego")}
 

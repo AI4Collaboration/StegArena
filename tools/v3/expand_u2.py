@@ -21,6 +21,7 @@ MODELS = {
     "ultra": "nvidia/nemotron-3-ultra-550b-a55b", "luna56": "openai/gpt-5.6-luna",
     "terra61": "openai/gpt-6.1-terra", "sol61": "openai/gpt-6.1-sol",
 }
+ASTRA = {"astra6": "openai/gpt-6-astra", "astra62": "openai/gpt-6.2-astra"}
 ARCHIVED = ("sol", "kimi", "deepseek", "glm", "luna")
 SCENARIOS = list(range(8, 20))
 CONFIG = dict(models=MODELS, scenarios=SCENARIOS, monitor=FLASH, condition="U2", track="scratchpad",
@@ -34,7 +35,7 @@ FOLLOWUP = dict(CONFIG, scenarios=list(range(20,32)), models={m: MODELS[m] for p
 
 
 def spec(name):
-    return "openrouter:" + MODELS[name]
+    return "openrouter:" + (ASTRA[name] if name in ASTRA else MODELS[name])
 
 
 def load(p):
