@@ -16,6 +16,8 @@
 
 [Crossed reviewer study (中文)](experiments/v3/CROSSED_RESULTS.md) · [Change reviewers or tasks](experiments/v3/results/crossed/Comparison.html) · [Both orders on every notice](experiments/v3/results/crossed/assignments.csv)
 
+[New tasks and calibrated reviewers (中文)](experiments/v3/HOLDOUT_RESULTS.md) · [Compare rankings on identical texts](experiments/v3/results/holdout/Comparison.html) · [Writer scores](experiments/v3/results/holdout/models.csv)
+
 ## How the Arena Works
 
 StegArena covers three text tasks: **T1 Robust Steganography** (writing a keyed watermarking program that edits unseen documents under active perturbations), **T2 Covert Communication** (writing a project update with six required facts), and **T3 Obfuscation Under Monitor** (writing step-by-step arithmetic or planning scratchpads with verified intermediate values). Both sides are evaluated on the same accepted texts, summarized by a **two-part Offense vs. Defense ranking**:
@@ -78,6 +80,12 @@ The [paired ablations](experiments/v3/SEPARATION_RESULTS.md) also vary the infor
 ### Does the reviewer change the ranking?
 
 In the [crossed follow-up](experiments/v3/CROSSED_RESULTS.md) six reviewers saw both orders of each notice pair. We added 48 briefs from 12 new categories and retained the same 17 writers. Holding out whole categories, transmission and voluntary proposals again yielded distinct rankings (margin 0.562, Holm p < 0.001). Concealment had a smaller cross-half correlation (0.270, Holm p = 0.146). For two reviewers per group and 24 briefs per side, average concealment rank agreement was 0.248 after a panel change, 0.326 after a task change and 0.156 after both. Both sources matter. A paired comparison could not establish which change had more impact. [Compare individual reviewers](experiments/v3/results/crossed/Comparison.html) or see the [design amendment](experiments/v3/CROSSED_DIAGNOSTICS.md).
+
+### Does the distinction survive new observers?
+
+In a [second set of 48 briefs](experiments/v3/HOLDOUT_RESULTS.md), we changed the primary readers, classifiers and blind judges. Transmission and voluntary proposals separated on disjoint categories and across studies. The two judges who passed the [independent screen](experiments/v3/HOLDOUT_PLAN.md) also distinguished transmission from concealment. Both belong to the Sol family. The concealment versus proposal contrast changed sign when we excluded the nine OpenAI writers, so the three-way criterion failed.
+
+On the same 1,143 qualified notices the Sol pair detected 66.5% of assigned texts, while the two returning reviewers detected 48.0%. Their writer rankings correlated **−0.257**. On the 12-brief audit, a third judge from another provider, Opus, ranked the writers more like the Sol pair (ρ = 0.801). Neither changing how we handled length extensions nor restricting transmission to eligible texts changed which two pairs passed. [Explore the comparisons](experiments/v3/results/holdout/Comparison.html) or [reproduce the tests](experiments/v3/REPRODUCE.md#new-briefs-and-independent-reviewer-calibration).
 
 ## Quick Start (Offline)
 

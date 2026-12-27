@@ -10,6 +10,7 @@ import numpy as np
 
 from tools.v3 import cross_tasks as previous
 from tools.v3 import holdout_calibration as cal
+from tools.v3 import holdout_diagnostics as diagnostics
 from tools.v3 import holdout_noise as noise
 from tools.v3 import holdout_replay as replay
 from tools.v3 import holdout_stats as stats
@@ -198,6 +199,19 @@ class Published(unittest.TestCase):
             self.assertEqual(report["reviewers"][g]["controls"], d)
         self.assertEqual(stats.Grid(rows, notes).counts(), report["scores"])
         self.assertEqual(noise.repeated(rows), report["repeat"])
+        panels = diagnostics.panels(rows)
+        self.assertEqual(report["posthoc"]["panels"], panels)
+        self.assertAlmostEqual(
+            panels["all"]["correlations"]["strict"]["bridge"],
+            report["selection"]["changed_reviewers"]["HH"],
+        )
+        self.assertAlmostEqual(
+            panels["audit"]["correlations"]["strict"]["bridge"],
+            report["audit"]["same_text"]["strict_returning"],
+        )
+        self.assertEqual(
+            panels["all"]["performance"]["strict"]["unparsed"], report["missing"]["all"]["missing"]
+        )
         for name, table in [("assignments", rows), ("proposals", notes)]:
             with (h.OUT / (name + ".csv")).open(encoding="utf-8") as f:
                 data = list(csv.DictReader(f))
@@ -207,13 +221,20 @@ class Published(unittest.TestCase):
         self.assertEqual(json.loads(json.dumps(report, allow_nan=False)), report)
 
     def test_pair_decision_is_conjunctive(self):
-        report = load(h.OUT / "summary.json")["primary"]
-        for pair in ("TP", "TH", "HP"):
-            outcomes = [
-                report[study]["metrics"][k] for study in ("within", "across") for k in (*pair, pair)
-            ]
-            flags = all(
-                r["value"] > 0 and r["holm"] < 0.05 and min(r["omit"].values()) > 0 for r in outcomes
-            )
-            self.assertEqual(report["pairs"][pair], flags)
-        self.assertEqual(report["all"], all(report["pairs"].values()))
+        results = load(h.OUT / "summary.json")
+        primary = results["primary"]
+        variants = results["posthoc"]["decisions"]
+        self.assertEqual(set(variants) | {"strict"}, set(results["sensitivity"]))
+        for code, report in {"strict": primary, **variants}.items():
+            for pair in ("TP", "TH", "HP"):
+                outcomes = [
+                    report[study]["metrics"][k] for study in ("within", "across") for k in (*pair, pair)
+                ]
+                flags = all(
+                    (r["value"] or 0) > 0
+                    and r["holm"] < 0.05
+                    and all((v or 0) > 0 for v in r["omit"].values())
+                    for r in outcomes
+                )
+                self.assertEqual(report["pairs"][pair], flags, code)
+        self.assertEqual(primary["all"], all(primary["pairs"].values()))

@@ -247,6 +247,38 @@ The main response archive contains one keyed outcome for each of 40,608 jobs wit
 
 For metered new data only, `python3 -B -m tools.v3.cross_tasks --collect NEW_RUN --catalog PRICES --workers 16 --cost-stop USD` requests the amended panel. Follow the price format described above. Scheduling stops at the estimated local ceiling, excluding in-flight costs. New calls will differ. The published partial-reviewer audit applies to the archived run only. To analyze an independent run, use `python3 -B -m tools.v3.analyze_cross --fresh --source NEW_RUN --archive NEW_DIR/observations.json.gz --output NEW_DIR`. Omit `--source` to replay that new archive. Never attach historical reviews to new samples.
 
+## New briefs and independent reviewer calibration
+
+Read [the staged plan](HOLDOUT_PLAN.md) and [the results in Chinese](HOLDOUT_RESULTS.md). All commands below are offline. The original replication supplies the practice materials. The previous crossed study supplies the reference rankings. Both are reconstructed from visible replies.
+
+~~~bash
+out=$(mktemp -d)
+python3 -B -m tools.v3.holdout_calibration --output "$out"
+python3 -B -m tools.v3.analyze_holdout --output "$out"
+python3 -B -m tools.v3.check_holdout --data "$out"
+python3 -B -m tools.v3.holdout_view --data "$out" --output "$out/Comparison.html"
+python3 -B -m tools.v3.holdout_figure --data "$out" --output "$out/fig_holdout.pdf" --panels "$out/fig_observer_panels.pdf" --table "$out/holdout_table.tex"
+for name in calibration.json summary.json assignments.csv proposals.csv models.csv Comparison.html
+do
+    cmp "$out/$name" "experiments/v3/results/holdout/$name" || exit 1
+done
+cmp "$out/holdout_table.tex" experiments/v3/paper/sections/holdout_table.tex
+python3 -B -m unittest discover -s tests -p 'test_holdout.py'
+~~~
+
+The archive has one key and visible choice per job. The usage history includes every length extension. Empty fields in the Opus columns outside the 12 audit briefs and in repeat columns outside the first twin of those briefs are structurally absent. Other empty observer fields denote unparsed decisions. First-cap checks ignore extended outputs. Complete-case checks drop the proposal and both twin assignments for the writer and brief if any job used by that analysis needed an extension.
+
+The independent CSV check recomputes fractional scores, rank statistics, separate permutation tails, all complete purpose decompositions, repeated panel differences and the associations with prior planning scores. It uses the earlier published tables as references. The main reconstruction derives those references directly from archived responses. In the conditional transmission check, both studies restrict the denominator of T to eligible notices. In the eligibility check, only the fresh denominator of H changes. The HTML file is a standalone Chinese comparison of the locked tests and alternative measurements.
+
+For a separate **paid** run use the same model IDs, selected panels and cap schedule with a new directory. Run the following commands from the project root, supplying a price catalog and a positive local budget. See [deadlines and recovery](#deadlines-and-recovery-for-new-runs). The new sample will differ.
+
+~~~bash
+python3 -B -m tools.v3.holdout_tasks --collect NEW_RUN --catalog PRICES --workers 72 --cost-stop USD
+python3 -B -m tools.v3.analyze_holdout --source NEW_RUN --archive NEW_DIR/observations.json.gz --output NEW_DIR
+~~~
+
+These commands keep the recorded calibration decision and reference fixed. To repeat only the independent screen, use the same three collection arguments with the holdout_calibration module, then its source and output flags in a separate directory. That new ranking is a distinct selection experiment. Never merge new responses with the archived study.
+
 ## Figures and manuscript
 
 To regenerate the figures, use a writable copy of the archive. This replaces figure outputs in the local copy.

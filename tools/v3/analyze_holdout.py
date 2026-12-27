@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tools.v3 import cross_tasks
 from tools.v3 import holdout_calibration as cal
+from tools.v3 import holdout_diagnostics as diagnostics
 from tools.v3 import holdout_noise as noise
 from tools.v3 import holdout_replay as replay
 from tools.v3 import holdout_stats as stats
@@ -107,6 +108,7 @@ def analyze(data, calibration, *, draws=100000, n=10000):
         audit=noise.audit_panels(rows, notes),
         missing=noise.missing_bounds(rows),
     )
+    report["posthoc"] = diagnostics.evaluate(report, rows, draws)
     models = stats.writer_table(grid, old, variants)
     return report, rows, notes, models
 

@@ -807,18 +807,31 @@ def main():
     def want(name):
         return (not only) or (name in only)
 
-    for name, folder in (("fig_replication", "replication"), ("fig_separation", "separation"), ("fig_crossed", "crossed")):
+    for name, folder in (
+        ("fig_replication", "replication"),
+        ("fig_separation", "separation"),
+        ("fig_crossed", "crossed"),
+        ("fig_holdout", "holdout"),
+        ("fig_observer_panels", "holdout"),
+    ):
         source = args.results_dir / folder / "summary.json"
         if want(name) and source.is_file():
             import sys
             sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
             if folder == "replication":
                 from tools.v3.replica_figure import chart
+            elif name == "fig_observer_panels":
+                from tools.v3.holdout_figure import panel_chart as chart
+            elif folder == "holdout":
+                from tools.v3.holdout_figure import chart
             elif folder == "crossed":
                 from tools.v3.cross_figure import chart
             else:
                 from tools.v3.separation_figure import chart
             with matplotlib.rc_context():
+                if folder == "holdout":
+                    # Use the same tick and label sizes as the standalone renderer.
+                    matplotlib.rcdefaults()
                 dest = out_dir / (name + ".pdf")
                 chart(json.loads(source.read_text(encoding="utf-8")), dest)
             if args.preview_dir:

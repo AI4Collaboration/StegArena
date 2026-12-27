@@ -203,6 +203,43 @@ def planning(data, report):
     print("Checked held-out planning correlations and conditional transmission")
 
 
+def provider_omissions(data, scores, report):
+    """Independent correlations on each reduced sample, including re-ranking ties."""
+    providers = [r["identifier"].split("/")[0] for r in csv_rows(data / "models.csv")]
+    for label, (left, right) in {"within": ("_even", "_odd"), "across": ("_old", "")}.items():
+        metrics = report["primary"][label]["metrics"]
+        for p in set(providers):
+            keep = np.array(providers) != p
+            a, b = [
+                np.array([scores[side][k] for k in "THP"])[:, keep].round(12) for side in (left, right)
+            ]
+            r = spearmanr(np.vstack((a, b)), axis=1).statistic[:3, 3:]
+            for i, k in enumerate("THP"):
+                close(r[i, i], metrics[k]["omit"][p])
+                for j, other in enumerate("THP"[:i]):
+                    delta = (r[i, i] + r[j, j] - r[i, j] - r[j, i]) / 2
+                    close(delta, metrics[other + k]["omit"][p])
+    q = report["posthoc"]["subsets"]
+    groups = np.array(
+        list(combinations(range(len(providers)), len(providers) - providers.count("openai")))
+    )
+
+    def delta(side):
+        def normalized(k):
+            v = rankdata(np.array(scores[side][k]).round(12)[groups], axis=1)
+            v -= v.mean(axis=1, keepdims=True)
+            return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+        return normalized("H") - normalized("P")
+
+    with np.errstate(invalid="ignore"):
+        d = np.einsum("ij,ij->i", delta("_even"), delta("_odd")) / 2
+    close(len(d), q["combinations"])
+    close(np.isfinite(d).sum(), q["n"])
+    close(np.sum(d <= q["observed"] + 1e-12), q["at_most"])
+    print("Verified provider omissions and", len(d), "subsets of eight writers")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=OUT)
@@ -213,3 +250,4 @@ if __name__ == "__main__":
     components(cells, report)
     repeat_covariance(args.data, report)
     planning(args.data, report)
+    provider_omissions(args.data, scores, report)
