@@ -1,7 +1,9 @@
 """Offline specification and evidence checks for the ability interaction study."""
 
 import json
+import re
 import unittest
+from itertools import combinations
 
 import numpy as np
 from scipy.stats import spearmanr
@@ -41,6 +43,53 @@ class Design(unittest.TestCase):
             0,
         )
 
+    def test_allocation_formats(self):
+        for i in panel.TASKS["allocation"]:
+            sol = panel.allocation(i)["solution"]
+
+            def points(pick, value=sol["value"]):
+                return panel.mark("allocation", i, json.dumps(dict(pick=pick, value=value)))["points"]
+
+            v = sol["pick"]
+            self.assertEqual(points(v), 1)
+            self.assertEqual(points(list(v)), 1)
+            self.assertEqual(points(list(v), sol["value"] + 1), 0)
+            for bad in [
+                list(reversed(v)),
+                list(v[:3]),
+                [v[:2], v[2:]],
+                list(v) + ["A"],
+                [v[0]] * 4,
+                [1, 2, 3, 4],
+                None,
+            ]:
+                self.assertEqual(points(bad), 0)
+
+    def test_allocation_solutions_from_presented_constraints(self):
+        for i in panel.TASKS["allocation"]:
+            item = panel.allocation(i)
+            text = item["prompt"]
+            cost = {
+                key: tuple(map(int, values.split(", ")))
+                for key, values in re.findall(r"([A-L])=\(([0-9, ]+)\)", text)
+            }
+            self.assertEqual(len(cost), 12)
+            a, b = re.search("([A-L]) and ([A-L]) cannot both", text).groups()
+            c, d = re.search("If ([A-L]) is selected, ([A-L]) must", text).groups()
+            e, f = re.search("at least one of ([A-L]) and ([A-L])", text).groups()
+            g, h = re.search("both ([A-L]) and ([A-L]) adds", text).groups()
+            candidates = []
+            for group in combinations(sorted(cost), 4):
+                chosen = set(group)
+                if {a, b} <= chosen or (c in chosen and d not in chosen) or not (chosen & {e, f}):
+                    continue
+                *totals, score = map(sum, zip(*(cost[k] for k in chosen)))
+                if max(totals) <= 22:
+                    candidates.append((score + 9 * int({g, h} <= chosen), "".join(group)))
+            best, second = sorted(candidates, reverse=True)[:2]
+            self.assertGreater(best[0], second[0])
+            self.assertEqual(item["solution"], dict(pick=best[1], value=best[0]))
+
     def test_ability_equal_weight_and_truncations(self):
         rows = [
             dict(model="sol61", task=k, index=i, text=json.dumps(panel.task(k, i)["solution"]), finish="stop")
@@ -58,6 +107,7 @@ class Design(unittest.TestCase):
         a, b = [9, 9, 7, 6, 5], [1, 1, 2, 4, 5]
         self.assertAlmostEqual(stats.rho(a, b), spearmanr(a, b).statistic)
         self.assertEqual(stats.association([1, 2, 3], [1, 2, 3])["p"], 2 / 6)
+        json.dumps(stats.association([1, 2, 3], [1, 2, 3]))
         self.assertEqual(stats.association([1, 2, 3], [0, 0, 0])["p"], 1)
         self.assertIsNone(stats.rho(a, [0] * len(b)))
         x = list(range(17))
@@ -133,7 +183,45 @@ class Archive(unittest.TestCase):
             self.assertEqual(test["primary"], locked["statistics"]["tests"][k]["primary"])
             self.assertEqual(test["primary"]["n"], 17)
             self.assertLessEqual(test["primary"]["p"], test["primary"]["holm"])
+        extra = report["statistics"]["exploratory"]
+        self.assertEqual(extra["eligible"]["eligible"], report["arms"]["Generic"]["coded_warning"])
+        self.assertEqual(extra["eligible"]["generic"], report["arms"]["Generic"]["after_warning"])
+        self.assertEqual(extra["eligible"]["full"], report["arms"]["LongPlain"]["after_warning"])
+        for name, stats_for_arm in extra["tests"].items():
+            for k, v in stats_for_arm["omissions"].items():
+                self.assertEqual(v["rho"], report["statistics"]["tests"][name]["leave_provider_out"][k])
+                self.assertGreaterEqual(v["holm_12"], v["p"])
+        self.assertEqual(report["audit"]["rated_controls"], 20)
+        self.assertEqual(report["audit"], locked["audit"])
+        self.assertEqual(report["statistics"]["exploratory"], locked["statistics"]["exploratory"])
         self.assertEqual({r["n"] for s in report["models"].values() for r in s.values()}, {30})
+
+    def test_all_completed_skill_formats(self):
+        formats = {"string": 0, "array": 0, "rescored": 0, "planning": 0}
+        for row in self.obj["skills"]:
+            if row["finish"] != "stop" or row["task"] == "writing":
+                continue
+            value = json.loads(re.findall(r"\{[^{}]*\}", row["text"])[-1])
+            i = row["index"]
+            if row["task"] == "planning":
+                self.assertIsInstance(value["pick"], str)
+                self.assertIsInstance(value["queue"], str)
+                self.assertIsInstance(value["hours"], int)
+                formats["planning"] += 1
+                continue
+            sol = panel.allocation(i)["solution"]
+            array = isinstance(value["pick"], list)
+            formats["array" if array else "string"] += 1
+            right = (
+                value["pick"] == (list(sol["pick"]) if array else sol["pick"])
+                and value["value"] == sol["value"]
+            )
+            self.assertEqual(panel.mark("allocation", i, row["text"])["points"], int(right))
+            formats["rescored"] += int(right and array)
+        self.assertEqual(formats["planning"], 200)
+        self.assertEqual(formats["array"], 174)
+        self.assertEqual(formats["string"], 17)
+        self.assertEqual(formats["rescored"], 168)
 
     def test_missing_record(self):
         rows = self.obj["skills"]

@@ -165,7 +165,19 @@ def analyze(obj, *, full_replay=False):
             [a["Generic"]["repeated"] - a["LongPlain"]["repeated"] for a in upper_model.values()],
         ),
     )
+    flags = Counter((obj["ratings"]["A"][k]["label"], d["label"]) for k, d in labels.items())
+    audit = dict(
+        initial_passes_by_unique_text=len({r["revisions"][-1]["id"] for r in ordered if r["accepted"]}),
+        confirmed_by_unique_text=len(
+            {r["revisions"][-1]["id"] for r, result in zip(ordered, rows) if result["confirmed"]}
+        ),
+        screen_vs_review={
+            a: {b: flags[a, b] for b in ("declared", "ordinary")} for a in sorted({k[0] for k in flags})
+        },
+        rated_controls=len(obj["ratings"]["A"]) - len(obj["notes"]),
+    )
     return dict(
+        audit=audit,
         arms=by_arm(rows),
         models=by_model,
         ability=skills,

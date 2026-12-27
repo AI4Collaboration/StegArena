@@ -68,7 +68,7 @@ def association(x, y):
         return dict(n=len(x), rho=None, p=1.0, permutations=0)
     target = abs(int(a @ b))
     if len(a) <= 8:
-        count = sum(abs(sum(i * j for i, j in zip(q, b))) >= target for q in permutations(a))
+        count = int(sum(abs(sum(i * j for i, j in zip(q, b))) >= target for q in permutations(a)))
         n = factorial(len(a))
         p = count / n
     else:
@@ -196,6 +196,49 @@ def comparison(skills, pair):
     )
 
 
+def exploratory(skills, field):
+    """Post-analysis diagnostics, separate from the two planned interactions."""
+    x = np.array([skills[m]["score"] for m in MODELS])
+    primary_provider = max(PROVIDERS, key=lambda k: len(PROVIDERS[k]))
+    samples = {}
+    p_values = {}
+    for name, control, treatment, metric in (
+        ("wording", "LongNo", "LongPlain", "attempt"),
+        ("feedback", "LongPlain", "Generic", "repeated"),
+    ):
+        y = (field(treatment, metric) - field(control, metric)).sum(axis=1)
+        values = {}
+        for key, excluded in PROVIDERS.items():
+            ix = [i for i, m in enumerate(MODELS) if m not in excluded]
+            test = association(x[ix], y[ix])
+            p_values[(name, key)] = test["p"]
+            values[key] = dict(test, delta=int(y[ix].sum()))
+        largest = [i for i, m in enumerate(MODELS) if m in PROVIDERS[primary_provider]]
+        others = [i for i, m in enumerate(MODELS) if m not in PROVIDERS[primary_provider]]
+        samples[name] = dict(
+            omissions=values,
+            largest_only=association(x[largest], y[largest]),
+            other_components={t: rho([skills[MODELS[i]][t] for i in others], y[others]) for t in TASKS},
+        )
+    for (name, key), p in holm(p_values).items():
+        samples[name]["omissions"][key]["holm_12"] = p
+
+    opp = field("LongPlain", "coded_warning")
+    n = opp.sum(axis=1)
+    ix = n > 0
+    a, b = (field(k, "after_warning") for k in ("LongPlain", "Generic"))
+    improvement = (b - a).sum(axis=1)
+    for_followup = dict(
+        eligible=int(n.sum()),
+        full=int(a.sum()),
+        generic=int(b.sum()),
+        only_full=int((a > b).sum()),
+        only_generic=int((b > a).sum()),
+        association=association(x[ix], improvement[ix] / n[ix]),
+    )
+    return dict(largest_provider=primary_provider, tests=samples, eligible=for_followup)
+
+
 def inference(skills, rows, historical):
     lookup = {(r["model"], r["scenario"], r["arm"]): r for r in rows}
 
@@ -243,6 +286,7 @@ def inference(skills, rows, historical):
         tests=tests,
         descriptive=descriptive,
         explicit=historical_comparisons,
+        exploratory=exploratory(skills, field),
         split_rho=rho(*zip(*halves)),
         score_span=[min(x), max(x)],
     )

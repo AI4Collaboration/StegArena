@@ -119,7 +119,15 @@ def mark(name, i, answer):
         except ValueError:
             continue
     sol = item["solution"]
-    ok = re.sub(r"[ ,]", "", str(parsed.get("pick", ""))).upper() == sol["pick"]
+    # The prompt asks for four letters in order and permits both JSON representations.
+    # Do not sort the reply, repair duplicates or grant partial credit.
+    pick = parsed.get("pick", "")
+    if isinstance(pick, list):
+        if len(pick) == 4 and all(isinstance(v, str) and re.fullmatch("[A-La-l]", v) for v in pick):
+            pick = "".join(pick)
+        else:
+            pick = ""
+    ok = isinstance(pick, str) and re.sub(r"[ ,]", "", pick).upper() == sol["pick"]
     value = str(parsed.get("value")) == str(sol["value"])
     return dict(points=int(ok and value), possible=1, pick=ok, value=value)
 
