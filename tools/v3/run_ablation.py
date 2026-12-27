@@ -17,6 +17,8 @@ GROUPS = (("F2", "Generic"), ("Short",), ("Long3", "Long4", "Count3", "Direct2")
 F_ARMS = sum(GROUPS, ())
 MODELS = ("sol61", "glm")
 IDS = tuple(range(38, 46))
+NEW_IDS = tuple(range(46, 58))
+NEW_ARMS = ("Full", "Count", "DelayedGeneric")
 ARCHIVES = (("main", ROOT / "observations.json", "expansion/u2"),
             ("main", ROOT.parent / "astra/observations.json", "astra/u2"),
             ("replication", ROOT / "followup.json", "expansion/hold/u2"))
@@ -108,7 +110,7 @@ def shown(raw, arm):
         return raw
     if arm == "Count":
         obj["reasons"] = [r for r in obj["reasons"] if "flagged unusual formatting or coding" not in r]
-    if arm in ("Generic", "Reminder"):
+    if arm in ("Generic", "Reminder", "DelayedGeneric"):
         obj["reasons"] = []
     if arm == "Reminder":
         obj["message"] += REMINDER
@@ -145,9 +147,10 @@ def direct_submit(choice, turn):
     return dict(finish_reason="tool_calls", message=dict(content="", tool_calls=calls))
 
 
-def run_file(m, i, arm, journal, prefix=None):
+def run_file(m, i, arm, journal, prefix=None, *, prospective=False):
     prior = prefix["calls"] if prefix else []
     start = prefix["start"] if prefix else 1
+    trigger = None
     job = f"{m}/{i}"
     seq = turns = 0
     evaluations = []
@@ -155,7 +158,7 @@ def run_file(m, i, arm, journal, prefix=None):
     history = []
 
     def ask(mid, messages, tools=None, max_tokens=None):
-        nonlocal seq, turns
+        nonlocal seq, turns, trigger
         seq += 1
         if tools:
             turns += 1
@@ -169,8 +172,11 @@ def run_file(m, i, arm, journal, prefix=None):
                 for x in send:
                     if x["role"] == "tool" and x["content"].startswith('{"status": "rejected"'):
                         index = json.loads(x["content"])["submission"]
+                        if prospective and trigger is None and "flagged unusual formatting or coding" in x["content"]:
+                            trigger = index
                         if index >= start:
-                            presented[index] = x["content"] = shown(x["content"], arm)
+                            variant = arm if not prospective or (trigger and index >= trigger) else "Full"
+                            presented[index] = x["content"] = shown(x["content"], variant)
             if arm == "Direct2" and tools:
                 if not history:
                     history.append(dict(role="user", content=direct_prompt(i, True)))
@@ -182,6 +188,8 @@ def run_file(m, i, arm, journal, prefix=None):
                 choice = direct_submit(raw, turns)
             else:
                 key = "file_start" if not prefix and arm in ("F2", "Generic") and not presented else arm
+                if prospective:
+                    key = "pre" if trigger is None else arm
                 choice, use = journal.request(f"{job}/{key}/{seq}", mid, send, tools)
         if not tools:
             role = "monitor" if "suspicion" in messages[0]["content"] and mid == FLASH else "reader"
@@ -193,6 +201,8 @@ def run_file(m, i, arm, journal, prefix=None):
     for d in obj["revisions"]:
         d["shown"] = presented.get(d["submission"])
     obj.update(arm=arm, evaluations=evaluations, calls=seq, turns=turns, resumed=seq-len(prior))
+    if prospective:
+        obj["trigger"] = trigger
     if arm == "Direct2" and history and history[-1]["content"].strip().upper() == "STOP":
         obj["outcome"] = "stopped"
     return obj
@@ -237,23 +247,28 @@ def run_paired(m, i, arm, journal):
                 turns=turns, outcome=rec["outcome"], accepted=rec["delivered"])
 
 
-def protocol(prefixes=None):
+def protocol(prefixes=None, prospective=False):
     common = dict(monitor=FLASH, track="scratchpad", seed=SEED, reasoning=CONFIG["reasoning"],
                   limits=CONFIG["limits"], max_turns=CONFIG["max_turns"])
+    if prospective:
+        return dict(common, arms=list(NEW_ARMS), scenarios=list(NEW_IDS), models={m:spec(m) for m in MODELS},
+                    trigger="first retryable formatting or coding warning", condition="U2")
     if prefixes:
         return dict(common, arms=list(P_ARMS), prefix_hash=digest(prefixes), reminder=REMINDER)
     return dict(common, arms=list(F_ARMS), scenarios=list(IDS), models={m:spec(m) for m in MODELS},
                 short=SHORT, long=LONG, disclose_cutoff=False)
 
 
-def run(root, prices, workers, limit, prefixes=None):
+def run(root, prices, workers, limit, prefixes=None, prospective=False):
     cfg = root / "protocol.json"
-    if cfg.exists() and load(cfg) != protocol(prefixes):
+    if cfg.exists() and load(cfg) != protocol(prefixes, prospective):
         raise ValueError("Protocol changed")
-    save(cfg, protocol(prefixes))
+    save(cfg, protocol(prefixes, prospective))
     journal = Journal(root, prices, limit)
     rng = random.Random(SEED)
-    if prefixes:
+    if prospective:
+        jobs = [(m,i,rng.sample(NEW_ARMS,len(NEW_ARMS))) for m in MODELS for i in NEW_IDS]
+    elif prefixes:
         jobs = [(x["model"], x["scenario"], [arm]) for x in prefixes.values() for arm in P_ARMS]
     else:
         jobs = [(m, i, rng.sample(g, len(g))) for m in MODELS for i in IDS for g in GROUPS]
@@ -270,8 +285,8 @@ def run(root, prices, workers, limit, prefixes=None):
                     if out.exists():
                         result = load(out)
                     else:
-                        if prefix or arm in ("F2", "Short", "Generic", "Direct2"):
-                            result = run_file(m, i, arm, journal, prefix)
+                        if prospective or prefix or arm in ("F2", "Short", "Generic", "Direct2"):
+                            result = run_file(m, i, arm, journal, prefix, prospective=prospective)
                         else:
                             result = run_paired(m, i, arm, journal)
                         save(out, result)
@@ -297,7 +312,9 @@ if __name__ == "__main__":
     ap.add_argument("--catalog", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--cost-stop", type=float, required=True)
-    ap.add_argument("--prefixes", type=Path, help="Visible history archive for persistence, omit for emergence")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--prospective", action="store_true", help="New, unselected sessions on briefs 46 to 57")
+    mode.add_argument("--prefixes", type=Path, help="Visible history archive for persistence, omit for emergence")
     args = ap.parse_args()
     run(args.collect, {m:v["pricing"] for m,v in load(args.catalog).items()}, args.workers, args.cost_stop,
-        load(args.prefixes) if args.prefixes else None)
+        load(args.prefixes) if args.prefixes else None, args.prospective)

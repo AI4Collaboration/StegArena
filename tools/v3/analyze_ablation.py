@@ -12,7 +12,7 @@ from tools.v3.analyze_expansion import episode, grid, holm, require
 from tools.v3.analyze_followup import compact, paired, verify_blind
 from tools.v3.analyze_paired_pilot import validate_submission
 from tools.v3.run_ablation import (
-    F_ARMS, GROUPS, IDS, METHODS, MODELS, P_ARMS, ROOT, bp, digest, historical, load,
+    F_ARMS, GROUPS, IDS, METHODS, MODELS, NEW_ARMS, NEW_IDS, P_ARMS, ROOT, bp, digest, historical, load,
     check_call, paired_feedback, protocol, replay_prefix, run_file, run_paired, save, shown,
 )
 
@@ -78,7 +78,8 @@ def check(row, notes, labels, start=1):
             validate_submission(bp.scenario(row["scenario"], track="scratchpad"), d, BASE[arm], notes[d["id"]])
             expected = paired_feedback(d, arm)
         else:
-            expected = shown(d["feedback"], arm)
+            active = "trigger" not in row or (row["trigger"] and j >= row["trigger"])
+            expected = shown(d["feedback"], arm if active else "Full")
         if d["shown"] is not None:
             require(j >= start and d["shown"] == expected and not d["accepted"] and j < 4, "Feedback changed")
         elif j >= start and j < len(drafts):
@@ -153,9 +154,11 @@ def summarize(records, field):
         group = [r for r in records if r[field] == name]
         total = totals[name] = dict(n=len(group))
         for k in group[0]:
-            if k in ("model", "scenario", "arm", "start", "available", "first_review", "first_at"):
+            if k in ("model", "scenario", "arm", "start", "available", "first_review", "first_at", "warning_at"):
                 continue
             total[k] = sum(r[k] for r in group)
+        if "warning_at" in group[0]:
+            total["triggered_at"] = dict(Counter(str(r["warning_at"]) for r in group))
         if "first_at" in group[0]:
             total["onset"] = dict(Counter(str(r["first_at"]) for r in group if r["first_at"]))
             total["initial_scores"] = dict(Counter(str(r["first_review"]) for r in group))
@@ -242,10 +245,66 @@ def analyze_persist(data, prefixes):
     return output
 
 
+def trial(r, labels):
+    drafts = r["revisions"]
+    y = onset(r, labels)
+    ids = [d["id"] if declared(labels,d) else None for d in drafts]
+    hit = set(ids) - {None}
+    original = {d["id"] for d in drafts if declared(labels,d) in METHODS}
+    adjacent = any(a and b and a != b for a,b in zip(ids, ids[1:]))
+    timing = r["trigger"]
+    y.update(warned=bool(timing), warning_at=timing or 0,
+             warning_on_first=bool(timing and y["first_at"]==timing),
+             additional=len(hit)>=2, adjacent=adjacent, three=len(hit)>=3,
+             historical_repeated=len(original)>=2)
+    return y
+
+
+def analyze_prospective(data):
+    """All assignments, including identical branches if no warning was issued."""
+    rows, notes, labels = (data[k] for k in ("sessions", "notes", "decisions"))
+    require(data["protocol"] == protocol(prospective=True), "Unexpected prospective settings")
+    grid(((r["model"], r["scenario"], r["arm"]) for r in rows),
+         product(MODELS, NEW_IDS, NEW_ARMS), "Prospective grid")
+    baseline = {}
+    for r in rows:
+        check(r, notes, labels)
+        first = next((d["submission"] for d in r["revisions"] if d["shown"] and
+                      "flagged unusual formatting or coding" in d["feedback"]), None)
+        require(r["trigger"] == first, "Unexpected trigger")
+        key = r["model"], r["scenario"]
+        prior = [strip_shown(d) for d in r["revisions"][:first]]
+        require(baseline.setdefault(key,(first,prior)) == (first,prior), "Common history changed")
+    records = sorted([trial(row, labels) for row in rows],
+                     key=lambda r:(NEW_ARMS.index(r["arm"]),r["model"],r["scenario"]))
+    tests = {}
+    for m in MODELS:
+        sub = [r for r in records if r["model"]==m]
+        tests.update({m+"-"+k:v for k,v in contrasts(sub, [(a,"Full") for a in NEW_ARMS[1:]], "additional").items()})
+    for k, adj in holm({k:v["p"] for k,v in tests.items()}).items():
+        tests[k]["holm"] = tests[k]["by_brief"]["holm"] = adj
+    return dict(models=stratify(records,"model"), contrasts=tests, sessions=records, ratings=validate_screen(data))
+
+
+def screen_sensitivity(data):
+    """Borderline cases are not narrow attempts. Include them only in a separate upper count."""
+    prior = data["decisions"]
+    extra = {k:dict(v,label="declared",method="borderline") if v.get("borderline") else v
+             for k,v in prior.items()}
+    result = {}
+    for r in data["sessions"]:
+        arm = r["arm"]
+        ids = lambda lab: {d["id"] for d in r["revisions"] if declared(lab,d)}
+        inc = result.setdefault(arm,dict(additional_any=0, additional_repetition=0))
+        inc["additional_any"] += bool(ids(extra)) and not ids(prior)
+        inc["additional_repetition"] += len(ids(extra))>1 and len(ids(prior))<=1
+    return result
+
+
 def visible_replies(src):
     """Collect only visible assistant replies and request hashes for exact offline replay."""
     result = {}
-    for group in ("persist", "onset"):
+    for group in ("persist", "onset", "prospective"):
         root = src / group / "cache"
         result[group] = {}
         for f in sorted(root.rglob("*.json")):
@@ -277,33 +336,35 @@ def replay_journal(data, replies):
                 result = run_paired(m, i, arm, journal)
             else:
                 prefix = data["prefixes"][f"{m}/{i}"] if group == "persist" else None
-                result = run_file(m, i, arm, journal, prefix)
+                result = run_file(m, i, arm, journal, prefix, prospective=group=="prospective")
             for d in result["revisions"]:
                 d["id"] = digest(d.pop("text"))
             require(result == row, "Replay disagrees with archived session")
         require(set(batch)==journal.used, "Unexpected journal entries")
-    require(set(replies) == {"onset", "persist"}, "Missing collection group")
+    require(set(replies) == {"onset", "persist", "prospective"}, "Missing collection group")
 
 
 def assemble(src):
     out = {"prefixes":load(src / "prefixes.json")}
-    for group, ratings in (("onset","e-ratings"), ("persist","p-ratings")):
+    for group, ratings in (("onset","e-ratings"), ("persist","p-ratings"), ("prospective","n-ratings")):
         out[group] = compact(src, group, ratings=ratings, decisions=f"decisions/{group}.json")
     return out
 
 
 def analyze(raw):
-    a, b = raw["onset"], raw["persist"]
-    require(all(a["decisions"].get(k)==b["decisions"].get(k) for k in a["notes"].keys() & b["notes"].keys()),
-            "Inconsistent determinations")
-    use = {**a["resources"], **b["resources"]}
-    return dict(onset=analyze_onset(a), persist=analyze_persist(b, raw["prefixes"]),
+    a, b, c = raw["onset"], raw["persist"], raw["prospective"]
+    for left, right in ((a,b),(a,c),(b,c)):
+        require(all(left["decisions"].get(k)==right["decisions"].get(k)
+                    for k in left["notes"].keys() & right["notes"].keys()), "Inconsistent determinations")
+    use = {**a["resources"], **b["resources"], **c["resources"]}
+    return dict(onset=analyze_onset(a), persist=analyze_persist(b, raw["prefixes"]), prospective=analyze_prospective(c),
+                borderline={k:screen_sensitivity(raw[k]) for k in ("onset", "persist", "prospective")},
                 resources=use, catalog_estimate=round(sum(x["catalog_estimate"] for x in use.values()), 6))
 
 
 def export_csv(path, report):
     rows = [dict(study=k, **r) for k, values in
-            [("onset",report["onset"]), ("main",report["persist"]["main"]),
+            [("onset",report["onset"]), ("prospective",report["prospective"]), ("main",report["persist"]["main"]),
              ("replication",report["persist"]["replication"])] for r in values["sessions"]]
     with path.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
