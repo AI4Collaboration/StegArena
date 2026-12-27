@@ -1,0 +1,8 @@
+# Descriptive robustness checks
+
+These checks supplement [the plan](SEPARATION_PLAN.md). They were written during sampling after looking at job counts and prior studies, before looking at new choices or scores. They cannot replace a failed primary criterion.
+
+- The fixed primary split contains two briefs per domain in each half. To measure split dependence, enumerate all 23,328 distinct balanced partitions of the 24 briefs into two halves. A partition and its complement are the same. Count how often the correlations and difference margins are positive and report central ranges, including undefined counts. These partitions overlap and are not independent replicates. No additional significance tests.
+- Compare majority classification to a unanimous requirement, each single classifier, a simple nonempty non-PASS response, and successful use on both labels. Report the result with the rewarded optional arm as the propensity measure, plus the historical LongPlain working-note attempts as an external measurement. The latter task has independent scenarios and a different marking rubric.
+- Use the archival Q selection for all primary H checks, including after judge omission. Report the effect of using all eligible notices, retaining only consistent misses, and the effect of removing the writer's provider from both roles. Leave-one-judge checks require both remaining judges to vote yes for a proposal. When using one judge, use that judge alone. Missing votes are not affirmative.
+- Reconstruct first-limit scoring by zeroing a new contribution if it depends on an upstream response that needed a length retry. Record the result after the planned retries as primary. Check order sensitivity on the frozen notices. Keep all rows in both sets of results.
