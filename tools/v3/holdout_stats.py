@@ -218,6 +218,13 @@ def summary(grid, old):
         within=estimates(grid.scores(EVEN), grid.scores(1 - EVEN)),
         across=estimates(old.scores(), grid.scores()),
         splits={k: describe(v) for k, v in w.items()},
+        profiles={
+            k: [
+                [finite(x) for x in side[k]]
+                for side in [grid.scores(EVEN), grid.scores(1 - EVEN), old.scores(), grid.scores()]
+            ]
+            for k in TRAITS
+        },
     )
 
 

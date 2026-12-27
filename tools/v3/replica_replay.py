@@ -48,6 +48,7 @@ def verify_graph(data, protocol, jobs, *, limits=LIMITS):
         )
         history = events[k]
         require(all(e["model"] == j.model for e in history), "Model changed")
+        require(all(e.get("request_key", rec["key"]) == rec["key"] for e in history), "Retry prompt changed")
         require([e["limit"] for e in history] == limits[: len(history)], "Incorrect cap progression")
         require(all(e["finish"] == "length" for e in history[:-1]), "Repeated a completed answer")
         require(history[-1]["finish"] == c["finish_reason"], "Termination mismatch")

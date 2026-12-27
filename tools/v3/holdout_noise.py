@@ -7,6 +7,7 @@ import numpy as np
 
 from tools.v3 import holdout_tasks as h
 from tools.v3.cross_replay import order_mean
+from tools.v3.cross_stats import describe
 from tools.v3.holdout_stats import AUDIT, EVEN, IDS, Grid, estimates, matrix
 from tools.v3.separation_stats import finite, normalize
 
@@ -38,6 +39,48 @@ def profile(rows, g):
 
 def repeat_pairs(q, g):
     return [(r[a + g], r[b + g]) for r in q for a, b in (("first_", "repeat0_"), ("second_", "repeat1_"))]
+
+
+def persistent_gap(rows, n=10000):
+    """Does the difference between the two panels recur on the same pair of texts?
+
+    Average over both positions and two judges per panel. Center the panel
+    difference in each round to remove a constant shift in review severity.
+    Resample entire writers and purposes, carrying both rounds together.
+    """
+    group = h.STRICT + h.BRIDGE
+    complete = [
+        r
+        for r in rows
+        if all(r[k + g] for g in group for k in ("first_", "second_", "repeat0_", "repeat1_"))
+    ]
+    if not complete:
+        return None
+
+    def panel(r, judges):
+        return np.mean(
+            [[r["H_" + g], order_mean(r["repeat0_" + g], r["repeat1_" + g])] for g in judges],
+            axis=0,
+        )
+
+    x, y = np.array([panel(r, h.STRICT) - panel(r, h.BRIDGE) for r in complete]).T
+    writers = np.array([IDS.index(r["model"]) for r in complete])
+    purposes = np.array([r["brief"] // 4 for r in complete])
+    rng = np.random.default_rng(h.SEED + 6)
+
+    def weights(k, ids):
+        draws = rng.integers(k, size=(n, k))
+        return np.eye(k)[draws].sum(1)[:, ids]
+
+    w = weights(len(IDS), writers) * weights(12, purposes)
+    total = w.sum(1)
+    w /= np.where(total, total, np.nan)[:, None]
+    return dict(
+        complete=len(x),
+        gaps=[float(x.mean()), float(y.mean())],
+        covariance=float(np.mean((x - x.mean()) * (y - y.mean()))),
+        bootstrap=describe(w @ (x * y) - (w @ x) * (w @ y)),
+    )
 
 
 def repeated(rows):
@@ -85,6 +128,7 @@ def repeated(rows):
         position=position,
         reviewer=change,
         matched_mse=mse,
+        panel_gap=persistent_gap(first),
     )
 
 

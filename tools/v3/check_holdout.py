@@ -154,6 +154,36 @@ def components(cells, report):
     print("Checked", len(values), "complete purpose partitions")
 
 
+def repeat_covariance(data, report):
+    pairs = []
+    for row in csv_rows(data / "assignments.csv"):
+        if row["qualified"] != "True" or row["twin"] != "0" or int(row["brief"]) % 4:
+            continue
+        diffs = []
+        for prefixes in (("first_", "second_"), ("repeat0_", "repeat1_")):
+            gap = 0
+            valid = True
+            for g, weight in (("sol61", 1), ("sol", 1), ("ds1214", -1), ("ultra", -1)):
+                for k, miss in zip(prefixes, ("B", "A")):
+                    valid &= bool(row[k + g])
+                    gap += weight * int(row[k + g] == miss)
+            if valid:
+                diffs.append(Fraction(gap, 4))
+        if len(diffs) == 2:
+            pairs.append(diffs)
+    gap = report["repeat"]["panel_gap"]
+    if not pairs:
+        if gap is not None:
+            raise ValueError("Unexpected panel covariance")
+        return
+    m = len(pairs)
+    close(m, gap["complete"])
+    x, y = zip(*pairs)
+    cov = sum(a * b for a, b in pairs) / m - sum(x) * sum(y) / m**2
+    close(cov, gap["covariance"])
+    print("Checked repeat panel gaps on", m, "pairs")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=OUT)
@@ -162,3 +192,4 @@ if __name__ == "__main__":
     scores, cells = tally(args.data)
     confirm(scores, report)
     components(cells, report)
+    repeat_covariance(args.data, report)
