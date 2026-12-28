@@ -167,9 +167,20 @@ def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180, *, reaso
         "max_tokens": max_tokens,
     }
     if reasoning is not None:
-        if provider != "openrouter":
-            raise ValueError("reasoning options require OpenRouter")
-        payload["reasoning"] = reasoning
+        if provider == "openrouter":
+            payload["reasoning"] = reasoning
+        elif provider == "axonhub" and "claude-opus-5" in model_id:
+            effort = reasoning.get("effort")
+            if set(reasoning) - {"effort", "exclude"} or effort not in (
+                "minimal", "low", "medium", "high", "xhigh", "max"
+            ):
+                raise ValueError("Unsupported Claude effort options")
+            payload["thinking"] = dict(
+                type="adaptive", display="omitted" if reasoning.get("exclude") else "summarized"
+            )
+            payload["output_config"] = dict(effort="low" if effort == "minimal" else effort)
+        else:
+            raise ValueError("Unsupported reasoning options for provider and model")
     if tools:
         payload["tools"] = tools
         payload["tool_choice"] = "auto"
@@ -184,6 +195,8 @@ def call_chat(spec, messages, tools=None, max_tokens=8192, timeout=180, *, reaso
         headers["HTTP-Referer"] = "https://github.com/AI4Collaboration/StegArena"
         headers["X-Title"] = "StegArena"
 
+    if provider == "axonhub" and reasoning is not None:
+        return post(url, headers, payload, timeout, cancel, require_model_match=True)
     return post(url, headers, payload, timeout, cancel)
 
 

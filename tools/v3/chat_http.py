@@ -73,7 +73,7 @@ def _delay(header):
             return 1
 
 
-def _worker(url, headers, payload, deadline):
+def _worker(url, headers, payload, deadline, require_model_match=False):
     opener = urllib.request.build_opener(NoRedirect)
     body = json.dumps(payload).encode()
     for attempt in range(2):
@@ -90,13 +90,15 @@ def _worker(url, headers, payload, deadline):
             if data.get("error"):
                 code = data["error"].get("code")
                 return {"status": code if isinstance(code, int) else None}
+            if require_model_match and data.get("model") != payload["model"]:
+                return {"wrong_model": True}
             choice = data["choices"][0]
             if not choice.get("finish_reason") or choice["finish_reason"] == "error":
                 return {}
             return {"choice": choice, "usage": data.get("usage") or {}}
         except urllib.error.HTTPError as exc:
             with exc:
-                if exc.code == 400 and b"content_filter" in exc.read(4096).lower():
+                if not require_model_match and exc.code == 400 and b"content_filter" in exc.read(4096).lower():
                     return {"choice": {"finish_reason": "content_filter", "message": {"content": ""}}}
                 # Never replay an ambiguous timeout or connection loss. Only an
                 # explicit transient rejection can trigger one bounded retry.
@@ -106,7 +108,7 @@ def _worker(url, headers, payload, deadline):
             time.sleep(delay)
 
 
-def post(url, headers, payload, timeout, cancel=None):
+def post(url, headers, payload, timeout, cancel=None, *, require_model_match=False):
     if not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("Expected a positive finite chat timeout")
     if cancel is not None and cancel.is_set():
@@ -115,7 +117,7 @@ def post(url, headers, payload, timeout, cancel=None):
     if deadline <= time.monotonic():
         raise TimeoutError("Review deadline exceeded")
     # Keep credentials and prompts off command lines, disk and diagnostics.
-    packet = json.dumps([url, headers, payload, deadline]).encode()
+    packet = json.dumps([url, headers, payload, deadline, require_model_match]).encode()
     with subprocess.Popen(
         [sys.executable, "-I", "-S", str(Path(__file__).resolve())],
         stdin=subprocess.PIPE,
@@ -145,6 +147,8 @@ def post(url, headers, payload, timeout, cancel=None):
     data = json.loads(result)
     if data.get("timeout") or time.monotonic() >= deadline:
         raise TimeoutError("Chat deadline exceeded")
+    if data.get("wrong_model"):
+        raise RuntimeError("Gateway response model differs from requested model")
     if "choice" not in data:
         raise ChatError(data.get("status"))
     return data["choice"], data.get("usage", {})

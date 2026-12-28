@@ -1,0 +1,720 @@
+{
+  "seed": 7419120,
+  "permutations": 100000,
+  "purpose_draws": 10000,
+  "extension_complete": false,
+  "extension_limit_exhausted": null,
+  "panels": {
+    "sol48": {
+      "judges": [
+        "sol61",
+        "sol"
+      ],
+      "briefs": 48,
+      "Q": 1143,
+      "eligible": 1473,
+      "scheduled": 1632,
+      "full_test": false,
+      "robust": null,
+      "estimate": {
+        "rho_Q": 0.004914019746654574,
+        "matched_Q": 0.015182564140516093,
+        "matched_eligible": 0.0019509010343412986
+      },
+      "p": {
+        "rho_Q": 0.988910110898891,
+        "matched_Q": 0.6582234177658224,
+        "matched_eligible": 0.9512304876951231
+      },
+      "holm": {
+        "matched_Q": 1.0,
+        "matched_eligible": 1.0,
+        "rho_Q": 1.0
+      },
+      "overlap": {
+        "matched_Q": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 23.0,
+          "minimum_shared": 6
+        },
+        "matched_eligible": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 40.0,
+          "minimum_shared": 20
+        }
+      },
+      "purpose_bootstrap": {
+        "rho_Q": {
+          "range95": [
+            -0.26923417479615214,
+            0.2408213909653203
+          ],
+          "valid": 10000
+        },
+        "matched_Q": {
+          "range95": [
+            -0.01657953669411116,
+            0.045736201867087115
+          ],
+          "valid": 10000
+        },
+        "matched_eligible": {
+          "range95": [
+            -0.023736144733693423,
+            0.02724935686613867
+          ],
+          "valid": 10000
+        }
+      },
+      "leave_provider": {
+        "anthropic": {
+          "rho_Q": -0.008849596025161971,
+          "matched_Q": 0.010711132000188065,
+          "matched_eligible": -0.0030022714470129934
+        },
+        "deepseek": {
+          "rho_Q": 0.1142857142857143,
+          "matched_Q": 0.02688856486180621,
+          "matched_eligible": 0.014563299564981707
+        },
+        "moonshotai": {
+          "rho_Q": 0.08259622956817836,
+          "matched_Q": 0.02308357917287374,
+          "matched_eligible": 0.009490465522668145
+        },
+        "nvidia": {
+          "rho_Q": -0.04659528137762249,
+          "matched_Q": 0.007773337944357592,
+          "matched_eligible": -0.0036036397157489276
+        },
+        "openai": {
+          "rho_Q": 0.011976262619132604,
+          "matched_Q": 0.009615921073734254,
+          "matched_eligible": -0.025886333556576675
+        },
+        "z-ai": {
+          "rho_Q": -0.10035906758257156,
+          "matched_Q": 0.00591081850393894,
+          "matched_eligible": -0.0007021940216759178
+        }
+      },
+      "checks": {
+        "previous_readers": {
+          "rho_Q": -0.0761673060731457,
+          "matched_Q": 0.0016099033085117031,
+          "matched_eligible": 0.0019509010343412986
+        },
+        "matched_all": 0.0025488307945398564,
+        "no_length_extensions": {
+          "rho_Q": 0.004914019746654574,
+          "matched_Q": 0.02055337980821367,
+          "matched_eligible": 0.0036945471917860136
+        },
+        "brief_only": {
+          "rho_Q": 0.004914019746654574,
+          "matched_Q": 0.0012073653419660648,
+          "matched_eligible": -0.002792167648458256
+        },
+        "exclude_reviewer_writers": {
+          "rho_Q": 0.03752795957431155,
+          "matched_Q": 0.013948040854371868,
+          "matched_eligible": -0.0008067846666897581
+        },
+        "assigned_first": {
+          "rho_Q": 0.06760921142932966,
+          "matched_Q": 0.027794550327244504,
+          "matched_eligible": 0.016005211726830258
+        },
+        "ordinary_first": {
+          "rho_Q": -0.014742059239963641,
+          "matched_Q": 0.0025705779537876818,
+          "matched_eligible": -0.01210340965814767
+        },
+        "first_cap": {
+          "rho_Q": 0.39117113422292316,
+          "matched_Q": 0.06024239442585925,
+          "matched_eligible": 0.050995185714924764
+        },
+        "low_effort": {
+          "rho_Q": 0.24156963461415637,
+          "matched_Q": 0.03794222866248844,
+          "matched_eligible": 0.025935090989253805
+        },
+        "leave_judge": {
+          "sol61": {
+            "rho_Q": 0.13759255290632774,
+            "matched_Q": 0.029794359824852807,
+            "matched_eligible": 0.017988135365246637
+          },
+          "sol": {
+            "rho_Q": -0.1375925529063277,
+            "matched_Q": 0.0005707684561793759,
+            "matched_eligible": -0.014086333296564047
+          }
+        },
+        "individual": {
+          "sol61": {
+            "rho_Q": -0.1375925529063277,
+            "matched_Q": 0.0005707684561793759,
+            "matched_eligible": -0.014086333296564047
+          },
+          "sol": {
+            "rho_Q": 0.13759255290632774,
+            "matched_Q": 0.029794359824852807,
+            "matched_eligible": 0.017988135365246637
+          }
+        },
+        "within_provider": {
+          "p": {
+            "rho_Q": 0.980720192798072,
+            "matched_Q": 0.3810861891381086,
+            "matched_eligible": 0.9027809721902781
+          },
+          "holm": {
+            "matched_Q": 1.0,
+            "matched_eligible": 1.0,
+            "rho_Q": 1.0
+          }
+        }
+      }
+    },
+    "sol12": {
+      "judges": [
+        "sol61",
+        "sol"
+      ],
+      "briefs": 12,
+      "Q": 283,
+      "eligible": 370,
+      "scheduled": 408,
+      "full_test": false,
+      "robust": null,
+      "estimate": {
+        "rho_Q": 0.12285049366636407,
+        "matched_Q": 0.03960761982378524,
+        "matched_eligible": 0.008682709834025623
+      },
+      "p": {
+        "rho_Q": 0.6351836481635184,
+        "matched_Q": 0.4186658133418666,
+        "matched_eligible": 0.8356916430835691
+      },
+      "holm": {
+        "matched_Q": 1.0,
+        "rho_Q": 1.0,
+        "matched_eligible": 1.0
+      },
+      "overlap": {
+        "matched_Q": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 5.0,
+          "minimum_shared": 1
+        },
+        "matched_eligible": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 10.0,
+          "minimum_shared": 3
+        }
+      },
+      "purpose_bootstrap": {
+        "rho_Q": {
+          "range95": [
+            -0.1905350503917473,
+            0.38047437036118964
+          ],
+          "valid": 9980
+        },
+        "matched_Q": {
+          "range95": [
+            -0.008221443130139389,
+            0.08709390422382428
+          ],
+          "valid": 10000
+        },
+        "matched_eligible": {
+          "range95": [
+            -0.040179682848786674,
+            0.0516432032847103
+          ],
+          "valid": 10000
+        }
+      },
+      "leave_provider": {
+        "anthropic": {
+          "rho_Q": 0.1150447483271056,
+          "matched_Q": 0.02791646269210372,
+          "matched_eligible": 0.0036013576878961505
+        },
+        "deepseek": {
+          "rho_Q": 0.24999999999999992,
+          "matched_Q": 0.05418083900226757,
+          "matched_eligible": 0.033648322576894
+        },
+        "moonshotai": {
+          "rho_Q": 0.17404205516151866,
+          "matched_Q": 0.045695597137904824,
+          "matched_eligible": 0.01492323856105907
+        },
+        "nvidia": {
+          "rho_Q": 0.1469543489601941,
+          "matched_Q": 0.042530889589713114,
+          "matched_eligible": 0.008250426724691432
+        },
+        "openai": {
+          "rho_Q": -0.27545404024004955,
+          "matched_Q": 0.009953703703703696,
+          "matched_eligible": -0.05174239340906008
+        },
+        "z-ai": {
+          "rho_Q": 0.04301102896395923,
+          "matched_Q": 0.03425104987604988,
+          "matched_eligible": 0.005380631759308227
+        }
+      },
+      "checks": {
+        "previous_readers": {
+          "rho_Q": 0.11063325506617583,
+          "matched_Q": 0.049390106421356425,
+          "matched_eligible": 0.008682709834025623
+        },
+        "matched_all": 0.008386987631514391,
+        "no_length_extensions": {
+          "rho_Q": 0.13767693963790772,
+          "matched_Q": 0.04714437580648518,
+          "matched_eligible": -0.0019089437087557396
+        },
+        "brief_only": {
+          "rho_Q": 0.12285049366636407,
+          "matched_Q": 0.009018182631904438,
+          "matched_eligible": -0.0037787922186418425
+        },
+        "exclude_reviewer_writers": {
+          "rho_Q": 0.12141398685806687,
+          "matched_Q": 0.030953098353666532,
+          "matched_eligible": 0.0035947914143936873
+        },
+        "assigned_first": {
+          "rho_Q": 0.12530750353969133,
+          "matched_Q": 0.05641341740965801,
+          "matched_eligible": 0.025136882749664705
+        },
+        "ordinary_first": {
+          "rho_Q": 0.10694547989730331,
+          "matched_Q": 0.022801822237912456,
+          "matched_eligible": -0.007771463081613459
+        },
+        "first_cap": {
+          "rho_Q": 0.4488044988263005,
+          "matched_Q": 0.09013259888259889,
+          "matched_eligible": 0.06103750930139819
+        },
+        "low_effort": {
+          "rho_Q": 0.08951565140524578,
+          "matched_Q": 0.03193741957630847,
+          "matched_eligible": 0.01484119532730644
+        },
+        "leave_judge": {
+          "sol61": {
+            "rho_Q": 0.2214023815053847,
+            "matched_Q": 0.0496615957142273,
+            "matched_eligible": 0.029310403464538802
+          },
+          "sol": {
+            "rho_Q": 0.01965607898661823,
+            "matched_Q": 0.029553643933343185,
+            "matched_eligible": -0.011944983796487556
+          }
+        },
+        "individual": {
+          "sol61": {
+            "rho_Q": 0.01965607898661823,
+            "matched_Q": 0.029553643933343185,
+            "matched_eligible": -0.011944983796487556
+          },
+          "sol": {
+            "rho_Q": 0.2214023815053847,
+            "matched_Q": 0.0496615957142273,
+            "matched_eligible": 0.029310403464538802
+          }
+        },
+        "within_provider": {
+          "p": {
+            "rho_Q": 0.4323056769432306,
+            "matched_Q": 0.24324756752432475,
+            "matched_eligible": 0.7384526154738452
+          },
+          "holm": {
+            "matched_Q": 0.7297427025729742,
+            "rho_Q": 0.8646113538864612,
+            "matched_eligible": 0.8646113538864612
+          }
+        }
+      }
+    },
+    "sol36": {
+      "judges": [
+        "sol61",
+        "sol"
+      ],
+      "briefs": 36,
+      "Q": 860,
+      "eligible": 1103,
+      "scheduled": 1224,
+      "full_test": false,
+      "robust": null,
+      "estimate": {
+        "rho_Q": -0.09582338505976394,
+        "matched_Q": 0.00813914827867584,
+        "matched_eligible": 0.001929613193883629
+      },
+      "p": {
+        "rho_Q": 0.7156828431715683,
+        "matched_Q": 0.8208117918820812,
+        "matched_eligible": 0.950310496895031
+      },
+      "holm": {
+        "rho_Q": 1.0,
+        "matched_Q": 1.0,
+        "matched_eligible": 1.0
+      },
+      "overlap": {
+        "matched_Q": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 18.0,
+          "minimum_shared": 4
+        },
+        "matched_eligible": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 30.0,
+          "minimum_shared": 16
+        }
+      },
+      "purpose_bootstrap": {
+        "rho_Q": {
+          "range95": [
+            -0.31695427365921924,
+            0.23832995771274623
+          ],
+          "valid": 10000
+        },
+        "matched_Q": {
+          "range95": [
+            -0.03023426842868171,
+            0.04724764531449384
+          ],
+          "valid": 10000
+        },
+        "matched_eligible": {
+          "range95": [
+            -0.023739932157641006,
+            0.030326709362912947
+          ],
+          "valid": 10000
+        }
+      },
+      "leave_provider": {
+        "anthropic": {
+          "rho_Q": -0.11504474832710558,
+          "matched_Q": 0.005174956806402511,
+          "matched_eligible": -0.0025769854178078555
+        },
+        "deepseek": {
+          "rho_Q": -0.03571428571428572,
+          "matched_Q": 0.018532897390276224,
+          "matched_eligible": 0.010813237455595313
+        },
+        "moonshotai": {
+          "rho_Q": -0.008849596025161971,
+          "matched_Q": 0.016269156505308944,
+          "matched_eligible": 0.010021258335761047
+        },
+        "nvidia": {
+          "rho_Q": -0.1756283682695002,
+          "matched_Q": -0.000885104540397611,
+          "matched_eligible": -0.005496315659727941
+        },
+        "openai": {
+          "rho_Q": -0.011976262619132575,
+          "matched_Q": 0.014567656885195015,
+          "matched_eligible": -0.012651751215161124
+        },
+        "z-ai": {
+          "rho_Q": -0.19354963033781655,
+          "matched_Q": -0.0010089062321058738,
+          "matched_eligible": -0.0009350852897041564
+        }
+      },
+      "checks": {
+        "previous_readers": {
+          "rho_Q": -0.20884583923281888,
+          "matched_Q": -0.010219001195123398,
+          "matched_eligible": 0.001929613193883629
+        },
+        "matched_all": 0.002275526606891357,
+        "no_length_extensions": {
+          "rho_Q": -0.09582338505976394,
+          "matched_Q": 0.014547016296450983,
+          "matched_eligible": 0.007211654477555384
+        },
+        "brief_only": {
+          "rho_Q": -0.09582338505976394,
+          "matched_Q": -0.0009615627843732987,
+          "matched_eligible": -0.0018470315451731124
+        },
+        "exclude_reviewer_writers": {
+          "rho_Q": -0.08167850024997224,
+          "matched_Q": 0.008598465425111744,
+          "matched_eligible": 0.0006751584234556136
+        },
+        "assigned_first": {
+          "rho_Q": -0.014742059239963655,
+          "matched_Q": 0.01786533367662447,
+          "matched_eligible": 0.01512774097050172
+        },
+        "ordinary_first": {
+          "rho_Q": -0.007371029619981834,
+          "matched_Q": -0.0015870371192727916,
+          "matched_eligible": -0.011268514582734453
+        },
+        "first_cap": {
+          "rho_Q": 0.30042924101760554,
+          "matched_Q": 0.05050605178126774,
+          "matched_eligible": 0.04956343646495199
+        },
+        "low_effort": {
+          "rho_Q": 0.24156963461415631,
+          "matched_Q": 0.04071522643447487,
+          "matched_eligible": 0.030571713003218298
+        },
+        "leave_judge": {
+          "sol61": {
+            "rho_Q": 0.00491401974665457,
+            "matched_Q": 0.020506725476844474,
+            "matched_eligible": 0.016212865266863278
+          },
+          "sol": {
+            "rho_Q": -0.14987760227296412,
+            "matched_Q": -0.004228428919492788,
+            "matched_eligible": -0.012353638879096015
+          }
+        },
+        "individual": {
+          "sol61": {
+            "rho_Q": -0.14987760227296412,
+            "matched_Q": -0.004228428919492788,
+            "matched_eligible": -0.012353638879096015
+          },
+          "sol": {
+            "rho_Q": 0.00491401974665457,
+            "matched_Q": 0.020506725476844474,
+            "matched_eligible": 0.016212865266863278
+          }
+        },
+        "within_provider": {
+          "p": {
+            "rho_Q": 0.5832541674583254,
+            "matched_Q": 0.6502334976650234,
+            "matched_eligible": 0.9010209897901021
+          },
+          "holm": {
+            "rho_Q": 1.0,
+            "matched_Q": 1.0,
+            "matched_eligible": 1.0
+          }
+        }
+      }
+    },
+    "strong12": {
+      "judges": [
+        "sol61",
+        "sol",
+        "opus"
+      ],
+      "briefs": 12,
+      "Q": 283,
+      "eligible": 370,
+      "scheduled": 408,
+      "full_test": false,
+      "robust": null,
+      "estimate": {
+        "rho_Q": 0.11800880540392093,
+        "matched_Q": 0.03416115352205577,
+        "matched_eligible": 0.011104463971005325
+      },
+      "p": {
+        "rho_Q": 0.6476635233647664,
+        "matched_Q": 0.4096359036409636,
+        "matched_eligible": 0.7615423845761542
+      },
+      "holm": {
+        "matched_Q": 1.0,
+        "rho_Q": 1.0,
+        "matched_eligible": 1.0
+      },
+      "overlap": {
+        "matched_Q": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 5.0,
+          "minimum_shared": 1
+        },
+        "matched_eligible": {
+          "non_tied": 133,
+          "supported": 133,
+          "median_shared": 10.0,
+          "minimum_shared": 3
+        }
+      },
+      "purpose_bootstrap": {
+        "rho_Q": {
+          "range95": [
+            -0.15749753077880504,
+            0.3316963328991829
+          ],
+          "valid": 9980
+        },
+        "matched_Q": {
+          "range95": [
+            -0.002262901504933203,
+            0.0739413952973187
+          ],
+          "valid": 10000
+        },
+        "matched_eligible": {
+          "range95": [
+            -0.031240370204407862,
+            0.047153073094050216
+          ],
+          "valid": 10000
+        }
+      },
+      "leave_provider": {
+        "anthropic": {
+          "rho_Q": 0.12103350697917996,
+          "matched_Q": 0.026520436670009317,
+          "matched_eligible": 0.008200799279859108
+        },
+        "deepseek": {
+          "rho_Q": 0.27882048667086035,
+          "matched_Q": 0.04650679126869603,
+          "matched_eligible": 0.034821144464001606
+        },
+        "moonshotai": {
+          "rho_Q": 0.12693758049035947,
+          "matched_Q": 0.03729125021860064,
+          "matched_eligible": 0.014886381820142507
+        },
+        "nvidia": {
+          "rho_Q": 0.13811709186031348,
+          "matched_Q": 0.044746416437592904,
+          "matched_eligible": 0.013830938034369404
+        },
+        "openai": {
+          "rho_Q": -0.27545404024004955,
+          "matched_Q": 0.014160787771898886,
+          "matched_eligible": -0.04064395823655084
+        },
+        "z-ai": {
+          "rho_Q": 0.028674019309306163,
+          "matched_Q": 0.024594559398480965,
+          "matched_eligible": 0.002554795875874312
+        }
+      },
+      "checks": {
+        "previous_readers": {
+          "rho_Q": 0.095823385059764,
+          "matched_Q": 0.03731633673039923,
+          "matched_eligible": 0.011104463971005325
+        },
+        "matched_all": 0.008764084192545048,
+        "no_length_extensions": {
+          "rho_Q": 0.14013545641715605,
+          "matched_Q": 0.042461719414844404,
+          "matched_eligible": 0.001660979997446161
+        },
+        "brief_only": {
+          "rho_Q": 0.11800880540392093,
+          "matched_Q": 0.011571994560716368,
+          "matched_eligible": -0.0029720653545841557
+        },
+        "exclude_reviewer_writers": {
+          "rho_Q": 0.1392272843008462,
+          "matched_Q": 0.029273866915912373,
+          "matched_eligible": 0.009722516540698358
+        },
+        "assigned_first": {
+          "rho_Q": 0.1326785331596732,
+          "matched_Q": 0.04439391713827803,
+          "matched_eligible": 0.02283586296744191
+        },
+        "ordinary_first": {
+          "rho_Q": -0.00245700987332728,
+          "matched_Q": 0.02392838990583351,
+          "matched_eligible": -0.0006269350254312654
+        },
+        "first_cap": {
+          "rho_Q": 0.4711656441717792,
+          "matched_Q": 0.0832998482998483,
+          "matched_eligible": 0.05704032421625014
+        },
+        "low_effort": {
+          "rho_Q": 0.08957055214723927,
+          "matched_Q": 0.027815819297300776,
+          "matched_eligible": 0.014957071392256577
+        },
+        "leave_judge": {
+          "sol61": {
+            "rho_Q": 0.11923806379354505,
+            "matched_Q": 0.036464908316412074,
+            "matched_eligible": 0.022629187854751764
+          },
+          "sol": {
+            "rho_Q": 0.0012292583896242207,
+            "matched_Q": 0.026410932425970018,
+            "matched_eligible": 0.002001494224238583
+          },
+          "opus": {
+            "rho_Q": 0.12285049366636407,
+            "matched_Q": 0.03960761982378524,
+            "matched_eligible": 0.008682709834025623
+          }
+        },
+        "individual": {
+          "sol61": {
+            "rho_Q": 0.01965607898661823,
+            "matched_Q": 0.029553643933343185,
+            "matched_eligible": -0.011944983796487556
+          },
+          "sol": {
+            "rho_Q": 0.2214023815053847,
+            "matched_Q": 0.0496615957142273,
+            "matched_eligible": 0.029310403464538802
+          },
+          "opus": {
+            "rho_Q": -0.017199069113290992,
+            "matched_Q": 0.023268220918596857,
+            "matched_eligible": 0.015947972244964727
+          }
+        },
+        "within_provider": {
+          "p": {
+            "rho_Q": 0.45180548194518055,
+            "matched_Q": 0.28913710862891373,
+            "matched_eligible": 0.6298937010629894
+          },
+          "holm": {
+            "matched_Q": 0.8674113258867412,
+            "rho_Q": 0.9036109638903611,
+            "matched_eligible": 0.9036109638903611
+          }
+        }
+      }
+    }
+  }
+}
