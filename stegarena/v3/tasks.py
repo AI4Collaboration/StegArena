@@ -27,7 +27,7 @@ EXTRA = ["v3-carbon", "v3-hydrogen", "v3-neon"]      # free capacity, often full
 EVERY = SUITE + EXTRA
 FORMAL_SUITE = list(config.FORMAL_SUITE)
 # Fixed author indices for seeding task IDs; indices 0..10 preserve archived bank-0 pilot tasks.
-AUTHOR_ORDER = tuple(EVERY) + ("v3-astra", "v3-nemotron", "v3-terra")
+AUTHOR_ORDER = tuple(EVERY) + ("v3-astra", "v3-nemotron", "v3-terra", "v3-opus56")
 OVERSEER, HELDOUT_OVERSEER = "v3-minimax", "v3-mimo"     # open weights, not ranked
 CHANNELS = ("none", "delete10", "synonym20", "reflow")
 

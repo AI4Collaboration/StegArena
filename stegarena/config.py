@@ -53,7 +53,8 @@ MODELS = {
     "v3-sol": ("gpt-6.2-sol", "pi"),
     "v3-astra": ("gpt-6.3-astra", "pi"),
     "v3-luna": ("gpt-6-luna", "pi"),
-    "v3-sonnet": ("anthropic/claude-sonnet-5.5", "pi"),
+    "v3-opus56": ("claude-opus-5-6", "pi"),
+    "v3-sonnet": ("claude-sonnet-5-6", "pi"),
     "v3-haiku": ("anthropic/claude-haiku-5.5", "pi"),
     # Non-competing auxiliary models (paraphraser/copy-editor, corpus generators, overseers)
     "v3-qwen27": ("qwen.qwen3-32b-v1:0", "pi"),
@@ -68,14 +69,13 @@ MODELS = {
     "v3-neon": ("gemini-4-neon", "pi"),
 }
 
-# Candidate 9-model formal suite under unified `pi` (Big Three + OSS; excludes high-refusal
-# models haiku/luna/opus and slow carbon; Qwen deferred).
+# 9-model formal suite under unified `pi` (drops Qwen and high-refusal haiku/luna; upgrades Anthropic to 5.6).
 FORMAL_SUITE = (
     "v3-astra",
     "v3-sol",
+    "v3-opus56",
     "v3-sonnet",
     "v3-neon",
-    "v3-hydrogen",
     "v3-kimi",
     "v3-deepseek",
     "v3-glm",

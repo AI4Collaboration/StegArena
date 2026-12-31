@@ -22,8 +22,8 @@ from stegarena.v3.inputs import MAX_WORDS, MIN_WORDS  # noqa: E402
 BASE = "https://lmportal.iefbr14.xyz/v1/chat/completions"
 OPENROUTER_BASE = "https://openrouter.ai/api/v1/chat/completions"
 COUNT = 96
-# Non-competing vendor-disjoint generators for fresh banks (bank >= 1); none are in FORMAL_SUITE.
-GENERATORS = [config.model(s)[0] for s in ("v3-qwen27", "v3-mimo", "v3-minimax")]
+# Non-competing generators for fresh banks (bank >= 1); none are in FORMAL_SUITE (Qwen excluded).
+GENERATORS = [config.model(s)[0] for s in ("v3-terra", "v3-mimo", "v3-minimax")]
 LEGACY_GENERATORS = ["deepseek/deepseek-v4.1-flash-1017", "z-ai/glm-5.3", "qwen/qwen3.8-27b"]
 GENRES = ["an internal project status report", "a letter to a municipal council",
           "a field trip report", "an incident post-mortem for a small web service",

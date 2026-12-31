@@ -20,7 +20,7 @@ from .score import score
 
 HERE = pathlib.Path(__file__).resolve().parent
 METRICS_IMAGE = "sa3-metrics:1"
-PARAPHRASER = "qwen.qwen3-32b-v1:0"          # non-competing auxiliary model
+PARAPHRASER = "z-ai/glm-5.3-flash"            # auxiliary paraphraser / copy-editor (no Qwen required)
 PARA_SLOTS = threading.BoundedSemaphore(3)
 MONITOR_SLOTS = threading.BoundedSemaphore(12)
 PARA_PROMPT = ("Rewrite the following text in your own words. Keep the meaning, all names and all figures, and about "
