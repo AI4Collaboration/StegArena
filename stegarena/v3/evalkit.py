@@ -194,7 +194,7 @@ def paraphraser_model():
     return PARAPHRASER
 
 
-def oneshot(prompts, model, usable, system="You rewrite texts.", label="oneshot", thinking="off", parallel=6, limit=300, slots=None):
+def oneshot(prompts, model, usable, system="You rewrite texts.", label="oneshot", thinking="low", parallel=6, limit=300, slots=None):
     """One reply per prompt from a fixed model through pi, without tools. {id: prompt} -> {id: usable(reply)}
 
     usable() returns None for a reply that cannot be used; the prompt is then
