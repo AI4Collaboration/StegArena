@@ -37,8 +37,9 @@ if [ "$RUNTIME" = "local" ]; then
   if [ -f "$PIDFILE" ]; then
     OLD_PID=$(cat "$PIDFILE" 2>/dev/null || true)
     [ -n "$OLD_PID" ] && kill "$OLD_PID" 2>/dev/null || true
-    sleep 0.3
   fi
+  pkill -f "tools/v3/gateway_proxy.py" 2>/dev/null || true
+  sleep 0.4
   STEGARENA_PROXY_BIND=127.0.0.1 \
   STEGARENA_PROXY_PORT=8080 \
   STEGARENA_PROXY_TOKENS="$DATA/proxy/tokens" \

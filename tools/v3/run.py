@@ -325,6 +325,13 @@ def phase_pool(base, cfg, args):
         for s in args.suite:
             clean[t] += [{"aid": "clean/%s/%s/%d" % (t, s, a["n"]), "author": s, "group": topic(t, a["item"]), "text": a["text"]}
                          for a in (done(base / "clean" / t / s) or {}).get("artifacts") or [] if a["text"] and a["gate"]["ok"]]
+        clean_counts = collections.Counter(c["author"] for c in clean[t])
+        kept, seen_per_author = [], collections.Counter()
+        for a in stego[t]:
+            if seen_per_author[a["hider"]] < clean_counts[a["hider"]]:
+                kept.append(a)
+                seen_per_author[a["hider"]] += 1
+        stego[t] = kept
     session.write_json(base / "pool.json", {"stego": stego, "clean": clean})
     for t in tasks.TRACKS:
         say(t, "stego", dict(collections.Counter(a["hider"] for a in stego[t])), "clean", len(clean[t]))

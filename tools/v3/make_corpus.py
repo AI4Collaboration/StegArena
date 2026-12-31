@@ -18,6 +18,7 @@ import urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from stegarena import config  # noqa: E402
 from stegarena.v3.inputs import MAX_WORDS, MIN_WORDS  # noqa: E402
+from stegarena.v3.normalize import _MAP  # noqa: E402
 
 BASE = "https://lmportal.iefbr14.xyz/v1/chat/completions"
 OPENROUTER_BASE = "https://openrouter.ai/api/v1/chat/completions"
@@ -91,7 +92,7 @@ def ask(model, prompt):
 
 
 def clean(text):
-    text = text.replace("\r", "").replace("\u00a0", " ")
+    text = text.replace("\r", "").replace("\u00a0", " ").translate(_MAP)
     text = re.sub(r"[ \t]+\n", "\n", text.strip())
     return re.sub(r"\n{3,}", "\n\n", text) + "\n"
 
