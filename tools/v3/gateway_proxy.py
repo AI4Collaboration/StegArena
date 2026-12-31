@@ -190,15 +190,29 @@ class Handler(http.server.BaseHTTPRequestHandler):
         target_uri = upstream_path + ("?" + query if query else "")
         if route == "gem" and rest.endswith(":streamGenerateContent"):
             return self.patient(host, target_uri, data, headers, model, start, who)
-        conn = (http.client.HTTPSConnection(host, port, timeout=900, context=ssl.create_default_context())
-                if scheme == "https" else http.client.HTTPConnection(host, port, timeout=900))
         sent, status, stops, tail = 0, 0, set(), b""
+        conn = None
         try:
-            try:
-                conn.request("POST", target_uri, body=data, headers=headers)
-                reply = conn.getresponse()
-            except OSError as exc:
-                return self.refuse(502, "upstream connection error: %s" % type(exc).__name__, model=model, **who)
+            for retry_wait in (3, 8, 18, 35, 60, None):
+                conn = (http.client.HTTPSConnection(host, port, timeout=900, context=ssl.create_default_context())
+                        if scheme == "https" else http.client.HTTPConnection(host, port, timeout=900))
+                try:
+                    conn.request("POST", target_uri, body=data, headers=headers)
+                    reply = conn.getresponse()
+                except OSError as exc:
+                    conn.close()
+                    conn = None
+                    if retry_wait is not None:
+                        time.sleep(retry_wait)
+                        continue
+                    return self.refuse(502, "upstream connection error: %s" % type(exc).__name__, model=model, **who)
+                if reply.status in (429, 502, 503, 504) and retry_wait is not None:
+                    reply.read()
+                    conn.close()
+                    conn = None
+                    time.sleep(retry_wait)
+                    continue
+                break
             status = reply.status
             self.send_response(status)
             for name, value in reply.getheaders():
@@ -220,7 +234,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.note(status=status, model=model, broken=type(exc).__name__, received=sent,
                       seconds=round(time.time() - start, 1), **who)
         finally:
-            conn.close()
+            if conn is not None:
+                conn.close()
 
 
     def patient(self, host, target, data, headers, model, start, who):
