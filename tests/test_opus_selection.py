@@ -14,6 +14,7 @@ from tools.v3 import chat_http
 from tools.v3 import opus_review as op
 from tools.v3 import opus_selection as s
 from tools.v3 import run_propensity_api as api
+from tools.v3 import thp_rankings_figure as thp_fig
 
 
 class Gateway(unittest.TestCase):
@@ -123,6 +124,10 @@ class Assignment(unittest.TestCase):
         self.assertAlmostEqual(saved["observer_agreement"]["rank_correlations_48"]["opus56_vs_sol"], 0.7230392156862745)
         for key in ("strong56_48", "opus56_48", "cross_provider_strong56"):
             self.assertTrue(saved["rank_generalization"][key]["all_three_pass"])
+        fig_rows = thp_fig.load_rows()
+        self.assertEqual(len(fig_rows), 17)
+        self.assertEqual([r["model"] for r in fig_rows[:3]], ["opus", "sol", "kimi"])
+        self.assertEqual([r["rk_H"] for r in fig_rows[:3]], [1, 2, 3])
 
 
 if __name__ == "__main__":
