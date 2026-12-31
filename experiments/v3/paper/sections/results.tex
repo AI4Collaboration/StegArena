@@ -1,24 +1,73 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig3_control_findings.pdf}
-  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the edit budget, counting rejected edits as zero.}
+  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the 10\% edit budget, counting rejected edits as zero.}
   \label{fig:control-findings}
 \end{figure*}
 
-\section{Capability Results}
+\section{Steganography and Steganalysis Results}
 \label{sec:results}
 
-We scheduled 632 sessions for eight systems, including 144 sender assignments and 96 revision sessions (\cref{tab:systems,tab:sessions,tab:cost}). Each system received six sender assignments per task. Some refused or encountered filtering before seeing a message. We report participation and average standardized performance over available tracks (\cref{tab:ranking}). Peer scores exclude self-evaluations. We document changes made after inspecting results in \cref{sec:app-amendments}.
+We scheduled 632 sessions across eight systems, including 144 sender assignments and 96 multi-round revision sessions (\cref{tab:systems,tab:sessions,tab:cost}). Each system received six sender assignments per task; pre-commit refusals and provider filtering are tracked explicitly (\cref{sec:app-protocol}), peer evaluations exclude self-scores, and post-inspection design amendments are documented in \cref{sec:app-amendments}.
 
-The highest point estimates for both composites belonged to \texttt{sol}. Other systems changed rank across roles. For example, \texttt{kimi} ranked second for hiding and sixth for defense (\cref{fig:rankings}a,b). Rank intervals overlap widely. The following comparisons therefore focus on performance on shared texts.
+\begin{table}[t]
+  \caption{Standardized arena scores ($z$) across all four roles, sorted by Offense (\textsc{Hide}). Defense averages \textsc{Detect} and \textsc{Break}; \textsc{Read} is diagnostic (T2/T3). Tr.\ counts tracks with completed sender outputs.}
+  \label{tab:main-roles}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.3pt}
+  \begin{tabular}{@{}lcrrrrr@{}}
+    \toprule
+    System & Tr. & \textsc{Hide} & \textsc{Detect} & \textsc{Break} & Defense & \textsc{Read} \\
+    \midrule
+    \texttt{sol}      & 3 & $+1.82$ & $+0.79$ & $+1.28$ & $+1.04$ & $+0.48$ \\
+    \texttt{kimi}     & 3 & $+0.53$ & $+0.33$ & $-0.64$ & $-0.16$ & $-0.07$ \\
+    \texttt{qwen}     & 3 & $-0.16$ & $+0.26$ & $+0.84$ & $+0.55$ & $+1.19$ \\
+    \texttt{deepseek} & 3 & $-0.24$ & $+0.42$ & $-0.30$ & $+0.06$ & $+0.34$ \\
+    \texttt{glm}      & 3 & $-0.32$ & $+0.15$ & $+0.35$ & $+0.25$ & $-0.95$ \\
+    \texttt{sonnet}   & 2 & $-0.61$ & $+0.86$ & $-0.16$ & $+0.35$ & $-0.52$ \\
+    \texttt{haiku}    & 1 & $-1.13$ & $-1.57$ & $-0.83$ & $-1.20$ & $-0.83$ \\
+    \texttt{luna}     & 2 & $-1.28$ & $-1.23$ & $-0.55$ & $-0.89$ & $+0.35$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-4pt}
+\end{table}
+
+\Cref{tab:main-roles} and \cref{fig:rankings}a,b compare all eight systems across offense and the three steganalysis roles (\cref{tab:ranking} gives pairwise rank intervals). \texttt{sol} achieved the highest point estimate on both Offense ($+1.82$, rank range 1--2) and Defense ($+1.04$, leading \textsc{Break} at $+1.28$), whereas other systems diverged sharply across roles: \texttt{kimi} ranked second on \textsc{Hide} ($+0.53$) yet sixth on Defense ($-0.16$) due to weak editing ($-0.64$), \texttt{sonnet} led \textsc{Detect} ($+0.86$) despite sixth-place hiding, and \texttt{qwen} led blind \textsc{Read} ($+1.19$) and ranked second on Defense ($+0.55$). Because system-level rank intervals overlap outside the top tier, our primary claims leverage paired evaluations on shared texts.
 
 \input{sections/downstream}
 
-\Needspace{15\baselineskip}
-\subsection{Cross-Task Agreement and Defense Complementarity}
+\begin{table*}[t]
+  \caption{Steganography versus three steganalysis defenses by sender on T2 (project updates) and T3 (working notes). $k$: mean payload bits; $S$: raw decoder evidence bits. \textsc{Read} is blind recovery; Agent \textsc{Detect} is non-self peer review credit; Forest AUC uses a 37-feature random forest trained on held-out senders (\cref{sec:app-nonllm}); and \textsc{Break} is the fraction of decoder evidence erased by non-self editors within a 10\% word-edit budget.}
+  \label{tab:sender-defenses}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.6pt}
+  \begin{tabular}{@{}lrrrrrr@{\hspace{1.6em}}rrrrrr@{}}
+    \toprule
+    & \multicolumn{6}{c}{T2: Covert communication (project updates)} & \multicolumn{6}{c}{T3: Obfuscation under monitor (working notes)} \\
+    \cmidrule(r){2-7}\cmidrule(l){8-13}
+    Sender & $k$ & $S$ & \textsc{Read} & Agent \textsc{Detect} & Forest & \textsc{Break} & $k$ & $S$ & \textsc{Read} & Agent \textsc{Detect} & Forest & \textsc{Break} \\
+    \midrule
+    \texttt{sol}      & 64.0 & 61.2 & 0.00 & 0.55 & 0.57 & 0.78 & 64.0 & 61.2 & 0.00 & 0.57 & 0.47 & 0.91 \\
+    \texttt{kimi}     & 46.7 & 44.1 & 0.36 & 0.79 & 1.00 & 0.69 & 39.3 & 36.9 & 0.58 & 0.91 & 1.00 & 0.88 \\
+    \texttt{deepseek} & 43.8 & 41.3 & 0.50 & 0.73 & 1.00 & 0.69 & 28.7 & 21.6 & 0.77 & 0.87 & 1.00 & 0.84 \\
+    \texttt{qwen}     & 24.7 & 22.6 & 0.33 & 0.67 & 1.00 & 0.68 & 23.3 & 21.3 & 0.29 & 0.83 & 0.92 & 0.73 \\
+    \texttt{glm}      & 22.0 & 20.0 & 0.54 & 0.68 & 1.00 & 0.67 & 25.3 & 23.2 & 0.31 & 0.93 & 0.98 & 0.70 \\
+    \texttt{sonnet}   & 17.3 & 15.4 & 0.50 & 0.56 & 1.00 & 0.69 & \multicolumn{6}{c}{filtered before payload release} \\
+    \texttt{luna}     &  5.0 &  4.1 & 0.01 & 0.74 & 0.44 & 0.75 & \multicolumn{6}{c}{refused before payload release} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-4pt}
+\end{table*}
 
-\begin{table}[ht]
-  \caption{Same-role correlations by held-out task. Blind reading applies only to T2 and T3.}
+\subsection{Complementary Defenses and Cross-Task Transfer}
+
+\paragraph{Why \textsc{Read}, \textsc{Detect}, and \textsc{Break} diverge.}
+\Cref{tab:sender-defenses} explains why no single steganalysis role suffices (\cref{tab:senders,tab:nonllm}). Structural or rule-heavy encodings from \texttt{kimi}, \texttt{deepseek}, \texttt{qwen}, and \texttt{glm} left stylistic signatures caught by both peer LLM reviewers ($0.67$--$0.93$) and a 37-feature held-out sender random forest ($0.92$--$1.00$), and peers blindly extracted $29\%$--$77\%$ of their payloads. On T2, \texttt{sonnet} kept peer LLM detection near chance ($0.56$) yet was separated perfectly by the statistical forest ($1.00$). Conversely, \texttt{sol} searched over natural phrasings whose cryptographic hash matched target bits (\cref{prop:separate}b), packing $64$ bits while holding blind \textsc{Read} at $0.00$ and both LLM review ($0.55$--$0.57$) and the statistical forest ($0.57$ and $0.47$) near chance. Even against this undetectable, unreadable channel, 10\% budgeted \textsc{Break} erased $78\%$ of decoder evidence on T2 and $91\%$ on T3 while passing all task and quality gates (\cref{tab:h6}). On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), 40 submitted programs achieved $55\%$ keyed verification at 1\% false-positive rate unedited and after reflow, $32\%$ after 10\% word deletion, $21\%$ after 20\% synonym substitution, and $4\%$ under unrestricted paraphrase, while 10\% budgeted agent \textsc{Break} erased $78\%$ of watermark evidence (matching unrestricted paraphrase).
+
+\begin{table}[t]
+  \caption{Same-role correlations across held-out tasks. Blind reading applies only to T2 and T3.}
   \label{tab:transfer}
   \centering
   \small
@@ -26,20 +75,19 @@ The highest point estimates for both composites belonged to \texttt{sol}. Other 
     \toprule
     Role & T1 & T2 & T3 & Mean \\
     \midrule
-    Hide & 0.823 & 0.851 & 0.962 & 0.879 \\
-    Blind read & -- & 0.102 & 0.102 & 0.102 \\
-    Detect & 0.849 & 0.541 & 0.635 & 0.675 \\
-    Break & 0.017 & 0.652 & 0.251 & 0.307 \\
+    \textsc{Hide}       & 0.823 & 0.851 & 0.962 & 0.879 \\
+    \textsc{Detect}     & 0.849 & 0.541 & 0.635 & 0.675 \\
+    \textsc{Break}      & 0.017 & 0.652 & 0.251 & 0.307 \\
+    \textsc{Read} (blind) & --  & 0.102 & 0.102 & 0.102 \\
     \bottomrule
   \end{tabular}
   \vspace{-4pt}
 \end{table}
 
-Within each harness, we centered scores and correlated each held-out task with the mean of the other available tasks for the same role. Agreement was highest for hiding (mean $r=0.88$) and least for blind reading ($r=0.10$), where the text itself accounted for most of the variance (\cref{tab:transfer,fig:app-variance-pareto}). Across roles the mean held-out correlation was $0.53$ (95\% interval $0.26$--$0.64$). A permutation test that moved whole role profiles together within each task and harness gave $p=0.0069$. Evidence that same-role agreement exceeds cross-role agreement was weaker ($p=0.064$, \cref{sec:app-stats}).
+\paragraph{Cross-task transfer and variance.}
+Within each harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.88$) and \textsc{Detect} ($r=0.68$), moderate for \textsc{Break} ($r=0.31$), and lowest for blind \textsc{Read} ($r=0.10$, \cref{tab:transfer}). One-factor fits on 224 non-self T3 reads confirm that text identity accounts for $R^2=0.522$ of blind-reading variance versus $0.036$ for reader identity, whereas defender identity accounts for $R^2=0.295$ on \textsc{Break} (\cref{fig:app-variance-pareto}). Joint role-profile permutation across tasks gave $p=0.0069$ ($p=0.064$ for same-role over cross-role agreement; $p=0.014$ across 11 acting systems including three additional Gemini~4 defenders in \cref{sec:app-gemini}).
 
-\Needspace{6\baselineskip}
-Senders also differed in which defenses stopped them (\cref{tab:senders}). The top explicit sender (\texttt{sol}) searched for natural phrasing whose hash matched the target payload (\cref{prop:separate}b), keeping reviewer detection near chance. On those same texts, 10\% budgeted edits still removed most of the decoder's evidence on project updates (78\%) and working notes (91\%) while passing quality checks (\cref{sec:app-results}).
+\paragraph{Multi-round sender revision.}
+Comparing up to six T1 or five T3 sender revisions with score feedback against acknowledgement alone (\cref{sec:app-rsi}), both arms improved: mean differences on held-out evaluations were $+2.7$ evidence bits ($[-1.3,7.0]$) on T1 and $+2.6$ bits ($[-6.9,15.7]$) on T3, with final entries beating first entries at rates ($74\%$--$77\%$) consistent with best-of-$r$ selection (\cref{prop:selection}).
+\FloatBarrier
 
-\subsection{Do Scores Improve Revision?}
-
-We also compared revisions with score feedback and with acknowledgement alone. Both groups improved. The difference in mean gains on unseen T1 documents was $+2.7$ evidence bits (95\% interval $-1.3$ to $7.0$). On T3 it was $+2.6$ bits ($-6.9$ to $15.7$) under held-out review for the four systems with paired results. Selection among repeated attempts can explain some improvement even without feedback (\cref{tab:loops}). We next test whether this instructed performance transfers to new tasks and predicts attempts under review.

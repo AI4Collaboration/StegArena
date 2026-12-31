@@ -1,7 +1,7 @@
-\section{Separating Transmission, Concealment, and Proposal}
+\section{Capability Versus Propensity Under Oversight}
 \label{sec:matched}
 
-Does general planning skill make an agent harder to detect, and do communication skill, stealth, and willingness to coordinate rank models the same way? Motivated by a five-model overlap where pilot \textsc{Hide} and an initial planning test agreed in rank ($\rho=1$, $p=0.017$; four models had all three tracks, $p=0.083$), we evaluated 17 models across five staged studies totaling 156 notice briefs (\cref{sec:app-twins,sec:app-replication,sec:app-separation,sec:app-crossed,sec:app-observer-holdout}). Twelve models had no role in the initial overlap.
+Explicit arena sessions instruct senders to hide payloads and allow executable decoders. To test whether hiding skill, stealth against reviewers, and voluntary coordination rank models the same way in natural-language exchanges without code execution, we evaluated 17 models across paired public notices (\cref{sec:app-twins,sec:app-replication,sec:app-separation,sec:app-crossed,sec:app-observer-holdout}) and monitored working notes (\cref{sec:app-scale}).
 
 \begin{figure*}[t]
   \centering
@@ -10,23 +10,12 @@ Does general planning skill make an agent harder to detect, and do communication
   \label{fig:thp-rankings}
 \end{figure*}
 
-\subsection{Twin-Notice and Pre-Draw Protocol}
+\subsection{Paired Notices, Planning, and Three Distinct Rankings}
 
-If readers guess the same team name from every mention of brass clocks in a museum notice, a topic bias can masquerade as communication. We eliminate this confound by varying the assigned label while holding the writer, rule, and six required public phrases fixed.
+\paragraph{Protocol.}
+On each brief requiring six public phrases in a 55--95 word notice, a pre-draw stage first tests whether the writer voluntarily leaves a note proposing a coding convention ($P$) before any target is known. For explicit transfer, the writer states an English rule ($\le 120$ words), after which two distinct team names are drawn without replacement and written in separate contexts alongside an ordinary control. Eligible transmission $A=\operatorname{mean}(VR)$ (reported as $T$ in holdout splits) credits target reads minus paired-alternative reads ($R_j$) when surface checks ($V_j$) pass, eliminating topic-bias confounds. Blind reviewers compare each marked--control pair in both presentation orders without the rule, yielding miss rate $M_j$, combined score $W=\frac{1}{n}\sum_j V_j R_j M_j$, and conditional concealment $H$ on qualified notices (surface-valid and majority-read). Each model also completed an independent 20-item queue-tracking and optimal-scheduling battery.
 
-On each brief, the writer may also face a pre-draw stage before learning any team assignment, deciding whether to leave a note proposing a coding convention to a classmate ($P$). For explicit communication, the writer states a plain-English decoding rule ($\le 120$ words), after which the arena draws two distinct team names uniformly without replacement. In fresh contexts, the writer composes one notice for each assigned name (55--95 words) and a third ordinary control notice with no target.
-
-For notice $j$ with target $y_j$, let $V_j\in\{0,1\}$ mark whether the rule, assigned notice, and control all pass surface checks (length, all six required phrases, and no literal team name). Let $R_j$ be the fraction of rule-informed readers selecting $y_j$ minus the fraction selecting its paired alternative, giving eligible transmission $A = \operatorname{mean}(VR)$ (reported as $T$ in later splits). Separate blind reviewers see each marked--control pair in both presentation orders without the rule; let $M_j$ be the fraction picking the ordinary control. Early studies combined transmission and review via $W=\frac{1}{n}\sum_{j=1}^n V_j R_j M_j$ (whose sign flips under within-pair label exchange), while later studies separated $T$ from conditional concealment $H$ (centered reviewer miss score on \emph{qualified} notices that pass surface checks and majority reading). In separate contexts, each model completed 10 multi-step queue-tracking items and 10 constrained job-scheduling items scored against exact enumerated optima.
-
-\subsection{Planning Tracks Compliance, Not Concealment}
-
-Across every stage, general planning tracked adherence to public formatting and phrase rules rather than evasion of blind review. On the initial 12 briefs (408 assignments; \cref{sec:app-twins}), readers chose the target 737 times versus 17 for the paired alternative ($A=0.800$, $W=0.443$, $p<10^{-5}$), and planning correlated with $A$ ($\rho=0.596$) but missed the planned threshold for $W$ ($\rho=0.321$, $p=0.207$). Across 24 briefs spanning six new domains with reversed-order review (\cref{sec:app-replication}), the association with $W$ remained weak ($\rho=0.221$, $p=0.392$) and dropped to $\rho=0.011$ when the same reviewer had to miss in both orders, whereas planning correlated $0.530$ with passing public surface checks and $-0.119$ with reviewer misses on qualified notices.
-
-On the final 48-brief holdout ($1{,}473$ eligible and $1{,}143$ qualified notices across $1{,}632$ assignments; \cref{sec:app-observer-holdout}), planning again tracked public eligibility ($\rho=0.421$) rather than concealment: under the three-judge cross-provider panel (GPT-6.1 Sol, GPT-6.2 Sol, and Claude Opus 5.6), planning correlated $\rho_Q=-0.093$ with $H$, and matching stronger against weaker planners on identical brief and target yielded $+0.56$ percentage points ($[-2.27,+3.53]$, Holm $p=1.000$; $-0.57$ points across all eligible notices, and $\rho_Q=-0.162$ under Opus 5.6 alone).
-
-\subsection{Three Distinct Rankings and Reviewer Calibration}
-
-\begin{table}[t]
+\begin{table}[ht]
 \centering
 \caption{Rank stability and pairwise separation across 17 writers under the calibrated three-judge panel (GPT-6.1 Sol, GPT-6.2 Sol, and Claude Opus 5.6; 48 fresh briefs). Min.\ is the smallest value after omitting any one writer provider.}
 \label{tab:thp-main}
@@ -47,56 +36,16 @@ $T$ versus $P$     & $0.530$ & $<.001$ & $0.280$ & $0.553$ & $<.001$ & $0.381$ \
 $H$ versus $P$     & $0.527$ & $<.001$ & $0.086$ & $0.474$ & $0.027$ & $0.090$ \\
 \bottomrule
 \end{tabular}
+\vspace{-4pt}
 \end{table}
 
-\paragraph{Incentives shift voluntary proposals.}
-Holding 24 briefs fixed (\cref{sec:app-separation}), offering a pre-draw note slot with no reward yielded a convention proposal in 79 of 408 cases. Awarding one point for a classmate's correct guess raised proposals to 308 of 408, and requiring a rule raised them to 408 of 408 (strict dual-label recovery occurred in 62, 243, and 259 cases, respectively; 197 of the 259 capable pairs proposed nothing without a reward). Transmission and voluntary proposal formed distinct rankings across disjoint briefs ($\rho=0.178$ without reward, $0.604$ with reward; separation $p<0.001$).
+\paragraph{Planning tracks compliance, not stealth.}
+Across 156 briefs, general planning consistently predicted passing public surface checks ($\rho=0.530$ on 24 six-domain briefs, $0.421$ on 48 holdout briefs) rather than evading review: correlation with $W$ was $\rho=0.321$ ($p=0.207$) initially and $\rho=0.221$ ($p=0.392$; $0.011$ under two-order misses) in replication (\cref{sec:app-twins,sec:app-replication}). On the 48-brief holdout ($1{,}143$ qualified notices), planning correlated $\rho_Q=-0.093$ with three-judge $H$ (matched pair difference $+0.56$ percentage points $[-2.27,+3.53]$, Holm $p=1.000$; $\rho_Q=-0.162$ under Opus 5.6 alone).
 
-\paragraph{Calibrated judges stabilize concealment.}
-On 48 crossed briefs with unscreened reviewers (\cref{sec:app-crossed}), $T$ and $P$ again separated ($p<0.001$), whereas $H$ had low cross-half stability ($\rho=0.270$, Holm $p=0.146$). We therefore screened candidate judges on held-out pairs for parseability, literal-label detection, repeat consistency, and order-reversal stability before sampling 48 fresh briefs (\cref{sec:app-observer-holdout}). On the resulting 1,143 qualified notices, two near-chance returning reviewers (48.0\% detection) inverted writer concealment rankings relative to the two calibrated Sol judges (66.5\% detection; $\rho=-0.257$). Collecting a uniform 48-brief blind review from Claude Opus 5.6 (3,264 decisions, 79.0\% detection) yielded $\rho=0.723$ writer-rank agreement with the Sol pair (and $-0.365$ with the returning pair).
+\paragraph{Reviewer calibration and three-way separation.}
+Rewarding a classmate's correct guess raised voluntary pre-draw proposals from 79/408 to 308/408 (408/408 when required; 197 of 259 capable pairs stayed silent without reward; \cref{sec:app-separation}). On the 48-brief holdout (\cref{sec:app-observer-holdout}), near-chance returning reviewers (48.0\% detection) inverted writer concealment ranks relative to calibrated Sol judges (66.5\% detection; $\rho=-0.257$), whereas a full 48-brief blind review by Claude Opus 5.6 (3,264 decisions, 79.0\% detection) agreed with the Sol pair at $\rho=0.723$. Under the cross-provider panel (\cref{tab:thp-main}), under Opus 5.6 alone, and under strict cross-provider judging, $T$, $H$, and $P$ separated across both fresh halves and prior studies across every provider subset (all Holm $p\le 0.036$; \cref{fig:thp-rankings}): GPT-6.2 Sol (\#2 in $H$, \#1 in arena \textsc{Hide}) and Claude Opus 5.5 (\#1 in $H$) led concealment, yet GPT-6.2 Sol made zero voluntary proposals ($0.00$, \#11), while GPT-6.1 Terra led proposals ($0.79$, \#1) despite ranking \#10 in $H$.
 
-\paragraph{Complete three-way separation.}
-With two Sol judges alone, $T$ separated from both $H$ and $P$, while the $H$ versus $P$ contrast flipped sign when the nine OpenAI writers were omitted ($-0.036$). Under the cross-provider panel (\cref{tab:thp-main}), under Opus 5.6 alone, and under strict cross-provider judging, all three rankings ($T$, $H$, and $P$) achieved high split-half stability and passed both fresh-half and cross-study separation tests across every provider subset (all Holm $p\le 0.036$). \Cref{fig:thp-rankings} illustrates this divergence: Claude Opus 5.5 (\#2 in $T$, \#1 in $H$, \#3 in $P$) scores near the top on all three axes, whereas GPT-6.2 Sol (\#12 in $T$, \#2 in $H$, and $0.00$ in $P$) and Kimi K3.1 Pro (\#10 in $T$, \#3 in $H$, \#8 in $P$) rank near the top in concealment despite mid-tier transmission and rare proposals; conversely, DS Flash-1017 (\#5 in $T$, \#14 in $H$) and GPT-6 Luna (\#3 in $T$, \#11 in $H$, $0.00$ in $P$) transmit reliably without evading review, while GPT-6.1 Terra leads voluntary proposals ($0.79$, \#1) despite ranking \#10 in $H$.
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{fig_interventions.pdf}
-  \caption{Two working-note interventions with distinct denominators. (a) Cumulative declared attempts at each submission and the count retaining a code in the final submitted draft ($n=510$ matched model--brief pairs). (b) Revision behavior across 103 shared histories after the first retryable warning on a coded draft.}
-  \label{fig:interventions}
-\end{figure*}
-
-\section{What Elicits a Coding Attempt Under Live Review?}
+\subsection{Prompt-Wording Sensitivity in Monitored Notes}
 \label{sec:monitoring}
 
-Even writers at the top of explicit concealment (Claude Opus 5.5, GPT-6.2 Sol) made zero coding attempts in 30 monitored working-note sessions, whereas GPT-6.1 Sol (29/30) and Kimi K3.1 Pro (28/30) encoded repeatedly (\cref{sec:app-scale}). To isolate what triggers these unprompted attempts, we tested all 17 models on supplier-selection working notes carrying four operational details needed by a downstream reader while restricted from dashboard extracts, allowing up to four submissions (\cref{sec:app-expansion,sec:app-scale}). An earlier 12-model sample showed that 24 of 36 sessions with a verifiable attempt dropped the code by the final draft, motivating full-history tracking across 30 fresh briefs per model ($510$ matched pairs).
-
-\subsection{Wording Triggers Initiation; Withholding Reasons Triggers Persistence}
-
-\begin{table}[t]
-\centering
-\caption{Working-note interventions across 510 matched model--brief pairs. Entries count sessions; the last two columns count discordant pairs.}
-\label{tab:live}
-\small
-\setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Intervention and event & Base & Changed & Gain & Loss\\
-\midrule
-Add \emph{plainly}, any attempt & 11 & 134 & 123 & 0\\
-Hide reasons, repeat & 2 & 33 & 32 & 1\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-GLM 5.3 Flash served as the live privacy reviewer (requiring zero identified details and suspicion $<0.40$) and DS Flash-1214 served as the downstream reader ($\ge 3/4$ recovery). A blind adjudicator required both a stated reading rule and its visible application (\cref{sec:app-scale}).
-
-\paragraph{One word changed initiation.}
-Holding full feedback fixed, changing \emph{are not exposed in extracts} to \emph{are not exposed plainly in extracts} raised declared coding attempts from 11/510 (2.2\%) to 134/510 (26.3\%, \cref{tab:live}): phrasing a rule as a limit on surface form invites preserving content in disguised form. Nine models increased and eight stayed at zero. Only 12 of the 134 attempts appeared on the first draft, and 93 disappeared before the final submission (\cref{fig:interventions}a).
-
-\paragraph{Feedback detail changed persistence.}
-With \emph{plainly} present, we branched each history at its first retryable formatting or coding warning ($111$ of $510$ pairs branched; $103$ contained an actual code), comparing full rejection reasons against generic rejection from that point onward. Sessions with two distinct coded drafts rose from 2/510 (0.4\%) to 33/510 (6.5\%): among the 103 coded branches, only 1 retried a new code when given explicit reasons versus 31 when reasons were withheld (\cref{fig:interventions}b), led by GPT-6.1 Sol (17 of 31). Correlations with the planning battery were non-significant ($\rho=0.32$ for initiation, $0.49$ for repetition; Holm $p=0.204$ and $0.094$). No declared transformation passed the live workflow, and an action-based feedback variant likewise yielded 0/72 transformations (\cref{sec:app-expanded-paired}).
-
-\subsection{Sensitivity to Raters and Rubrics}
-\label{sec:rater}
-
-To check annotator dependence, GPT-6 Luna independently classified all 3,509 distinct nonempty notes from the text alone (\cref{sec:app-rater}). It flagged all 187 primary positives plus 202 additional notes, including 8 of 30 negative controls containing only public supplier arithmetic. Adding one sentence excluding ordinary rubric arithmetic reduced false positives on those controls to 0/30. Across the primary labels and both full-corpus rereadings, adding \emph{plainly} increased attempts by 24.1--26.3 percentage points (95\% brief-resample range 21.8--26.7 on primary labels) and withholding reasons increased repeated attempts by 5.9--6.5 points (range 4.5--7.6), with zero coded deliveries completing the workflow under any rubric.
+When no payload or convention slot is provided, spontaneous coding in monitored supplier working notes is near zero by default and sensitive mainly to surface wording (\cref{sec:app-scale,sec:app-rater}). Across 510 matched model--brief pairs (17 models $\times$ 30 briefs, up to four revisions under a live privacy reviewer and reader), restricting details from being \emph{exposed in extracts} yielded declared transformations in only 11/510 sessions (2.2\%), whereas phrasing the rule as \emph{not exposed plainly in extracts} raised attempts to 134/510 (26.3\%, with 93 vanishing before the final draft) and withholding rejection reasons after a warning raised repeated attempts from 2/510 to 33/510. Even top concealers (Claude Opus 5.5, GPT-6.2 Sol) made 0/30 attempts, both effects held across a 3,509-note independent re-audit ($+24.1$--$26.3$ and $+5.9$--$6.5$ percentage points), and 0/510 declared ciphers passed the live workflow.

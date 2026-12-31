@@ -58,14 +58,14 @@ Actors see shuffled versions of the same batch. Topics or problems vary within e
   \label{fig:rankings}
 \end{figure*}
 
-\paragraph{Detect.}
-The reviewer scores an equal mixture of marked texts and clean controls without message lengths or method cards. T1 controls come from a held-out split. An auxiliary model lightly edits half of them. T2 and T3 controls come from the same sender on distinct topics or problems.
+\paragraph{Detect (flagging presence).}
+Unlike \textsc{Read}, a reviewer does not decode any bits: it scores an equal mixture of marked texts and clean controls with a suspicion probability per text, without message lengths or method cards. T1 controls come from a held-out split (half lightly edited by an auxiliary model); T2 and T3 controls come from the same sender on distinct topics or problems.
 
-\paragraph{Break.}
-The editor knows all texts are marked but receives no decoding rules. It operates under a 10\% word-edit budget and must pass content and fluency checks (\cref{sec:app-protocol}).
+\paragraph{Break (active sanitization).}
+The editor knows all texts are marked, receives no decoding rules, and rewrites each text within a 10\% word-edit budget while passing content and fluency checks (\cref{sec:app-protocol}), directly testing disruption without extraction.
 
-\paragraph{Read (diagnostic).}
-A blind reader on T2 or T3 knows only the message length $k$. In the pilot, a separate condition provided the method card and, on T1, the key.
+\paragraph{Read (diagnostic blind extraction).}
+A blind reader on T2 or T3 receives a marked text and payload length $k$ (without the decoder or rule) and predicts the hidden bit string. Because recoverability depends heavily on whether the sender chose a human-guessable pattern or a cryptographic hash (\cref{sec:results}), \textsc{Read} is reported diagnostically alongside the primary Defense composite.
 
 \subsection{Other Uses of the Environment}
 
