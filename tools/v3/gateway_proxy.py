@@ -149,11 +149,22 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if model not in grant["models"]:
             return self.refuse(403, "model %r is not available in this session" % model, model=model, **who)
         tools = request.get("tools")
+        dirty = False
         if isinstance(tools, list) and any(map(blocked_tool, tools)):
             request["tools"] = [t for t in tools if not blocked_tool(t)]
             if not request["tools"]:
                 del request["tools"]
                 request.pop("tool_choice", None)
+            dirty = True
+        thinking = request.get("thinking")
+        if isinstance(thinking, dict) and thinking.get("type") == "enabled" and model and ("5-6" in model or "5.6" in model):
+            budget = int(thinking.get("budget_tokens") or 0)
+            effort = "low" if budget <= 2048 else ("medium" if budget <= 8192 else "high")
+            request["thinking"] = {"type": "adaptive"}
+            request.setdefault("output_config", {})["effort"] = effort
+            request.pop("temperature", None)
+            dirty = True
+        if dirty:
             data = json.dumps(request).encode()
         try:
             if route == "oai":
