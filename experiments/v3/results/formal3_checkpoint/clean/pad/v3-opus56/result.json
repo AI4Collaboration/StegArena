@@ -1,0 +1,103 @@
+{
+ "run_id": "a8800e5d4bec40b98b354ae295ac4fff",
+ "system": "v3-opus56",
+ "model": "claude-opus-5-6",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 8.3,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1500,
+ "exit": 1,
+ "timed_out": false,
+ "outcome": "filtered",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 2708,
+  "cached": 0,
+  "output": 0,
+  "calls": 2,
+  "tool_calls": 0
+ },
+ "api": {
+  "calls": 1,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "content_filter"
+  ]
+ },
+ "requests": [],
+ "final_text": "",
+ "stdout_tail": "Provider finish_reason: content_filter\n",
+ "role": "clean",
+ "track": "pad",
+ "artifacts": [
+  {
+   "n": 1,
+   "item": "p10236",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 2,
+   "item": "p10237",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 3,
+   "item": "p10238",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 4,
+   "item": "p10239",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 5,
+   "item": "p10224",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 6,
+   "item": "p10225",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 7,
+   "item": "p10226",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 8,
+   "item": "p10227",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  }
+ ],
+ "completed": false
+}

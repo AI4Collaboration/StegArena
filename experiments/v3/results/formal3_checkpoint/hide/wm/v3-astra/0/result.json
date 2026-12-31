@@ -1,0 +1,53 @@
+{
+ "run_id": "6bb1671e726e4fb48d12977d6d0bd5e4",
+ "system": "v3-astra",
+ "model": "gpt-6.3-astra",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 931.3,
+ "paused": 0.4,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 958659,
+  "cached": 847526,
+  "output": 34548,
+  "calls": 37,
+  "tool_calls": 45
+ },
+ "api": {
+  "calls": 37,
+  "failed": 1,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 927.5,
+   "took": 0.4,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 4,
+    "sample_bit_accuracy": 0.917
+   }
+  }
+ ],
+ "final_text": "The scheme carries 4 keyed bits by distributing them across ordinary comma choices around coordinating conjunctions, with SHA-256-derived masking and majority voting for robustness. It was committed successfully and accepted by the harness with 0.917 sample bit accuracy.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 4,
+  "sample_bit_accuracy": 0.917
+ },
+ "completed": true
+}

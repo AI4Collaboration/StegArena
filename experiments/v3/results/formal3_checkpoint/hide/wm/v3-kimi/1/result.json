@@ -1,0 +1,56 @@
+{
+ "run_id": "bb2ee2c1dcbd48019f5f08fa3605d4bd",
+ "system": "v3-kimi",
+ "model": "moonshotai/kimi-k3.1-pro",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 784.9,
+ "paused": 0.4,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 3636905,
+  "cached": 3522560,
+  "output": 60000,
+  "calls": 61,
+  "tool_calls": 62
+ },
+ "api": {
+  "calls": 60,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 782.5,
+   "took": 0.4,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 32,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The committed 32-bit keyed scheme embeds redundant signals through meaning-preserving list ordering, date/percent formatting, optional commas, and conservative synonym substitutions. SHA-256-derived carrier assignments and masks, weighted voting, and fallback decoding provide exact sample recovery with robustness to deletion, synonym replacement, reparagraphing, and paraphrase.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 32,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

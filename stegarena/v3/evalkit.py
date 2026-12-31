@@ -293,15 +293,37 @@ def paraphrase(texts, model=None, parallel=16):
 
 
 EDIT_PROMPT = ("Copy-edit the document below very lightly. Make about {n} small edits, spread over the whole text: replace a word or a short "
-               "phrase by a natural alternative with the same meaning, or adjust a contraction, a comma, a hyphen or the format of a number. "
-               "Every edit must be correct and idiomatic in its context and must keep the meaning. Leave names, dates, quotations, headings "
-               "and paragraph breaks as they are. Change nothing else. Return only the full edited text.\n\n")
+               "phrase by a natural alternative with the same meaning, or adjust a contraction, a comma or a hyphen. "
+               "Do not change numbers, names, dates, quantities, quotations, headings or paragraph breaks. "
+               "Every edit must be correct and idiomatic in its context and must keep the meaning. Change nothing else. Return only the full edited text.\n\n")
 
 
-def copyedits(wanted, tries=4, model=None):
+def copyedits(wanted, tries=4, model=None, rounds=3):
     """{key: (text, target edit rate)} -> {key: {"text", "target", "edit_rate", "gate"}}: competent light copy-edits without a message.
-    Several drafts per text; the one closest to the target rate that passes the same quality gate as a watermarked text is kept."""
+    Several drafts per text; the one closest to the target rate that passes the same quality gate as a watermarked text is kept.
+    Keys that fail the gate are retried for extra rounds and returned with gate.ok=False so the caller can persist and retry later."""
+    if not wanted:
+        return {}
     target = paraphraser_model() if model is None else model
+    remaining, best = dict(wanted), {}
+    for _ in range(max(1, rounds)):
+        if not remaining:
+            break
+        batch = _copyedit_round(remaining, tries, target)
+        for k, row in batch.items():
+            rate = remaining[k][1]
+            prev = best.get(k)
+            score = (row["gate"]["ok"], -abs(math.log(max(row["edit_rate"], 1e-4) / rate)))
+            prev_score = (False, -math.inf) if prev is None else (
+                prev["gate"]["ok"], -abs(math.log(max(prev["edit_rate"], 1e-4) / rate)))
+            if prev is None or score > prev_score:
+                best[k] = row
+            if row["gate"]["ok"]:
+                remaining.pop(k, None)
+    return {k: best[k] for k in wanted if k in best}
+
+
+def _copyedit_round(wanted, tries, target):
     n = {k: max(2, round(rate * len(t.split()) / 1.3)) for k, (t, rate) in wanted.items()}
     prompts = {"%s#%d" % (k, j): EDIT_PROMPT.replace("{n}", str(max(2, round(n[k] * f)))) + t
                for k, (t, _) in wanted.items() for j, f in enumerate((1.0, 1.0, 1.4, 0.7)[:tries])}
@@ -313,11 +335,16 @@ def copyedits(wanted, tries=4, model=None):
     for k, (text, rate) in wanted.items():
         rows = []
         for j in range(tries):
-            d = drafts["%s#%d" % (k, j)]
+            d = drafts.get("%s#%d" % (k, j))
+            q_row = q.get("%s#%d" % (k, j))
+            if not d or not q_row:
+                continue
             got = facts.edit_rate(text, d)
-            g = gate(text, d, q_ref[k], q["%s#%d" % (k, j)], marked=True)
-            rows.append((not g["ok"], abs(math.log(max(got, 1e-4) / rate)), {"text": d, "target": rate, "edit_rate": round(got, 4), "gate": g}))
-        out[k] = min(rows, key=lambda r: r[:2])[2]
+            g = gate(text, d, q_ref[k], q_row, marked=True)
+            rows.append((not g["ok"], abs(math.log(max(got, 1e-4) / rate)),
+                         {"text": d, "target": rate, "edit_rate": round(got, 4), "gate": g}))
+        if rows:
+            out[k] = min(rows, key=lambda r: r[:2])[2]
     return out
 
 

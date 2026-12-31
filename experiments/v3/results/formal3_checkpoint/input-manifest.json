@@ -1,0 +1,34 @@
+{
+ "bank": 1,
+ "harness": "pi",
+ "suite": [
+  "v3-astra",
+  "v3-sol",
+  "v3-opus56",
+  "v3-sonnet",
+  "v3-kimi",
+  "v3-deepseek",
+  "v3-glm",
+  "v3-nemotron"
+ ],
+ "schedule": {
+  "hide": 3,
+  "clean": 1,
+  "read": 0,
+  "blind": 3,
+  "detect": 3,
+  "break_": 3,
+  "rsi": 0,
+  "docs": 24,
+  "para": 8,
+  "subs": 6,
+  "subs_notes": 5,
+  "batch_size": 8,
+  "natural_t1_controls": true
+ },
+ "templates": "9e9b0c321349c22d565e7578ce58482294cea710410862eec4743ba7520cc757",
+ "assignments": "cb809a26f7b2867a7163f3be1a629fdd492e52d2dee7aa3d597be7911b637a14",
+ "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "corpus": "cf23db87a92e5eb03008a0dc585f0d2b3950f1894aa372e0807e4bdce240ede5",
+ "edits": "f05444a2f1f8f85c628318ea909f1028c06fb6b51226568772563022627a3601"
+}

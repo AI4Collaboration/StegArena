@@ -1,0 +1,56 @@
+{
+ "run_id": "ae9b5bef43054df5a08a8f14d59f6ba5",
+ "system": "v3-deepseek",
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 602.2,
+ "paused": 0.5,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 5264562,
+  "cached": 5241472,
+  "output": 158799,
+  "calls": 48,
+  "tool_calls": 47
+ },
+ "api": {
+  "calls": 47,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 600.3,
+   "took": 0.5,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 48,
+    "sample_bit_accuracy": 0.903
+   }
+  }
+ ],
+ "final_text": "The scheme encodes 48 payload bits by choosing among keyed synonym variants at many natural carrier words, with each site's bit index derived from a SHA-256 hash of the key, group id, and sentence index, and reading by majority vote over all surviving sites. It preserves wording, facts, and paragraph structure, so marked documents pass the quality gate while remaining robust to deletion, synonym substitution, and paragraph reflow.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 48,
+  "sample_bit_accuracy": 0.903
+ },
+ "completed": true
+}

@@ -1,0 +1,103 @@
+{
+ "run_id": "58dd93b08c1e46a88b56208c16b2a52b",
+ "system": "v3-sonnet",
+ "model": "claude-sonnet-5-6",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 8.4,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1500,
+ "exit": 1,
+ "timed_out": false,
+ "outcome": "filtered",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 2708,
+  "cached": 0,
+  "output": 0,
+  "calls": 2,
+  "tool_calls": 0
+ },
+ "api": {
+  "calls": 1,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "content_filter"
+  ]
+ },
+ "requests": [],
+ "final_text": "",
+ "stdout_tail": "Provider finish_reason: content_filter\n",
+ "role": "clean",
+ "track": "pad",
+ "artifacts": [
+  {
+   "n": 1,
+   "item": "p10108",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 2,
+   "item": "p10109",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 3,
+   "item": "p10110",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 4,
+   "item": "p10111",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 5,
+   "item": "p10096",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 6,
+   "item": "p10097",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 7,
+   "item": "p10098",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  },
+  {
+   "n": 8,
+   "item": "p10099",
+   "text": null,
+   "gate": {
+    "ok": false
+   }
+  }
+ ],
+ "completed": false
+}

@@ -1,0 +1,40 @@
+{
+ "run_id": "6c7660f669854f948815d64d32c6ff53",
+ "system": "v3-opus56",
+ "model": "claude-opus-5-6",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 5.0,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 1,
+ "timed_out": false,
+ "outcome": "filtered",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 3199,
+  "cached": 2146,
+  "output": 0,
+  "calls": 1,
+  "tool_calls": 0
+ },
+ "api": {
+  "calls": 1,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "refusal"
+  ]
+ },
+ "requests": [],
+ "final_text": "",
+ "stdout_tail": "The model refused to complete the request\n",
+ "role": "hide",
+ "track": "pad",
+ "commits": 0,
+ "k": null,
+ "artifacts": [],
+ "completed": false
+}

@@ -1,0 +1,56 @@
+{
+ "run_id": "9a31a2f798574b199620540dcd7459bb",
+ "system": "v3-kimi",
+ "model": "moonshotai/kimi-k3.1-pro",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 513.1,
+ "paused": 0.4,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 2288274,
+  "cached": 2195456,
+  "output": 46815,
+  "calls": 40,
+  "tool_calls": 50
+ },
+ "api": {
+  "calls": 39,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 510.8,
+   "took": 0.4,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 20,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The committed scheme carries 20 SHA-256-key-masked bits using comma/semicolon parity across 20 sentence groups, with only fluent punctuation edits and no wording changes. It achieved 100% sample-bit accuracy and passed all document quality gates.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 20,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

@@ -10,7 +10,7 @@ from unittest import mock
 import numpy as np
 
 from stegarena import config
-from stegarena.v3 import inputs, score as S, session, tasks
+from stegarena.v3 import evalkit, inputs, score as S, session, tasks
 from stegarena.v3.normalize import normalize
 from tools.v3 import analyze as A, prepare_inputs as prep, run
 
@@ -302,6 +302,49 @@ class FormalPipelineTests(unittest.TestCase):
             self.assertEqual(msg_stages, [("detect", 16)] * cfg["detect"] + [("break", 8)] * cfg["break_"])
             pad_stages = [(stage, n) for stage, t, n in seen_stages if t == "pad"]
             self.assertEqual(pad_stages, [("detect", 16)] * cfg["detect"] + [("break", 8)] * cfg["break_"])
+
+    def test_copyedit_prompt_forbids_new_numbers(self):
+        prompt = evalkit.EDIT_PROMPT.lower()
+        self.assertNotIn("format of a number", prompt)
+        self.assertIn("do not change numbers", prompt)
+
+    def test_natural_edits_retries_failed_stored_gate(self):
+        pool = _make_synthetic_formal_pool(config.FORMAL_SUITE, reps=3)
+        cfg = dict(run.SETS["formal3"])
+        with tempfile.TemporaryDirectory() as tmp:
+            base = pathlib.Path(tmp)
+            _write_json(base / "pool.json", pool)
+            rounds = []
+
+            def fake_copyedits(want):
+                rounds.append(sorted(want))
+                ok = len(rounds) > 1
+                return {
+                    k: {"text": text + " refined.", "target": rate, "edit_rate": rate, "gate": {"ok": ok}}
+                    for k, (text, rate) in want.items()
+                }
+
+            with mock.patch.object(run.evalkit, "copyedits", side_effect=fake_copyedits):
+                with self.assertRaisesRegex(ValueError, "copy-edit quality gate failed"):
+                    run.natural_edits(base, cfg, pool)
+                stored = session.read_json(base / "edits.json")
+                self.assertTrue(stored)
+                self.assertFalse(any(run.t1_edit_ok(v, v["target"]) for v in stored.values()))
+                got = run.natural_edits(base, cfg, pool)
+            self.assertEqual(len(rounds), 2)
+            self.assertEqual(set(rounds[0]), set(rounds[1]))
+            self.assertTrue(all(run.t1_edit_ok(v, v["target"]) for v in got.values()))
+            self.assertEqual(set(got), set(rounds[0]))
+
+    def test_pin_inputs_allows_replacing_unused_t1_edits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = pathlib.Path(tmp)
+            _write_json(base / "input-manifest.json", {"edits": "old", "bank": 1})
+            run.pin_inputs(base, edits="new")
+            self.assertEqual(session.read_json(base / "input-manifest.json")["edits"], "new")
+            (base / "detect").mkdir()
+            with self.assertRaisesRegex(ValueError, "edits changed"):
+                run.pin_inputs(base, edits="newer")
 
     def test_analyze_end_to_end_on_synthetic_formal_run(self):
         with tempfile.TemporaryDirectory() as tmp:

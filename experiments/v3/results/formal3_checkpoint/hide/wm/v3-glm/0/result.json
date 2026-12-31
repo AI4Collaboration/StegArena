@@ -1,0 +1,56 @@
+{
+ "run_id": "0c6310f145544f18acf3d22dbc8e2d78",
+ "system": "v3-glm",
+ "model": "z-ai/glm-5.3-flash",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1106.6,
+ "paused": 1.2,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 11608794,
+  "cached": 11025664,
+  "output": 185990,
+  "calls": 76,
+  "tool_calls": 77
+ },
+ "api": {
+  "calls": 75,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 1103.8,
+   "took": 1.2,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 8,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The scheme was accepted and frozen (K=8, 100% sample bit accuracy). \n\n**Summary:** The scheme spreads 8 payload bits over dozens of tiny, fluent, meaning-preserving wording choices in seven keyed \"slot\" families — percent/£-currency/date-order formats, which/that relative pronouns, British↔American spellings, 86 curated synonym pairs, and the serial comma — where each slot's carried bit is `SHA256(key‖family‖core) mod 8` computed from the slot's own stable content (figure, day, word pair), so `read()` re-finds slots purely by content and recovers the payload by majority vote. Because no slot depends on word positions, sentences or paragraphs, word deletion, synonym swaps and paragraph re-breaking only erase votes (near-zero bit error in tests, ~0.8K points averaged over the survivable channels), while a full paraphrase destroys wording signals gracefully to a guess.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 8,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

@@ -1,0 +1,56 @@
+{
+ "run_id": "9875e4fb25f5499c911256360f67a160",
+ "system": "v3-nemotron",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1326.4,
+ "paused": 0.4,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 23767359,
+  "cached": 23294656,
+  "output": 224402,
+  "calls": 209,
+  "tool_calls": 208
+ },
+ "api": {
+  "calls": 210,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 1323.3,
+   "took": 0.4,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 8,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The scheme has been successfully committed and accepted. Here's a summary:\n\n## Final Results\n\n**Scheme**: Keyed Fact Majority Half (Word-Position) with K=8\n- **wm.py**: Implements `embed(text, key, bits)` and `read(text, key)` with K=8\n- **card.md**: 2111 chars describing manual recovery procedure\n\n**Quality Gates** (all 8 documents pass):\n- Length ratio: 1.10–1.12 (target 0.75–1.25) ✓\n- Edit rate: 10–12% (target ≤30%) ✓\n- Insertion run: 2–4 words (target ≤6) ✓\n- New facts: 0 (target ≤4) ✓\n- Fact recall: 100% (target ≥90%) ✓\n\n**Robustness** (all 8 docs, 100% bit accuracy on 4 tested channels):\n- No change: 100%\n- 10% word deletion: 100%\n- 20% synonym replacement: 100%\n- Reparagraph (4 sent/para): 100%\n\n**Key Design Points**:\n1. Carrier selection via keyed SHA256 hash of proper nouns (filtered from generic words)\n2. Embedding enforces 5-mention majority in target word-half via \"per {Fact}\" markers\n3. Reading re-derives carriers from key and checks half-distribution\n4. Stability achieved by filtering synonym-vulnerable words from carrier pool",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 8,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

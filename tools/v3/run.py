@@ -128,6 +128,10 @@ def input_stamp(cfg, bank, docs=None, suite=None):
     return stamp
 
 
+def _has_role_outputs(base):
+    return any((pathlib.Path(base) / role).exists() for role in ("detect", "detect2", "break", "read", "blind"))
+
+
 def pin_inputs(base, **fields):
     """Refuse to combine sessions from different inputs in a resumable run."""
     path = base / "input-manifest.json"
@@ -140,6 +144,11 @@ def pin_inputs(base, **fields):
             raise ValueError("Cannot change input bank on a legacy run; use a fresh data root")
         for name, value in fields.items():
             if name in stamp and stamp[name] != value:
+                # T1 copy-edits may be regenerated if the previous set failed the
+                # quality gate and no role sessions have been written yet.
+                if name == "edits" and not _has_role_outputs(base):
+                    stamp.pop("edits")
+                    continue
                 raise ValueError(f"{name} changed since this run started; use a fresh data root")
         if fields.keys() - stamp.keys():
             session.write_json(path, {**stamp, **fields})
@@ -412,7 +421,7 @@ def role_batches(data, cfg, *, roles=(), tracks=tasks.TRACKS, edits=None, allow_
     def stored_edit(_text, rate, aid):
         key = f"{aid}@{rate:.4f}"
         entry = edits.get(key)
-        if not entry or not entry["gate"]["ok"] or not entry["text"].strip() or entry["target"] != rate:
+        if not t1_edit_ok(entry, rate):
             raise ValueError(f"Missing or invalid T1 control edit: {key}")
         return entry["text"]
 
@@ -486,6 +495,19 @@ def phase_roles(base, cfg, args):
     schedule_roles(base, batches, args)
 
 
+def t1_edit_ok(entry, rate=None):
+    """A stored T1 control copy-edit is usable only if it passed the watermark quality gate."""
+    if not isinstance(entry, dict):
+        return False
+    if not (entry.get("gate") or {}).get("ok"):
+        return False
+    if not str(entry.get("text") or "").strip():
+        return False
+    if rate is not None and round(float(entry.get("target", -1)), 4) != round(float(rate), 4):
+        return False
+    return True
+
+
 def natural_edits(base, cfg, data, allow_partial=False, suite=None):
     """Copy-edits of the clean T1 controls by a fixed model, at the edit rate of the paired watermarked text. Kept in edits.json."""
     path, want, size = base / "edits.json", {}, batch_size(cfg, suite)
@@ -495,11 +517,19 @@ def natural_edits(base, cfg, data, allow_partial=False, suite=None):
             raise ValueError(f"wm round {rep}: incomplete batch; cannot prepare control edits")
         negatives(data["clean"]["wm"], "wm", rep, marked,
                   edit=lambda text, rate, aid: want.update({"%s@%.4f" % (aid, rate): (text, rate)}) or text)
-    if not path.exists():
-        session.write_json(path, evalkit.copyedits(want))
-    got = session.read_json(path)
+    got = session.read_json(path) if path.exists() else {}
+    if not isinstance(got, dict):
+        got = {}
+    missing = {k: pair for k, pair in want.items() if not t1_edit_ok(got.get(k), pair[1])}
+    if missing:
+        got.update(evalkit.copyedits(missing))
+        session.write_json(path, {k: got[k] for k in want if k in got})
+        got = session.read_json(path) or {}
     if not isinstance(got, dict) or set(got) != set(want):
         raise ValueError("edits.json does not match this pool and schedule")
+    bad = [k for k, (_, rate) in want.items() if not t1_edit_ok(got.get(k), rate)]
+    if bad:
+        raise ValueError("copy-edit quality gate failed: " + ", ".join(sorted(bad)))
     return got
 
 
