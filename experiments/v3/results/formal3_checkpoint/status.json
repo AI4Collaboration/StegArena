@@ -1,7 +1,7 @@
 {
   "saved_at": "2026-12-31T22:51:00+08:00",
   "run_root": "/home/ubuntu/.local/share/stegarena/formal3_run1",
-  "phase": "roles_blocked_on_t1_copyedit",
+  "phase": "roles_running",
   "complete": [
     "net_up",
     "make_corpus",
@@ -1445,12 +1445,10 @@
   },
   "edits": {
     "n": 12,
-    "n_gate_ok": 11,
-    "failed": [
-      "clean/en_085@0.0480"
-    ],
+    "n_gate_ok": 12,
+    "failed": [],
     "mean_target": 0.0314,
-    "mean_edit_rate": 0.0288
+    "mean_edit_rate": 0.0273
   },
   "eval_wm": [
     {
@@ -1739,5 +1737,7 @@
       },
       "n_rows": 104
     }
-  ]
+  ],
+  "resumed_at": "2026-12-31T22:52:52+08:00",
+  "note": "T1 copy-edit retry passed; 192 role sessions launched with 48 workers."
 }
