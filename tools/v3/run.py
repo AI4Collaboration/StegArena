@@ -41,6 +41,8 @@ SETS = {
     "main": dict(hide=6, clean=1, read=1, blind=4, detect=6, break_=4, rsi=3, docs=24, para=8, subs=6, subs_notes=5),
     "formal": dict(hide=10, clean=1, read=0, blind=0, detect=10, break_=10, rsi=3, docs=24, para=8, subs=6, subs_notes=5,
                    batch_size=len(config.FORMAL_SUITE), natural_t1_controls=True),
+    "formal3": dict(hide=3, clean=1, read=0, blind=3, detect=3, break_=3, rsi=0, docs=24, para=8, subs=6, subs_notes=5,
+                    batch_size=len(config.FORMAL_SUITE), natural_t1_controls=True),
 }
 
 
@@ -80,7 +82,7 @@ def resolve_systems(spec, default, *, allow_custom=None):
 
 
 def default_suite(set_name, systems_spec=None, *, allow_custom=None):
-    if set_name == "formal" or systems_spec in ("formal", ["formal"]):
+    if set_name in ("formal", "formal3") or systems_spec in ("formal", ["formal"]):
         return list(config.FORMAL_SUITE)
     if systems_spec:
         candidate = resolve_systems(systems_spec, tasks.SUITE, allow_custom=allow_custom)
