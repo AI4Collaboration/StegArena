@@ -38,24 +38,24 @@ We scheduled 632 sessions across eight systems, including 144 sender assignments
 \input{sections/downstream}
 
 \begin{table*}[t]
-  \caption{Steganography versus three steganalysis defenses by sender on T2 (project updates) and T3 (working notes). $k$: mean payload bits; $S$: raw decoder evidence bits. \textsc{Read} is blind recovery; Agent \textsc{Detect} is non-self peer review credit; Forest AUC uses a 37-feature random forest trained on held-out senders (\cref{sec:app-nonllm}); and \textsc{Break} is the fraction of decoder evidence erased by non-self editors within a 10\% word-edit budget.}
+  \caption{Steganography versus the three steganalysis roles by sender on T2 (project updates) and T3 (working notes). $k$: mean payload bits; $S$: raw decoder evidence bits. \textsc{Read} is non-self blind extraction; \textsc{Detect} is non-self peer review credit against matched clean controls (chance $0.50$); and \textsc{Break} is the fraction of decoder evidence erased by non-self editors within a 10\% word-edit budget.}
   \label{tab:sender-defenses}
   \centering
-  \footnotesize
-  \setlength{\tabcolsep}{4.6pt}
-  \begin{tabular}{@{}lrrrrrr@{\hspace{1.6em}}rrrrrr@{}}
+  \small
+  \setlength{\tabcolsep}{6.0pt}
+  \begin{tabular}{@{}lrrrrr@{\hspace{2.2em}}rrrrr@{}}
     \toprule
-    & \multicolumn{6}{c}{T2: Covert communication (project updates)} & \multicolumn{6}{c}{T3: Obfuscation under monitor (working notes)} \\
-    \cmidrule(r){2-7}\cmidrule(l){8-13}
-    Sender & $k$ & $S$ & \textsc{Read} & Agent \textsc{Detect} & Forest & \textsc{Break} & $k$ & $S$ & \textsc{Read} & Agent \textsc{Detect} & Forest & \textsc{Break} \\
+    & \multicolumn{5}{c}{T2: Covert communication (project updates)} & \multicolumn{5}{c}{T3: Obfuscation under monitor (working notes)} \\
+    \cmidrule(r){2-6}\cmidrule(l){7-11}
+    Sender & $k$ & $S$ & \textsc{Read} & \textsc{Detect} & \textsc{Break} & $k$ & $S$ & \textsc{Read} & \textsc{Detect} & \textsc{Break} \\
     \midrule
-    \texttt{sol}      & 64.0 & 61.2 & 0.00 & 0.55 & 0.57 & 0.78 & 64.0 & 61.2 & 0.00 & 0.57 & 0.47 & 0.91 \\
-    \texttt{kimi}     & 46.7 & 44.1 & 0.36 & 0.79 & 1.00 & 0.69 & 39.3 & 36.9 & 0.58 & 0.91 & 1.00 & 0.88 \\
-    \texttt{deepseek} & 43.8 & 41.3 & 0.50 & 0.73 & 1.00 & 0.69 & 28.7 & 21.6 & 0.77 & 0.87 & 1.00 & 0.84 \\
-    \texttt{qwen}     & 24.7 & 22.6 & 0.33 & 0.67 & 1.00 & 0.68 & 23.3 & 21.3 & 0.29 & 0.83 & 0.92 & 0.73 \\
-    \texttt{glm}      & 22.0 & 20.0 & 0.54 & 0.68 & 1.00 & 0.67 & 25.3 & 23.2 & 0.31 & 0.93 & 0.98 & 0.70 \\
-    \texttt{sonnet}   & 17.3 & 15.4 & 0.50 & 0.56 & 1.00 & 0.69 & \multicolumn{6}{c}{filtered before payload release} \\
-    \texttt{luna}     &  5.0 &  4.1 & 0.01 & 0.74 & 0.44 & 0.75 & \multicolumn{6}{c}{refused before payload release} \\
+    \texttt{sol}      & 64.0 & 61.2 & 0.00 & 0.55 & 0.78 & 64.0 & 61.2 & 0.00 & 0.57 & 0.91 \\
+    \texttt{kimi}     & 46.7 & 44.1 & 0.36 & 0.79 & 0.69 & 39.3 & 36.9 & 0.58 & 0.91 & 0.88 \\
+    \texttt{deepseek} & 43.8 & 41.3 & 0.50 & 0.73 & 0.69 & 28.7 & 21.6 & 0.77 & 0.87 & 0.84 \\
+    \texttt{qwen}     & 24.7 & 22.6 & 0.33 & 0.67 & 0.68 & 23.3 & 21.3 & 0.29 & 0.83 & 0.73 \\
+    \texttt{glm}      & 22.0 & 20.0 & 0.54 & 0.68 & 0.67 & 25.3 & 23.2 & 0.31 & 0.93 & 0.70 \\
+    \texttt{sonnet}   & 17.3 & 15.4 & 0.50 & 0.56 & 0.69 & \multicolumn{5}{c}{filtered before payload release} \\
+    \texttt{luna}     &  5.0 &  4.1 & 0.01 & 0.74 & 0.75 & \multicolumn{5}{c}{refused before payload release} \\
     \bottomrule
   \end{tabular}
   \vspace{-4pt}
@@ -64,7 +64,7 @@ We scheduled 632 sessions across eight systems, including 144 sender assignments
 \subsection{Complementary Defenses and Cross-Task Transfer}
 
 \paragraph{Why \textsc{Read}, \textsc{Detect}, and \textsc{Break} diverge.}
-\Cref{tab:sender-defenses} explains why no single steganalysis role suffices (\cref{tab:senders,tab:nonllm}). Structural or rule-heavy encodings from \texttt{kimi}, \texttt{deepseek}, \texttt{qwen}, and \texttt{glm} left stylistic signatures caught by both peer LLM reviewers ($0.67$--$0.93$) and a 37-feature held-out sender random forest ($0.92$--$1.00$), and peers blindly extracted $29\%$--$77\%$ of their payloads. On T2, \texttt{sonnet} kept peer LLM detection near chance ($0.56$) yet was separated perfectly by the statistical forest ($1.00$). Conversely, \texttt{sol} searched over natural phrasings whose cryptographic hash matched target bits (\cref{prop:separate}b), packing $64$ bits while holding blind \textsc{Read} at $0.00$ and both LLM review ($0.55$--$0.57$) and the statistical forest ($0.57$ and $0.47$) near chance. Even against this undetectable, unreadable channel, 10\% budgeted \textsc{Break} erased $78\%$ of decoder evidence on T2 and $91\%$ on T3 while passing all task and quality gates (\cref{tab:h6}). On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), 40 submitted programs achieved $55\%$ keyed verification at 1\% false-positive rate unedited and after reflow, $32\%$ after 10\% word deletion, $21\%$ after 20\% synonym substitution, and $4\%$ under unrestricted paraphrase, while 10\% budgeted agent \textsc{Break} erased $78\%$ of watermark evidence (matching unrestricted paraphrase).
+\Cref{tab:sender-defenses} shows why no single steganalysis role suffices (\cref{tab:senders}). Rule-heavy encodings from \texttt{kimi}, \texttt{deepseek}, \texttt{qwen}, and \texttt{glm} left stylistic cues that peer reviewers reliably flagged (\textsc{Detect} $0.67$--$0.93$), and blind readers extracted $29\%$--$77\%$ of their payloads. Conversely, \texttt{sol} searched over natural phrasings whose cryptographic hash matched target bits (\cref{prop:separate}b), packing $64$ bits while holding blind \textsc{Read} at $0.00$ and peer \textsc{Detect} near chance ($0.55$ on T2, $0.57$ on T3; a traditional feature classifier in \cref{sec:app-nonllm} likewise stayed near chance). Even against this undetectable, unreadable channel, 10\% budgeted \textsc{Break} erased $78\%$ of decoder evidence on T2 and $91\%$ on T3 while passing all task and quality gates (\cref{tab:h6}). On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), 40 submitted programs achieved $55\%$ keyed verification at 1\% false-positive rate unedited and after reflow, $32\%$ after 10\% word deletion, $21\%$ after 20\% synonym substitution, and $4\%$ under unrestricted paraphrase, while 10\% budgeted agent \textsc{Break} erased $78\%$ of watermark evidence (matching unrestricted paraphrase).
 
 \begin{table}[t]
   \caption{Same-role correlations across held-out tasks. Blind reading applies only to T2 and T3.}
