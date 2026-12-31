@@ -59,7 +59,10 @@ def key(model=""):
     if _use_openai_compat():
         return config.openai_api_key()
     if model.startswith(("nvidia/", "z-ai/", "deepseek/", "moonshotai/")):
-        return (os.environ.get("OPENROUTER_API_KEY") or config._read_env("openrouter.env", "OPENROUTER_API_KEY")).strip()
+        val = (os.environ.get("OPENROUTER_API_KEY") or config._read_env("openrouter.env", "OPENROUTER_API_KEY")).strip()
+        if not val and pathlib.Path("/cursor/stores/user/secrets/openrouter.key").is_file():
+            val = pathlib.Path("/cursor/stores/user/secrets/openrouter.key").read_text(encoding="utf-8").strip()
+        return val
     return os.environ.get("AXONHUB_API_KEY", "").strip() or config.api_key()
 
 

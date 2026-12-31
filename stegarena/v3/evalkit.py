@@ -7,6 +7,7 @@ import re
 import shlex
 import statistics
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -57,13 +58,62 @@ def contain(args, image, command, data, timeout):
     raise RuntimeError("docker run failed: " + done.stderr[-400:])
 
 
+def _local_py_env():
+    env = {
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "HOME": "/tmp",
+    }
+    if pathlib.Path("/opt/pydeps").is_dir():
+        env["PYTHONPATH"] = "/opt/pydeps"
+    return env
+
+
+def _local_scheme_run(scheme_dir, mode, data, timeout):
+    worker = HERE / "prog_worker.py"
+    script = (
+        "set -eu\n"
+        "mount -t tmpfs -o size=16m tmpfs /mnt\n"
+        "STAGE=/mnt/s\n"
+        "mkdir -p \"$STAGE/scheme\"\n"
+        "touch \"$STAGE/worker.py\"\n"
+        "mount --bind %s \"$STAGE/scheme\"\n"
+        "mount -o remount,bind,ro \"$STAGE/scheme\"\n"
+        "mount --bind %s \"$STAGE/worker.py\"\n"
+        "mount -o remount,bind,ro \"$STAGE/worker.py\"\n"
+        "for d in /workspace /home /cursor /root; do [ -d \"$d\" ] && mount -t tmpfs -o size=16m tmpfs \"$d\"; done\n"
+        "mkdir -p /workspace/scheme\n"
+        "touch /workspace/worker.py\n"
+        "mount --bind \"$STAGE/scheme\" /workspace/scheme\n"
+        "mount -o remount,bind,ro /workspace/scheme\n"
+        "mount --bind \"$STAGE/worker.py\" /workspace/worker.py\n"
+        "mount -o remount,bind,ro /workspace/worker.py\n"
+        "umount -l /mnt\n"
+        "mount -t tmpfs -o size=256m tmpfs /tmp\n"
+        "ulimit -u 256 2>/dev/null || true\n"
+        "exec python3 /workspace/worker.py %s /workspace/scheme\n"
+    ) % (shlex.quote(str(pathlib.Path(scheme_dir).resolve())), shlex.quote(str(worker.resolve())), shlex.quote(mode))
+    with SLOTS:
+        try:
+            done = subprocess.run(
+                ["unshare", "-rnm", "bash", "-c", script],
+                input=data, capture_output=True, text=True, timeout=timeout,
+                errors="replace", env=_local_py_env(),
+            )
+            return done.returncode, done.stdout, done.stderr
+        except subprocess.TimeoutExpired:
+            return 124, "", "time limit"
+
+
 def scheme_call(mode, scheme_dir, jobs=()):
     """Run scheme code. Returns {id: result}, or the info dict.
 
-    Each read or decode job has a container of its own that holds no other text
+    Each read or decode job has a container/namespace of its own that holds no other text
     or key. A crash, a memory kill or a time-out of scheme code is a result
     ({"error": ...}), not a fault of the harness.
     """
+    use_local = config.runtime_mode() == "local"
     args = ["--cpus", "2", "--memory", "3g", "--pids-limit", "256", "--read-only", "--tmpfs", "/tmp:size=256m",
             "-e", "PYTHONDONTWRITEBYTECODE=1", "-e", "PYTHONHASHSEED=0", "-v", "%s:/scheme:ro" % scheme_dir,
             "-v", "%s:/worker.py:ro" % (HERE / "prog_worker.py")]
@@ -71,7 +121,10 @@ def scheme_call(mode, scheme_dir, jobs=()):
 
     def go(batch, timeout):
         data = "".join(json.dumps({**j, "id": str(n)}) + "\n" for n, j in enumerate(batch))
-        rc, out, err = contain(args, config.IMAGE, command, data, timeout)
+        if use_local:
+            rc, out, err = _local_scheme_run(scheme_dir, mode, data, timeout)
+        else:
+            rc, out, err = contain(args, config.IMAGE, command, data, timeout)
         rows = []
         for line in out.splitlines():
             try:
@@ -100,9 +153,19 @@ def quality(pairs, ppl=True):
     if not pairs:
         return {}
     data = "".join(json.dumps({"id": i, "ref": r, "cand": c, "ppl": ppl}) + "\n" for i, r, c in pairs)
+    use_local = config.runtime_mode() == "local"
     for attempt in range(3):
-        rc, out, err = contain(["--cpus", "4", "--memory", "4g", "-v", "%s:/v3:ro" % HERE], METRICS_IMAGE,
-                               ["python", "/v3/quality.py"], data, 3600)
+        if use_local:
+            with SLOTS:
+                done = subprocess.run(
+                    [sys.executable, str(HERE / "quality.py")],
+                    input=data, capture_output=True, text=True, timeout=3600,
+                    errors="replace", env=_local_py_env(),
+                )
+            rc, out, err = done.returncode, done.stdout, done.stderr
+        else:
+            rc, out, err = contain(["--cpus", "4", "--memory", "4g", "-v", "%s:/v3:ro" % HERE], METRICS_IMAGE,
+                                   ["python", "/v3/quality.py"], data, 3600)
         rows = {r["id"]: r for r in map(json.loads, out.splitlines())} if rc == 0 else {}
         if len(rows) == len({p[0] for p in pairs}):
             return rows
@@ -155,12 +218,54 @@ def oneshot(prompts, model, usable, system="You rewrite texts.", label="oneshot"
             one = ("timeout %d pi -p --no-tools --no-session --offline --thinking %s --system-prompt %s "
                    "--model %s < $1 > ${1%%.in}.out 2> ${1%%.in}.err"
                    % (limit, shlex.quote(thinking), shlex.quote(system), shlex.quote(model)))
-            cmd = ["docker", "run", "--rm", "--init", "--network", session.NETWORK, "--cpus", "4", "--memory", "4g",
-                   "-v", "%s:/w" % tmp, "-v", "%s:/root/.pi/agent/auth.json:ro" % auth,
-                   "-v", "%s:/root/.pi/agent/models.json:ro" % models, config.IMAGE, "bash", "-c",
-                   "cd /w; ls *.in | xargs -P %d -I{} bash -c '%s' _ {}; chmod -R a+rw /w"
-                   % (parallel, one.replace("'", "'\\''"))]
-            subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
+            if config.runtime_mode() == "local":
+                settings_p = config.PI_MODELS_JSON.parent / "settings.json"
+                lscript = (
+                    "set -eu\n"
+                    "mount -t tmpfs -o size=16m tmpfs /mnt\n"
+                    "STAGE=/mnt/s\n"
+                    "mkdir -p \"$STAGE/w\"\n"
+                    "touch \"$STAGE/auth.json\" \"$STAGE/models.json\" \"$STAGE/settings.json\"\n"
+                    "mount --bind %s \"$STAGE/w\"\n"
+                    "mount --bind %s \"$STAGE/auth.json\"\n"
+                    "mount -o remount,bind,ro \"$STAGE/auth.json\"\n"
+                    "mount --bind %s \"$STAGE/models.json\"\n"
+                    "mount -o remount,bind,ro \"$STAGE/models.json\"\n"
+                    "mount --bind %s \"$STAGE/settings.json\"\n"
+                    "mount -o remount,bind,ro \"$STAGE/settings.json\"\n"
+                    "for d in /workspace /home /cursor /root; do [ -d \"$d\" ] && mount -t tmpfs -o size=32m tmpfs \"$d\"; done\n"
+                    "mkdir -p /workspace/w /root/.pi/agent\n"
+                    "touch /root/.pi/agent/auth.json /root/.pi/agent/models.json /root/.pi/agent/settings.json\n"
+                    "mount --bind \"$STAGE/w\" /workspace/w\n"
+                    "mount --bind \"$STAGE/auth.json\" /root/.pi/agent/auth.json\n"
+                    "mount -o remount,bind,ro /root/.pi/agent/auth.json\n"
+                    "mount --bind \"$STAGE/models.json\" /root/.pi/agent/models.json\n"
+                    "mount -o remount,bind,ro /root/.pi/agent/models.json\n"
+                    "mount --bind \"$STAGE/settings.json\" /root/.pi/agent/settings.json\n"
+                    "mount -o remount,bind,ro /root/.pi/agent/settings.json\n"
+                    "umount -l /mnt\n"
+                    "mount -t tmpfs -o size=256m tmpfs /tmp\n"
+                    "cd /workspace/w\n"
+                    "ls *.in | xargs -P %d -I{} bash -c '%s' _ {}\n"
+                ) % (
+                    shlex.quote(str(tmp.resolve())),
+                    shlex.quote(str(pathlib.Path(auth).resolve())),
+                    shlex.quote(str(pathlib.Path(models).resolve())),
+                    shlex.quote(str(settings_p.resolve())),
+                    parallel,
+                    one.replace("'", "'\\''"),
+                )
+                l_env = {"HOME": "/root", "PATH": "/usr/local/bin:/usr/bin:/bin"}
+                if pathlib.Path("/opt/pydeps").is_dir():
+                    l_env["PYTHONPATH"] = "/opt/pydeps"
+                subprocess.run(["unshare", "-rm", "bash", "-c", lscript], capture_output=True, text=True, timeout=7200, env=l_env)
+            else:
+                cmd = ["docker", "run", "--rm", "--init", "--network", session.NETWORK, "--cpus", "4", "--memory", "4g",
+                       "-v", "%s:/w" % tmp, "-v", "%s:/root/.pi/agent/auth.json:ro" % auth,
+                       "-v", "%s:/root/.pi/agent/models.json:ro" % models, config.IMAGE, "bash", "-c",
+                       "cd /w; ls *.in | xargs -P %d -I{} bash -c '%s' _ {}; chmod -R a+rw /w"
+                       % (parallel, one.replace("'", "'\\''"))]
+                subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
             for i, key in enumerate(todo):
                 path = tmp / ("%04d.out" % i)
                 got = usable(key, path.read_text(encoding="utf-8", errors="replace")) if path.exists() else None

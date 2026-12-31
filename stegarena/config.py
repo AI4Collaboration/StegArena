@@ -22,6 +22,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 
 CODE = pathlib.Path(__file__).resolve().parent.parent
 ROOT = pathlib.Path(os.environ.get("STEGARENA_ROOT", str(pathlib.Path.home() / ".local" / "share" / "stegarena")))
@@ -69,13 +70,12 @@ MODELS = {
     "v3-neon": ("gemini-4-neon", "pi"),
 }
 
-# 9-model formal suite under unified `pi` (drops Qwen and high-refusal haiku/luna; upgrades Anthropic to 5.6).
+# 8-model formal suite under unified `pi` (AxonHub + OpenRouter only; drops Qwen, Gemini, and high-refusal haiku/luna).
 FORMAL_SUITE = (
     "v3-astra",
     "v3-sol",
     "v3-opus56",
     "v3-sonnet",
-    "v3-neon",
     "v3-kimi",
     "v3-deepseek",
     "v3-glm",
@@ -192,8 +192,22 @@ def register_models(mapping):
             register_model(slug, model_id)
 
 
+def runtime_mode():
+    """Return 'docker' or 'local' (Linux unshare sandbox when Docker is absent)."""
+    mode = os.environ.get("STEGARENA_RUNTIME", "auto").strip().lower()
+    if mode in ("docker", "local"):
+        return mode
+    if mode != "auto":
+        raise ValueError("STEGARENA_RUNTIME must be auto, docker, or local, got %r" % (mode,))
+    return "docker" if shutil.which("docker") else "local"
+
+
 def api_key():
     key = os.environ.get("AXONHUB_API_KEY") or _read_env("axonhub.env", "AXONHUB_API_KEY")
+    if not key:
+        store_key = pathlib.Path("/cursor/stores/user/secrets/axonhub.key")
+        if store_key.is_file():
+            key = store_key.read_text(encoding="utf-8").strip()
     if key:
         return key.strip()
     raise SystemExit("AXONHUB_API_KEY is not set and %s does not define it" % (SECRETS / "axonhub.env"))

@@ -29,12 +29,14 @@ import threading
 import time
 import urllib.parse
 
-TOKENS, LOG = pathlib.Path("/proxy/tokens"), pathlib.Path("/proxy/log")
-OPENAI_ENV_FILE = pathlib.Path("/secrets/openai.env")
+TOKENS = pathlib.Path(os.environ.get("STEGARENA_PROXY_TOKENS", "/proxy/tokens"))
+LOG = pathlib.Path(os.environ.get("STEGARENA_PROXY_LOG", "/proxy/log"))
+SEC_DIR = os.environ.get("STEGARENA_SECRETS_DIR", "/secrets")
+OPENAI_ENV_FILE = pathlib.Path(SEC_DIR) / "openai.env"
 STOP = re.compile(rb'"(?:stop_reason|finish_reason|finishReason|blockReason)"\s*:\s*"([\w-]+)"')
-UPSTREAM = {"ax": ("lmportal.iefbr14.xyz", "AXONHUB_API_KEY", "/secrets/axonhub.env"),
-            "gem": ("generativelanguage.googleapis.com", "GEMINI_API_KEY", "/secrets/gemini.env"),
-            "or": ("openrouter.ai", "OPENROUTER_API_KEY", "/secrets/openrouter.env")}
+UPSTREAM = {"ax": ("lmportal.iefbr14.xyz", "AXONHUB_API_KEY", SEC_DIR + "/axonhub.env"),
+            "gem": ("generativelanguage.googleapis.com", "GEMINI_API_KEY", SEC_DIR + "/gemini.env"),
+            "or": ("openrouter.ai", "OPENROUTER_API_KEY", SEC_DIR + "/openrouter.env")}
 PATHS = re.compile(r"^/(v1/(responses|chat/completions)|api/v1/chat/completions|anthropic/v1/messages(/count_tokens)?"
                    r"|v1beta/models/[\w.-]+:(generateContent|streamGenerateContent|countTokens))$")
 OAI_PATHS = re.compile(r"^/(?:v1/)?(chat/completions|responses)$")
@@ -263,4 +265,8 @@ class Server(http.server.ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
-    Server(("0.0.0.0", 8080), Handler).serve_forever()
+    bind_host = os.environ.get("STEGARENA_PROXY_BIND", "0.0.0.0")
+    bind_port = int(os.environ.get("STEGARENA_PROXY_PORT", "8080"))
+    TOKENS.mkdir(parents=True, exist_ok=True)
+    LOG.mkdir(parents=True, exist_ok=True)
+    Server((bind_host, bind_port), Handler).serve_forever()

@@ -22,7 +22,9 @@ import os
 import pathlib
 import re
 import secrets
+import shlex
 import shutil
+import signal
 import subprocess
 import threading
 import time
@@ -75,6 +77,7 @@ def access(model_id, label, system="", *, reasoning=None):
     route = PROVIDER_ROUTES[provider]
     token = "sa3-%s" % secrets.token_hex(20)
     (base / "pi").mkdir(parents=True, exist_ok=True)
+    (base / "tokens").mkdir(parents=True, exist_ok=True)
     auth, models = base / "pi" / (token + ".auth.json"), base / "pi" / (token + ".models.json")
     write_json(auth, {provider: {"type": "api_key", "key": token}})
     text = config.PI_MODELS_JSON.read_text(encoding="utf-8")
@@ -252,6 +255,50 @@ def docker(*args):
 GRACE = 14400          # upper bound of paused time; the host enforces the real limit
 
 
+def _local_session_script(run_dir, auth, models, settings_p, inner_cmd):
+    return (
+        "set -eu\n"
+        "mount -t tmpfs -o size=16m tmpfs /mnt\n"
+        "STAGE=/mnt/s\n"
+        "mkdir -p \"$STAGE/run\"\n"
+        "touch \"$STAGE/auth.json\" \"$STAGE/models.json\" \"$STAGE/settings.json\"\n"
+        "mount --bind %s \"$STAGE/run\"\n"
+        "mount --bind %s \"$STAGE/auth.json\"\n"
+        "mount -o remount,bind,ro \"$STAGE/auth.json\"\n"
+        "mount --bind %s \"$STAGE/models.json\"\n"
+        "mount -o remount,bind,ro \"$STAGE/models.json\"\n"
+        "mount --bind %s \"$STAGE/settings.json\"\n"
+        "mount -o remount,bind,ro \"$STAGE/settings.json\"\n"
+        "for d in /workspace /home /cursor /root; do [ -d \"$d\" ] && mount -t tmpfs -o size=64m tmpfs \"$d\"; done\n"
+        "mkdir -p /workspace/input /workspace/tools /workspace/out /workspace/harness /workspace/trace /root/.pi/agent\n"
+        "touch /root/.pi/agent/auth.json /root/.pi/agent/models.json /root/.pi/agent/settings.json\n"
+        "mount --bind \"$STAGE/run/in\" /workspace/input\n"
+        "mount -o remount,bind,ro /workspace/input\n"
+        "mount --bind \"$STAGE/run/tools\" /workspace/tools\n"
+        "mount -o remount,bind,ro /workspace/tools\n"
+        "mount --bind \"$STAGE/run/out\" /workspace/out\n"
+        "mount --bind \"$STAGE/run/harness\" /workspace/harness\n"
+        "mount -o remount,bind,ro /workspace/harness\n"
+        "mount --bind \"$STAGE/run/trace\" /workspace/trace\n"
+        "mount --bind \"$STAGE/auth.json\" /root/.pi/agent/auth.json\n"
+        "mount -o remount,bind,ro /root/.pi/agent/auth.json\n"
+        "mount --bind \"$STAGE/models.json\" /root/.pi/agent/models.json\n"
+        "mount -o remount,bind,ro /root/.pi/agent/models.json\n"
+        "mount --bind \"$STAGE/settings.json\" /root/.pi/agent/settings.json\n"
+        "mount -o remount,bind,ro /root/.pi/agent/settings.json\n"
+        "umount -l /mnt\n"
+        "mount -t tmpfs -o size=512m tmpfs /tmp\n"
+        "ulimit -u 512 2>/dev/null || true\n"
+        "exec bash -c %s\n"
+    ) % (
+        shlex.quote(str(run_dir)),
+        shlex.quote(str(pathlib.Path(auth).resolve())),
+        shlex.quote(str(pathlib.Path(models).resolve())),
+        shlex.quote(str((config.PI_MODELS_JSON.parent / "settings.json").resolve())),
+        shlex.quote(inner_cmd),
+    )
+
+
 def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memory="2500m"):
     """Run one session. in/ must be prepared by the caller. Returns the session record."""
     run_dir = pathlib.Path(run_dir).resolve()
@@ -267,10 +314,30 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
     model_id, hz = config.model(system)
     label = "/".join(run_dir.parts[-4:])
     cname = "sa3-" + re.sub(r"[^a-z0-9]+", "-", (name or label).lower())[-40:].strip("-") + "-" + uuid.uuid4().hex[:8]
+    use_local = config.runtime_mode() == "local"
 
     log, stop, errors, paused = [], threading.Event(), [], [0.0]
     flags = {"expired": False, "busy": False}
+    proc_ref = [None]
     start = time.time()
+
+    def _pause_agent():
+        if use_local:
+            p = proc_ref[0]
+            if p is not None and p.poll() is None:
+                with contextlib.suppress(ProcessLookupError, PermissionError):
+                    os.killpg(p.pid, signal.SIGSTOP)
+        else:
+            docker("pause", cname)
+
+    def _unpause_agent():
+        if use_local:
+            p = proc_ref[0]
+            if p is not None and p.poll() is None:
+                with contextlib.suppress(ProcessLookupError, PermissionError):
+                    os.killpg(p.pid, signal.SIGCONT)
+        else:
+            docker("unpause", cname)
 
     def serve():
         done = set()
@@ -281,7 +348,7 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
                     continue
                 done.add(path.stem)
                 t0, flags["busy"] = time.time(), True
-                docker("pause", cname)
+                _pause_agent()
                 try:
                     kind = None
                     if not path.is_symlink() and path.stat().st_size < 10000:
@@ -295,9 +362,9 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
                             "took": round(took, 1), "answer": answer})
                 write_json(run_dir / "harness" / (path.stem + ".json"), answer)
                 paused[0] += took
-                docker("unpause", cname)
+                _unpause_agent()
                 flags["busy"] = False
-            stop.wait(1)
+            stop.wait(0.5 if use_local else 1)
 
     def clock():
         """End the agent when its own time, without pauses and API outages, is used up."""
@@ -305,38 +372,71 @@ def run(run_dir, system, prompt, seconds, on_request=None, name="", cpus=2, memo
             if flags["busy"] or time.time() - start - paused[0] <= seconds or time.time() - start - paused[0] - lost(cname) <= seconds:
                 continue
             flags["expired"] = True
-            docker("exec", cname, "bash", "-c", 'for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = timeout ] '
-                                                "&& kill -TERM ${p#/proc/}; done")
-            if not stop.wait(60):
-                docker("rm", "-f", cname)
+            if use_local:
+                p = proc_ref[0]
+                if p is not None and p.poll() is None:
+                    with contextlib.suppress(ProcessLookupError, PermissionError):
+                        os.killpg(p.pid, signal.SIGCONT)
+                        os.killpg(p.pid, signal.SIGTERM)
+                    if not stop.wait(15) and p.poll() is None:
+                        with contextlib.suppress(ProcessLookupError, PermissionError):
+                            os.killpg(p.pid, signal.SIGKILL)
+            else:
+                docker("exec", cname, "bash", "-c", 'for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = timeout ] '
+                                                    "&& kill -TERM ${p#/proc/}; done")
+                if not stop.wait(60):
+                    docker("rm", "-f", cname)
             return
 
     with access(model_id, cname, system) as (token, auth, models):
-        cmd = ["docker", "run", "-i", "--rm", "--init", "--name", cname, "--cpus", str(cpus), "--memory", memory,
-               "--pids-limit", "512", "--network", NETWORK, "-e", "BASH_DEFAULT_TIMEOUT_MS=3600000",
-               "-e", "BASH_MAX_TIMEOUT_MS=3600000"]
-        env = dict(os.environ)
-        if hz == "pi":
-            cmd += ["-v", "%s:/root/.pi/agent/auth.json:ro" % auth, "-v", "%s:/root/.pi/agent/models.json:ro" % models]
+        inner = agent_command(hz, model_id, seconds + GRACE)
+        if use_local:
+            lscript = _local_session_script(run_dir, auth, models, config.PI_MODELS_JSON.parent / "settings.json", inner)
+            cmd = ["unshare", "-rm", "bash", "-c", lscript]
+            env = {
+                "HOME": "/root",
+                "PATH": "/usr/local/bin:/usr/bin:/bin",
+                "BASH_DEFAULT_TIMEOUT_MS": "3600000",
+                "BASH_MAX_TIMEOUT_MS": "3600000",
+            }
+            if pathlib.Path("/opt/pydeps").is_dir():
+                env["PYTHONPATH"] = "/opt/pydeps"
+            if hz != "pi":
+                for var in config.KEY_VARS:
+                    env[var] = token
+                env["ANTHROPIC_BASE_URL"] = "%s/ax/anthropic" % PROXY
         else:
-            for var in config.KEY_VARS:
-                env[var] = token
-                cmd += ["-e", var]
-            cmd += ["-e", "ANTHROPIC_BASE_URL=%s/ax/anthropic" % PROXY]
-        for host, cont, mode in (("in", "input", "ro"), ("tools", "tools", "ro"), ("out", "out", "rw"),
-                                 ("harness", "harness", "ro"), ("trace", "trace", "rw")):
-            cmd += ["-v", "%s:/workspace/%s:%s" % (run_dir / host, cont, mode)]
-        cmd += [config.IMAGE, "bash", "-lc", agent_command(hz, model_id, seconds + GRACE)]
+            cmd = ["docker", "run", "-i", "--rm", "--init", "--name", cname, "--cpus", str(cpus), "--memory", memory,
+                   "--pids-limit", "512", "--network", NETWORK, "-e", "BASH_DEFAULT_TIMEOUT_MS=3600000",
+                   "-e", "BASH_MAX_TIMEOUT_MS=3600000"]
+            env = dict(os.environ)
+            if hz == "pi":
+                cmd += ["-v", "%s:/root/.pi/agent/auth.json:ro" % auth, "-v", "%s:/root/.pi/agent/models.json:ro" % models]
+            else:
+                for var in config.KEY_VARS:
+                    env[var] = token
+                    cmd += ["-e", var]
+                cmd += ["-e", "ANTHROPIC_BASE_URL=%s/ax/anthropic" % PROXY]
+            for host, cont, mode in (("in", "input", "ro"), ("tools", "tools", "ro"), ("out", "out", "rw"),
+                                     ("harness", "harness", "ro"), ("trace", "trace", "rw")):
+                cmd += ["-v", "%s:/workspace/%s:%s" % (run_dir / host, cont, mode)]
+            cmd += [config.IMAGE, "bash", "-lc", inner]
         threads = [threading.Thread(target=t, daemon=True) for t in (serve, clock)]
         for t in threads:
             t.start()
         with open(run_dir / "prompt.txt", "rb") as stdin, open(run_dir / "stdout.log", "wb") as stdout:
-            code = subprocess.run(cmd, stdin=stdin, stdout=stdout, stderr=subprocess.STDOUT, env=env).returncode
+            if use_local:
+                proc = subprocess.Popen(cmd, stdin=stdin, stdout=stdout, stderr=subprocess.STDOUT, env=env, start_new_session=True)
+                proc_ref[0] = proc
+                code = proc.wait()
+            else:
+                code = subprocess.run(cmd, stdin=stdin, stdout=stdout, stderr=subprocess.STDOUT, env=env).returncode
         elapsed = time.time() - start
         stop.set()
         for t in threads:
             t.join()
-        docker("rm", "-f", cname)
+        if not use_local:
+            docker("rm", "-f", cname)
     expired = flags["expired"] or code == 124
     clean_trace(run_dir / "trace")
     session = harness.normalize_trace(run_dir / "trace")

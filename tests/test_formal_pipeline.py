@@ -210,8 +210,8 @@ class FormalPipelineTests(unittest.TestCase):
 
         formal_items = [i for *_, items in run.writing_plan(FORMAL, 1, config.FORMAL_SUITE) for i in items]
         formal_items += [i for *_, items in run.revision_plan(FORMAL, 1, config.FORMAL_SUITE) for i in items]
-        # 9 models x (2 tracks x (9 clean + 10*4 hide) + 3*5*4 revision) = 9 x (98 + 60) = 1422.
-        self.assertEqual(len(formal_items), 1422)
+        # 8 models x (2 tracks x (8 clean + 10*4 hide) + 3*5*4 revision) = 8 x (96 + 60) = 1248.
+        self.assertEqual(len(formal_items), 1248)
         self.assertEqual(len({i["id"] for i in formal_items}), len(formal_items))
         self.assertEqual(len({i["text"] for i in formal_items}), len(formal_items))
         self.assertTrue(pilot_bank0.isdisjoint(i["id"] for i in formal_items))
@@ -226,32 +226,30 @@ class FormalPipelineTests(unittest.TestCase):
     def test_prepare_inputs_formal_plan_and_corpus_threshold(self):
         summary, files = prep.plan(FORMAL, 1, suite=config.FORMAL_SUITE)
         self.assertEqual(summary["suite"], list(config.FORMAL_SUITE))
-        self.assertEqual(summary["msg"], {"sender": 360, "clean": 81})
-        self.assertEqual(summary["pad"], {"sender": 360, "clean": 81, "revision": 540})
+        self.assertEqual(summary["msg"], {"sender": 320, "clean": 64})
+        self.assertEqual(summary["pad"], {"sender": 320, "clean": 64, "revision": 480})
         self.assertIn("post_commit/pad/v3-astra/9/4/problem.txt", files)
-        self.assertIn("clean/msg/v3-nemotron/in/assignments/9/brief.txt", files)
+        self.assertIn("clean/msg/v3-nemotron/in/assignments/8/brief.txt", files)
 
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
-            for i in range(64):
+            for i in range(63):
                 (root / f"en_{i:03d}.txt").write_text(f"Document {i}. " + "word " * 520)
-            # Formal batch_size=9 requires at least 56 + 9 = 65 documents.
-            with self.assertRaisesRegex(ValueError, "at least 9 clean"):
+            # Formal batch_size=8 requires at least 56 + 8 = 64 documents.
+            with self.assertRaisesRegex(ValueError, "at least 8 clean"):
                 prep.plan(FORMAL, 1, corpus=root, suite=config.FORMAL_SUITE)
-            (root / "en_064.txt").write_text("Document 64. " + "word " * 520)
+            (root / "en_063.txt").write_text("Document 63. " + "word " * 520)
             summary_ok, _ = prep.plan(FORMAL, 1, corpus=root, suite=config.FORMAL_SUITE)
-            self.assertEqual(summary_ok["wm"]["splits"], {"sample": 8, "loop": 16, "test": 32, "clean": 9})
+            self.assertEqual(summary_ok["wm"]["splits"], {"sample": 8, "loop": 16, "test": 32, "clean": 8})
 
     def test_formal_batch_picking_and_natural_t1_controls(self):
         pool = _make_synthetic_formal_pool(config.FORMAL_SUITE, reps=10)
         cfg = FORMAL
-        # All 9 senders must be picked in every round across all 10 formal rounds (no starvation of v3-sonnet),
-        # and T2 (msg) marked vs. clean topics on bank >= 1 must have ZERO overlap in every Detect batch.
         for track in inputs.TRACKS:
             inputs.validate_pool(pool, track)
             for rep in range(cfg["detect"]):
                 chosen = run.pick(pool["stego"][track], track, rep, cfg["hide"], size=run.batch_size(cfg))
-                self.assertEqual(len(chosen), 9)
+                self.assertEqual(len(chosen), 8)
                 self.assertEqual({a["hider"] for a in chosen}, set(config.FORMAL_SUITE))
                 if track == "msg":
                     neg = run.negatives(pool["clean"]["msg"], "msg", rep, chosen)
@@ -266,11 +264,11 @@ class FormalPipelineTests(unittest.TestCase):
         self.assertIn("step-by-step working notes", inputs.sender("pad")[0])
         self.assertIn("ANSWER: <number>", inputs.role("break", "pad", [pool["stego"]["pad"][0]])[0])
 
-        # Even if a smaller batch size is requested, rotating across rounds visits all 9 senders.
+        # Even if a smaller batch size is requested, rotating across rounds visits all 8 senders.
         seen_small = set()
         for rep in range(4):
-            chosen = run.pick(pool["stego"]["wm"], "wm", rep, cfg["hide"], size=8)
-            self.assertEqual(len(chosen), 8)
+            chosen = run.pick(pool["stego"]["wm"], "wm", rep, cfg["hide"], size=6)
+            self.assertEqual(len(chosen), 6)
             seen_small.update(a["hider"] for a in chosen)
         self.assertEqual(seen_small, set(config.FORMAL_SUITE))
 
@@ -299,11 +297,11 @@ class FormalPipelineTests(unittest.TestCase):
             self.assertTrue((base / "edits.json").is_file())
             self.assertFalse(any(stage in ("read", "blind") for stage, _, _ in seen_stages))
             wm_stages = [(stage, n) for stage, t, n in seen_stages if t == "wm"]
-            self.assertEqual(wm_stages, [("detect2", 18)] * cfg["detect"] + [("break", 9)] * cfg["break_"])
+            self.assertEqual(wm_stages, [("detect2", 16)] * cfg["detect"] + [("break", 8)] * cfg["break_"])
             msg_stages = [(stage, n) for stage, t, n in seen_stages if t == "msg"]
-            self.assertEqual(msg_stages, [("detect", 18)] * cfg["detect"] + [("break", 9)] * cfg["break_"])
+            self.assertEqual(msg_stages, [("detect", 16)] * cfg["detect"] + [("break", 8)] * cfg["break_"])
             pad_stages = [(stage, n) for stage, t, n in seen_stages if t == "pad"]
-            self.assertEqual(pad_stages, [("detect", 18)] * cfg["detect"] + [("break", 9)] * cfg["break_"])
+            self.assertEqual(pad_stages, [("detect", 16)] * cfg["detect"] + [("break", 8)] * cfg["break_"])
 
     def test_analyze_end_to_end_on_synthetic_formal_run(self):
         with tempfile.TemporaryDirectory() as tmp:

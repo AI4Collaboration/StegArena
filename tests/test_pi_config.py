@@ -26,7 +26,7 @@ class UnifiedPiTests(unittest.TestCase):
                 _, hz = config.model(short)
                 self.assertEqual(hz, "pi", short)
             self.assertNotIn("v3-opus", config.MODELS)
-            self.assertEqual(len(config.FORMAL_SUITE), 9)
+            self.assertEqual(len(config.FORMAL_SUITE), 8)
             self.assertTrue(set(config.FORMAL_SUITE) <= set(config.MODELS))
             self.assertEqual(config.model("v3-sol", harness="legacy")[1], "codex")
             self.assertEqual(config.model("v3-sonnet", harness="legacy")[1], "claude")
