@@ -67,7 +67,7 @@ def exclusive_run(root, cancel):
 
 
 class Collection:
-    def __init__(self, root, jobs, catalog, workers, ceiling, seed, cancel, limits, expected):
+    def __init__(self, root, jobs, catalog, workers, ceiling, seed, cancel, limits, expected, max_per_role=None):
         self.total = len(jobs) if expected is None else expected
         if self.total < len(jobs):
             raise ValueError("Unexpected extra jobs")
@@ -78,7 +78,7 @@ class Collection:
         self.review = seconds("REVIEW_TIMEOUT", 90)
         self.writer = seconds("WRITER_TIMEOUT", 300)
         self.heartbeat = seconds("HEARTBEAT", 15)
-        self.capacity = max(1, min(8, workers // 4))
+        self.capacity = max(1, min(8, workers // 4)) if max_per_role is None else max(1, min(workers, int(max_per_role)))
         self.book = PanelLog(root, jobs, limits)
         self.prices = {}
         self.lanes = defaultdict(Lane)
@@ -336,6 +336,7 @@ def collect(
     seed=SEED,
     limits=LIMITS,
     expected=None,
+    max_per_role=None,
 ):
     if workers < 1 or not math.isfinite(ceiling) or ceiling <= 0:
         raise ValueError("Expected workers >= 1 and a positive finite cost limit")
@@ -345,7 +346,7 @@ def collect(
         if path.is_file() and load(path) != protocol:
             raise ValueError("Collection settings changed")
         save(path, protocol)
-        Collection(root, job_graph(), catalog, workers, ceiling, seed, cancel, limits, expected).run()
+        Collection(root, job_graph(), catalog, workers, ceiling, seed, cancel, limits, expected, max_per_role).run()
 
 
 def frozen_jobs(requests, reasoning, checks=()):
