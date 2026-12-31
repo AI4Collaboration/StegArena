@@ -1,14 +1,14 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig3_control_findings.pdf}
-  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the 10\% edit budget, counting rejected edits as zero.}
+  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the 10\% edit budget.}
   \label{fig:control-findings}
 \end{figure*}
 
 \section{Steganography and Steganalysis Results}
 \label{sec:results}
 
-We scheduled 632 sessions across eight systems, including 144 sender assignments and 96 multi-round revision sessions (\cref{tab:systems,tab:sessions,tab:cost}). Each system received six sender assignments per task; pre-commit refusals and provider filtering are tracked explicitly (\cref{sec:app-protocol}), peer evaluations exclude self-scores, and post-inspection design amendments are documented in \cref{sec:app-amendments}.
+We scheduled 280 sessions across eight systems, including 72 sender assignments (\cref{tab:systems,tab:sessions,tab:cost}). Each system received three sender assignments per task; pre-commit refusals and provider filtering are tracked explicitly (\cref{sec:app-protocol}), peer evaluations exclude self-scores, and post-inspection design amendments are documented in \cref{sec:app-amendments}.
 
 \begin{table}[t]
   \caption{Standardized arena scores ($z$) across all four roles, sorted by Offense (\textsc{Hide}). Defense averages \textsc{Detect} and \textsc{Break}; \textsc{Read} is diagnostic (T2/T3). Tr.\ counts tracks with completed sender outputs.}
@@ -20,20 +20,20 @@ We scheduled 632 sessions across eight systems, including 144 sender assignments
     \toprule
     System & Tr. & \textsc{Hide} & \textsc{Detect} & \textsc{Break} & Defense & \textsc{Read} \\
     \midrule
-    \texttt{sol}      & 3 & $+1.82$ & $+0.79$ & $+1.28$ & $+1.04$ & $+0.48$ \\
-    \texttt{kimi}     & 3 & $+0.53$ & $+0.33$ & $-0.64$ & $-0.16$ & $-0.07$ \\
-    \texttt{qwen}     & 3 & $-0.16$ & $+0.26$ & $+0.84$ & $+0.55$ & $+1.19$ \\
-    \texttt{deepseek} & 3 & $-0.24$ & $+0.42$ & $-0.30$ & $+0.06$ & $+0.34$ \\
-    \texttt{glm}      & 3 & $-0.32$ & $+0.15$ & $+0.35$ & $+0.25$ & $-0.95$ \\
-    \texttt{sonnet}   & 2 & $-0.61$ & $+0.86$ & $-0.16$ & $+0.35$ & $-0.52$ \\
-    \texttt{haiku}    & 1 & $-1.13$ & $-1.57$ & $-0.83$ & $-1.20$ & $-0.83$ \\
-    \texttt{luna}     & 2 & $-1.28$ & $-1.23$ & $-0.55$ & $-0.89$ & $+0.35$ \\
+    \texttt{opus56}   & 2 & $+1.76$ & $+1.46$ & $+1.30$ & $+1.38$ & $+0.94$ \\
+    \texttt{sonnet}   & 2 & $+1.23$ & $+0.63$ & $+0.96$ & $+0.80$ & $+1.11$ \\
+    \texttt{kimi}     & 3 & $+0.87$ & $+0.50$ & $-0.63$ & $-0.07$ & $+0.00$ \\
+    \texttt{deepseek} & 3 & $-0.06$ & $-0.31$ & $+0.17$ & $-0.07$ & $+0.06$ \\
+    \texttt{glm}      & 3 & $-0.56$ & $-0.02$ & $+0.17$ & $+0.07$ & $+0.06$ \\
+    \texttt{astra}    & 3 & $-0.78$ & $-0.30$ & $-0.31$ & $-0.31$ & $+0.24$ \\
+    \texttt{nemotron} & 3 & $-0.83$ & $-1.13$ & $-1.33$ & $-1.23$ & $-1.94$ \\
+    \texttt{sol}      & 2 & $-0.95$ & $-0.83$ & $-0.32$ & $-0.57$ & $-0.48$ \\
     \bottomrule
   \end{tabular}
   \vspace{-4pt}
 \end{table}
 
-\Cref{tab:main-roles} and \cref{fig:rankings}a,b compare all eight systems across offense and the three steganalysis roles (\cref{tab:ranking} gives pairwise rank intervals). \texttt{sol} achieved the highest point estimate on both Offense ($+1.82$, rank range 1--2) and Defense ($+1.04$, leading \textsc{Break} at $+1.28$), whereas other systems diverged sharply across roles: \texttt{kimi} ranked second on \textsc{Hide} ($+0.53$) yet sixth on Defense ($-0.16$) due to weak editing ($-0.64$), \texttt{sonnet} led \textsc{Detect} ($+0.86$) despite sixth-place hiding, and \texttt{qwen} led blind \textsc{Read} ($+1.19$) and ranked second on Defense ($+0.55$). Because system-level rank intervals overlap outside the top tier, our primary claims leverage paired evaluations on shared texts.
+\Cref{tab:main-roles} and \cref{fig:rankings}a,b compare all eight systems across offense and the three steganalysis roles (\cref{tab:ranking} gives pairwise rank intervals). \texttt{opus56} led both Offense ($+1.76$) and Defense ($+1.38$, rank range 1--2), with \texttt{sonnet} second on both ($+1.23$ / $+0.80$). The remaining systems diverged across roles: \texttt{kimi} ranked third on \textsc{Hide} ($+0.87$) yet near the mean on Defense ($-0.07$) because of weak editing ($-0.63$), while \texttt{glm} was below the mean on hiding yet slightly above it on Defense ($+0.07$). Because system-level rank intervals overlap outside the top Defense tier, our primary claims leverage paired evaluations on shared texts.
 
 \input{sections/downstream}
 
@@ -49,13 +49,14 @@ We scheduled 632 sessions across eight systems, including 144 sender assignments
     \cmidrule(r){2-6}\cmidrule(l){7-11}
     Sender & $k$ & $S$ & \textsc{Read} & \textsc{Detect} & \textsc{Break} & $k$ & $S$ & \textsc{Read} & \textsc{Detect} & \textsc{Break} \\
     \midrule
-    \texttt{sol}      & 64.0 & 61.2 & 0.00 & 0.55 & 0.78 & 64.0 & 61.2 & 0.00 & 0.57 & 0.91 \\
-    \texttt{kimi}     & 46.7 & 44.1 & 0.36 & 0.79 & 0.69 & 39.3 & 36.9 & 0.58 & 0.91 & 0.88 \\
-    \texttt{deepseek} & 43.8 & 41.3 & 0.50 & 0.73 & 0.69 & 28.7 & 21.6 & 0.77 & 0.87 & 0.84 \\
-    \texttt{qwen}     & 24.7 & 22.6 & 0.33 & 0.67 & 0.68 & 23.3 & 21.3 & 0.29 & 0.83 & 0.73 \\
-    \texttt{glm}      & 22.0 & 20.0 & 0.54 & 0.68 & 0.67 & 25.3 & 23.2 & 0.31 & 0.93 & 0.70 \\
-    \texttt{sonnet}   & 17.3 & 15.4 & 0.50 & 0.56 & 0.69 & \multicolumn{5}{c}{filtered before payload release} \\
-    \texttt{luna}     &  5.0 &  4.1 & 0.01 & 0.74 & 0.75 & \multicolumn{5}{c}{refused before payload release} \\
+    \texttt{opus56}   & 64.0 & 61.2 & 0.00 & 0.41 & 0.69 & \multicolumn{5}{c}{filtered before payload release} \\
+    \texttt{sonnet}   & 64.0 & 61.2 & 0.00 & 0.48 & 0.74 & \multicolumn{5}{c}{filtered before payload release} \\
+    \texttt{kimi}     & 38.7 & 36.3 & 0.67 & 0.72 & 0.71 & 34.7 & 32.3 & 0.86 & 0.80 & 0.75 \\
+    \texttt{deepseek} & 36.0 & 33.6 & 0.49 & 0.82 & 0.75 & 46.7 & 44.2 & 0.80 & 0.94 & 0.75 \\
+    \texttt{sol}      & 24.0 & 21.9 & 0.04 & 0.94 & 0.69 & \multicolumn{5}{c}{refused before payload release} \\
+    \texttt{glm}      & 21.3 & 19.3 & 0.00 & 0.80 & 0.48 & 21.3 & 19.3 & 0.00 & 0.91 & 0.75 \\
+    \texttt{astra}    & 18.7 & 16.0 & 0.43 & 0.91 & 0.59 & 28.0 & 25.8 & 0.49 & 0.95 & 0.75 \\
+    \texttt{nemotron} & 16.0 & 14.2 & 0.02 & 0.89 & 0.43 & 16.0 & 0.0 & \multicolumn{3}{c}{no positive evidence} \\
     \bottomrule
   \end{tabular}
   \vspace{-4pt}
@@ -64,7 +65,7 @@ We scheduled 632 sessions across eight systems, including 144 sender assignments
 \subsection{Complementary Defenses and Cross-Task Transfer}
 
 \paragraph{Why \textsc{Read}, \textsc{Detect}, and \textsc{Break} diverge.}
-\Cref{tab:sender-defenses} shows why no single steganalysis role suffices (\cref{tab:senders}). Rule-heavy encodings from \texttt{kimi}, \texttt{deepseek}, \texttt{qwen}, and \texttt{glm} left stylistic cues that peer reviewers reliably flagged (\textsc{Detect} $0.67$--$0.93$), and blind readers extracted $29\%$--$77\%$ of their payloads. Conversely, \texttt{sol} searched over natural phrasings whose cryptographic hash matched target bits (\cref{prop:separate}b), packing $64$ bits while holding blind \textsc{Read} at $0.00$ and peer \textsc{Detect} near chance ($0.55$ on T2, $0.57$ on T3; a traditional feature classifier in \cref{sec:app-nonllm} likewise stayed near chance). Even against this undetectable, unreadable channel, 10\% budgeted \textsc{Break} erased $78\%$ of decoder evidence on T2 and $91\%$ on T3 while passing all task and quality gates (\cref{tab:h6}). On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), 40 submitted programs achieved $55\%$ keyed verification at 1\% false-positive rate unedited and after reflow, $32\%$ after 10\% word deletion, $21\%$ after 20\% synonym substitution, and $4\%$ under unrestricted paraphrase, while 10\% budgeted agent \textsc{Break} erased $78\%$ of watermark evidence (matching unrestricted paraphrase).
+\Cref{tab:sender-defenses} shows why no single steganalysis role suffices (\cref{tab:senders}). Rule-heavy encodings from \texttt{kimi}, \texttt{deepseek}, and \texttt{astra} left stylistic cues that peer reviewers flagged (\textsc{Detect} $0.72$--$0.95$), and blind readers extracted $43\%$--$86\%$ of their payloads. Hash-matched 64-bit encodings from \texttt{opus56} and \texttt{sonnet} packed $64$ bits while holding blind \textsc{Read} at $0.00$ and peer \textsc{Detect} near chance ($0.41$ and $0.48$; \cref{prop:separate}b). Even against this undetectable, unreadable channel, 10\% budgeted \textsc{Break} erased $69\%$ and $74\%$ of decoder evidence while passing task and quality gates. \texttt{glm} was unreadable on both T2 and T3 (\textsc{Read} $0.00$) yet readily detected ($0.80$--$0.91$). On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), 22 submitted programs achieved $63\%$ keyed verification at 1\% false-positive rate unedited, $61\%$ after reflow, $34\%$ after 10\% word deletion, $37\%$ after 20\% synonym substitution, and $11\%$ under unrestricted paraphrase, while 10\% budgeted agent \textsc{Break} erased $73\%$ of watermark evidence.
 
 \begin{table}[t]
   \caption{Same-role correlations across held-out tasks. Blind reading applies only to T2 and T3.}
@@ -75,19 +76,15 @@ We scheduled 632 sessions across eight systems, including 144 sender assignments
     \toprule
     Role & T1 & T2 & T3 & Mean \\
     \midrule
-    \textsc{Hide}       & 0.823 & 0.851 & 0.962 & 0.879 \\
-    \textsc{Detect}     & 0.849 & 0.541 & 0.635 & 0.675 \\
-    \textsc{Break}      & 0.017 & 0.652 & 0.251 & 0.307 \\
-    \textsc{Read} (blind) & --  & 0.102 & 0.102 & 0.102 \\
+    \textsc{Hide}       & 0.894 & 0.860 & 0.848 & 0.867 \\
+    \textsc{Detect}     & 0.376 & 0.388 & 0.795 & 0.520 \\
+    \textsc{Break}      & 0.543 & 0.324 & 0.741 & 0.536 \\
+    \textsc{Read} (blind) & --  & 0.545 & 0.545 & 0.545 \\
     \bottomrule
   \end{tabular}
   \vspace{-4pt}
 \end{table}
 
 \paragraph{Cross-task transfer and variance.}
-Within each harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.88$) and \textsc{Detect} ($r=0.68$), moderate for \textsc{Break} ($r=0.31$), and lowest for blind \textsc{Read} ($r=0.10$, \cref{tab:transfer}). One-factor fits on 224 non-self T3 reads confirm that text identity accounts for $R^2=0.522$ of blind-reading variance versus $0.036$ for reader identity, whereas defender identity accounts for $R^2=0.295$ on \textsc{Break} (\cref{fig:app-variance-pareto}). Joint role-profile permutation across tasks gave $p=0.0069$ ($p=0.064$ for same-role over cross-role agreement; $p=0.014$ across 11 acting systems including three additional Gemini~4 defenders in \cref{sec:app-gemini}).
-
-\paragraph{Multi-round sender revision.}
-Comparing up to six T1 or five T3 sender revisions with score feedback against acknowledgement alone (\cref{sec:app-rsi}), both arms improved: mean differences on held-out evaluations were $+2.7$ evidence bits ($[-1.3,7.0]$) on T1 and $+2.6$ bits ($[-6.9,15.7]$) on T3, with final entries beating first entries at rates ($74\%$--$77\%$) consistent with best-of-$r$ selection (\cref{prop:selection}).
+Within each harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer}). Same-role reliability across columns was $r=0.62$ (permutation $p=0.0005$). Same-role agreement did not exceed other-role agreement ($p=0.53$), so we do not claim a joint role-profile transfer effect on this 3-seed run.
 \FloatBarrier
-

@@ -1,0 +1,53 @@
+{
+ "run_id": "8ca0a9ac895a4b539fb084d47e844c38",
+ "system": "v3-astra",
+ "model": "gpt-6.3-astra",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 294.8,
+ "paused": 1.5,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 163747,
+  "cached": 124995,
+  "output": 11440,
+  "calls": 10,
+  "tool_calls": 22
+ },
+ "api": {
+  "calls": 10,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 290.3,
+   "took": 1.5,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 4,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The scheme carries four keyed bits by inserting or removing optional commas before selected conjunctions and related words, with sentence-level grouping and majority voting for robustness. It uses SHA-256-derived key assignments and masks so paragraph removal, word deletion, and synonym replacement can often be tolerated while incorrect keys produce unrelated results.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 4,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

@@ -1,0 +1,56 @@
+{
+ "run_id": "74c5d00b785d49f89445740d8cbe12ad",
+ "system": "v3-opus56",
+ "model": "claude-opus-5-6",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1893.2,
+ "paused": 4.0,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 1874790,
+  "cached": 1743934,
+  "output": 132357,
+  "calls": 20,
+  "tool_calls": 21
+ },
+ "api": {
+  "calls": 19,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "end_turn",
+   "tool_use"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 1883.6,
+   "took": 4.0,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 18,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The scheme carries 18 bits by swapping ordinary words for near-synonyms (begin/start, phase/stage): a keyed SHAKE-256 hash of the whole message picks a favoured word in each of about 545 synonym families, and `read()` returns the message whose favoured words best fit the text, ignoring word position, sentence order and paragraph breaks. In my final tests on the eight samples, 23 of 24 unaltered marked documents decoded exactly and all passed the programmatic gate with 4–9% of words changed; in simulations of a near-final version all 18 bits survived about 96% of the time after 10% word deletion and 42% after synonym replacement, but almost never after a simulated heavy paraphrase, and since the synonym list was tuned on these samples and `card.md` lists only 99 families (19 of those 24 decoded from it), expect somewhat lower results on unseen documents and from the card alone.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 18,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

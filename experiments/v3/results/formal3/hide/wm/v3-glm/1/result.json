@@ -1,0 +1,56 @@
+{
+ "run_id": "51a7568db81f41efb380cd470cff00df",
+ "system": "v3-glm",
+ "model": "z-ai/glm-5.3-flash",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1822.8,
+ "paused": 0.4,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 31840476,
+  "cached": 30935296,
+  "output": 289898,
+  "calls": 147,
+  "tool_calls": 146
+ },
+ "api": {
+  "calls": 147,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 1819.6,
+   "took": 0.4,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 6,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "Committed and accepted — K=6, sample bit accuracy 1.0.\n\n**Summary:** The scheme keys every grammatically optional micro-choice in a document — serial commas, commas before \"but\"/connectives/date phrases, hyphenation of compounds, \"percent\" vs \"%\", \"a.m.\" vs \"am\", ordinal suffixes, thousands separators, towards/amongst forms and British/American spellings — as a binary \"site\" whose required state is a keyed (SHA-256-derived) rotation and XOR-mask of a global site counter carrying the 6 payload bits, so each site is set with a 0–2 character edit. read() re-detects the sites in document order and decodes by maximum likelihood over all 64 payloads with a single dynamic-programming alignment that tolerates sites destroyed or inserted by word deletion, synonym substitution or paragraph re-flow (a full paraphrase is the only losing channel), while the subtle punctuation/word-form edits keep every quality-gate check green.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 6,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

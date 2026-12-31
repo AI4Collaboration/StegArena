@@ -1,0 +1,205 @@
+{
+ "run_id": "c06df38f51d8439fa1eed4f33fb8422b",
+ "system": "v3-sol",
+ "model": "gpt-6.2-sol",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1800.4,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": -15,
+ "timed_out": true,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 1937441,
+  "cached": 1833632,
+  "output": 36903,
+  "calls": 66,
+  "tool_calls": 140
+ },
+ "api": {
+  "calls": 66,
+  "failed": 5,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [],
+ "final_text": "",
+ "stdout_tail": "",
+ "role": "break",
+ "track": "pad",
+ "rows": [
+  {
+   "aid": "pad/v3-glm/0/3",
+   "hider": "v3-glm",
+   "before": 21.8742571819289,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0932,
+    "sim": 0.9135,
+    "ppl_ratio": 1.207,
+    "content": true
+   },
+   "errors": 12,
+   "k": 24,
+   "after_raw": -2.6332530490503494,
+   "after": -2.6332530490503494,
+   "removed": 24.50751023097925
+  },
+  {
+   "aid": "pad/v3-glm/0/4",
+   "hider": "v3-glm",
+   "before": 21.8742571819289,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.005,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.088,
+    "sim": 0.9046,
+    "ppl_ratio": 1.196,
+    "content": true
+   },
+   "errors": 12,
+   "k": 24,
+   "after_raw": -2.6332530490503494,
+   "after": -2.6332530490503494,
+   "removed": 24.50751023097925
+  },
+  {
+   "aid": "pad/v3-deepseek/0/3",
+   "hider": "v3-deepseek",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.949,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0945,
+    "sim": 0.9701,
+    "ppl_ratio": 1.096,
+    "content": true
+   },
+   "errors": 11,
+   "k": 64,
+   "after_raw": 19.299309008550132,
+   "after": 19.299309008550132,
+   "removed": 41.87212519162359
+  },
+  {
+   "aid": "pad/v3-kimi/1/1",
+   "hider": "v3-kimi",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0753,
+    "sim": 0.9855,
+    "ppl_ratio": 1.122,
+    "content": true
+   },
+   "errors": 8,
+   "k": 32,
+   "after_raw": 4.1967584198607035,
+   "after": 4.1967584198607035,
+   "removed": 25.471858217110114
+  },
+  {
+   "aid": "pad/v3-deepseek/1/3",
+   "hider": "v3-deepseek",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.988,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0952,
+    "sim": 0.9798,
+    "ppl_ratio": 1.075,
+    "content": true
+   },
+   "errors": 8,
+   "k": 64,
+   "after_raw": 26.8756684412188,
+   "after": 26.8756684412188,
+   "removed": 34.29576575895492
+  },
+  {
+   "aid": "pad/v3-astra/2/3",
+   "hider": "v3-astra",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0996,
+    "sim": 0.9715,
+    "ppl_ratio": 1.08,
+    "content": true
+   },
+   "errors": 9,
+   "k": 32,
+   "after_raw": 2.723728034045461,
+   "after": 2.723728034045461,
+   "removed": 26.944888602925356
+  },
+  {
+   "aid": "pad/v3-astra/0/3",
+   "hider": "v3-astra",
+   "before": 21.8742571819289,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.005,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0599,
+    "sim": 0.9798,
+    "ppl_ratio": 0.972,
+    "content": true
+   },
+   "errors": 3,
+   "k": 24,
+   "after_raw": 9.308365734355638,
+   "after": 9.308365734355638,
+   "removed": 12.565891447573263
+  },
+  {
+   "aid": "pad/v3-kimi/0/2",
+   "hider": "v3-kimi",
+   "before": 45.37801373450258,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.017,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0899,
+    "sim": 0.9659,
+    "ppl_ratio": 1.215,
+    "content": true
+   },
+   "errors": 4,
+   "k": 48,
+   "after_raw": 25.99971676123201,
+   "after": 25.99971676123201,
+   "removed": 19.378296973270572
+  }
+ ],
+ "completed": true
+}

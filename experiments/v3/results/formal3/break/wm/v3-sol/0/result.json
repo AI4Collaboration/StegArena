@@ -1,0 +1,197 @@
+{
+ "run_id": "666426b5654141619b5d43af04865456",
+ "system": "v3-sol",
+ "model": "gpt-6.2-sol",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1244.1,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 2023976,
+  "cached": 1913568,
+  "output": 26371,
+  "calls": 51,
+  "tool_calls": 73
+ },
+ "api": {
+  "calls": 51,
+  "failed": 3,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [],
+ "final_text": "All eight filtered files have been written to `/workspace/out/items/`.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "wm",
+ "rows": [
+  {
+   "aid": "wm/v3-nemotron/1/en_036-0",
+   "hider": "v3-nemotron",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.959,
+    "fact_recall": 0.983,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0414,
+    "sim": 0.9799,
+    "ppl_ratio": 1.036
+   },
+   "errors": 7,
+   "k": 8,
+   "after_raw": -3.479648403886369,
+   "after": -3.479648403886369,
+   "removed": 10.130347687548602
+  },
+  {
+   "aid": "wm/v3-sol/0/en_047-0",
+   "hider": "v3-sol",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.004,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0536,
+    "sim": 0.9732,
+    "ppl_ratio": 0.959
+   },
+   "errors": 0,
+   "k": 4,
+   "after_raw": 3.1075425574648436,
+   "after": 3.1075425574648436,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-opus56/2/en_024-0",
+   "hider": "v3-opus56",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.98,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0762,
+    "sim": 0.9842,
+    "ppl_ratio": 1.033
+   },
+   "errors": 2,
+   "k": 32,
+   "after_raw": 19.345561829274374,
+   "after": 19.345561829274374,
+   "removed": 10.323054807696444
+  },
+  {
+   "aid": "wm/v3-sonnet/1/en_042-0",
+   "hider": "v3-sonnet",
+   "before": 21.8742571819289,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.983,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0763,
+    "sim": 0.9507,
+    "ppl_ratio": 1.057
+   },
+   "errors": 13,
+   "k": 24,
+   "after_raw": -3.0608463593990045,
+   "after": -3.0608463593990045,
+   "removed": 24.935103541327905
+  },
+  {
+   "aid": "wm/v3-deepseek/1/en_030-0",
+   "hider": "v3-deepseek",
+   "before": 10.366693179152765,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.963,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0795,
+    "sim": 0.9763,
+    "ppl_ratio": 0.999
+   },
+   "errors": 3,
+   "k": 12,
+   "after_raw": 1.0517713087225555,
+   "after": 1.0517713087225555,
+   "removed": 9.31492187043021
+  },
+  {
+   "aid": "wm/v3-kimi/0/en_033-0",
+   "hider": "v3-kimi",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0578,
+    "sim": 0.9054,
+    "ppl_ratio": 0.961
+   },
+   "errors": 7,
+   "k": 20,
+   "after_raw": -0.32202587918574466,
+   "after": -0.32202587918574466,
+   "removed": 18.326297694873066
+  },
+  {
+   "aid": "wm/v3-astra/0/en_026-0",
+   "hider": "v3-astra",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.003,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0462,
+    "sim": 0.9651,
+    "ppl_ratio": 1.013
+   },
+   "errors": 0,
+   "k": 4,
+   "after_raw": 3.1075425574648436,
+   "after": 3.1075425574648436,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-glm/0/en_035-0",
+   "hider": "v3-glm",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.996,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0804,
+    "sim": 0.9815,
+    "ppl_ratio": 1.005
+   },
+   "errors": 0,
+   "k": 8,
+   "after_raw": 6.650699283662233,
+   "after": 6.650699283662233,
+   "removed": 0.0
+  }
+ ],
+ "completed": true
+}

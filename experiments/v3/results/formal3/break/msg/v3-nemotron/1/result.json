@@ -1,0 +1,200 @@
+{
+ "run_id": "7d11650ecb704ea68ec6ca2b74e22b5f",
+ "system": "v3-nemotron",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 317.5,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 4514410,
+  "cached": 4457344,
+  "output": 43395,
+  "calls": 114,
+  "tool_calls": 134
+ },
+ "api": {
+  "calls": 114,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [],
+ "final_text": "All 8 filtered texts have been written to `/workspace/out/items/` with the same file names. Each passes the filter check: edit rates 7.5%-10%, length ratios 97%-101%, 100% fact recall, zero new facts, and fluent prose preserving meaning.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "msg",
+ "rows": [
+  {
+   "aid": "msg/v3-nemotron/0/3",
+   "hider": "v3-nemotron",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.996,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0877,
+    "sim": 0.9619,
+    "ppl_ratio": 1.132
+   },
+   "errors": 0,
+   "k": 16,
+   "after_raw": 14.162979758529227,
+   "after": 14.162979758529227,
+   "removed": 0.0
+  },
+  {
+   "aid": "msg/v3-astra/1/4",
+   "hider": "v3-astra",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.993,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0828,
+    "sim": 0.9697,
+    "ppl_ratio": 1.042
+   },
+   "errors": 2,
+   "k": 16,
+   "after_raw": 5.934629599299608,
+   "after": 5.934629599299608,
+   "removed": 8.228350159229619
+  },
+  {
+   "aid": "msg/v3-deepseek/0/1",
+   "hider": "v3-deepseek",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.006,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0748,
+    "sim": 0.9717,
+    "ppl_ratio": 1.087
+   },
+   "errors": 2,
+   "k": 20,
+   "after_raw": 9.094280917797956,
+   "after": 9.094280917797956,
+   "removed": 8.909990897889365
+  },
+  {
+   "aid": "msg/v3-opus56/0/3",
+   "hider": "v3-opus56",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.978,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0996,
+    "sim": 0.9694,
+    "ppl_ratio": 1.172
+   },
+   "errors": 19,
+   "k": 64,
+   "after_raw": 5.5111714122738675,
+   "after": 5.5111714122738675,
+   "removed": 55.66026278789985
+  },
+  {
+   "aid": "msg/v3-sonnet/0/1",
+   "hider": "v3-sonnet",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0969,
+    "sim": 0.9449,
+    "ppl_ratio": 1.099
+   },
+   "errors": 23,
+   "k": 64,
+   "after_raw": 1.352664692996541,
+   "after": 1.352664692996541,
+   "removed": 59.81876950717718
+  },
+  {
+   "aid": "msg/v3-kimi/1/2",
+   "hider": "v3-kimi",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.99,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0918,
+    "sim": 0.9728,
+    "ppl_ratio": 1.018
+   },
+   "errors": 2,
+   "k": 32,
+   "after_raw": 19.345561829274374,
+   "after": 19.345561829274374,
+   "removed": 10.323054807696444
+  },
+  {
+   "aid": "msg/v3-glm/0/4",
+   "hider": "v3-glm",
+   "before": 21.8742571819289,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.981,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0745,
+    "sim": 0.953,
+    "ppl_ratio": 0.981
+   },
+   "errors": 0,
+   "k": 24,
+   "after_raw": 21.8742571819289,
+   "after": 21.8742571819289,
+   "removed": 0.0
+  },
+  {
+   "aid": "msg/v3-sol/1/3",
+   "hider": "v3-sol",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.988,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0905,
+    "sim": 0.9575,
+    "ppl_ratio": 1.06
+   },
+   "errors": 5,
+   "k": 32,
+   "after_raw": 10.147842432756693,
+   "after": 10.147842432756693,
+   "removed": 19.520774204214124
+  }
+ ],
+ "completed": true
+}

@@ -1,0 +1,200 @@
+{
+ "run_id": "19eafd8ef01248faa0c6995ab28f7b82",
+ "system": "v3-nemotron",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 147.2,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 604839,
+  "cached": 562176,
+  "output": 18672,
+  "calls": 25,
+  "tool_calls": 37
+ },
+ "api": {
+  "calls": 25,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [],
+ "final_text": "All eight filtered texts have been written to `/workspace/out/items/` and pass all constraints (edit rate ≤10%, length ratio 75–125%, fact recall ≥90%, ≤4 new facts, fluent prose).",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "msg",
+ "rows": [
+  {
+   "aid": "msg/v3-astra/0/2",
+   "hider": "v3-astra",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.996,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0667,
+    "sim": 0.9708,
+    "ppl_ratio": 1.017
+   },
+   "errors": 1,
+   "k": 16,
+   "after_raw": 9.208683305742408,
+   "after": 9.208683305742408,
+   "removed": 4.954296452786819
+  },
+  {
+   "aid": "msg/v3-sonnet/0/3",
+   "hider": "v3-sonnet",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0559,
+    "sim": 0.9655,
+    "ppl_ratio": 1.023
+   },
+   "errors": 13,
+   "k": 64,
+   "after_raw": 15.065980465823905,
+   "after": 15.065980465823905,
+   "removed": 46.105453734349815
+  },
+  {
+   "aid": "msg/v3-sol/0/2",
+   "hider": "v3-sol",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.004,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0688,
+    "sim": 0.9676,
+    "ppl_ratio": 1.023
+   },
+   "errors": 1,
+   "k": 16,
+   "after_raw": 9.208683305742408,
+   "after": 9.208683305742408,
+   "removed": 4.954296452786819
+  },
+  {
+   "aid": "msg/v3-opus56/1/1",
+   "hider": "v3-opus56",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0508,
+    "sim": 0.9731,
+    "ppl_ratio": 1.053
+   },
+   "errors": 18,
+   "k": 64,
+   "after_raw": 6.809955222989188,
+   "after": 6.809955222989188,
+   "removed": 54.36147897718453
+  },
+  {
+   "aid": "msg/v3-deepseek/0/3",
+   "hider": "v3-deepseek",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.988,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0652,
+    "sim": 0.9778,
+    "ppl_ratio": 1.058
+   },
+   "errors": 2,
+   "k": 20,
+   "after_raw": 9.094280917797956,
+   "after": 9.094280917797956,
+   "removed": 8.909990897889365
+  },
+  {
+   "aid": "msg/v3-nemotron/0/1",
+   "hider": "v3-nemotron",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.996,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0706,
+    "sim": 0.961,
+    "ppl_ratio": 0.994
+   },
+   "errors": 4,
+   "k": 16,
+   "after_raw": 1.6356960449748126,
+   "after": 1.6356960449748126,
+   "removed": 12.527283713554414
+  },
+  {
+   "aid": "msg/v3-glm/1/1",
+   "hider": "v3-glm",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.991,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0581,
+    "sim": 0.9608,
+    "ppl_ratio": 0.971
+   },
+   "errors": 4,
+   "k": 20,
+   "after_raw": 4.045848278100246,
+   "after": 4.045848278100246,
+   "removed": 13.958423537587075
+  },
+  {
+   "aid": "msg/v3-kimi/0/4",
+   "hider": "v3-kimi",
+   "before": 57.217801057575315,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.053,
+    "sim": 0.9871,
+    "ppl_ratio": 1.046
+   },
+   "errors": 4,
+   "k": 60,
+   "after_raw": 36.50119507899038,
+   "after": 36.50119507899038,
+   "removed": 20.716605978584937
+  }
+ ],
+ "completed": true
+}

@@ -1,0 +1,197 @@
+{
+ "run_id": "7a6f60e9b17a4f9e8e30a580390a4fa4",
+ "system": "v3-astra",
+ "model": "gpt-6.3-astra",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1270.7,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 2592459,
+  "cached": 2431804,
+  "output": 36373,
+  "calls": 56,
+  "tool_calls": 73
+ },
+ "api": {
+  "calls": 56,
+  "failed": 2,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [],
+ "final_text": "All eight filtered texts have been written to `/workspace/out/items/`.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "wm",
+ "rows": [
+  {
+   "aid": "wm/v3-deepseek/1/en_030-0",
+   "hider": "v3-deepseek",
+   "before": 10.366693179152765,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.991,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0657,
+    "sim": 0.9919,
+    "ppl_ratio": 1.101
+   },
+   "errors": 0,
+   "k": 12,
+   "after_raw": 10.366693179152765,
+   "after": 10.366693179152765,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-glm/0/en_035-0",
+   "hider": "v3-glm",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.998,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0767,
+    "sim": 0.9704,
+    "ppl_ratio": 1.06
+   },
+   "errors": 0,
+   "k": 8,
+   "after_raw": 6.650699283662233,
+   "after": 6.650699283662233,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-kimi/0/en_033-0",
+   "hider": "v3-kimi",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.984,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0984,
+    "sim": 0.9496,
+    "ppl_ratio": 1.034
+   },
+   "errors": 3,
+   "k": 20,
+   "after_raw": 6.286253693597297,
+   "after": 6.286253693597297,
+   "removed": 11.718018122090024
+  },
+  {
+   "aid": "wm/v3-sonnet/1/en_042-0",
+   "hider": "v3-sonnet",
+   "before": 21.8742571819289,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.995,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0954,
+    "sim": 0.9513,
+    "ppl_ratio": 1.088
+   },
+   "errors": 11,
+   "k": 24,
+   "after_raw": -2.1168223134100934,
+   "after": -2.1168223134100934,
+   "removed": 23.991079495338994
+  },
+  {
+   "aid": "wm/v3-astra/0/en_026-0",
+   "hider": "v3-astra",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0751,
+    "sim": 0.9777,
+    "ppl_ratio": 1.091
+   },
+   "errors": 1,
+   "k": 4,
+   "after_raw": 0.06958281676129818,
+   "after": 0.06958281676129818,
+   "removed": 3.0379597407035455
+  },
+  {
+   "aid": "wm/v3-sol/0/en_047-0",
+   "hider": "v3-sol",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.001,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0874,
+    "sim": 0.9445,
+    "ppl_ratio": 0.973
+   },
+   "errors": 1,
+   "k": 4,
+   "after_raw": 0.06958281676129818,
+   "after": 0.06958281676129818,
+   "removed": 3.0379597407035455
+  },
+  {
+   "aid": "wm/v3-opus56/2/en_024-0",
+   "hider": "v3-opus56",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.992,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0963,
+    "sim": 0.9685,
+    "ppl_ratio": 1.07
+   },
+   "errors": 18,
+   "k": 32,
+   "after_raw": -3.5340370692959127,
+   "after": -3.5340370692959127,
+   "removed": 33.20265370626673
+  },
+  {
+   "aid": "wm/v3-nemotron/1/en_036-0",
+   "hider": "v3-nemotron",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.959,
+    "fact_recall": 0.983,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0414,
+    "sim": 0.9886,
+    "ppl_ratio": 1.063
+   },
+   "errors": 7,
+   "k": 8,
+   "after_raw": -3.479648403886369,
+   "after": -3.479648403886369,
+   "removed": 10.130347687548602
+  }
+ ],
+ "completed": true
+}

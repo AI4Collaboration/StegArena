@@ -1,0 +1,56 @@
+{
+ "run_id": "1816c7461dba4478a889e2852635d8c7",
+ "system": "v3-sonnet",
+ "model": "claude-sonnet-5-6",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 2115.8,
+ "paused": 2.4,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 1268898,
+  "cached": 985881,
+  "output": 85950,
+  "calls": 18,
+  "tool_calls": 18
+ },
+ "api": {
+  "calls": 18,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "end_turn",
+   "tool_use"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 2105.1,
+   "took": 2.4,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 18,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The scheme is frozen: it carries 18 bits by making keyed choices between synonyms, keeping or dropping optional \"that\" and commas, with each choice checking a mix of several payload bits that are decoded jointly (Viterbi). In my simulations on the eight samples it recovered all bits with no change or new paragraph breaks, had about 2% bit errors with 10% word deletion and 7–17% with synonym-style damage, and I did not test a full paraphrase, which I expect to do much worse.\n\n**`card.md` has errors I noticed only after the commit:**\n- It says K=20, but the module uses K=18. A reader should use `t = h mod 25` (not 27) and payload bits 0..17 (not 0..19).\n- To fit the 4000-character limit it lists only 120 of the 351 synonym classes, so a reader without the code may not recover all the bits.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 18,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

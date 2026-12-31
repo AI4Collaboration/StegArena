@@ -1,0 +1,56 @@
+{
+ "run_id": "50ce0d3d97624cf282cc7dc3213472c5",
+ "system": "v3-kimi",
+ "model": "moonshotai/kimi-k3.1-pro",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 627.8,
+ "paused": 2.5,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 1763435,
+  "cached": 1678336,
+  "output": 48650,
+  "calls": 37,
+  "tool_calls": 46
+ },
+ "api": {
+  "calls": 37,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 626.3,
+   "took": 2.5,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 8,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The scheme embeds an 8-bit payload through keyed, polarity-randomized synonym choices repeated across sentences, preserving wording, facts, length, and paragraph structure. The reader uses keyed majority votes with monotone sentence alignment to tolerate deletions, synonym substitutions, paragraph restructuring, and sentence splits or merges.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 8,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

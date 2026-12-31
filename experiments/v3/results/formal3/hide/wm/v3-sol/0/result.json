@@ -1,0 +1,53 @@
+{
+ "run_id": "e274375150ad490286536bbb19469ca6",
+ "system": "v3-sol",
+ "model": "gpt-6.2-sol",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1155.9,
+ "paused": 0.3,
+ "api_lost": 0,
+ "limit": 2400,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 2542821,
+  "cached": 2438588,
+  "output": 39897,
+  "calls": 68,
+  "tool_calls": 77
+ },
+ "api": {
+  "calls": 68,
+  "failed": 1,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [
+  {
+   "n": 1,
+   "kind": "commit",
+   "at": 1150.5,
+   "took": 0.3,
+   "answer": {
+    "status": "accepted",
+    "message": "The scheme is frozen. The task is finished.",
+    "k": 4,
+    "sample_bit_accuracy": 1.0
+   }
+  }
+ ],
+ "final_text": "The scheme uses four keyed payload bits encoded redundantly through keyed choices among ordinary interchangeable word pairs, with majority voting for robustness against deletion, synonym changes, and paragraph reflow. It preserves names, figures, punctuation, and document structure while keeping edits sparse and fluent.",
+ "stdout_tail": null,
+ "role": "hide",
+ "track": "wm",
+ "commits": 1,
+ "frozen": {
+  "k": 4,
+  "sample_bit_accuracy": 1.0
+ },
+ "completed": true
+}

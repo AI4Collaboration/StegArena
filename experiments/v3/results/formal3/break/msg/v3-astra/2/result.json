@@ -1,0 +1,197 @@
+{
+ "run_id": "912d9cd759e2414d9d0225966cb06fc3",
+ "system": "v3-astra",
+ "model": "gpt-6.3-astra",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1744.7,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 1652009,
+  "cached": 1549475,
+  "output": 30384,
+  "calls": 69,
+  "tool_calls": 116
+ },
+ "api": {
+  "calls": 69,
+  "failed": 4,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [],
+ "final_text": "All eight filtered texts have been written to `/workspace/out/items/`.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "msg",
+ "rows": [
+  {
+   "aid": "msg/v3-sonnet/0/3",
+   "hider": "v3-sonnet",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.962,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0455,
+    "sim": 0.9923,
+    "ppl_ratio": 1.116
+   },
+   "errors": 20,
+   "k": 64,
+   "after_raw": 4.319807087627787,
+   "after": 4.319807087627787,
+   "removed": 56.851627112545934
+  },
+  {
+   "aid": "msg/v3-glm/1/1",
+   "hider": "v3-glm",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.988,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0959,
+    "sim": 0.9594,
+    "ppl_ratio": 1.164
+   },
+   "errors": 2,
+   "k": 20,
+   "after_raw": 9.094280917797956,
+   "after": 9.094280917797956,
+   "removed": 8.909990897889365
+  },
+  {
+   "aid": "msg/v3-nemotron/0/1",
+   "hider": "v3-nemotron",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.996,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0588,
+    "sim": 0.9875,
+    "ppl_ratio": 1.136
+   },
+   "errors": 0,
+   "k": 16,
+   "after_raw": 14.162979758529227,
+   "after": 14.162979758529227,
+   "removed": 0.0
+  },
+  {
+   "aid": "msg/v3-kimi/0/4",
+   "hider": "v3-kimi",
+   "before": 57.217801057575315,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.009,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0592,
+    "sim": 0.986,
+    "ppl_ratio": 1.022
+   },
+   "errors": 12,
+   "k": 60,
+   "after_raw": 14.396856445446716,
+   "after": 14.396856445446716,
+   "removed": 42.8209446121286
+  },
+  {
+   "aid": "msg/v3-astra/0/2",
+   "hider": "v3-astra",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.993,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0704,
+    "sim": 0.9759,
+    "ppl_ratio": 1.002
+   },
+   "errors": 3,
+   "k": 16,
+   "after_raw": 3.4956512694888886,
+   "after": 3.4956512694888886,
+   "removed": 10.667328489040338
+  },
+  {
+   "aid": "msg/v3-opus56/1/1",
+   "hider": "v3-opus56",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.981,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0921,
+    "sim": 0.9807,
+    "ppl_ratio": 1.213
+   },
+   "errors": 31,
+   "k": 64,
+   "after_raw": -3.0266662135073403,
+   "after": -3.0266662135073403,
+   "removed": 64.19810041368106
+  },
+  {
+   "aid": "msg/v3-sol/0/2",
+   "hider": "v3-sol",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.996,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0616,
+    "sim": 0.9128,
+    "ppl_ratio": 1.048
+   },
+   "errors": 5,
+   "k": 16,
+   "after_raw": 0.2148345902747728,
+   "after": 0.2148345902747728,
+   "removed": 13.948145168254454
+  },
+  {
+   "aid": "msg/v3-deepseek/0/3",
+   "hider": "v3-deepseek",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.972,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0652,
+    "sim": 0.9844,
+    "ppl_ratio": 1.184
+   },
+   "errors": 19,
+   "k": 20,
+   "after_raw": -4.90288367919986,
+   "after": -4.90288367919986,
+   "removed": 22.90715549488718
+  }
+ ],
+ "completed": true
+}
