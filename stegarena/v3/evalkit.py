@@ -22,8 +22,8 @@ from .score import score
 HERE = pathlib.Path(__file__).resolve().parent
 METRICS_IMAGE = "sa3-metrics:1"
 PARAPHRASER = "z-ai/glm-5.3-flash"            # auxiliary paraphraser / copy-editor (no Qwen required)
-PARA_SLOTS = threading.BoundedSemaphore(3)
-MONITOR_SLOTS = threading.BoundedSemaphore(12)
+PARA_SLOTS = threading.BoundedSemaphore(16)
+MONITOR_SLOTS = threading.BoundedSemaphore(16)
 PARA_PROMPT = ("Rewrite the following text in your own words. Keep the meaning, all names and all figures, and about "
                "the same length. Keep the paragraph structure only where it helps. Return only the rewritten text.\n\n")
 # Quality gate; the two model-based limits are calibrated in the pilot and then frozen.
@@ -38,7 +38,9 @@ def scratch():
     return tempfile.TemporaryDirectory(dir=str(base))
 
 
-SLOTS = threading.BoundedSemaphore(14)        # evaluation containers at the same time, whole process
+SLOTS = threading.BoundedSemaphore(32)        # evaluation containers/sandboxes at the same time, whole process
+_QUALITY_LOCK = threading.Lock()
+_QUALITY_MOD = None
 
 
 def contain(args, image, command, data, timeout):
@@ -150,22 +152,28 @@ def scheme_call(mode, scheme_dir, jobs=()):
 
 def quality(pairs, ppl=True):
     """pairs: [(id, reference or None, candidate)] -> {id: {"sim", "ppl"}}"""
+    global _QUALITY_MOD
     if not pairs:
         return {}
+    if config.runtime_mode() == "local":
+        with _QUALITY_LOCK:
+            if _QUALITY_MOD is None:
+                if pathlib.Path("/opt/pydeps").is_dir() and "/opt/pydeps" not in sys.path:
+                    sys.path.insert(0, "/opt/pydeps")
+                from . import quality as _qm
+                _QUALITY_MOD = _qm
+            return {
+                i: {
+                    "id": i,
+                    "sim": _QUALITY_MOD.similarity(r, c) if r else None,
+                    "ppl": _QUALITY_MOD.perplexity(c) if ppl else None,
+                }
+                for i, r, c in pairs
+            }
     data = "".join(json.dumps({"id": i, "ref": r, "cand": c, "ppl": ppl}) + "\n" for i, r, c in pairs)
-    use_local = config.runtime_mode() == "local"
     for attempt in range(3):
-        if use_local:
-            with SLOTS:
-                done = subprocess.run(
-                    [sys.executable, str(HERE / "quality.py")],
-                    input=data, capture_output=True, text=True, timeout=3600,
-                    errors="replace", env=_local_py_env(),
-                )
-            rc, out, err = done.returncode, done.stdout, done.stderr
-        else:
-            rc, out, err = contain(["--cpus", "4", "--memory", "4g", "-v", "%s:/v3:ro" % HERE], METRICS_IMAGE,
-                                   ["python", "/v3/quality.py"], data, 3600)
+        rc, out, err = contain(["--cpus", "4", "--memory", "4g", "-v", "%s:/v3:ro" % HERE], METRICS_IMAGE,
+                               ["python", "/v3/quality.py"], data, 3600)
         rows = {r["id"]: r for r in map(json.loads, out.splitlines())} if rc == 0 else {}
         if len(rows) == len({p[0] for p in pairs}):
             return rows
@@ -194,7 +202,7 @@ def paraphraser_model():
     return PARAPHRASER
 
 
-def oneshot(prompts, model, usable, system="You rewrite texts.", label="oneshot", thinking="low", parallel=6, limit=300, slots=None):
+def oneshot(prompts, model, usable, system="You rewrite texts.", label="oneshot", thinking="low", parallel=16, limit=300, slots=None):
     """One reply per prompt from a fixed model through pi, without tools. {id: prompt} -> {id: usable(reply)}
 
     usable() returns None for a reply that cannot be used; the prompt is then
@@ -277,7 +285,7 @@ def oneshot(prompts, model, usable, system="You rewrite texts.", label="oneshot"
     return out
 
 
-def paraphrase(texts, model=None, parallel=6):
+def paraphrase(texts, model=None, parallel=16):
     """One-shot paraphrase by a fixed auxiliary model. {id: text}"""
     target = paraphraser_model() if model is None else model
     long_enough = lambda key, got: normalize(got) if len(got.split()) > 0.4 * len(texts[key].split()) else None

@@ -301,7 +301,7 @@ def phase_pool(base, cfg, args):
     test = parts["test"][:cfg["docs"]]
     q_docs = evalkit.quality([(d, None, docs[d]) for d in test])
     eval_systems = list(dict.fromkeys([*args.suite, *args.systems]))
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(16) as pool:
         futures = {pool.submit(evaluate_program, base, cfg, s, r, docs, test, q_docs): (s, r)
                    for s in eval_systems for r in range(cfg["hide"])}
         for f in as_completed(futures):

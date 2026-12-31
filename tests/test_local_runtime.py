@@ -147,7 +147,7 @@ class LocalRuntimeTests(unittest.TestCase):
         try:
             with tempfile.TemporaryDirectory() as td:
                 root = pathlib.Path(td) / "data"
-                run_dir = root / "v3" / "pilot" / "clean" / "msg" / "v3-opus56" / "0"
+                run_dir = root / "v3" / "pilot" / "clean" / "msg" / "v3-kimi" / "0"
                 (run_dir / "in").mkdir(parents=True)
                 mock_url = "http://127.0.0.1:%d" % port
                 hosts = {k: v.replace("http://gateway:8080", mock_url) for k, v in session.HOSTS.items()}
@@ -155,12 +155,12 @@ class LocalRuntimeTests(unittest.TestCase):
                         mock.patch.object(config, "ROOT", root), \
                         mock.patch.object(session, "PROXY", mock_url), \
                         mock.patch.object(session, "HOSTS", hosts):
-                    rec = session.run(run_dir, "v3-opus56", "Say hello.", 30, name="pi-mock")
+                    rec = session.run(run_dir, "v3-kimi", "Say hello.", 30, name="pi-mock")
                 self.assertEqual(rec["exit"], 0, rec)
                 self.assertEqual(rec["outcome"], "worked", rec)
                 self.assertEqual(rec["final_text"], "Mock reply OK.")
                 self.assertEqual(rec["usage"]["calls"], 1)
-                self.assertTrue(seen_auth and seen_auth[0][0] == "/ax/v1/chat/completions")
+                self.assertTrue(seen_auth and seen_auth[0][0] == "/or/api/v1/chat/completions")
                 self.assertTrue(seen_auth[0][1].startswith("Bearer sa3-"))
         finally:
             srv.shutdown()
