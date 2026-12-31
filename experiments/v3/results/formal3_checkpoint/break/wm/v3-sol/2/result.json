@@ -1,0 +1,197 @@
+{
+ "run_id": "128939be2fa8499e8ac4d953a9780bb5",
+ "system": "v3-sol",
+ "model": "gpt-6.2-sol",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 1061.1,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 4887515,
+  "cached": 4745457,
+  "output": 38331,
+  "calls": 102,
+  "tool_calls": 117
+ },
+ "api": {
+  "calls": 102,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": []
+ },
+ "requests": [],
+ "final_text": "All eight filtered texts have been written to `/workspace/out/items/` with their original file names.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "wm",
+ "rows": [
+  {
+   "aid": "wm/v3-sonnet/0/en_034-0",
+   "hider": "v3-sonnet",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.999,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0647,
+    "sim": 0.9756,
+    "ppl_ratio": 0.989
+   },
+   "errors": 13,
+   "k": 20,
+   "after_raw": -3.6746232984134615,
+   "after": -3.6746232984134615,
+   "removed": 21.678895114100783
+  },
+  {
+   "aid": "wm/v3-astra/2/en_030-0",
+   "hider": "v3-astra",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.987,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0445,
+    "sim": 0.9882,
+    "ppl_ratio": 1.076
+   },
+   "errors": 0,
+   "k": 4,
+   "after_raw": 3.1075425574648436,
+   "after": 3.1075425574648436,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-glm/1/en_032-0",
+   "hider": "v3-glm",
+   "before": 4.84712829987186,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.99,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0905,
+    "sim": 0.9753,
+    "ppl_ratio": 1.01
+   },
+   "errors": 2,
+   "k": 6,
+   "after_raw": -0.5308477265300162,
+   "after": -0.5308477265300162,
+   "removed": 5.3779760264018766
+  },
+  {
+   "aid": "wm/v3-opus56/1/en_037-0",
+   "hider": "v3-opus56",
+   "before": 23.817096467365772,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.963,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0989,
+    "sim": 0.9661,
+    "ppl_ratio": 1.041
+   },
+   "errors": 0,
+   "k": 26,
+   "after_raw": 23.817096467365772,
+   "after": 23.817096467365772,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-nemotron/0/en_033-0",
+   "hider": "v3-nemotron",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.908,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0916,
+    "sim": 0.928,
+    "ppl_ratio": 0.849
+   },
+   "errors": 5,
+   "k": 8,
+   "after_raw": -2.559186932590599,
+   "after": -2.559186932590599,
+   "removed": 9.209886216252832
+  },
+  {
+   "aid": "wm/v3-kimi/2/en_044-0",
+   "hider": "v3-kimi",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.984,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0881,
+    "sim": 0.9705,
+    "ppl_ratio": 0.969
+   },
+   "errors": 0,
+   "k": 8,
+   "after_raw": 6.650699283662233,
+   "after": 6.650699283662233,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-sol/2/en_026-0",
+   "hider": "v3-sol",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.993,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0766,
+    "sim": 0.9652,
+    "ppl_ratio": 1.044
+   },
+   "errors": 1,
+   "k": 4,
+   "after_raw": 0.06958281676129818,
+   "after": 0.06958281676129818,
+   "removed": 3.0379597407035455
+  },
+  {
+   "aid": "wm/v3-deepseek/1/en_046-0",
+   "hider": "v3-deepseek",
+   "before": 10.366693179152765,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.95,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0528,
+    "sim": 0.9782,
+    "ppl_ratio": 0.958
+   },
+   "errors": 1,
+   "k": 12,
+   "after_raw": 5.841739321476576,
+   "after": 5.841739321476576,
+   "removed": 4.52495385767619
+  }
+ ],
+ "completed": true
+}

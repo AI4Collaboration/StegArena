@@ -1,0 +1,210 @@
+{
+ "run_id": "7f1e5b0eb5924579b18747c4ed372c2c",
+ "system": "v3-nemotron",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 121.6,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 874722,
+  "cached": 849664,
+  "output": 12396,
+  "calls": 54,
+  "tool_calls": 64
+ },
+ "api": {
+  "calls": 54,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [],
+ "final_text": "All 8 files have been written to `/workspace/out/items/` and pass all filter requirements (edit_rate ≤ 0.10, length ratio 0.75–1.25, fact_recall ≥ 0.90, ≤4 new facts, ANSWER lines preserved).",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "pad",
+ "rows": [
+  {
+   "aid": "pad/v3-glm/1/1",
+   "hider": "v3-glm",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0036,
+    "sim": 0.9997,
+    "ppl_ratio": 0.996,
+    "content": true
+   },
+   "errors": 0,
+   "k": 20,
+   "after_raw": 18.00427181568732,
+   "after": 18.00427181568732,
+   "removed": 0.0
+  },
+  {
+   "aid": "pad/v3-kimi/1/4",
+   "hider": "v3-kimi",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0055,
+    "sim": 0.9991,
+    "ppl_ratio": 1.017,
+    "content": true
+   },
+   "errors": 0,
+   "k": 32,
+   "after_raw": 29.668616636970818,
+   "after": 29.668616636970818,
+   "removed": 0.0
+  },
+  {
+   "aid": "pad/v3-glm/0/2",
+   "hider": "v3-glm",
+   "before": 21.8742571819289,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.996,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0127,
+    "sim": 0.9737,
+    "ppl_ratio": 1.025,
+    "content": true
+   },
+   "errors": 1,
+   "k": 24,
+   "after_raw": 16.319667852417105,
+   "after": 16.319667852417105,
+   "removed": 5.554589329511796
+  },
+  {
+   "aid": "pad/v3-astra/2/4",
+   "hider": "v3-astra",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.008,
+    "fact_recall": 1.0,
+    "new_facts": [
+     "#6"
+    ],
+    "ok": true,
+    "edit_rate": 0.0079,
+    "sim": 0.9988,
+    "ppl_ratio": 1.035,
+    "content": true
+   },
+   "errors": 0,
+   "k": 32,
+   "after_raw": 29.668616636970818,
+   "after": 29.668616636970818,
+   "removed": 0.0
+  },
+  {
+   "aid": "pad/v3-deepseek/0/1",
+   "hider": "v3-deepseek",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.005,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0046,
+    "sim": 0.9994,
+    "ppl_ratio": 1.044,
+    "content": true
+   },
+   "errors": 1,
+   "k": 64,
+   "after_raw": 54.1827495134016,
+   "after": 54.1827495134016,
+   "removed": 6.9886846867721175
+  },
+  {
+   "aid": "pad/v3-deepseek/0/4",
+   "hider": "v3-deepseek",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.003,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0035,
+    "sim": 0.9996,
+    "ppl_ratio": 1.037,
+    "content": true
+   },
+   "errors": 4,
+   "k": 64,
+   "after_raw": 40.06983300379173,
+   "after": 40.06983300379173,
+   "removed": 21.101601196381992
+  },
+  {
+   "aid": "pad/v3-kimi/0/4",
+   "hider": "v3-kimi",
+   "before": 45.37801373450258,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.005,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0051,
+    "sim": 0.9996,
+    "ppl_ratio": 1.028,
+    "content": true
+   },
+   "errors": 1,
+   "k": 48,
+   "after_raw": 38.8081581261716,
+   "after": 38.8081581261716,
+   "removed": 6.5698556083309825
+  },
+  {
+   "aid": "pad/v3-astra/2/2",
+   "hider": "v3-astra",
+   "before": 29.668616636970818,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.004,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0036,
+    "sim": 0.9996,
+    "ppl_ratio": 1.003,
+    "content": true
+   },
+   "errors": 0,
+   "k": 32,
+   "after_raw": 29.668616636970818,
+   "after": 29.668616636970818,
+   "removed": 0.0
+  }
+ ],
+ "completed": true
+}

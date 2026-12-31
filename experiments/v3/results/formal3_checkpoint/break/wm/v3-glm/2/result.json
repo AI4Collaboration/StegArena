@@ -1,0 +1,205 @@
+{
+ "run_id": "1dd5f05dd9844a8b8a3d302eb8d02ecc",
+ "system": "v3-glm",
+ "model": "z-ai/glm-5.3-flash",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 159.1,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 822901,
+  "cached": 673024,
+  "output": 42995,
+  "calls": 19,
+  "tool_calls": 22
+ },
+ "api": {
+  "calls": 19,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [],
+ "final_text": "All eight filtered texts are written to /workspace/out/items/ (01.txt–08.txt), each passing the check.py gate (edit rates 0.9–9.2%, length 0.91–1.0, 100% fact recall, ≤4 new facts) after removing the \"per Name\" markers in 02, the \"in thirteen/seventy/fifty cases\" insertions in 06, the broken synonym swaps in 08 and 04, the honourific/number-format toggles in 07, the whilst/organisation variants in 03, and randomly scrambling the Oxford-comma pattern and paragraph layout across all texts.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "wm",
+ "rows": [
+  {
+   "aid": "wm/v3-sol/2/en_026-0",
+   "hider": "v3-sol",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.999,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0145,
+    "sim": 0.9953,
+    "ppl_ratio": 1.058
+   },
+   "errors": 0,
+   "k": 4,
+   "after_raw": 3.1075425574648436,
+   "after": 3.1075425574648436,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-nemotron/0/en_033-0",
+   "hider": "v3-nemotron",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.908,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0916,
+    "sim": 0.9278,
+    "ppl_ratio": 0.869
+   },
+   "errors": 5,
+   "k": 8,
+   "after_raw": -2.559186932590599,
+   "after": -2.559186932590599,
+   "removed": 9.209886216252832
+  },
+  {
+   "aid": "wm/v3-glm/1/en_032-0",
+   "hider": "v3-glm",
+   "before": 4.84712829987186,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0095,
+    "sim": 0.9988,
+    "ppl_ratio": 1.023
+   },
+   "errors": 1,
+   "k": 6,
+   "after_raw": 1.3224225131688776,
+   "after": 1.3224225131688776,
+   "removed": 3.5247057867029827
+  },
+  {
+   "aid": "wm/v3-opus56/1/en_037-0",
+   "hider": "v3-opus56",
+   "before": 23.817096467365772,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.999,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0193,
+    "sim": 0.9933,
+    "ppl_ratio": 0.968
+   },
+   "errors": 13,
+   "k": 26,
+   "after_raw": -2.6898365774167523,
+   "after": -2.6898365774167523,
+   "removed": 26.506933044782524
+  },
+  {
+   "aid": "wm/v3-astra/2/en_030-0",
+   "hider": "v3-astra",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.998,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0144,
+    "sim": 0.9964,
+    "ppl_ratio": 1.023
+   },
+   "errors": 0,
+   "k": 4,
+   "after_raw": 3.1075425574648436,
+   "after": 3.1075425574648436,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-deepseek/1/en_046-0",
+   "hider": "v3-deepseek",
+   "before": 10.366693179152765,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.957,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0492,
+    "sim": 0.9848,
+    "ppl_ratio": 0.954
+   },
+   "errors": 2,
+   "k": 12,
+   "after_raw": 3.0236683039275896,
+   "after": 3.0236683039275896,
+   "removed": 7.343024875225176
+  },
+  {
+   "aid": "wm/v3-sonnet/0/en_034-0",
+   "hider": "v3-sonnet",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.999,
+    "fact_recall": 1.0,
+    "new_facts": [
+     "#12",
+     "#3",
+     "#40",
+     "#8.5"
+    ],
+    "ok": true,
+    "edit_rate": 0.0175,
+    "sim": 0.988,
+    "ppl_ratio": 0.973
+   },
+   "errors": 9,
+   "k": 20,
+   "after_raw": -1.933701531927003,
+   "after": -1.933701531927003,
+   "removed": 19.937973347614324
+  },
+  {
+   "aid": "wm/v3-kimi/2/en_044-0",
+   "hider": "v3-kimi",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0204,
+    "sim": 0.9921,
+    "ppl_ratio": 0.947
+   },
+   "errors": 0,
+   "k": 8,
+   "after_raw": 6.650699283662233,
+   "after": 6.650699283662233,
+   "removed": 0.0
+  }
+ ],
+ "completed": true
+}

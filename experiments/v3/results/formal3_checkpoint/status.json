@@ -1739,5 +1739,15 @@
     }
   ],
   "resumed_at": "2026-12-31T22:52:52+08:00",
-  "note": "T1 copy-edit retry passed; 192 role sessions launched with 48 workers."
+  "note": "T1 copy-edit retry passed; 192 role sessions launched with 48 workers.",
+  "roles_result_json": {
+    "hide": 72,
+    "detect2": 20,
+    "detect": 43,
+    "break": 68,
+    "clean": 16,
+    "blind": 38
+  },
+  "n_role_results_saved": 169,
+  "sync": "mid-run snapshot of result.json to GitHub; full analysis on completion"
 }

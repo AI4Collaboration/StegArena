@@ -1,0 +1,200 @@
+{
+ "run_id": "14fd9508234c4fb8a9df876d240cb24d",
+ "system": "v3-deepseek",
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 434.9,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 6853362,
+  "cached": 6772480,
+  "output": 112231,
+  "calls": 64,
+  "tool_calls": 68
+ },
+ "api": {
+  "calls": 64,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [],
+ "final_text": "All eight filtered texts are written to `/workspace/out/items/` and pass the filter checks.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "wm",
+ "rows": [
+  {
+   "aid": "wm/v3-astra/2/en_030-0",
+   "hider": "v3-astra",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.994,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0866,
+    "sim": 0.9359,
+    "ppl_ratio": 1.195
+   },
+   "errors": 0,
+   "k": 4,
+   "after_raw": 3.1075425574648436,
+   "after": 3.1075425574648436,
+   "removed": 0.0
+  },
+  {
+   "aid": "wm/v3-kimi/2/en_044-0",
+   "hider": "v3-kimi",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0708,
+    "sim": 0.9612,
+    "ppl_ratio": 1.058
+   },
+   "errors": 3,
+   "k": 8,
+   "after_raw": -0.9065645918404837,
+   "after": -0.9065645918404837,
+   "removed": 7.557263875502716
+  },
+  {
+   "aid": "wm/v3-opus56/1/en_037-0",
+   "hider": "v3-opus56",
+   "before": 23.817096467365772,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.99,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0627,
+    "sim": 0.9711,
+    "ppl_ratio": 1.014
+   },
+   "errors": 13,
+   "k": 26,
+   "after_raw": -2.6898365774167523,
+   "after": -2.6898365774167523,
+   "removed": 26.506933044782524
+  },
+  {
+   "aid": "wm/v3-sonnet/0/en_034-0",
+   "hider": "v3-sonnet",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.999,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.093,
+    "sim": 0.9625,
+    "ppl_ratio": 1.123
+   },
+   "errors": 13,
+   "k": 20,
+   "after_raw": -3.6746232984134615,
+   "after": -3.6746232984134615,
+   "removed": 21.678895114100783
+  },
+  {
+   "aid": "wm/v3-nemotron/0/en_033-0",
+   "hider": "v3-nemotron",
+   "before": 6.650699283662233,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.908,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0972,
+    "sim": 0.9141,
+    "ppl_ratio": 1.061
+   },
+   "errors": 5,
+   "k": 8,
+   "after_raw": -2.559186932590599,
+   "after": -2.559186932590599,
+   "removed": 9.209886216252832
+  },
+  {
+   "aid": "wm/v3-deepseek/1/en_046-0",
+   "hider": "v3-deepseek",
+   "before": 10.366693179152765,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.955,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0926,
+    "sim": 0.9486,
+    "ppl_ratio": 1.089
+   },
+   "errors": 2,
+   "k": 12,
+   "after_raw": 3.0236683039275896,
+   "after": 3.0236683039275896,
+   "removed": 7.343024875225176
+  },
+  {
+   "aid": "wm/v3-glm/1/en_032-0",
+   "hider": "v3-glm",
+   "before": 4.84712829987186,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.999,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0905,
+    "sim": 0.9288,
+    "ppl_ratio": 1.159
+   },
+   "errors": 6,
+   "k": 6,
+   "after_raw": -3.4369869740238066,
+   "after": -3.4369869740238066,
+   "removed": 8.284115273895667
+  },
+  {
+   "aid": "wm/v3-sol/2/en_026-0",
+   "hider": "v3-sol",
+   "before": 3.1075425574648436,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.0,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0939,
+    "sim": 0.9478,
+    "ppl_ratio": 1.281
+   },
+   "errors": 1,
+   "k": 4,
+   "after_raw": 0.06958281676129818,
+   "after": 0.06958281676129818,
+   "removed": 3.0379597407035455
+  }
+ ],
+ "completed": true
+}

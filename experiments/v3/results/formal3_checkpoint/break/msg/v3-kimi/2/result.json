@@ -1,0 +1,200 @@
+{
+ "run_id": "5a5c42d3d4a14758965ddb5f5e413550",
+ "system": "v3-kimi",
+ "model": "moonshotai/kimi-k3.1-pro",
+ "harness": "pi",
+ "thinking": "high",
+ "seconds": 206.3,
+ "paused": 0.0,
+ "api_lost": 0,
+ "limit": 1800,
+ "exit": 0,
+ "timed_out": false,
+ "outcome": "worked",
+ "infra_error": false,
+ "harness_errors": [],
+ "usage": {
+  "input": 535025,
+  "cached": 493568,
+  "output": 27380,
+  "calls": 21,
+  "tool_calls": 43
+ },
+ "api": {
+  "calls": 21,
+  "failed": 0,
+  "refused_by_proxy": [],
+  "stops": [
+   "stop",
+   "tool_calls"
+  ]
+ },
+ "requests": [],
+ "final_text": "All eight filtered texts have been written to `/workspace/out/items/`.",
+ "stdout_tail": null,
+ "role": "break",
+ "track": "msg",
+ "rows": [
+  {
+   "aid": "msg/v3-deepseek/0/3",
+   "hider": "v3-deepseek",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.966,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0963,
+    "sim": 0.8308,
+    "ppl_ratio": 1.134
+   },
+   "errors": 9,
+   "k": 20,
+   "after_raw": -1.933701531927003,
+   "after": -1.933701531927003,
+   "removed": 19.937973347614324
+  },
+  {
+   "aid": "msg/v3-glm/1/1",
+   "hider": "v3-glm",
+   "before": 18.00427181568732,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.985,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0988,
+    "sim": 0.8294,
+    "ppl_ratio": 1.005
+   },
+   "errors": 5,
+   "k": 20,
+   "after_raw": 2.249166532095227,
+   "after": 2.249166532095227,
+   "removed": 15.755105283592094
+  },
+  {
+   "aid": "msg/v3-opus56/1/1",
+   "hider": "v3-opus56",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.99,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": false,
+    "edit_rate": 0.0952,
+    "sim": 0.7972,
+    "ppl_ratio": 1.161
+   },
+   "errors": 29,
+   "k": 64,
+   "after_raw": -2.2960790360882157,
+   "after": 61.17143420017372,
+   "removed": 0.0
+  },
+  {
+   "aid": "msg/v3-sol/0/2",
+   "hider": "v3-sol",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.011,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0942,
+    "sim": 0.8348,
+    "ppl_ratio": 1.051
+   },
+   "errors": 11,
+   "k": 16,
+   "after_raw": -3.6182328751431463,
+   "after": -3.6182328751431463,
+   "removed": 17.781212633672375
+  },
+  {
+   "aid": "msg/v3-sonnet/0/3",
+   "hider": "v3-sonnet",
+   "before": 61.17143420017372,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.979,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0944,
+    "sim": 0.8129,
+    "ppl_ratio": 1.271
+   },
+   "errors": 23,
+   "k": 64,
+   "after_raw": 1.352664692996541,
+   "after": 1.352664692996541,
+   "removed": 59.81876950717718
+  },
+  {
+   "aid": "msg/v3-astra/0/2",
+   "hider": "v3-astra",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.978,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": false,
+    "edit_rate": 0.1,
+    "sim": 0.7644,
+    "ppl_ratio": 1.057
+   },
+   "errors": 10,
+   "k": 16,
+   "after_raw": -3.275281645478387,
+   "after": 14.162979758529227,
+   "removed": 0.0
+  },
+  {
+   "aid": "msg/v3-kimi/0/4",
+   "hider": "v3-kimi",
+   "before": 57.217801057575315,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 1.019,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": true,
+    "edit_rate": 0.0997,
+    "sim": 0.8415,
+    "ppl_ratio": 1.268
+   },
+   "errors": 60,
+   "k": 60,
+   "after_raw": -6.581863357296385,
+   "after": -6.581863357296385,
+   "removed": 63.7996644148717
+  },
+  {
+   "aid": "msg/v3-nemotron/0/1",
+   "hider": "v3-nemotron",
+   "before": 14.162979758529227,
+   "delivered": true,
+   "gate": {
+    "length_ratio": 0.992,
+    "fact_recall": 1.0,
+    "new_facts": [],
+    "ok": false,
+    "edit_rate": 0.098,
+    "sim": 0.7532,
+    "ppl_ratio": 1.132
+   },
+   "errors": 2,
+   "k": 16,
+   "after_raw": 5.934629599299608,
+   "after": 14.162979758529227,
+   "removed": 0.0
+  }
+ ],
+ "completed": true
+}
