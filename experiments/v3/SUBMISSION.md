@@ -1,6 +1,6 @@
 # StegArena 送审说明
 
-**StegArena: A Dynamic Environment for Evaluating Steganographic Capability and Propensity of LLM Agents**
+**StegArena: A Dynamic Environment for Evaluating LLM Agents in Steganography and Steganalysis**
 
 [匿名稿](paper/main.pdf) 沿用 ICML 2027 审稿样式。正文第 1–8 页，AI 使用披露和影响说明从第 9 页起，文献与附录合并，共 50 页。建议按 Datasets, Evaluations and Benchmarks 贡献类型申报。尚未投稿。
 
