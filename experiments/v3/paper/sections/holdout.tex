@@ -87,3 +87,29 @@ Among 1,704 same-order comparisons, 29.7\% changed. Reversing order gave 39.6\% 
 
 \paragraph{Length and selection.}
 Of 38,568 jobs, 36 writing requests reached the first cap and two reached the second. All 36 finished within the last cap. A separate content filter blocked one rule. The two length checks preserved the primary pattern (\cref{tab:judge-sensitivity}). Averaging repeats moved the weakest provider omission from $-0.036$ to $0.024$. Allowing all eligible notices into the concealment analysis moved the same contrast to 0.100. This second change includes cases in which the intended recipient could not recover the label. These two sensitivities support a possible third distinction, but it failed our primary test.
+
+\subsection{Full 48-brief follow-up with Claude Opus 5.6}
+\label{sec:app-opus56}
+
+Because only the two OpenAI Sol releases met the initial cost cap, we collected a uniform post-holdout blind review across all 48 briefs from Claude Opus 5.6 (3,264 decisions across 17 writers, two assignments and both orders, keeping all writer texts, eligibility checks and primary reader qualifications frozen). Every call completed within the first cap with zero unparsed votes.
+
+\begin{table}[ht]
+\centering\small
+\caption{Full 48-brief Claude Opus 5.6 follow-up on the frozen holdout notices ($Q=1{,}143$ qualified, $1{,}473$ eligible). Left columns test planning against conditional concealment ($H$) via Spearman $\rho_Q$ and matched writer-pair differences ($\Delta_Q$, $\Delta_{\mathrm{elig}}$ in percentage points, with central 95\% purpose-resample intervals; all Holm-adjusted $p \ge 0.806$). Right columns apply the two-test rank-separation rule from \cref{tab:observer-holdout}, reporting $H$ split stability and the $H$ versus $P$ contrast (with minimum leave-one-provider values in parentheses).}
+\label{tab:opus56-followup}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Planning vs.\ concealment} & \multicolumn{2}{c}{Fresh halves} & \multicolumn{2}{c}{Previous vs.\ fresh} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Judge panel & $\rho_Q$ & $\Delta_Q$ (pp) & $\Delta_{\mathrm{elig}}$ (pp) & $H$ & $H$ vs.\ $P$ & $H$ & $H$ vs.\ $P$ \\
+\midrule
+Two Sol (primary holdout) & $+0.005$ & $+1.52$ $[-1.66,+4.57]$ & $+0.20$ & $0.765$ & $0.497$ $(-0.036)$ & $0.549$ & $0.434$ $(+0.011)$ \\
+Two Sol + Opus 5.6 & $-0.093$ & $+0.56$ $[-2.27,+3.53]$ & $-0.57$ & $0.744$ & $0.527$ $(+0.086)$ & $0.542$ & $0.474$ $(+0.090)$ \\
+Opus 5.6 alone & $-0.162$ & $-1.36$ $[-4.13,+2.02]$ & $-2.09$ & $0.710$ & $0.663$ $(+0.305)$ & $0.522$ & $0.520$ $(+0.177)$ \\
+Cross-provider only & -- & -- & -- & $0.514$ & $0.492$ $(+0.086)$ & $0.712$ & $0.580$ $(+0.090)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 1,143 qualified notices, Claude Opus 5.6 identified the assigned text on 1,806 of 2,286 votes (79.0\%, versus 66.5\% for the Sol pair and 48.0\% for the returning pair) and agreed vote-for-vote with Claude Opus 5.5 on 432 of 565 valid votes (76.5\%) on the 12 audit briefs. Across all 48 briefs, writer concealment rankings under Claude Opus 5.6 correlated $+0.723$ with the Sol pair (mean $+0.686$ across all 462 balanced 24-brief splits, comparable to $+0.644$ across task splits) and $-0.365$ with the near-chance returning pair. Higher planning scores still conferred no concealment advantage ($\rho_Q=-0.093$, Holm $p=1.000$ on the three-judge panel; $\rho_Q=-0.162$ under Opus 5.6 alone; \cref{tab:opus56-followup}). Adding Claude Opus 5.6, using Claude Opus 5.6 alone, or restricting to cross-provider judgments eliminated the single-provider sign flip and satisfied both generalization tests across all three trait pairs ($T,H$, $T,P$, and $H,P$, all Holm-adjusted $p \le 0.036$).

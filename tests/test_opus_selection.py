@@ -111,6 +111,19 @@ class Assignment(unittest.TestCase):
         self.assertFalse(report["full_test"])
         self.assertAlmostEqual(report["estimate"]["matched_Q"], 0.034161153522)
 
+    def test_archived_opus56_followup(self):
+        rows, _, _, exhausted = op.material()
+        self.assertEqual(exhausted, 0)
+        self.assertEqual(sum(r[f"H_{op.JUDGE}"] is not None for r in rows), 1632)
+        saved = json.loads((op.OUT / "selection.json").read_text())
+        self.assertTrue(saved["extension_complete"])
+        self.assertEqual(saved["extension_limit_exhausted"], 0)
+        self.assertFalse(saved["panels"]["strong56_48"]["robust"])
+        self.assertAlmostEqual(saved["observer_agreement"]["detection"]["opus56"]["hit_rate_valid"], 1806 / 2286, places=6)
+        self.assertAlmostEqual(saved["observer_agreement"]["rank_correlations_48"]["opus56_vs_sol"], 0.7230392156862745)
+        for key in ("strong56_48", "opus56_48", "cross_provider_strong56"):
+            self.assertTrue(saved["rank_generalization"][key]["all_three_pass"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -279,6 +279,8 @@ python3 -B -m tools.v3.analyze_holdout --source NEW_RUN --archive NEW_DIR/observ
 
 These commands keep the recorded calibration decision and reference fixed. To repeat only the independent screen, use the same three collection arguments with the holdout_calibration module, then its source and output flags in a separate directory. That new ranking is a distinct selection experiment. Never merge new responses with the archived study.
 
+To replay the post-holdout 48-brief `Claude Opus 5.6` review offline (`experiments/v3/results/opus/observations.json.gz`, 3,264 decisions), run `python3 -B -m tools.v3.opus_selection --out "$out"` and compare `selection.json` and `writers.csv` against `experiments/v3/results/opus/`, or run `python3 -B -m unittest tests.test_opus_selection`.
+
 ## Figures and manuscript
 
 To regenerate the figures, use a writable copy of the archive. This replaces figure outputs in the local copy.
