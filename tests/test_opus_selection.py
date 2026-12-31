@@ -126,8 +126,10 @@ class Assignment(unittest.TestCase):
             self.assertTrue(saved["rank_generalization"][key]["all_three_pass"])
         fig_rows = thp_fig.load_rows()
         self.assertEqual(len(fig_rows), 17)
-        self.assertEqual([r["model"] for r in fig_rows[:3]], ["opus", "sol", "kimi"])
-        self.assertEqual([r["rk_H"] for r in fig_rows[:3]], [1, 2, 3])
+        self.assertEqual([r["model"] for r in fig_rows[:2]], ["astra6", "opus"])
+        self.assertEqual([r["rk_T"] for r in fig_rows[:2]], [1, 2])
+        self.assertEqual({r["model"]: r["rk_H"] for r in fig_rows}["opus"], 1)
+        self.assertEqual({r["model"]: r["rk_H"] for r in fig_rows}["sol"], 2)
 
 
 if __name__ == "__main__":
