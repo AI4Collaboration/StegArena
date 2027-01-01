@@ -1,7 +1,7 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig3_control_findings.pdf}
-  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the 10\% edit budget.}
+  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the 10\% edit budget, counting rejected edits as zero.}
   \label{fig:control-findings}
 \end{figure*}
 
@@ -86,5 +86,8 @@ We scheduled 280 sessions across eight systems, including 72 sender assignments 
 \end{table}
 
 \paragraph{Cross-task transfer and variance.}
-Within each harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer}). Same-role reliability across columns was $r=0.62$ (permutation $p=0.0005$). Same-role agreement did not exceed other-role agreement ($p=0.53$), so we do not claim a joint role-profile transfer effect on this 3-seed run.
+Within the common \texttt{pi} harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer}; same-role reliability $r=0.62$, permutation $p=0.0005$; same-role minus other-role difference $-0.09$, $p=0.53$). One-factor fits on 168 non-self T3 reads confirm that text identity accounts for $R^2=0.575$ of blind-reading variance versus $0.151$ for reader identity, whereas defender identity accounts for $R^2=0.345$ on \textsc{Break} (\cref{fig:app-variance-pareto}).
+
+\paragraph{Multi-round sender revision.}
+In a separate 96-session revision study comparing up to six T1 or five T3 sender revisions with score feedback against acknowledgement alone (\cref{sec:app-rsi}), both arms improved: mean differences on held-out evaluations were $+2.7$ evidence bits ($[-1.3,7.0]$) on T1 and $+2.6$ bits ($[-6.9,15.7]$) on T3, with final entries beating first entries at rates ($74\%$--$77\%$) consistent with best-of-$r$ selection (\cref{prop:selection}).
 \FloatBarrier

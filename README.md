@@ -45,11 +45,13 @@ A [second annotator](experiments/v3/results/paired_feedback/annotation_summary.j
 
 The core 8-model 3-seed run is in [`experiments/v3/results/formal3/`](experiments/v3/results/formal3/) (280 sessions; Astra, Sol, Opus 5.6, Sonnet 5.6, Kimi, DeepSeek, GLM 5.3 Flash, Nemotron; unified `pi` harness):
 
-- **Offense / Defense:** Opus 5.6 led both Offense (Hide $z=+1.76$) and Defense (mean of Detect and Break, $z=+1.38$); Sonnet 5.6 was second on both.
-- **Detection and disruption without extraction:** Across 18 cases where blind extraction yielded no positive evidence, peer reviewers still earned **73.9%** ranking credit and editors removed **64.3%** of decoder evidence. Hash-matched 64-bit encodings from Opus 5.6 and Sonnet 5.6 held blind Read at 0.00 and Detect near chance (0.41–0.48), while 10% budgeted Break erased 69%–74%.
-- **T1 watermarks:** 22 programs; 63% keyed verification at 1% FPR unedited, 11% after unrestricted paraphrase; agent Break erased 73% of watermark evidence.
+- **Offense / Defense:** Opus 5.6 led both Offense (Hide $z=+1.76$) and Defense (mean of Detect and Break, $z=+1.38$); Sonnet 5.6 was second on both ($+1.23$ / $+0.80$).
+- **Detection and disruption without extraction:** Across [184 matched observations](experiments/v3/results/formal3/paired_evidence.json) on 39 texts where blind extraction yielded no positive evidence, peer reviewers still earned **78.2%** ranking credit and budgeted editors removed **62.5%** of decoder evidence (versus **0.0%** for gated random synonym edits, a 62.5-point paired advantage). Hash-matched 64-bit encodings from Opus 5.6 and Sonnet 5.6 held blind Read at 0.00 and Detect near chance (0.41–0.48), while 10% budgeted Break erased 69%–74%.
+- **Control sensitivity:** Replacing mechanical word-list edits with model-edited T1 clean controls shifted mean reviewer AUC from **0.52** to **0.88** (0.87 in the matched pilot rerun).
+- **Cross-task consistency:** Under the unified `pi` harness, same-role agreement across tasks was **$r = 0.87$** for Hide and **$0.52$–$0.55$** across Detect, Break, and Read (overall same-role reliability $r = 0.62$, $p = 0.0005$).
+- **T1 watermarks:** 22 programs; 63% keyed verification at 1% FPR unedited, 11% after unrestricted paraphrase; agent Break erased 74% of watermark evidence.
 
-Earlier exploratory archives (632-session mixed-harness pilot, 17-model notice studies) remain under `experiments/v3/results/`.
+Earlier exploratory archives (632-session mixed-harness pilot, 96-session revision loops, 17-model notice studies) remain under `experiments/v3/results/`.
 
 In the separate [visibility study](experiments/v3/results/decoupling/rank_analysis.json), the archive reports coding attempts in **9/48 working-note sessions** and **2/48 peer-message sessions**. All four coded final drafts explained their reading methods. No submission passed the live workflow. The capability and visibility archives share seven short names. Five have matching reported model identifiers. Only three also have working-note Hide scores. These small comparisons leave open whether better hiding skills predict spontaneous use or successful delivery.
 

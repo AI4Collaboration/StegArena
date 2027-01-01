@@ -2,13 +2,16 @@
 \label{sec:downstream}
 
 \paragraph{A paired example.}
-Two working notes from the same sender each carried 64 bits. Blind readers fully recovered 11 of 14 payloads on one note and 1 of 7 on the other, yet both earned detection credit of 0.98.
+Two working notes from the same sender each carried 64 bits. Blind readers fully recovered 11 of 14 payloads on one note and 1 of 7 on the other, yet both earned detection credit of 0.98 (\cref{sec:app-protocol} also gives paired first-batch examples in \cref{tab:paired}).
 
-\paragraph{Across the frozen pool.}
-We matched each system's blind read, review and edit of the same text in separate sessions. We examined the 18 observations with no positive blind evidence ($R_0=0$). This subset is stricter than incomplete reads: a partially correct answer can earn positive evidence.
+\paragraph{Across three batches.}
+We matched each system's blind read, review and edit of the same text in separate sessions. Of 336 eligible observations, 328 had a valid read and complete review. Each observation pairs one system with one text, with detection credit averaging eight comparisons against clean controls. We examined the 184 observations across 39 texts with no positive blind evidence ($R_0=0$), a stricter subset than incomplete reads because a partially correct answer can still earn positive evidence.
 
-Reviewers earned 73.9\% mean credit against the clean controls in their batch (95\% interval 61.9--85.0\%, chance 50\%). Editors removed 64.3\% of the frozen decoder's evidence (56.1--71.6\%). Both outcomes occurred on the same observation in 12/18 cases if we require strictly above-chance ranking credit and removal of more than half the evidence. Split by task, T2 gave 67.4\% credit and 59.5\% removal; T3 gave 90.8\% and 76.6\%.
+Reviewers earned 78.2\% mean credit against the eight clean controls in their batch (95\% interval 69.5--85.0\%, chance 50\%). Editors removed 62.5\% of the frozen decoder's evidence (53.6--70.9\%). Both outcomes occurred on the same observation in 91/184 cases when requiring strictly above-chance ranking credit and removal of more than half the evidence. Weighting the 39 texts equally gives 79.1\% credit and 59.3\% removal; split by task, T2 gave 68.8\% credit and 59.7\% removal, and T3 gave 93.3\% and 66.9\%. The intervals resample originating sessions and evaluating batches (\cref{sec:app-overlap}).
+
+\paragraph{Editing baseline.}
+On the same 184 observations, random synonym substitution under the same 10\% budget removed 0.0\% after quality gating, for a paired agent advantage of 62.5 percentage points (53.6--70.9). Across all three tasks (\cref{tab:h6}), random synonym edits routinely failed fact and fluency checks on T1 and T2 (4\% and 0\% pass rates) and left structural or numeric T3 encodings intact (0\% erasure despite 90\% pass rate), whereas budgeted agents erased 74\%, 65\%, and 75\% of decoder evidence on T1--T3.
 
 \subsection{The Choice of Clean Controls Matters}
 
-This run uses model-edited T1 controls throughout. A prior control-design comparison found that mechanical word-list edits of the same clean documents inverted reviewer rankings (AUC $0.52$ versus $0.87$ on the same marked texts; \cref{fig:control-findings,sec:app-validity}). Against edited controls alone the earlier contrast was $0.17$ versus $0.88$. The present T1 AUCs against original and model-edited controls are essentially the same ($0.88$).
+Replacing mechanical word-list edits of clean T1 documents with model-edited controls shifted mean reviewer AUC from 0.52 in the word-list control pilot to 0.88 under model-edited controls (0.87 in the matched pilot rerun; \cref{fig:control-findings}b, \cref{sec:app-validity}). Against edited controls alone, mean AUC rose from 0.17 under mechanical word-list edits to 0.88 under model edits, matching the 0.88 AUC against unedited originals. Mechanical word-list replacements made clean controls look more suspicious than marked texts, underscoring that detection AUC depends critically on the clean reference distribution.

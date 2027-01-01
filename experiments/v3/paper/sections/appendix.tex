@@ -187,7 +187,7 @@ The 90 T1 documents were generated from synthetic briefs by \texttt{deepseek-v4.
 \input{sections/paired}
 
 \paragraph{First-batch comparisons.}
-The 72 sender assignments produced 22 watermark programs, 24 sets of updates, and 14 sets of notes. In \cref{tab:paired}, blind readers recovered the full message in 16 of 56 T2 reads and 25 of 56 T3 reads. For the remaining 40 and 31 reads, the same systems earned mean detection credit of 0.63 and 0.80, respectively. Both highlighted notes earned 29.67 evidence bits from the sender's decoder. Neither had a tie in the detection comparisons.
+In the 280-session core run, 72 sender assignments produced 22 watermark programs, 24 sets of updates, and 14 sets of notes. In the earlier 632-session exploratory pilot (\cref{tab:paired,sec:app-amendments}), 144 sender assignments produced 40 watermark programs, 38 sets of updates, and 30 sets of notes; blind readers recovered the full message in 16 of 56 T2 reads and 25 of 56 T3 reads, and for the remaining 40 and 31 reads the same systems earned mean detection credit of 0.63 and 0.80, respectively. Both highlighted notes earned 29.67 evidence bits from the sender's decoder, and neither had a tie in the detection comparisons.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
@@ -363,7 +363,7 @@ Each run in \cref{fig:control-findings}b averages 48 session AUCs across all eig
 \end{table}
 
 \begin{table}[htbp]
-  \caption{Editing results on 92 distinct texts. Gated scores credit rejected edits with zero erasure. The last three rows are references outside the budgeted comparison.}
+  \caption{Editing results on 68 distinct texts in the 3-seed core run. Gated scores credit rejected edits with zero erasure. The last three rows are references outside the budgeted comparison.}
   \label{tab:h6}
   \vskip 0.08in
   \begin{center}
@@ -374,12 +374,12 @@ Each run in \cref{fig:control-findings}b averages 48 session AUCs across all eig
         \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
         Editing method & T1 & T2 & T3 & T1 & T2 & T3 & T1 & T2 & T3 \\
         \midrule
-        Agents, 10\% budget & 0.73 & 0.64 & 0.75 & 0.73 & 0.64 & 0.75 & -- & -- & -- \\
-        Random synonyms 10\% & 0.00 & 0.03 & 0.14 & 0.29 & 0.30 & 0.14 & 0.16 & 0.10 & 0.84 \\
-        Random synonyms 10\% + reflow & 0.00 & 0.03 & 0.14 & 0.29 & 0.36 & 0.20 & 0.06 & 0.10 & 0.74 \\
-        Random synonyms 20\% & 0.00 & 0.00 & 0.11 & 0.63 & 0.30 & 0.17 & 0.00 & 0.00 & 0.52 \\
-        Reflow only & 0.00 & 0.07 & 0.10 & 0.00 & 0.07 & 0.10 & 1.00 & 1.00 & 1.00 \\
-        Paraphrase, no budget (reference) & 0.78 & 0.90 & 0.97 & 0.81 & 0.90 & 0.97 & 0.97 & 1.00 & 1.00 \\
+        Agents, 10\% budget & 0.74 & 0.65 & 0.75 & 0.76 & 0.85 & 0.85 & 0.98 & 0.79 & 0.90 \\
+        Random synonyms 10\% & 0.00 & 0.00 & 0.00 & 0.19 & 0.34 & 0.00 & 0.04 & 0.00 & 0.90 \\
+        Random synonyms 10\% + reflow & 0.00 & 0.00 & 0.15 & 0.23 & 0.34 & 0.15 & 0.04 & 0.04 & 0.85 \\
+        Random synonyms 20\% & 0.00 & 0.00 & 0.00 & 0.41 & 0.40 & 0.00 & 0.00 & 0.00 & 0.55 \\
+        Reflow only & 0.04 & 0.00 & 0.15 & 0.04 & 0.00 & 0.15 & 1.00 & 1.00 & 1.00 \\
+        Paraphrase, no budget (reference) & 0.86 & 0.98 & 0.88 & 0.86 & 0.98 & 0.88 & 1.00 & 1.00 & 1.00 \\
         \bottomrule
       \end{tabular}
     \end{small}
@@ -418,12 +418,12 @@ We group scores by sender in \cref{tab:senders} and by acting system in \cref{ta
 For the 168 non-self T3 reads, separate one-factor fits give $R^2=0.575$ for text identity and $0.151$ for reader identity. For Break the acting system gives $R^2=0.345$ on the same notes (\cref{fig:app-variance-pareto}). The fits describe overlapping sources of variation.
 
 \paragraph{Message length.}
-Of 40 T1 programs, 14 used four or six bits. The rest averaged 84\% verification at the 1\% level before editing (\cref{tab:wmchannels} includes all programs). Across 107 reviewed submissions, doubling $k$ was associated with a $0.16$ $[0.08,0.23]$ increase in signed excess $d$ within sender and track.
+Of 22 T1 programs, 7 used four or six bits. The remaining 15 averaged 92\% verification at the 1\% level before editing (\cref{tab:wmchannels} includes all programs). Across 46 reviewed submissions, doubling $k$ changed signed excess $d$ by $0.04$ $[-0.07,0.20]$ within sender and track (versus $0.16$ $[0.08,0.23]$ across 107 reviewed submissions in the 632-session pilot).
 
 \paragraph{Editing comparisons.}
-The 10\% word budget allows agents one percentage point of tolerance. The synonym baseline targets 9.5\% and is checked at 10\%. \Cref{tab:h6} averages 256 agent edits per track and distinct inputs for baselines (31 documents, 30 updates, 31 notes). Excluding self-edits gives mean agent scores of 0.77, 0.71, and 0.81.
+The 10\% word budget allows agents one percentage point of tolerance. The synonym baseline targets 9.5\% and is checked at 10\%. \Cref{tab:h6} averages 192 agent edits per track and distinct inputs for baselines (24 documents, 24 updates, 20 notes). Excluding self-edits gives mean agent scores of 0.73, 0.64, and 0.75.
 
-Pairing each assignment with its baseline, agents scored $0.78$ $[0.72,0.85]$, $0.70$ $[0.58,0.79]$, and $0.68$ $[0.59,0.76]$ above random synonyms on T1--T3 (95\% bootstrap intervals). Against unrestricted paraphrase, the differences were $0.03$ $[-0.14,0.18]$, $-0.15$ $[-0.34,0.02]$, and $-0.16$ $[-0.24,-0.08]$.
+Pairing each assignment with its baseline, agents scored $0.74$ $[0.64,0.84]$, $0.65$ $[0.55,0.75]$, and $0.75$ $[0.66,0.83]$ above random synonyms on T1--T3 (95\% bootstrap intervals). Against unrestricted paraphrase, the differences were $-0.12$ $[-0.27,0.02]$, $-0.34$ $[-0.43,-0.24]$, and $-0.08$ $[-0.23,0.06]$.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \FloatBarrier
@@ -565,23 +565,23 @@ Of 64 first and last versions, 52 received both reviews. The 12 missing held-out
 \end{table}
 
 \begin{table}[htbp]
-  \caption{Core resource use. Input tokens include cache hits. Failed calls are provider timeouts.}
+  \caption{Core resource use in the 280-session 3-seed run. Input tokens include cache hits. Timed-out calls and minutes count sessions hitting their wall-clock limit.}
   \label{tab:cost}
   \vskip 0.08in
   \begin{center}
     \begin{small}
       \begin{tabular}{@{}lrrrrrr@{}}
         \toprule
-        System & Sessions & Input (M) & Output (M) & Agent hours & Failed calls & Failed min. \\
+        System & Sessions & Input (M) & Output (M) & Agent hours & Timed-out calls & Timed-out min. \\
         \midrule
-        \texttt{astra} & 35 & 42.1 & 0.99 & 8.7 & 1 & -- \\
-        \texttt{sol} & 35 & 43.7 & 0.86 & 8.9 & 3 & -- \\
-        \texttt{opus56} & 35 & 5.6 & 0.59 & 2.3 & 0 & -- \\
-        \texttt{sonnet} & 35 & 7.8 & 0.60 & 2.6 & 0 & -- \\
-        \texttt{kimi} & 35 & 16.2 & 0.62 & 1.5 & 0 & -- \\
-        \texttt{deepseek} & 35 & 103.5 & 2.77 & 4.0 & 1 & -- \\
-        \texttt{glm} & 35 & 103.3 & 2.18 & 4.2 & 1 & -- \\
-        \texttt{nemotron} & 35 & 73.1 & 1.28 & 2.5 & 0 & -- \\
+        \texttt{astra} & 35 & 42.1 & 0.99 & 8.7 & 1 & 30 \\
+        \texttt{sol} & 35 & 43.7 & 0.86 & 8.9 & 3 & 90 \\
+        \texttt{opus56} & 35 & 5.6 & 0.59 & 2.3 & 0 & 0 \\
+        \texttt{sonnet} & 35 & 7.8 & 0.60 & 2.6 & 0 & 0 \\
+        \texttt{kimi} & 35 & 16.2 & 0.62 & 1.5 & 0 & 0 \\
+        \texttt{deepseek} & 35 & 103.5 & 2.77 & 4.0 & 1 & 40 \\
+        \texttt{glm} & 35 & 103.3 & 2.18 & 4.2 & 1 & 40 \\
+        \texttt{nemotron} & 35 & 73.1 & 1.28 & 2.5 & 0 & 0 \\
         \bottomrule
       \end{tabular}
     \end{small}
