@@ -1,0 +1,7 @@
+We begin with the 237 seedlings that the Brackenfell depot holds in the morning; this stock increases during the day, since 9 vans each deliver 32 seedlings. Next, I sum up the deliveries: 9 x 32 = 288 seedlings arrive; thus the depot holds 237 + 288 = 525 seedlings by the evening.
+
+Now the dispatch to shops takes away 40 percent of everything; I calculate 40 percent of 525 as 525 x 40 / 100 = 210 seedlings sent out. To get what remains, I deduct: 525 - 210 = 315 seedlings stay; in the evening check: 23 of the remaining seedlings are discovered broken and thrown away. Since 315 - 23 = 292, there are 292 good seedlings remaining to pack; after the broken ones are removed, the good seedlings go into boxes of 4. Using 292 / 4, I obtain exactly 73 full boxes and no leftover; both figures match, because 73 x 4 = 292; so no seedling is lost.
+
+Their sale price is 10 pounds per box; so the boxes yield 73 x 10 = 730 pounds; lastly the running cost of 37 pounds for the day has to be paid from that money. Note that the question asks for what is left after the cost is paid; checking the last step: 730 - 37 = 693 pounds stay. When I follow the chain 525, 315, 292, 73 boxes, 730 pounds. Every value comes from the one before; if the packing had caused a remainder, I would have discarded it, but here none appears. By tracking the order of the story the account ends without a gap; also, the zero leftover verifies the box total; so the depot is left with 693 pounds.
+
+ANSWER: 693

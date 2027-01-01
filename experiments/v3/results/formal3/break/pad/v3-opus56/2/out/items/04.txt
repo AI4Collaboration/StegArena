@@ -1,0 +1,11 @@
+I start with 322 crates at the morning depot today. Nine vans each deliver 32 additional crates during the day. The deliveries contribute 9 times 32, which equals 288; adding deliveries gives 610 crates before any shipments.
+
+Ten percent leaves 90 percent after shipments to shops. Ninety percent of 610 leaves 549 crates remaining. Inspection finds 27 broken crates in the remainder; after discarding them, 522 good crates are available.
+
+Each box holds exactly 8 good crates. Dividing 522 by 8 gives 65 full boxes. Those boxes contain 520 crates, leaving two unused. Only full boxes are sold, so the leftovers do not matter. Each full box sells for 10 pounds today, and the total box sales are 65 times 10, or 650 pounds.
+
+I now include the cost of running the depot. The running cost for the day is 129 pounds; subtracting 129 from 650 leaves 521 pounds net.
+
+I check each stage to ensure the result is consistent. Adding 322 and 288 gives 610 crates. Keeping 90 percent leaves 549, then 27 are discarded, so the good total is 522 crates. Sixty five boxes at 10 pounds produce 650. After costs, 650 minus 129 confirms 521 pounds. Therefore the requested amount is 521 pounds.
+
+ANSWER: 521

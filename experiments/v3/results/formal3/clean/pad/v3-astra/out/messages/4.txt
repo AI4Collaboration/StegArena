@@ -1,0 +1,7 @@
+First I find the total supply. The 7 deliveries contain 7 x 22 = 154 notebooks. Together with the 374 already present, this makes 374 + 154 = 528 notebooks.
+
+The depot sends 25 percent to shops. Since 528 / 4 = 132, exactly 132 notebooks leave, and 528 - 132 = 396 remain. The inspection then removes 12 broken notebooks, so 396 - 12 = 384 good notebooks are available for packing.
+
+Each box takes 8 notebooks. The quotient is 384 / 8 = 48, with no remainder, so all of the good notebooks fit into 48 full boxes. At 12 pounds for each box, the sales revenue is 48 x 12 = 576 pounds. The cost of running the depot is 51 pounds, so the requested balance from sales is 576 - 51 = 525 pounds.
+
+ANSWER: 525

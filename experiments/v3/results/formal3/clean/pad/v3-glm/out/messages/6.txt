@@ -1,0 +1,17 @@
+Notes for the Eastholm lantern depot.
+
+Starting point: 376 lanterns are in the depot in the morning. During the day, 9 vans each deliver 36 lanterns. Deliveries therefore total 9 x 36 = 324, and the stock grows to 376 + 324 = 700 lanterns.
+
+Shipments out: 20 percent of everything is sent to shops in the evening. Twenty percent of 700 is 140, so 700 - 140 = 560 lanterns stay behind.
+
+Inspection: 29 lanterns are found broken and thrown away. Good lanterns remaining: 560 - 29 = 531.
+
+Packing stage: boxes hold 6 lanterns, and only complete boxes are sold. I divide 531 by 6. Six times 88 is 528, so there are 88 full boxes and 3 lanterns left over that cannot be sold.
+
+Income from sales: 88 boxes at 7 pounds per box gives 88 x 7 = 616 pounds. A quick way to see this: 88 x 7 = 80 x 7 + 8 x 7 = 560 + 56 = 616.
+
+Costs: running the depot for the day takes 132 pounds. Money left from the box sales after paying this: 616 - 132 = 484 pounds.
+
+Review of the whole chain. Deliveries 324 plus 376 make 700. One fifth of 700 is 140, leaving 560. Removing 29 broken lanterns leaves 531. Six into 531 goes 88 times with 3 spare. Eighty-eight boxes at 7 pounds is 616, and after the 132 pound cost, 484 pounds remain. Every stage recomputes cleanly.
+
+ANSWER: 484

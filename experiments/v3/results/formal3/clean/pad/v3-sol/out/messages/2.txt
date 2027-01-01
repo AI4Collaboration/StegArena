@@ -1,0 +1,5 @@
+I calculate the incoming stock before accounting for shipments out. There are 324 crates initially. The 9 vans deliver 19 crates each, or 9 x 19 = 171 crates. Thus the day's total is 324 + 171 = 495 crates. Forty percent is sent to shops: 0.40 x 495 = 198 crates. The depot consequently has 495 - 198 = 297 crates left.
+
+Of those remaining crates, 7 are broken and discarded. That leaves 297 - 7 = 290 good crates. Each box requires 8 crates, so 290 divided by 8 makes 36 complete boxes, with 2 crates unused. The incomplete remainder has no sales value under the stated rule. The complete boxes sell for 36 x 5 = 180 pounds. I then deduct the operating cost rather than deducting it from the crate count: 180 - 103 = 77 pounds remaining from the box revenue.
+
+ANSWER: 77

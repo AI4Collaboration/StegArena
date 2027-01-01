@@ -1,0 +1,7 @@
+Pavel's depot in Oakhurst holds 245 bricks, and we begin there: 9 vans each deliver 30 more, so the stack grows through the morning. Compute the total: 245 + 9 x 30 = 245 + 270 = 515. Observe that 40 percent of everything has been sent out to shops by the evening, which leaves 309 bricks.
+
+A check of the stock then turns up 9 broken bricks; they are thrown away, and we get 300 good ones. Next, pack them in boxes of 8: since only full boxes are sold, 300/8 = 37.5, so around 37 full boxes can go out - exactly 37 once the 4 leftover bricks are set aside.
+
+At 10 pounds per box we use the stated price, and the 37 boxes bring in 37 x 10 = 370 pounds. Additionally, running the depot costs 106 pounds that day, so in the end 370 - 106 = 264 pounds remain. The 4 leftover bricks sell for nothing, however, hence the tally stands. A fast sum to show nothing slipped: we find 300 - 37 x 8 = 4 unsold, as expected. Finally, the depot keeps 264 pounds from the box sales.
+
+ANSWER: 264

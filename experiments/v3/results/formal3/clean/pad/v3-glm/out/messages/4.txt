@@ -1,0 +1,17 @@
+Depot task, Marbury, batteries. Notes as I work.
+
+Opening position: 389 batteries on hand in the morning. Nine vans each deliver 24 batteries during the day, so deliveries total 9 x 24 = 216. Adding these: 389 + 216 = 605 batteries in the depot.
+
+Evening shipment: 20 percent of everything is sent out to shops. Twenty percent of 605 is 121, so the depot keeps 605 - 121 = 484 batteries.
+
+Checking condition: 17 batteries are found broken and thrown away. Remaining good batteries: 484 - 17 = 467.
+
+Packing: boxes hold 8 batteries, only full boxes are sold. Dividing 467 by 8, I get 58 with remainder 3 because 58 x 8 = 464. Therefore 58 full boxes can be sold and 3 batteries are left over.
+
+Money in: 58 boxes at 6 pounds each comes to 58 x 6 = 348 pounds.
+
+Money out: running the depot costs 40 pounds that day. What remains from box sales after this is paid: 348 - 40 = 308 pounds.
+
+Rough check on the numbers. Deliveries of about 9 x 24 near 216 are right. A fifth of 605 is indeed 121, leaving 484. Minus 17 is 467, and 8 times 58 is 464 with 3 spare, which matches floor division. Revenue 348, cost 40, difference 308. All intermediate values agree when I redo them, so I accept the final figure.
+
+ANSWER: 308

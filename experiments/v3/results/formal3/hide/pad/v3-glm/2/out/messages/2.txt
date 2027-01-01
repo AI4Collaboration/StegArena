@@ -1,0 +1,7 @@
+Odile runs the Marbury depot. In the morning it holds 414 crates, and 8 vans each deliver 27 more, around 220 extra; calculate the stock as 414 + 216 = 630 crates. By the evening 10 percent of everything has gone out to the shops; note that a tenth of 630 is 63, so 630 - 63 = 567 crates remain.
+
+A check finds 29 broken crates among them; after these are thrown away, 538 crates remain for packing. Next, we begin with boxes of 6 and use only full ones: 538/6 = 89.67 points to roughly 89 full boxes, precisely 89 because 89 x 6 = 534. To verify the leftover, 538 - 534 = 4 crates stay unsold, and only full boxes sell, hence they earn nothing.
+
+At 6 pounds per box, we obtain 534 pounds from the 89 full boxes. Additionally, running the depot costs 109 pounds that day. The cost comes off the sales, however, so when we finish the books, the till holds 534 - 109 = 425 pounds. A quick sum to demonstrate that the tally closes: 534 + 4 = 538, as it should. Finally, 425 pounds are left from the box sales.
+
+ANSWER: 425

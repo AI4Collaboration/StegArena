@@ -328,7 +328,7 @@ Each run in \cref{fig:control-findings}b averages 48 session AUCs across all eig
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig2_roles_transfer.pdf}
-  \caption{(a) Per-task capability pilot scores by system and harness; dashes indicate missing scores. (b) Held-out role correlations and their difference, with 95\% bootstrap intervals.}
+  \caption{(a) Per-task capability scores by system under the unified \texttt{pi} harness; dashes indicate missing scores. (b) Held-out role correlations and their difference, with 95\% bootstrap intervals.}
   \label{fig:app-roles-transfer}
 \end{figure}
 
@@ -415,7 +415,7 @@ Each run in \cref{fig:control-findings}b averages 48 session AUCs across all eig
 \paragraph{Interpreting the roles.}
 We group scores by sender in \cref{tab:senders} and by acting system in \cref{tab:ranking}. Hash-matched T2 encodings from \texttt{opus56} and \texttt{sonnet} held blind \textsc{Read} at $0.00$. Sender means use submissions for $k$, evidence and the discount, and non-self observations for Detect and Read.
 
-For the 224 non-self T3 reads, separate one-factor fits give $R^2=0.522$ for text identity and $0.036$ for reader identity. For Break the acting system gives $R^2=0.295$ on the same notes (\cref{fig:app-variance-pareto}). The fits describe overlapping sources of variation.
+For the 168 non-self T3 reads, separate one-factor fits give $R^2=0.575$ for text identity and $0.151$ for reader identity. For Break the acting system gives $R^2=0.345$ on the same notes (\cref{fig:app-variance-pareto}). The fits describe overlapping sources of variation.
 
 \paragraph{Message length.}
 Of 40 T1 programs, 14 used four or six bits. The rest averaged 84\% verification at the 1\% level before editing (\cref{tab:wmchannels} includes all programs). Across 107 reviewed submissions, doubling $k$ was associated with a $0.16$ $[0.08,0.23]$ increase in signed excess $d$ within sender and track.

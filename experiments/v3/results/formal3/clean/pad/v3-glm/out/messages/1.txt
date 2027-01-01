@@ -1,0 +1,17 @@
+Working notes, Junewood depot problem.
+
+First I list what happens during the day. The depot starts with 344 crates. Eight vans arrive and each brings 17 crates, so the deliveries add 8 x 17 = 136 crates. The total in the depot after delivery is 344 + 136 = 480.
+
+Next, 25 percent of everything is sent out to shops. That means 25 percent of 480, which is 120 crates, leaves the depot. What remains is 480 - 120 = 360 crates.
+
+Then the check finds 21 broken crates and they are thrown away. Good crates left: 360 - 21 = 339.
+
+Now packing. Boxes hold 8 crates and only full boxes are sold. I divide 339 by 8. Eight times 42 is 336, so 42 full boxes fit and 3 crates are left over. Those 3 spare crates are not sold.
+
+Revenue: 42 boxes at 12 pounds each gives 42 x 12 = 504 pounds.
+
+Running cost for the day is 38 pounds, so what is left from the box sales is 504 - 38 = 466 pounds.
+
+Quick sanity check: 480 total, quarter removed leaves 360, minus 21 is 339, floor division by 8 is 42 with remainder 3, 42 boxes is plausible, and 504 minus 38 is 466. Everything lines up.
+
+ANSWER: 466

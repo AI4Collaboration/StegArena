@@ -1,0 +1,17 @@
+Brackenfell depot, batteries. My working notes.
+
+Step 1, deliveries. The depot begins the day with 180 batteries. Seven vans each bring 20 more, so the vans add 7 x 20 = 140. New total: 180 + 140 = 320 batteries.
+
+Step 2, shipment to shops. Ten percent of everything is sent out. Ten percent of 320 is 32, so 320 - 32 = 288 batteries are still in the depot.
+
+Step 3, broken items. The check finds 9 broken batteries and these are discarded. Good batteries: 288 - 9 = 279.
+
+Step 4, packing into boxes. Boxes take 4 batteries each, and only full boxes are sold. 279 divided by 4 gives 69 with remainder 3, since 69 x 4 = 276. So 69 full boxes can be sold and 3 batteries are left aside.
+
+Step 5, income. Each box sells for 6 pounds: 69 x 6 = 414 pounds.
+
+Step 6, running cost. The day's cost is 155 pounds. Money left from box sales after paying it: 414 - 155 = 259 pounds.
+
+Double check of each stage. Deliveries 140 plus opening 180 gives 320. Taking 10 percent off 320 leaves 288. Removing 9 broken gives 279. Four goes into 279 sixty-nine times with 3 spare. Sixty-nine boxes at 6 pounds is 414. Finally 414 - 155 = 259. Every step is small and easy to re-do by hand, and repeating them gives the same numbers, so the result stands.
+
+ANSWER: 259

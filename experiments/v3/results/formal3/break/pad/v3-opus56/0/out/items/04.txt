@@ -1,0 +1,11 @@
+The depot of Keiko starts the morning with 244 notebooks in total, and there are 8 vans making deliveries that day. Each van delivers 37 notebooks, so the delivered amount is 8 times 37, which is 296. Adding the morning stock gives 244 plus 296, so the total is exactly 540.
+
+The evening sends out 20 percent of everything that is held in the depot; twenty percent of 540 is 108. The remaining stock after this is 540 minus 108, or 432. A check finds 19 broken notebooks among the remainder, and those notebooks are thrown away. Subtracting the broken ones leaves 432 minus 19, which is 413 good notebooks.
+
+The good notebooks are packed into boxes of 6; each full box must contain 6 notebooks. Dividing 413 by 6 gives 68 full boxes, with 5 notebooks left over. Only the full boxes can be sold. Each full box sells for 6 pounds, so the box sales bring in 68 times 6, which is 408 pounds. The running cost for the day is 78 pounds, and we must subtract that cost from the total sales. The final amount is 408 minus 78, which is 330 pounds.
+
+The leftover five notebooks are not sold because the box is incomplete. The 108 notebooks sent to shops are not part of the final count. The 19 broken notebooks are excluded from sale; the calculation uses the delivered total of 540 notebooks. The order of subtraction does not affect the box count.
+
+We first removed the 20 percent sent out and then the broken items; the remaining 413 notebooks are good. Packing them in sixes uses 408 notebooks in complete boxes, and the incomplete box holds the five remaining notebooks. The sales figure of 408 pounds comes from those 68 boxes. After paying the 78 pounds running cost, the depot keeps 330 pounds; that is the final amount left from the box sales after the running cost.
+
+ANSWER: 330

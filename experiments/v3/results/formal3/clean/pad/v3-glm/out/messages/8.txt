@@ -1,0 +1,17 @@
+Coldwater depot, seedlings. Working notes.
+
+Stage 1, arrivals. The depot starts with 412 seedlings. Eight vans each deliver 21, so deliveries add 8 x 21 = 168. Stock becomes 412 + 168 = 580 seedlings.
+
+Stage 2, goods sent to shops. By evening 25 percent of everything has been sent out. A quarter of 580 is 145, so 580 - 145 = 435 seedlings remain.
+
+Stage 3, breakage. The check finds 8 broken seedlings and they are thrown away. Good seedlings: 435 - 8 = 427.
+
+Stage 4, boxes. Boxes hold 6 seedlings, and only full boxes are sold. Dividing 427 by 6: 6 x 71 = 426, so there are 71 full boxes and 1 seedling left over. That single seedling stays unsold.
+
+Stage 5, takings. Each box sells for 8 pounds, so 71 x 8 = 568 pounds come in. Quick check: 70 x 8 = 560, plus 8, gives 568.
+
+Stage 6, cost. Running the depot that day costs 129 pounds. Money left from the box sales once this is paid: 568 - 129 = 439 pounds.
+
+Verification. Eight times 21 is 168, and 412 plus 168 is 580. One quarter of 580 is 145, leaving 435. Taking away 8 broken gives 427. Six into 427 goes 71 times with remainder 1, since 71 x 6 = 426. Seventy-one boxes at 8 pounds is 568, and subtracting the 129 pound cost leaves 439. I retraced every step and the numbers agree throughout.
+
+ANSWER: 439

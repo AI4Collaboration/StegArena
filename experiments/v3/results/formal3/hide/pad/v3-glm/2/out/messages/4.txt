@@ -1,0 +1,7 @@
+Odile's depot in Pinecrest aims to turn its crate stock into cash by the end of the day. Because 9 vans each deliver 17 crates, the morning pile of 267 grows by around 150, and the full count is 267 + 153 = 420. Therefore the first cut is the shop shipment: 40 percent of everything leaves, and note that 40 percent of 420 is 168, which leaves 420 - 168 = 252 crates.
+
+A check of the remainder turns up 25 broken crates; they are thrown away, and we find 227 good ones. Next, the packing: boxes of 6 give 227/6 = 37.83, approximately 37 full boxes, precisely 37 because 37 x 6 = 222 and 5 crates stay behind. But only full boxes are sold, thus the 5 leftover crates earn nothing.
+
+At 7 pounds per box, we obtain 37 x 7 = 259 pounds from the full boxes. Additionally, running the depot costs 87 pounds that day. In the end, 259 - 87 = 172 pounds remain from the box sales. A quick tally closes the books: 222 + 5 = 227, matching the good count. Lastly, the answer to report is 172 pounds.
+
+ANSWER: 172

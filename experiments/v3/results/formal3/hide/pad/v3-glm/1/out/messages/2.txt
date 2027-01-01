@@ -1,0 +1,11 @@
+The Ilverton depot begins the day with 401 bricks on hand. This stock rises during the day, because 9 vans each deliver 31 bricks. Then the deliveries add up to 9 x 31 = 279 bricks. So the evening total is 401 + 279 = 680 bricks in the depot.
+
+Here the story says that 10 percent of everything has been sent out to shops. I take 10 percent of 680, which is 680 x 10 / 100 = 68 bricks gone. To find the rest I subtract: 680 - 68 = 612 bricks remain. In the check, 28 of these bricks turn out broken and are thrown away.
+
+Since 612 - 28 = 584, there are 584 good bricks left to pack. After the broken ones are removed, the good bricks go into boxes of 6. Using 584 / 6, I get 97 full boxes, since 97 x 6 = 582. Each full box sells for 9 pounds, and 2 bricks are left unpacked.
+
+Its revenue is therefore 97 x 9 = 873 pounds from the full boxes. Lastly the running cost of 47 pounds for the day comes out of that money. Note the leftover 2 bricks earn nothing, as only full boxes are sold. Checking the final subtraction, 873 - 47 = 826 pounds are left.
+
+As a check on the earlier steps, 680 - 68 - 28 again gives 584 good bricks. Whenever a box count is not whole, the spare items simply stay unsold, so 97 is the usable count. Through the chain 680, 612, 584, 97 boxes, 873 pounds, every number follows from the last. Besides, the 2 loose bricks do not change the money, so the depot keeps 826 pounds.
+
+ANSWER: 826

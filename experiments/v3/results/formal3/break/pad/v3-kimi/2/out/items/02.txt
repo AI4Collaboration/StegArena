@@ -1,0 +1,7 @@
+Initially, we start from the 370 crates located in the Glenrock depot in the morning; it increases during the day, since 4 vans each deliver 30 crates. Next, the deliveries amount to 4 x 30 = 120 crates; so the depot contains 370 + 120 = 490 crates by the evening. Later, the shipment out takes 10 percent of everything in the depot; that gives 490 x 10 / 100 = 49 crates sent away to the shops. Then, for the rest I subtract: 490 - 49 = 441 crates remain behind; with the check made, 23 of the remaining crates turn out broken and are thrown away.
+
+Next, since 441 - 23 = 418, precisely 418 good crates wait to be packed; after the broken crates go, the good crates are packed into boxes of 4. Then, using 418 / 4, I get 104 full boxes, because 104 x 4 = 416; each complete box sells at 11 pounds, and 2 crates remain unpacked. Next, sales bring 104 x 11 = 1144 pounds before any costs are paid; lastly the operating cost of 106 pounds for the day comes out of those sales. Then, recall that the 2 unpacked crates yield nothing, since only full boxes are sold; confirming the subtraction, 1144 - 106 = 1038 pounds are left.
+
+Also, as a check on the inventory, 490 - 49 - 23 again gives 418 good crates; if I had tried to pack the 2 spare crates, the count would not come out whole. Finally, by tracing 490, 441, 418, 104 boxes, 1144 pounds, each step follows cleanly from the last; also the rest stays at 2 crates, so the depot is left with 1038 pounds.
+
+ANSWER: 1038

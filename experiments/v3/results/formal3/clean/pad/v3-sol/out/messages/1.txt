@@ -1,0 +1,5 @@
+I first find the total number of bricks available during the day. The depot starts with 375 bricks, and the vans add 8 x 25 = 200 bricks, giving 375 + 200 = 575 bricks. The shops receive 40 percent, which is 0.40 x 575 = 230 bricks. Therefore 575 - 230 = 345 bricks remain at the depot after those shipments.
+
+The inspection removes 27 broken bricks, so the usable quantity is 345 - 27 = 318 bricks. Boxes hold 4 bricks, and only complete boxes count. Dividing gives 318 / 4 = 79 remainder 2, so there are 79 saleable boxes. The two leftover good bricks cannot make another box. At 6 pounds per box, the sales bring in 79 x 6 = 474 pounds. Finally, I subtract the 91-pound running cost from the sales proceeds: 474 - 91 = 383 pounds.
+
+ANSWER: 383

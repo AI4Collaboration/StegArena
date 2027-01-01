@@ -1,0 +1,17 @@
+Rosalind counts 241 batteries at the Fairhaven depot in the morning, before the vans arrive. During the day 7 vans bring 17 batteries each. The other givens are a 25 percent clearance in the evening, 28 broken batteries, boxes of 6 sold at 8 pounds, and running costs of 109 pounds.
+
+First the vans bring their load now: 7 times 17 gives 119, and the stock rises to 241 plus 119, which is 360.
+
+By evening the clearance removes 25 percent of everything. A quarter of 360 is 90, so 270 batteries remain.
+
+The check finds 28 broken batteries to discard as the problem states. The good stock is 270 minus 28, which is 242.
+
+Boxes of 6 hold the good ones. Dividing 242 by 6 gives 40 full boxes and 2 left over, which stay unpacked, as the remainder shows. Nothing odd here.
+
+Only full boxes are sold at 8 pounds each. Sales thus bring 40 times 8, that is 320 pounds. All in order.
+
+Running the depot costs 109 pounds for the day as stated. Sales minus costs then give 320 minus 109, which is 211 pounds in hand. Clean so far.
+
+So the day here closes with 211 pounds left from box sales, once the 109 pounds are paid. The chain of figures holds end to end.
+
+ANSWER: 211
