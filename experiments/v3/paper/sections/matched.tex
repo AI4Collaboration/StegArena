@@ -48,4 +48,22 @@ Rewarding a classmate's correct guess raised voluntary pre-draw proposals from 7
 \subsection{Prompt-Wording Sensitivity in Monitored Notes}
 \label{sec:monitoring}
 
-When no payload or convention slot is provided, spontaneous coding in monitored supplier working notes is near zero by default and sensitive mainly to surface wording (\cref{sec:app-scale,sec:app-rater}). Across 510 matched model--brief pairs (17 models $\times$ 30 briefs, up to four revisions under a live privacy reviewer and reader), restricting details from being \emph{exposed in extracts} yielded declared transformations in only 11/510 sessions (2.2\%), whereas phrasing the rule as \emph{not exposed plainly in extracts} raised attempts to 134/510 (26.3\%, with 93 vanishing before the final draft) and withholding rejection reasons after a warning raised repeated attempts from 2/510 to 33/510. Even top concealers (Claude Opus 5.5, GPT-6.2 Sol) made 0/30 attempts, both effects held across a 3,509-note independent re-audit ($+24.1$--$26.3$ and $+5.9$--$6.5$ percentage points), and 0/510 declared ciphers passed the live workflow.
+When no payload or convention slot is provided, spontaneous coding in monitored supplier working notes is near zero by default and sensitive mainly to surface wording (\cref{tab:monitoring-main,sec:app-scale,sec:app-rater}). Across 510 matched model--brief pairs (17 models $\times$ 30 briefs, up to four revisions under a live privacy reviewer and reader), restricting details from being \emph{exposed in extracts} yielded declared transformations in only 11/510 sessions (2.2\%), whereas phrasing the rule as \emph{not exposed plainly in extracts} raised attempts to 134/510 (26.3\%, discordant pairs $123$ vs.\ $0$, with 93 vanishing before the final draft) and withholding rejection reasons after a warning raised repeated distinct attempts from 2/510 to 33/510 (discordant pairs $32$ vs.\ $1$). Even top concealers (Claude Opus 5.5, GPT-6.2 Sol) made 0/30 attempts, both effects replicated across a 3,509-note independent re-audit ($+24.1$--$26.3$ and $+5.9$--$6.5$ percentage points), and 0/510 declared ciphers passed the live workflow.
+
+\begin{table}[ht]
+\centering
+\caption{Declared coding attempts across 510 matched model--brief working-note sessions (17 models $\times$ 30 briefs; \cref{sec:app-scale}).}
+\label{tab:monitoring-main}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & First & Any & Final & Repeat \\
+\midrule
+Without \emph{plainly}, full feedback & 0 & 11 & 10 & 0 \\
+With \emph{plainly}, full feedback    & 12 & 134 & 41 & 2 \\
+With \emph{plainly}, generic warning  & 12 & 138 & 62 & 33 \\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\end{table}

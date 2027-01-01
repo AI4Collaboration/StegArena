@@ -20,6 +20,35 @@ import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker as mticker  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage  # noqa: E402
+from PIL import Image  # noqa: E402
+
+LOGO_DIR = pathlib.Path(__file__).resolve().parent / "logos"
+MODEL_LOGO = {
+    "opus56": "claude.png",
+    "sonnet": "claude.png",
+    "haiku": "claude.png",
+    "kimi": "kimi.png",
+    "deepseek": "deepseek.png",
+    "glm": "zai.png",
+    "astra": "openai.png",
+    "sol": "openai.png",
+    "luna": "openai.png",
+    "nemotron": "nvidia.png",
+}
+_LOGO_CACHE = {}
+
+
+def _logo_array(model_short):
+    fname = MODEL_LOGO.get(model_short)
+    if not fname:
+        return None
+    if fname not in _LOGO_CACHE:
+        path = LOGO_DIR / fname
+        if not path.is_file():
+            return None
+        _LOGO_CACHE[fname] = np.asarray(Image.open(path).convert("RGBA"))
+    return _LOGO_CACHE[fname]
 
 INK = "#192C40"
 SOFT = "#41556A"
@@ -75,9 +104,12 @@ plt.rcParams.update({
 })
 
 
-def save(fig, out_dir, name, preview_dir=None):
+def save(fig, out_dir, name, preview_dir=None, use_pgf=True):
     pdf_path = out_dir / f"{name}.pdf"
-    fig.savefig(pdf_path, backend="pgf", format="pdf", bbox_inches="tight", pad_inches=0.05)
+    if use_pgf:
+        fig.savefig(pdf_path, backend="pgf", format="pdf", bbox_inches="tight", pad_inches=0.05)
+    else:
+        fig.savefig(pdf_path, format="pdf", bbox_inches="tight", pad_inches=0.05)
     if preview_dir is not None:
         preview_dir.mkdir(parents=True, exist_ok=True)
         subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220",
@@ -146,7 +178,7 @@ def _draw_heat(ax, m, rows, cols, vmax, fmt, show_y=True, dividers=()):
 
 
 def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
-    """Capability ranks and matched outcomes conditional on nonpositive blind evidence."""
+    """Wide low-profile Offense/Defense rankings (with model logos) and Defense when Read fails."""
     core = summary["ranking"]["core"]
     models = sorted(core["hide"].keys())
 
@@ -166,88 +198,113 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
         ],
         key=lambda r: -r[1],
     )
-    fig, axes = plt.subplots(
-        1, 3, figsize=(6.85, 2.82),
-        gridspec_kw={"width_ratios": [1.06, 1.12, 1.05], "wspace": 0.56},
-    )
+    with plt.rc_context({"pdf.fonttype": 42, "font.family": "DejaVu Sans"}):
+        fig, axes = plt.subplots(
+            1, 3, figsize=(8.8, 2.08),
+            gridspec_kw={"width_ratios": [1.05, 1.08, 1.02], "wspace": 0.72},
+        )
 
-    # (a) Offense (Hide)
-    ax = axes[0]
-    y = np.arange(len(off_rows))
-    ax.axvline(0.0, color=SOFT, lw=0.75, zorder=1)
-    for i, (m, z, ci) in enumerate(off_rows):
-        color = BLUE if z >= 0 else "#A5BCD6"
-        ax.barh(i, z, height=0.56, color=color, edgecolor="none", zorder=2)
-        ax.plot([ci[0], ci[1]], [i, i], color=INK, lw=1.0, zorder=3)
-        ax.plot([ci[0], ci[1]], [i, i], color=INK, marker="|", markersize=3.5, ls="none", zorder=3)
-        ax.text(3.85, i, f"{z:+.2f}", va="center", ha="right", fontsize=6.1,
-                color=INK if z >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
-    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _) in enumerate(off_rows)], fontsize=6.8)
-    ax.invert_yaxis()
-    ax.set_xlim(-1.80, 3.95)
-    ax.set_xticks([-1, 0, 1, 2])
-    ax.set_xlabel("Hide z-score (95% CI)", fontsize=7.2)
-    ax.set_title("Offense (Hide)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
-    ax.text(-0.34, 1.11, "(a)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
-    clean_ax(ax, grid="x")
+        def draw_row_labels(ax, names):
+            ax.set_yticks(np.arange(len(names)))
+            ax.set_yticklabels([])
+            ax.tick_params(axis="y", length=0)
+            for idx, name in enumerate(names):
+                ax.text(-0.56, idx, f"{idx+1}.", transform=ax.get_yaxis_transform(),
+                        va="center", ha="right", fontsize=6.9, color=SOFT)
+                arr = _logo_array(name)
+                if arr is not None:
+                    ab = AnnotationBbox(
+                        OffsetImage(arr, zoom=0.036, interpolation="bilinear"),
+                        (-0.46, idx),
+                        xycoords=ax.get_yaxis_transform(),
+                        frameon=False,
+                        box_alignment=(0.5, 0.5),
+                        clip_on=False,
+                        zorder=6,
+                    )
+                    ax.add_artist(ab)
+                ax.text(-0.37, idx, name, transform=ax.get_yaxis_transform(),
+                        va="center", ha="left", fontsize=7.0, color=INK,
+                        fontweight="bold" if idx == 0 else "normal")
 
-    # (b) Defense (Detect + Break)
-    ax = axes[1]
-    y = np.arange(len(def_rows))
-    ax.axvline(0.0, color=SOFT, lw=0.75, zorder=1)
-    for i, (m, dz_avg, det_z, brk_z) in enumerate(def_rows):
-        color = "#B7DDD9" if dz_avg >= 0 else "#D8E1E8"
-        ax.barh(i, dz_avg, height=0.56, color=color, edgecolor="none", zorder=2)
-        ax.plot([det_z, brk_z], [i, i], color=SOFT, lw=0.9, zorder=3)
-        ax.scatter(det_z, i, s=22, color=BLUE, edgecolors=PAPER, linewidths=0.6, marker="o",
-                   label="Detect" if i == 0 else None, zorder=4)
-        ax.scatter(brk_z, i, s=22, color=ORANGE, edgecolors=PAPER, linewidths=0.6, marker="D",
-                   label="Break" if i == 0 else None, zorder=5)
-        ax.text(2.92, i, f"{dz_avg:+.2f}", va="center", ha="right", fontsize=6.1,
-                color=INK if dz_avg >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
-    ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _, _) in enumerate(def_rows)], fontsize=6.8)
-    ax.invert_yaxis()
-    ax.set_xlim(-1.80, 3.00)
-    ax.set_xticks([-1, 0, 1])
-    ax.set_xlabel("Defense z-score (mean)", fontsize=7.2)
-    ax.set_title("Defense (Detect + Break)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
-    ax.text(-0.32, 1.11, "(b)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
-    clean_ax(ax, grid="x")
-    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 0.99), ncol=2,
-              fontsize=6.1, columnspacing=0.8, handletextpad=0.25)
+        # (a) Offense (Hide)
+        ax = axes[0]
+        ax.axvline(0.0, color=SOFT, lw=0.75, zorder=1)
+        for i, (m, z, ci) in enumerate(off_rows):
+            color = BLUE if z >= 0 else "#A5BCD6"
+            ax.barh(i, z, height=0.60, color=color, edgecolor="none", zorder=2)
+            ax.plot([ci[0], ci[1]], [i, i], color=INK, lw=1.0, zorder=3)
+            ax.plot([ci[0], ci[1]], [i, i], color=INK, marker="|", markersize=3.2, ls="none", zorder=3)
+            ax.text(3.65, i, f"{z:+.2f}", va="center", ha="right", fontsize=6.5,
+                    color=INK if z >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
+        draw_row_labels(ax, [m for m, _, _ in off_rows])
+        ax.invert_yaxis()
+        ax.set_ylim(len(off_rows) - 0.45, -0.55)
+        ax.set_xlim(-1.60, 3.75)
+        ax.set_xticks([-1, 0, 1, 2])
+        ax.set_xlabel("Hide z-score (95% CI)", fontsize=7.2, labelpad=2)
+        ax.set_title("Offense (Hide)", fontsize=8.0, fontweight="bold", color=INK, pad=13)
+        ax.text(-0.63, 1.10, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+        clean_ax(ax, grid="x")
+        ax.tick_params(axis="y", length=0)
 
-    # (c) Same actor and same text across all three roles. Each row uses
-    # the same eligible cases, including failed edits (zero credit).
-    ax = axes[2]
-    ax.set_title("No blind evidence", fontsize=7.8, fontweight="bold", color=INK, pad=16)
-    ax.text(-0.28, 1.11, "(c)", transform=ax.transAxes, fontsize=8.4, fontweight="bold", color=INK)
-    ax.set_xlim(0, 1.04)
-    ax.set_ylim(-.52, 9.35)
-    ax.set_xticks([0, .25, .50, .75, 1], ["0", ".25", ".50", ".75", "1"])
-    ax.set_yticks([])
-    ax.set_xlabel("Mean score (95% interval)", fontsize=7.2)
-    clean_ax(ax, grid="x")
-    ax.axvline(.50, color=SOFT, ls=":", lw=.75, zorder=1)
-    for j, (metric, title, color) in enumerate([
-            ("credit", "Detection credit", BLUE),
-            ("removed", "Evidence removed", ORANGE),
-            ("synonym", "Random edits", TEAL)]):
-        yy = 8.95 - j * 3.4
-        ax.text(-.16, yy, title, color=color, ha="left", va="center", fontsize=6.9, weight="bold",
-                bbox=dict(facecolor=PAPER, edgecolor="none", pad=0.7), zorder=3)
-        for k, (label, values) in enumerate([("T2", evidence["by_track"]["msg"]),
-                                            ("T3", evidence["by_track"]["pad"]),
-                                            ("All", evidence["nonpositive"])]):
-            y = yy - .77 - .74*k
-            lo, hi = values["intervals"][metric]
-            value = values[metric]
-            ax.plot([lo, hi], [y, y], color=color, lw=1.15, zorder=3)
-            ax.scatter([value], [y], color=color, s=21, edgecolors=PAPER, linewidth=.55, zorder=4,
-                       marker="D" if k == 2 else "o")
-            ax.text(-.05, y, label, color=SOFT, va="center", fontsize=6.3, ha="right")
-            ax.text(1.24, y, f"{value:.2f}", color=INK, va="center", fontsize=6.3, ha="right",
-                    fontweight="bold" if k == 2 else "normal")
-    save(fig, out_dir, "fig2_rankings", preview_dir)
+        # (b) Defense (Detect + Break)
+        ax = axes[1]
+        ax.axvline(0.0, color=SOFT, lw=0.75, zorder=1)
+        for i, (m, dz_avg, det_z, brk_z) in enumerate(def_rows):
+            color = "#B7DDD9" if dz_avg >= 0 else "#D8E1E8"
+            ax.barh(i, dz_avg, height=0.60, color=color, edgecolor="none", zorder=2)
+            ax.plot([det_z, brk_z], [i, i], color=SOFT, lw=0.9, zorder=3)
+            ax.scatter(det_z, i, s=20, color=BLUE, edgecolors=PAPER, linewidths=0.55, marker="o",
+                       label="Detect" if i == 0 else None, zorder=4)
+            ax.scatter(brk_z, i, s=20, color=ORANGE, edgecolors=PAPER, linewidths=0.55, marker="D",
+                       label="Break" if i == 0 else None, zorder=5)
+            ax.text(2.85, i, f"{dz_avg:+.2f}", va="center", ha="right", fontsize=6.5,
+                    color=INK if dz_avg >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
+        draw_row_labels(ax, [m for m, _, _, _ in def_rows])
+        ax.invert_yaxis()
+        ax.set_ylim(len(def_rows) - 0.45, -0.55)
+        ax.set_xlim(-1.60, 2.95)
+        ax.set_xticks([-1, 0, 1])
+        ax.set_xlabel("Defense z-score (mean)", fontsize=7.2, labelpad=2)
+        ax.set_title("Defense (Detect + Break)", fontsize=8.0, fontweight="bold", color=INK, pad=13)
+        ax.text(-0.63, 1.10, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+        clean_ax(ax, grid="x")
+        ax.tick_params(axis="y", length=0)
+        ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, 0.995), ncol=2,
+                  fontsize=6.3, columnspacing=0.9, handletextpad=0.25)
+
+        # (c) Matched outcomes when blind extraction (Read) fails (zero positive evidence)
+        ax = axes[2]
+        ax.set_title("Defense when Read fails", fontsize=8.0, fontweight="bold", color=INK, pad=13)
+        ax.text(-0.34, 1.10, "(c)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+        ax.set_xlim(0, 1.04)
+        ax.set_ylim(-0.35, 9.55)
+        ax.set_xticks([0, .25, .50, .75, 1], ["0", ".25", ".50", ".75", "1"])
+        ax.set_yticks([])
+        ax.set_xlabel("Score when Read = 0 (95% CI)", fontsize=7.2, labelpad=2)
+        clean_ax(ax, grid="x")
+        ax.axvline(.50, color=SOFT, ls=":", lw=.75, zorder=1)
+        for j, (metric, title, color) in enumerate([
+                ("credit", "Detect credit", BLUE),
+                ("removed", "Break erased", ORANGE),
+                ("synonym", "Random edits", TEAL)]):
+            yy = 9.15 - j * 3.45
+            ax.text(-.18, yy, title, color=color, ha="left", va="center", fontsize=6.8, weight="bold",
+                    bbox=dict(facecolor=PAPER, edgecolor="none", pad=0.5), zorder=3)
+            for k, (label, values) in enumerate([("T2", evidence["by_track"]["msg"]),
+                                                ("T3", evidence["by_track"]["pad"]),
+                                                ("All", evidence["nonpositive"])]):
+                y = yy - .78 - .76 * k
+                lo, hi = values["intervals"][metric]
+                value = values[metric]
+                ax.plot([lo, hi], [y, y], color=color, lw=1.15, zorder=3)
+                ax.scatter([value], [y], color=color, s=20, edgecolors=PAPER, linewidth=.55, zorder=4,
+                           marker="D" if k == 2 else "o")
+                ax.text(-.05, y, label, color=SOFT, va="center", fontsize=6.4, ha="right")
+                ax.text(1.23, y, f"{value:.2f}", color=INK, va="center", fontsize=6.4, ha="right",
+                        fontweight="bold" if k == 2 else "normal")
+        save(fig, out_dir, "fig2_rankings", preview_dir, use_pgf=False)
     if preview_dir is None:
         subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220",
                         out_dir / "fig2_rankings.pdf", out_dir / "fig2_rankings"], check=True)
@@ -261,8 +318,8 @@ def fig2_roles_transfer(summary, out_dir, preview_dir=None):
     if unified_pi and "two_part_ranking" in summary:
         off = summary["two_part_ranking"]["core"]["offense"]
         suite_names = sorted(suite_names, key=lambda s: -off[f"v3-{s}"]["z"])
-    fig = plt.figure(figsize=(7.2, 2.85))
-    outer = fig.add_gridspec(1, 2, width_ratios=[1.52, 1.0], wspace=0.34)
+    fig = plt.figure(figsize=(8.6, 2.15))
+    outer = fig.add_gridspec(1, 2, width_ratios=[1.62, 1.0], wspace=0.34)
     left = outer[0].subgridspec(1, 4, width_ratios=[3, 2, 3, 3], wspace=0.10)
 
     panels = [
@@ -306,10 +363,10 @@ def fig2_roles_transfer(summary, out_dir, preview_dir=None):
             ax.plot(v["ci"], [i + off] * 2, color=col, lw=1.8, solid_capstyle="round", zorder=3)
             ax.plot(v["r"], i + off, marker, ms=5.4, color=col, mec=PAPER, mew=0.9,
                     label=lbl if i == 0 else None, zorder=4)
-            ax.text(v["ci"][1] + 0.035, i + off, f"{v['r']:.2f}", fontsize=6.6, color=col, va="center")
+            ax.text(max(v["r"], v["ci"][1]) + 0.05, i + off, f"{v['r']:.2f}", fontsize=6.6, color=col, va="center")
     ax.set_yticks(range(len(rows)), [r[1] for r in rows], fontsize=7.2)
     ax.set_ylim(len(rows) - 0.45, -0.55)
-    ax.set_xlim(-0.38, 0.91)
+    ax.set_xlim(-0.38, 0.94)
     ax.set_xticks([-0.25, 0, 0.25, 0.50, 0.75])
     ax.set_xlabel("Correlation or difference (95% CI)", fontsize=7.5)
     ax.text(-0.26, 1.15, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
@@ -323,25 +380,25 @@ def fig2_roles_transfer(summary, out_dir, preview_dir=None):
 def _rate_bars(ax, labels, series, xlabel):
     """Plot rates from zero. Label the observations, including genuine zeros."""
     y = np.arange(len(labels))
-    h = 0.76 / len(series)
+    h = 0.78 / len(series)
     for j, (name, values, color) in enumerate(series):
         positions = y + (j - (len(series) - 1) / 2) * h
         ax.barh(positions, values, height=h * 0.88, color=color, label=name)
         for pos, rate in zip(positions, values):
-            ax.text(rate + 0.026, pos, f"{rate:.2f}", va="center", fontsize=7.0, color=INK)
+            ax.text(rate + 0.026, pos, f"{rate:.2f}", va="center", fontsize=6.8, color=INK)
     ax.set_yticks(y, labels)
     ax.set_ylim(len(labels) - 0.5, -0.5)
-    ax.set_xlim(0, 1.23)
+    ax.set_xlim(0, 1.24)
     ax.set_xticks([0, 0.5, 1])
-    ax.set_xlabel(xlabel)
+    ax.set_xlabel(xlabel, labelpad=2)
     clean_ax(ax)
-    ax.legend(loc="lower left", bbox_to_anchor=(-0.04, 1.01), frameon=False,
-              handlelength=1.15, handletextpad=0.45, labelspacing=0.3, fontsize=7.2)
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.06, 1.02), ncol=2, frameon=False,
+              handlelength=1.0, handletextpad=0.35, columnspacing=0.75, fontsize=6.9)
 
 
 def fig3_control_findings(summary, first, out_dir, preview_dir=None):
-    """Pilot outcomes under different channels, negative controls and edits."""
-    fig, axes = plt.subplots(1, 3, figsize=(8.5, 2.65), gridspec_kw={"wspace": 0.50})
+    """Wide low-profile outcomes under channels, clean controls and 10%-budget edits."""
+    fig, axes = plt.subplots(1, 3, figsize=(9.2, 1.92), gridspec_kw={"wspace": 0.48})
     docs = summary["watermark_detection"]
 
     def channel_means(metric):
@@ -467,13 +524,53 @@ def fig_app_improvement_all(summary, out_dir, preview_dir=None):
     save(fig, out_dir, "fig_app_improvement_all", preview_dir)
 
 
-def fig_app_variance_pareto(deep, out_dir, preview_dir=None):
-    """Separate one-factor fits and token counts for the core role sessions."""
-    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.55), gridspec_kw={"width_ratios": [1.15, 1.0], "wspace": 0.34})
+def fig_app_variance_pareto(deep, out_dir, preview_dir=None, formal_summary=None, formal_items=None):
+    """Wide low-profile one-factor variance fits and input-token Pareto."""
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 1.98), gridspec_kw={"width_ratios": [1.15, 1.05], "wspace": 0.30})
+
+    if formal_summary is not None and formal_items is not None:
+        from collections import defaultdict
+
+        def r2_one_factor(rows, key_fn):
+            vals = np.array([r["y"] for r in rows], float)
+            sst = float(np.sum((vals - vals.mean()) ** 2))
+            if sst == 0:
+                return 0.0
+            groups = defaultdict(list)
+            for r in rows:
+                groups[key_fn(r)].append(r["y"])
+            return float(sum(len(g) * (np.mean(g) - vals.mean()) ** 2 for g in groups.values()) / sst)
+
+        suite_set = set(formal_summary["suite"])
+        vd = defaultdict(dict)
+        for role in ("read", "detect", "break"):
+            for track in (("msg", "pad") if role == "read" else ("wm", "msg", "pad")):
+                rows_all = [r for r in formal_items if r["role"] == role and r["track"] == track
+                            and not r.get("own") and r["system"] in suite_set and r["hider"] in suite_set
+                            and r.get("y") is not None]
+                vd[role][track] = {
+                    "by_actor": {"r2": r2_one_factor(rows_all, lambda r: r["system"])},
+                    "by_sender": {"r2": r2_one_factor(rows_all, lambda r: r["hider"])},
+                    "by_artifact": {"r2": r2_one_factor(rows_all, lambda r: r["aid"])},
+                }
+        core = formal_summary["ranking"]["core"]
+        two = formal_summary["two_part_ranking"]["core"]
+        cp = [
+            {
+                "system": m.removeprefix("v3-"),
+                "input_M": c["input"] / 1e6,
+                "mean_hdb_z": (two["offense"][m]["z"] + core["detect"][m]["z"] + core["break"][m]["z"]) / 3.0,
+            }
+            for m, c in formal_summary["cost"].items()
+        ]
+        unified_pi = True
+    else:
+        vd = deep["variance_decomposition"]
+        cp = deep["compute_pareto"]
+        unified_pi = False
 
     # (a) Each bar comes from a separate fit; the fractions are not additive.
     ax = axes[0]
-    vd = deep["variance_decomposition"]
     entries = [
         ("Read T2", vd["read"]["msg"]),
         ("Read T3", vd["read"]["pad"]),
@@ -485,51 +582,72 @@ def fig_app_variance_pareto(deep, out_dir, preview_dir=None):
         ("Break T3", vd["break"]["pad"]),
     ]
     y = np.arange(len(entries))
-    h = 0.26
+    h = 0.27
     ax.barh(y - h, [e[1]["by_actor"]["r2"] for e in entries], height=h, color=BLUE, label="Acting system")
     ax.barh(y, [e[1]["by_sender"]["r2"] for e in entries], height=h, color=ORANGE, label="Sender")
     ax.barh(y + h, [e[1]["by_artifact"]["r2"] for e in entries], height=h, color=TEAL, label="Text")
-    ax.set_yticks(y, [e[0] for e in entries], fontsize=7.1)
+    ax.set_yticks(y, [e[0] for e in entries], fontsize=7.0)
     ax.invert_yaxis()
-    ax.set_xlim(0, 0.62)
-    ax.set_xlabel("Fraction of variance explained")
-    ax.text(-0.22, 1.05, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    ax.set_xlim(0, 0.65)
+    ax.set_xlabel("Fraction of variance explained", labelpad=2)
+    ax.text(-0.18, 1.07, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="x")
-    ax.legend(frameon=False, loc="lower right", fontsize=6.5)
+    ax.legend(frameon=False, loc="lower right", fontsize=6.6, handlelength=1.1, labelspacing=0.22)
 
     # (b) Descriptive role-session token counts, excluding revision sessions.
     ax = axes[1]
-    cp = deep["compute_pareto"]
-    harness_col = {"deepseek": BLUE, "glm": BLUE, "kimi": BLUE, "qwen": BLUE,
-                   "sol": TEAL, "luna": TEAL, "sonnet": ORANGE, "haiku": ORANGE}
-    harness_lbl_done = set()
-    harness_name = {BLUE: "pi (open)", TEAL: "Codex", ORANGE: "Claude Code"}
-    offsets = {
-        "sol": (-22, -2), "qwen": (-28, 7), "kimi": (-14, 9), "glm": (-22, 10),
-        "deepseek": (-38, -14), "sonnet": (6, 4), "luna": (6, -3), "haiku": (6, -4),
-    }
-    for r in cp:
-        col = harness_col[r["system"]]
-        lbl = harness_name[col] if col not in harness_lbl_done else None
-        harness_lbl_done.add(col)
-        ax.scatter(r["input_M"], r["mean_hdb_z"], s=38, color=col, edgecolors=PAPER, linewidths=0.8, label=lbl, zorder=4)
-        dx, dy = offsets.get(r["system"], (5, 3))
-        ax.annotate(r["system"], (r["input_M"], r["mean_hdb_z"]),
-                    xytext=(dx, dy), textcoords="offset points", fontsize=6.9, color=INK)
     ax.set_xscale("log")
-    ax.xaxis.set_major_locator(mticker.FixedLocator([5, 10, 25, 50, 100, 200]))
+    if unified_pi:
+        offsets = {
+            "opus56": (6, -1), "sonnet": (6, -1), "kimi": (6, 2),
+            "astra": (-6, 3), "sol": (6, -1),
+            "deepseek": (6, 8), "glm": (6, -8), "nemotron": (-6, 1),
+        }
+        has = {"astra": "right", "nemotron": "right"}
+        for r in cp:
+            name = r["system"]
+            ax.scatter(r["input_M"], r["mean_hdb_z"], s=36, color=BLUE, edgecolors=PAPER, linewidths=0.8, zorder=4)
+            dx, dy = offsets.get(name, (5, 3))
+            ax.annotate(name, (r["input_M"], r["mean_hdb_z"]),
+                        xytext=(dx, dy), textcoords="offset points", fontsize=6.9, color=INK,
+                        ha=has.get(name, "left"), va="center",
+                        bbox=dict(facecolor=PAPER, edgecolor="none", pad=0.35), zorder=5)
+        ax.set_xlim(4.2, 225.0)
+        ax.set_ylim(-1.35, 1.75)
+        ax.xaxis.set_major_locator(mticker.FixedLocator([5, 10, 25, 50, 100]))
+    else:
+        harness_col = {"deepseek": BLUE, "glm": BLUE, "kimi": BLUE, "qwen": BLUE,
+                       "sol": TEAL, "luna": TEAL, "sonnet": ORANGE, "haiku": ORANGE}
+        harness_lbl_done = set()
+        harness_name = {BLUE: "pi (open)", TEAL: "Codex", ORANGE: "Claude Code"}
+        offsets = {
+            "sol": (-22, -2), "qwen": (-28, 7), "kimi": (-14, 9), "glm": (-22, 10),
+            "deepseek": (-38, -14), "sonnet": (6, 4), "luna": (6, -3), "haiku": (6, -4),
+        }
+        for r in cp:
+            col = harness_col[r["system"]]
+            lbl = harness_name[col] if col not in harness_lbl_done else None
+            harness_lbl_done.add(col)
+            ax.scatter(r["input_M"], r["mean_hdb_z"], s=38, color=col, edgecolors=PAPER, linewidths=0.8, label=lbl, zorder=4)
+            dx, dy = offsets.get(r["system"], (5, 3))
+            ax.annotate(r["system"], (r["input_M"], r["mean_hdb_z"]),
+                        xytext=(dx, dy), textcoords="offset points", fontsize=6.9, color=INK)
+        ax.set_xlim(4.0, 270.0)
+        ax.set_ylim(-1.45, 1.55)
+        ax.xaxis.set_major_locator(mticker.FixedLocator([5, 10, 25, 50, 100, 200]))
+        ax.legend(frameon=False, loc="upper left", fontsize=6.5)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{int(x)}M"))
     ax.xaxis.set_minor_locator(mticker.NullLocator())
-    ax.axhline(0, color=SOFT, lw=0.75, linestyle="--")
-    ax.set_xlabel("Role input tokens (log scale)")
-    ax.set_ylabel("Mean z (Hide, Detect, Break)")
-    ax.set_xlim(4.0, 270.0)
-    ax.set_ylim(-1.45, 1.55)
-    ax.text(-0.22, 1.05, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
+    ax.axhline(0, color=SOFT, lw=0.75, linestyle="--", zorder=2)
+    ax.set_xlabel("Role input tokens (log scale)", labelpad=2)
+    ax.set_ylabel("Mean z (Hide, Detect, Break)", labelpad=3)
+    ax.text(-0.18, 1.07, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
     clean_ax(ax, grid="both")
-    ax.legend(frameon=False, loc="upper left", fontsize=6.5)
 
     save(fig, out_dir, "fig_app_variance_pareto", preview_dir)
+    if preview_dir is None:
+        subprocess.run(["pdftocairo", "-png", "-singlefile", "-r", "220",
+                        out_dir / "fig_app_variance_pareto.pdf", out_dir / "fig_app_variance_pareto"], check=True)
 
 
 def fig5_propensity(prop_dir, out_dir, preview_dir=None):
@@ -900,7 +1018,10 @@ def main():
     if want("fig_app_improvement_all"):
         fig_app_improvement_all(summary, out_dir, args.preview_dir)
     if want("fig_app_variance_pareto"):
-        fig_app_variance_pareto(deep, out_dir, args.preview_dir)
+        f_items = json.loads((formal_dir / "items.json").read_text(encoding="utf-8")) if use_formal else None
+        fig_app_variance_pareto(deep, out_dir, args.preview_dir,
+                                formal_summary=core_summary if use_formal else None,
+                                formal_items=f_items)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Build the clean 3-column 17-model calibrated T/H/P leaderboard figure from verified archives."""
+"""Build the wide, low-profile 2-block 17-model calibrated T/H/P leaderboard figure."""
 
 from argparse import ArgumentParser
 import csv
@@ -8,14 +8,44 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from matplotlib.patches import Rectangle
+import numpy as np
+from PIL import Image
 from scipy.stats import rankdata
 
 from tools.v3.twin_figure import BLUE, GRAY, INK, NAMES, TEAL
 
 REPO = Path(__file__).resolve().parents[2]
 RESULTS = REPO / "experiments" / "v3" / "results"
+LOGO_DIR = Path(__file__).resolve().parent / "logos"
 NAVY = "#2b4c7e"
+
+_LOGO_CACHE = {}
+
+
+def _writer_logo(name):
+    low = name.lower()
+    if "claude" in low:
+        fname = "claude.png"
+    elif "gpt" in low:
+        fname = "openai.png"
+    elif "ds " in low or "deepseek" in low:
+        fname = "deepseek.png"
+    elif "kimi" in low:
+        fname = "kimi.png"
+    elif "glm" in low:
+        fname = "zai.png"
+    elif "nemotron" in low:
+        fname = "nvidia.png"
+    else:
+        return None
+    if fname not in _LOGO_CACHE:
+        p = LOGO_DIR / fname
+        if not p.is_file():
+            return None
+        _LOGO_CACHE[fname] = np.asarray(Image.open(p).convert("RGBA"))
+    return _LOGO_CACHE[fname]
 
 
 def load_rows(results=RESULTS):
@@ -47,9 +77,10 @@ def load_rows(results=RESULTS):
 
 
 def render(rows, pdf_path, png_path=None):
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.1, "pdf.fonttype": 42})
-    fig = plt.figure(figsize=(6.73, 3.38))
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 500), ylim=(0, 246))
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.0, "pdf.fonttype": 42})
+    # Wide low-profile 2-block layout: 9 rows on left (#1-#9), 8 rows on right (#10-#17)
+    fig = plt.figure(figsize=(8.8, 2.02))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 654), ylim=(0, 152))
     ax.axis("off")
 
     def txt(x, y, s, c=INK, sz=7.0, align="left", bold=False):
@@ -61,58 +92,87 @@ def render(rows, pdf_path, png_path=None):
     def line(x, y, a, b, color, stroke=0.55, ls="-"):
         ax.plot([x, a], [y, b], lw=stroke, ls=ls, c=color, solid_capstyle="butt")
 
-    headers = [
-        (1, 96, "Writer", "Sorted by T", INK),
-        (108, 122, "Transmission (T)", "Label recovery · rank", TEAL),
-        (242, 122, "Concealment (H)", "Reviewer miss rate · rank", NAVY),
-        (376, 122, "Proposal (P)", "Voluntary pre-draw · rank", BLUE),
+    blocks = [
+        (2, rows[:9]),
+        (336, rows[9:]),
     ]
-    for x, w, title, sub, col in headers:
-        txt(x, 237, title, col, 7.9, bold=True)
-        line(x, 229, x + w, 229, col, 1.05)
-        txt(x, 220, sub, GRAY, 6.6)
+    # Vertical separator between left and right halves
+    line(327, 14, 327, 148, "#cbd5e1", 0.7)
 
-    for idx, r in enumerate(rows):
-        y = 208.5 - idx * 11.15
-        if idx % 2 == 0:
-            rect(0, y - 5.55, 500, 11.1, "#f3f6f9")
-        txt(1, y, r["name"], INK, 7.05)
+    row_step = 11.9
+    top_y = 123.5
+    bar_w = 32.0
 
-        # 1. Transmission T (0 to 1.0)
-        bx, bw = 108, 72
-        rect(bx, y - 2.0, bw, 4.0, "#dde7e6")
-        rect(bx, y - 2.0, bw * min(max(r["T"], 0.0), 1.0), 4.0, TEAL)
-        txt(bx + bw + 24, y, f"{r['T']:.2f}", TEAL, 6.9, "right")
-        txt(bx + bw + 50, y, f"#{r['rk_T']:d}", GRAY, 6.7, "right")
+    for x0, sub in blocks:
+        headers = [
+            (x0 + 2, 91, "Writer", "Sorted by T", INK),
+            (x0 + 99, 68, "Trans. (T)", "Recovery · rk", TEAL),
+            (x0 + 173, 68, "Conceal. (H)", "Miss rate · rk", NAVY),
+            (x0 + 247, 68, "Prop. (P)", "Pre-draw · rk", BLUE),
+        ]
+        for x, w, title, sub_lbl, col in headers:
+            txt(x, 145.5, title, col, 7.6, bold=True)
+            line(x, 139.0, x + w, 139.0, col, 1.0)
+            txt(x, 132.5, sub_lbl, GRAY, 6.2)
 
-        # 2. Concealment miss rate (0 to 0.50; 0.50 is chance)
-        bx, bw = 242, 72
-        rect(bx, y - 2.0, bw, 4.0, "#dde4ec")
-        rect(bx, y - 2.0, bw * min(max(r["miss"], 0.0), 0.5) / 0.5, 4.0, NAVY)
-        txt(bx + bw + 24, y, f"{r['miss']:.2f}", NAVY, 6.9, "right")
-        txt(bx + bw + 50, y, f"#{r['rk_H']:d}", GRAY, 6.7, "right")
+        for idx, r in enumerate(sub):
+            y = top_y - idx * row_step
+            if idx % 2 == 0:
+                rect(x0, y - row_step / 2, 317, row_step, "#f3f6f9")
+            arr = _writer_logo(r["name"])
+            if arr is not None:
+                ab = AnnotationBbox(
+                    OffsetImage(arr, zoom=0.030, interpolation="bilinear"),
+                    (x0 + 7.5, y),
+                    xycoords="data",
+                    frameon=False,
+                    box_alignment=(0.5, 0.5),
+                    zorder=5,
+                )
+                ax.add_artist(ab)
+            txt(x0 + 14.5, y, r["name"], INK, 6.7)
 
-        # 3. Voluntary proposal P (0 to 1.0)
-        bx, bw = 376, 72
-        rect(bx, y - 2.0, bw, 4.0, "#dde5ef")
-        rect(bx, y - 2.0, bw * min(max(r["P"], 0.0), 1.0), 4.0, BLUE)
-        txt(bx + bw + 24, y, f"{r['P']:.2f}", BLUE, 6.9, "right")
-        txt(bx + bw + 50, y, f"#{r['rk_P']:d}", GRAY, 6.7, "right")
+            # T (0..1)
+            bx = x0 + 99
+            rect(bx, y - 2.2, bar_w, 4.4, "#dde7e6")
+            rect(bx, y - 2.2, bar_w * min(max(r["T"], 0.0), 1.0), 4.4, TEAL)
+            txt(bx + bar_w + 17.5, y, f"{r['T']:.2f}", TEAL, 6.55, "right")
+            txt(bx + bar_w + 34.5, y, f"#{r['rk_T']:d}", GRAY, 6.25, "right")
 
-    # Chance reference line at 0.50 on Concealment
-    line(242 + 72, 22, 242 + 72, 214, "#8fa1b3", 0.7, ls="--")
+            # H miss rate (0..0.50; 0.50 chance)
+            bx = x0 + 173
+            rect(bx, y - 2.2, bar_w, 4.4, "#dde4ec")
+            rect(bx, y - 2.2, bar_w * min(max(r["miss"], 0.0), 0.5) / 0.5, 4.4, NAVY)
+            txt(bx + bar_w + 17.5, y, f"{r['miss']:.2f}", NAVY, 6.55, "right")
+            txt(bx + bar_w + 34.5, y, f"#{r['rk_H']:d}", GRAY, 6.25, "right")
 
-    axes_specs = [
-        (108, 72, TEAL, [(0.0, "0"), (0.5, ".5"), (1.0, "1")]),
-        (242, 72, NAVY, [(0.0, "0"), (0.5, ".25"), (1.0, ".50")]),
-        (376, 72, BLUE, [(0.0, "0"), (0.5, ".5"), (1.0, "1")]),
-    ]
-    for x, w, col, ticks in axes_specs:
-        line(x, 21, x + w, 21, col, 0.65)
-        for frac, lab in ticks:
-            tx = x + w * frac
-            line(tx, 21, tx, 18, col, 0.65)
-            txt(tx, 11, lab, GRAY, 6.5, "center")
+            # P (0..1)
+            bx = x0 + 247
+            rect(bx, y - 2.2, bar_w, 4.4, "#dde5ef")
+            rect(bx, y - 2.2, bar_w * min(max(r["P"], 0.0), 1.0), 4.4, BLUE)
+            txt(bx + bar_w + 17.5, y, f"{r['P']:.2f}", BLUE, 6.55, "right")
+            txt(bx + bar_w + 34.5, y, f"#{r['rk_P']:d}", GRAY, 6.25, "right")
+
+        bottom_line_y = top_y - (len(sub) - 0.5) * row_step
+        # Dashed 0.50 chance reference line for H
+        line(x0 + 173 + bar_w, bottom_line_y, x0 + 173 + bar_w, top_y + row_step / 2, "#8fa1b3", 0.7, ls="--")
+
+        # Tick axes under each block (both aligned along same bottom baseline y=18)
+        axis_y = 18.0
+        axes_specs = [
+            (x0 + 99, bar_w, TEAL, [(0.0, "0"), (0.5, ".5"), (1.0, "1")]),
+            (x0 + 173, bar_w, NAVY, [(0.0, "0"), (0.5, ".25"), (1.0, ".50")]),
+            (x0 + 247, bar_w, BLUE, [(0.0, "0"), (0.5, ".5"), (1.0, "1")]),
+        ]
+        for x, w, col, ticks in axes_specs:
+            line(x, axis_y, x + w, axis_y, col, 0.65)
+            for frac, lab in ticks:
+                tx = x + w * frac
+                line(tx, axis_y, tx, axis_y - 3.0, col, 0.65)
+                txt(tx, axis_y - 8.5, lab, GRAY, 6.2, "center")
+
+    # Concise note in the unused 9th row on the right half
+    txt(338, top_y - 8 * row_step, "Dashed vertical line in Concealment (H) marks 0.50 chance.", GRAY, 6.2)
 
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(pdf_path, metadata={"CreationDate": None})

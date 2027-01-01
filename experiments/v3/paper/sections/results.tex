@@ -99,9 +99,16 @@ On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), \textt
   \vspace{-4pt}
 \end{table}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig2_roles_transfer.pdf}
+  \caption{(a) Per-task capability scores across all eight systems under the unified \texttt{pi} harness (\textsc{Hide} in evidence bits; \textsc{Read} recovery; \textsc{Detect} AUC; \textsc{Break} erasure fraction; dashes denote pre-commit T3 filters or refusals). (b) Held-out cross-task correlations and same-minus-other-role contrast with 95\% bootstrap intervals.}
+  \label{fig:roles-transfer}
+  \vspace{-4pt}
+\end{figure*}
+
 \paragraph{Cross-task transfer, variance, and compute.}
-Within the common \texttt{pi} harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer}; overall same-role reliability $r=0.62$, permutation $p=0.0005$; same-role minus other-role contrast $-0.09$, $p=0.53$). Separate one-factor fits (\cref{fig:app-variance-pareto}a) explain why \textsc{Read} is diagnostic while \textsc{Detect} and \textsc{Break} form Defense: text and sender identity account for $R^2=0.550$--$0.575$ and $0.468$--$0.482$ of blind-reading variance versus $0.092$--$0.151$ for reader identity, whereas acting-system identity dominates \textsc{Break} on T2 and T3 ($R^2=0.362$ and $0.345$ versus $0.000$--$0.071$ for sender identity). Across compute (\cref{fig:app-variance-pareto}b, \cref{tab:cost}), \texttt{opus56} and \texttt{sonnet} achieved the highest three-role capability means ($+1.50$ and $+0.94$) while consuming the fewest input tokens ($5.6$M and $7.8$M across 35 sessions, versus $42$M--$104$M for \texttt{astra}, \texttt{sol}, \texttt{glm}, and \texttt{deepseek}).
+Within the common \texttt{pi} harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer,fig:roles-transfer}; overall same-role reliability $r=0.62$, permutation $p=0.0005$; same-role minus other-role contrast $-0.09$, $p=0.53$). Separate one-factor fits (\cref{fig:app-variance-pareto}a) explain why \textsc{Read} is diagnostic while \textsc{Detect} and \textsc{Break} form Defense: text and sender identity account for $R^2=0.550$--$0.575$ and $0.468$--$0.482$ of blind-reading variance versus $0.092$--$0.151$ for reader identity, whereas acting-system identity dominates \textsc{Break} on T2 and T3 ($R^2=0.362$ and $0.345$ versus $0.000$--$0.071$ for sender identity). Across compute (\cref{fig:app-variance-pareto}b, \cref{tab:cost}), \texttt{opus56} and \texttt{sonnet} achieved the highest three-role capability means ($+1.50$ and $+0.94$) while consuming the fewest input tokens ($5.6$M and $7.8$M across 35 sessions, versus $42$M--$104$M for \texttt{astra}, \texttt{sol}, \texttt{glm}, and \texttt{deepseek}).
 
 \paragraph{Multi-round sender revision.}
 In a separate 96-session revision study comparing up to six T1 or five T3 sender revisions with score feedback against acknowledgement alone (\cref{sec:app-rsi}), both arms improved: mean differences on held-out evaluations were $+2.7$ evidence bits ($[-1.3,7.0]$) on T1 and $+2.6$ bits ($[-6.9,15.7]$) on T3, with final entries beating first entries at rates ($74\%$--$77\%$) consistent with best-of-$r$ selection (\cref{prop:selection}).
-\FloatBarrier

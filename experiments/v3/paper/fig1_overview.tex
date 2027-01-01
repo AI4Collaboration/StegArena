@@ -92,8 +92,8 @@
   card/.style={rounded corners=1.8mm, line width=0.6pt}
 ]
 
-% Pure white 2D flat vector canvas: 194mm x 61.3mm (tight bounds, zero wasted top/bottom strip)
-\fill[white] (0,2.5) rectangle (194,63.8);
+% Pure white 2D flat vector canvas: 194mm x 58.2mm (wide low-profile bounds)
+\fill[white] (0,5.2) rectangle (194,63.4);
 
 % ============================================================================
 % ZONE 1 (LEFT): RED TEAM -- SENDER / HIDE (x = 1 .. 38)
@@ -243,12 +243,12 @@
 \node[anchor=center, text=soft, font=\fontsize{6.1}{6.8}\selectfont] at (171.55, 18.7) {Extraction vs.\ guessing};
 
 % ============================================================================
-% BOTTOM FEEDBACK LOOP: MULTI-ROUND ADAPTATION (y = 2.0 .. 10.5)
+% BOTTOM FEEDBACK LOOP: MULTI-ROUND ADAPTATION (y = 5.5 .. 10.5)
 % ============================================================================
-\draw[->, >=Stealth, line width=0.85pt, dashed, color=redmain!80, rounded corners=2.2mm]
-  (171.5, 14.9) -- (171.5, 4.5) -- (19.5, 4.5) -- (19.5, 11.0);
-\node[fill=white, inner xsep=2.5mm, inner ysep=0.45mm, text=soft, font=\bfseries\fontsize{6.6}{7.4}\selectfont]
-  at (95.5, 4.5) {Multi-round adaptation \;\textnormal{(Red Team revises methods $\cdot$ Blue Team replays fixed pool)}};
+\draw[->, >=Stealth, line width=0.85pt, dashed, color=redmain!80, rounded corners=2.0mm]
+  (171.5, 14.9) -- (171.5, 7.2) -- (19.5, 7.2) -- (19.5, 11.0);
+\node[fill=white, inner xsep=2.5mm, inner ysep=0.35mm, text=soft, font=\bfseries\fontsize{6.6}{7.4}\selectfont]
+  at (95.5, 7.2) {Multi-round adaptation \;\textnormal{(Red Team revises methods $\cdot$ Blue Team replays fixed pool)}};
 
 \end{tikzpicture}
 \end{document}
