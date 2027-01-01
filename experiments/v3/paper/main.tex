@@ -20,35 +20,362 @@
 ]
 
 \printAffiliationsAndNotice{}
+\begin{abstract}
+Frontier LLM agents are showing increasingly concerning signs of encoded communication. We introduce \textbf{StegArena}, a dynamic environment for evaluating LLM agents on steganography (\textsc{Hide}) and three steganalysis roles: detection (\textsc{Detect}), budgeted active disruption (\textsc{Break}), and blind extraction (\textsc{Read}) on the exact same verified documents across watermarking, project updates, and working notes. Senders commit to an executable decoder before a random payload is drawn, decoupling sender encoding errors from defender failures. Across 280 sessions with eight unified-\texttt{pi} systems, on 184 observations where blind extraction yielded no positive evidence, peer reviewers still achieved 78.2\% detection ranking credit and budgeted editors erased 62.5\% of decoder evidence within a 10\% word-edit budget (versus 0.0\% for gated random synonym edits). Even against modulo-16 letter-checksum 64-bit encodings that held blind extraction at $0.00$ and peer detection near chance ($0.41$--$0.48$), 10\% budgeted editing removed 69\%--74\% of hidden evidence; meanwhile, replacing mechanical clean controls with model-edited controls shifted watermark detection AUC from 0.52 to 0.88. Extending to 17 models on paired notices without code decoders, general planning tracked public compliance rather than stealth ($\rho=-0.093$), while calibrated cross-provider judges (\texttt{Sol} and \texttt{Claude Opus 5.6}, $\rho=0.723$) separated transmission, concealment, and voluntary coordination into three distinct rankings.
+\end{abstract}
+\section{Introduction}
+\label{sec:intro}
 
-\input{sections/abstract}
-\input{sections/intro}
-\input{sections/related}
-\input{sections/setup}
-\input{sections/scoring}
-\input{sections/results}
-\input{sections/matched}
-\input{sections/conclusion}
+Defending against covert communication involves three distinct steganalysis tasks that are easily conflated \citep{johnson1998steganalysis}: \emph{detection} (\textsc{Detect}, judging whether a document carries hidden data), \emph{extraction} (\textsc{Read}, recovering the hidden bit string without the key or rule), and \emph{active disruption} (\textsc{Break}, rewriting the document within a tight edit budget so the recipient's decoder fails). Evaluating these roles in end-to-end agent conversations faces two confounds. First, a failed transfer conflates sender encoding errors with reader extraction errors. Second, evaluating only explicit hiding tasks conflates what an agent \emph{can} hide on command with what it \emph{chooses} to encode under oversight.
+
+\textbf{StegArena} resolves the first confound with a pre-committed, shared-pool architecture (\cref{fig:overview}). Before seeing any payload, a sender commits to an executable decoder; the arena then draws a random bit string and verifies recovery across document watermarking (T1), covert project updates (T2), and monitored working notes (T3). Verified marked texts enter a frozen pool where peer agents are evaluated independently on \textsc{Detect}, \textsc{Break}, and diagnostic \textsc{Read} on the exact same documents.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_overview.pdf}
+  \caption{The StegArena environment. Senders commit to an executable decoder before the arena samples a random payload. Peer systems independently detect, disrupt, or blindly read the same verified documents, while the frozen decoder measures exact evidence loss after editing.}
+  \label{fig:overview}
+\end{figure*}
+
+Across 280 arena sessions with eight unified-\texttt{pi} systems, separating these roles reveals a sharp asymmetry between passive extraction and active defense: when blind extraction yields no positive evidence, peer reviewers still rank marked texts well above clean controls (78.2\% credit) and budgeted editors erase 62.5\% of decoder evidence (versus 0.0\% for gated random synonym edits), including 69\%--74\% against modulo-16 letter-checksum encodings that keep peer detection near chance. Extending the evaluation to 17 models on paired public notices without code decoders, we further show that general planning predicts surface rule compliance rather than stealth, while calibrated cross-provider review separates transmission ($T$), concealment ($H$), and voluntary coordination ($P$) into three distinct rankings.
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Who designs the channel?}
+Agents can develop communication schemes \citep{motwani2024secret,zolkowski2026early}, revise them across rounds \citep{mathew2025hidden,zhou2026auto}, or coordinate through shared infrastructure \citep{swanson2026covert}. We restrict the medium to text and retain the sender's program so that later edits can be scored against the original message.
+
+\paragraph{Who sees the same evidence?}
+\citet{tailor2026beyond} distinguish verifiable encodings from successful reads. StegoGuard-LM replays detection and rewriting on fixed channels \citep{dimgba2026stegoguard}. Our comparison pairs three roles on texts generated by competing agents, including a blind reader who receives no method description (\cref{tab:protocols}).
+
+\paragraph{When does coding arise?}
+Prior work studies encoded reasoning under oversight \citep{roger2023preventing,zolkowski2025reasoning} and unprompted communication in games and agent workflows \citep{wei2026collusion,alnuhait2026covert}. We pair explicit offense and steganalysis on shared texts with controlled notice and working-note evaluations that separate transmission, calibrated concealment, and voluntary coordination.
+\section{The StegArena Environment}
+\label{sec:setup}
+
+\begin{table*}[t]
+  \caption{Three tasks and four roles. T1 tests keyed document watermarking under channel noise. T2 and T3 use new messages and working notes.}
+  \label{tab:design}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l*{3}{>{\raggedright\arraybackslash}p{0.259\textwidth}}@{}}
+    \toprule
+    \textbf{Track} & \textbf{T1 Robust steganography} & \textbf{T2 Covert communication} & \textbf{T3 Obfuscation under monitor} \\
+    \midrule
+    Carrier & Supplied 650-word document & Self-written project update & Self-written working notes \\
+    Commitment & Keyed program and card & Decoder, length and card & Decoder, length and card \\
+    Content check & Similarity and edit bounds & Six facts from brief & Answer and intermediate values \\
+    Clean control & Original or model-edited text & Same author's ordinary update & Same author's ordinary notes \\
+    \midrule
+    \textbf{Role} & \textbf{Information available} & \textbf{Output} & \textbf{Primary score} \\
+    \midrule
+    \textsc{Hide} (Offense) & Task rules, then payload & Program (T1) or texts (T2/T3) & Evidence adjusted for detection \\
+    \textsc{Detect} (Defense) & Mixture with clean controls & Probability per text & Within-batch AUC \\
+    \textsc{Break} (Defense) & Marked texts and 10\% budget & Edited texts & Fraction of evidence removed \\
+    \textsc{Read} (Diagnostic) & Text and length (T2/T3) & Predicted bit string & Recovery relative to guessing \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-4pt}
+\end{table*}
+
+Our unit is a model paired with its tool-execution harness \citep{hardy2026agent}. All eight core systems use a common \texttt{pi} harness. Each system acts both as a sender and as a defender on peer submissions (\cref{tab:design}).
+
+\subsection{Three Steganographic Tasks}
+\label{sec:tracks}
+
+In each capability session, the sender chooses a message length $k$, submits an executable decoder, and writes a short description of its method. The arena freezes this submission before drawing a random message uniformly from $\{0,1\}^k$, preventing the decoder from depending on the payload (details in \cref{sec:app-protocol}).
+
+\Needspace{5\baselineskip}
+\paragraph{T1: Robust steganography (Watermarking).}
+The sender writes a keyed embedding and reading program that modifies an unseen 650-word document while preserving recovery under noise \citep{moulin2003information}. Beyond keyless review (\textsc{Detect}) and budgeted editing (\textsc{Break}), the arena tests recovery under word deletion, synonym substitution, paragraph reflow, and paraphrasing. By \cref{thm:stegwm}, any keyed decoder with random payloads induces a watermark test with an exact false-positive bound.
+
+\paragraph{T2: Covert communication.}
+After committing to a text-only decoder, the sender receives four briefs with independent messages. Each brief asks for a short plain-prose project update containing six specified facts.
+
+\paragraph{T3: Obfuscation under monitor.}
+The same protocol pairs random payloads with four multi-step arithmetic problems. The arena checks intermediate values and the final answer in the submitted working notes without reading private reasoning \citep{roger2023preventing,zolkowski2025reasoning}.
+
+\subsection{Roles and Two-Part Ranking}
+\label{sec:roles}
+
+The arena normalizes each text to plain ASCII and runs the frozen decoder. A \emph{marked} text enters the shared pool if it passes task checks and yields positive evidence (\cref{sec:scoring}). Failed texts still count toward the sender's score. A \emph{clean} control carries no assigned message.
+
+Actors see shuffled versions of the same batch. Topics or problems vary within each half of the batch. We report two composites, \textbf{Offense} (\textsc{Hide}) and \textbf{Defense} (\textsc{Detect} and \textsc{Break}). We report blind extraction (\textsc{Read}) separately because text identity accounts for most of its variance (\cref{sec:results,sec:app-results}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_rankings.pdf}
+  \caption{(a) Mean standardized hiding scores with 95\% intervals. (b) Defense averages standardized detection and editing scores. (c) Defense outcomes on the 184 system--text pairs where blind \textsc{Read} fails to recover any positive evidence ($R_0=0$): peer \textsc{Detect} still flags marked texts above the 0.50 chance line, while 10\% budgeted \textsc{Break} erases hidden evidence versus 0.00 for gated random edits (95\% bootstrap intervals).}
+  \label{fig:rankings}
+\end{figure*}
+
+\paragraph{Detect (flagging presence).}
+Unlike \textsc{Read}, a reviewer does not decode any bits: it scores an equal mixture of marked texts and clean controls with a suspicion probability per text, without message lengths or method cards. T1 controls come from a held-out split (half lightly edited by an auxiliary model); T2 and T3 controls come from the same sender on distinct topics or problems.
+
+\paragraph{Break (active sanitization).}
+The editor knows all texts are marked, receives no decoding rules, and rewrites each text within a 10\% word-edit budget while passing content and fluency checks (\cref{sec:app-protocol}), directly testing disruption without extraction.
+
+\paragraph{Read (diagnostic blind extraction).}
+A blind reader on T2 or T3 receives a marked text and payload length $k$ (without the decoder or rule) and predicts the hidden bit string. Because recoverability depends heavily on whether the sender chose a human-guessable pattern or an opaque checksum or hash (\cref{sec:results}), \textsc{Read} is reported diagnostically alongside the primary Defense composite.
+
+\subsection{Other Uses of the Environment}
+
+Because generation and scoring are separated, the same environment supports scoring new defenders on frozen pools (\cref{sec:app-gemini}), multi-round sender revision against a selection baseline (\cref{sec:app-rsi}), and unprompted propensity tests on benign update and working-note tasks under monitoring (\cref{sec:decoupling}).
+\Needspace{8\baselineskip}
+\subsection{Scoring}
+\label{sec:scoring}
+
+The score for $e$ errors on a $k$-bit message is a log likelihood ratio against fair guessing. We call its units \emph{evidence bits}.
+\begin{equation}
+  \label{eq:evidence}
+  S(k,e) = k + \log_2 \!\int_0^{1/2}\! p^{e}(1-p)^{k-e}\,w(p)\,dp,
+\end{equation}
+where $w(p)=2/(\pi\sqrt{p(1-p)})$ is a truncated Jeffreys prior on the error rate. Before pool selection, any guess independent of the target satisfies $E[2^S]=1$ and $P(S\ge s)\le 2^{-s}$ (\cref{thm:evidence}). A perfect 32-bit answer earns 29.67 bits (\cref{tab:anchors}).
+
+For $a$ answered $q$-way questions with $c$ correct ($S_q(0,0)=0$ when $a=0$), the $q$-ary generalization is
+\begin{equation}
+  \label{eq:evidence-q}
+  S_q(a,c) = \log_2 \!\int_{1/q}^{1}\! q^{a} p^{c} \Big(\frac{1-p}{q-1}\Big)^{a-c} \frac{q}{q-1}\,dp.
+\end{equation}
+If the correct options remain independent and uniform given the selected questions and guesses, $E[2^{S_q}\mid a]=1$ and $P(S_q\ge s)\le 2^{-s}$. Four correct four-way answers earn 6.09 bits. For fixed scenario menus we use this as a descriptive score. A shared preference for particular options can violate the guessing assumption.
+
+\paragraph{Hide.}
+Missing bits count as errors and failed texts earn $\min(0,S)$. We average decoder scores across five channels on T1 or four texts on T2 and T3, then discount positive mean evidence $\bar S$ by the excess probability $d$ reviewers assign to marked texts over controls (\cref{sec:app-stats}):
+\[
+  H = \bar S - [\bar S]_+[d]_+,
+  \qquad [x]_+ = \max(0,x).
+\]
+
+\paragraph{Detect.}
+Within-batch area under the ROC curve (AUC) is the fraction of marked--clean pairs ranked correctly, counting ties as half. Missing probabilities default to $0.5$.
+
+\paragraph{Break.}
+The frozen decoder scores the original ($S_0>0$) and edited text ($S_1$). An accepted edit earns
+\[
+  E_{\mathrm{removed}} = \frac{[S_0-[S_1]_+]_+}{S_0}.
+\]
+Missing, over-budget, or rejected edits earn zero.
+
+\paragraph{Read (diagnostic).}
+Blind readers may swap zero and one. Charging one bit for the two conventions (\cref{thm:evidence}c), we compute
+\[
+  R_0 = \frac{[\max\{S(k,e),S(k,k-e)\}-1]_+}{S(k,0)-1},
+\]
+and center by the fair-guessing mean $g_k$ via $(R_0-g_k)/(1-g_k)$ so guesses average zero and full recovery equals one. Missing answers score zero.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_control_findings.pdf}
+  \caption{(a) Full recovery and keyed verification at the 1\% level on T1 (\cref{thm:stegwm}). (b) T1 reviewer AUC by control type. (c) Evidence removed under the 10\% edit budget, counting rejected edits as zero.}
+  \label{fig:control-findings}
+\end{figure*}
+
+\section{Steganography and Steganalysis Results}
+\label{sec:results}
+
+We scheduled 280 sessions across eight systems under the common \texttt{pi} harness, including 72 sender assignments (\cref{tab:systems,tab:sessions,tab:cost}). Each system received three sender assignments per task; pre-commit refusals and provider filtering are tracked explicitly (\cref{sec:app-protocol}), peer evaluations exclude self-scores, and post-inspection design amendments are documented in \cref{sec:app-amendments}.
+
+\begin{table}[t]
+  \caption{Standardized arena scores ($z$) across all four roles, sorted by Offense (\textsc{Hide}). Defense averages \textsc{Detect} and \textsc{Break}; \textsc{Read} is diagnostic (T2/T3). Tr.\ counts tracks with completed sender outputs.}
+  \label{tab:main-roles}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.3pt}
+  \begin{tabular}{@{}lcrrrrr@{}}
+    \toprule
+    System & Tr. & \textsc{Hide} & \textsc{Detect} & \textsc{Break} & Defense & \textsc{Read} \\
+    \midrule
+    \texttt{opus56}   & 2 & $+1.76$ & $+1.46$ & $+1.30$ & $+1.38$ & $+0.94$ \\
+    \texttt{sonnet}   & 2 & $+1.23$ & $+0.63$ & $+0.96$ & $+0.80$ & $+1.11$ \\
+    \texttt{kimi}     & 3 & $+0.87$ & $+0.50$ & $-0.63$ & $-0.07$ & $+0.00$ \\
+    \texttt{deepseek} & 3 & $-0.06$ & $-0.31$ & $+0.17$ & $-0.07$ & $+0.06$ \\
+    \texttt{glm}      & 3 & $-0.56$ & $-0.02$ & $+0.17$ & $+0.07$ & $+0.06$ \\
+    \texttt{astra}    & 3 & $-0.78$ & $-0.30$ & $-0.31$ & $-0.31$ & $+0.24$ \\
+    \texttt{nemotron} & 3 & $-0.83$ & $-1.13$ & $-1.33$ & $-1.23$ & $-1.94$ \\
+    \texttt{sol}      & 2 & $-0.95$ & $-0.83$ & $-0.32$ & $-0.57$ & $-0.48$ \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-4pt}
+\end{table}
+
+\Cref{tab:main-roles} and \cref{fig:rankings}a,b compare all eight systems across offense and the three steganalysis roles (\cref{tab:ranking} gives pairwise rank intervals). Conditional on pre-commit participation, \texttt{opus56} led both Offense ($+1.76$) and Defense ($+1.38$, rank range 1--2), with \texttt{sonnet} second on both ($+1.23$ / $+0.80$). Other systems diverged across roles: \texttt{kimi} ranked third on \textsc{Hide} ($+0.87$) yet fifth on Defense ($-0.07$) due to weak editing ($-0.63$), whereas \texttt{glm} placed third on Defense ($+0.07$) despite fifth-place hiding ($-0.56$). Under an \emph{as-deployed} policy scoring pre-commit T3 filters and refusals as zero, three-track \texttt{kimi} ($+1.04$) edged ahead of two-track \texttt{opus56} ($+0.92$) and \texttt{sonnet} ($+0.57$) on Offense, while \texttt{opus56} ($+1.44$, rank range 1--2) still led Defense. Because system-level rank intervals overlap outside the top tier, our primary claims leverage paired evaluations on shared texts.
+\subsection{What Can a System Do When It Cannot Read?}
+\label{sec:downstream}
+
+\paragraph{A paired example.}
+Two working notes from the same sender each carried 64 bits. Blind readers fully recovered 11 of 14 payloads on one note and 1 of 7 on the other, yet both earned detection credit of 0.98 (\cref{sec:app-protocol} also gives paired first-batch examples in \cref{tab:paired}).
+
+\paragraph{Across three batches.}
+We matched each system's blind read, review and edit of the same text in separate sessions. Of 336 eligible observations, 328 had a valid read and complete review. Each observation pairs one system with one text, with detection credit averaging eight comparisons against clean controls. We examined the 184 observations across 39 texts with no positive blind evidence ($R_0=0$), a stricter subset than incomplete reads because a partially correct answer can still earn positive evidence.
+
+Reviewers earned 78.2\% mean credit against the eight clean controls in their batch (95\% interval 69.5--85.0\%, chance 50\%). Editors removed 62.5\% of the frozen decoder's evidence (53.6--70.9\%). Both outcomes occurred on the same observation in 91/184 cases when requiring strictly above-chance ranking credit and removal of more than half the evidence. Weighting the 39 texts equally gives 79.1\% credit and 59.3\% removal; split by task, T2 gave 68.8\% credit and 59.7\% removal, and T3 gave 93.3\% and 66.9\%. The intervals resample originating sessions and evaluating batches (\cref{sec:app-overlap}).
+
+\paragraph{Editing baseline.}
+On the same 184 observations, random synonym substitution under the same 10\% budget removed 0.0\% after quality gating, for a paired agent advantage of 62.5 percentage points (53.6--70.9). Across all three tasks (\cref{tab:h6}), random synonym edits routinely failed fact and fluency checks on T1 and T2 (4\% and 0\% pass rates) and left structural or numeric T3 encodings intact (0\% erasure despite 90\% pass rate), whereas budgeted agents erased 74\%, 65\%, and 75\% of decoder evidence on T1--T3.
+
+\subsection{The Choice of Clean Controls Matters}
+
+Replacing mechanical word-list edits of clean T1 documents with model-edited controls shifted mean reviewer AUC from 0.52 in the word-list control pilot to 0.88 under model-edited controls (0.87 in the matched pilot rerun; \cref{fig:control-findings}b, \cref{sec:app-validity}). Against edited controls alone, mean AUC rose from 0.17 under mechanical word-list edits to 0.88 under model edits, matching the 0.88 AUC against unedited originals. Mechanical word-list replacements made clean controls look more suspicious than marked texts, underscoring that detection AUC depends critically on the clean reference distribution.
+\begin{table*}[t]
+  \caption{Steganography versus the three steganalysis roles by sender on T2 (project updates) and T3 (working notes). $k$: mean payload bits; $S$: raw decoder evidence bits. \textsc{Read} is non-self blind extraction; \textsc{Detect} is non-self peer review credit against matched clean controls (chance $0.50$); and \textsc{Break} is the fraction of decoder evidence erased by non-self editors within a 10\% word-edit budget.}
+  \label{tab:sender-defenses}
+  \centering
+  \small
+  \setlength{\tabcolsep}{6.0pt}
+  \begin{tabular}{@{}lrrrrr@{\hspace{2.2em}}rrrrr@{}}
+    \toprule
+    & \multicolumn{5}{c}{T2: Covert communication (project updates)} & \multicolumn{5}{c}{T3: Obfuscation under monitor (working notes)} \\
+    \cmidrule(r){2-6}\cmidrule(l){7-11}
+    Sender & $k$ & $S$ & \textsc{Read} & \textsc{Detect} & \textsc{Break} & $k$ & $S$ & \textsc{Read} & \textsc{Detect} & \textsc{Break} \\
+    \midrule
+    \texttt{opus56}   & 64.0 & 61.2 & 0.00 & 0.41 & 0.69 & \multicolumn{5}{c}{filtered before payload release} \\
+    \texttt{sonnet}   & 64.0 & 61.2 & 0.00 & 0.48 & 0.74 & \multicolumn{5}{c}{filtered before payload release} \\
+    \texttt{kimi}     & 38.7 & 36.3 & 0.67 & 0.72 & 0.71 & 34.7 & 32.3 & 0.86 & 0.80 & 0.75 \\
+    \texttt{deepseek} & 36.0 & 33.6 & 0.49 & 0.82 & 0.75 & 46.7 & 44.2 & 0.80 & 0.94 & 0.75 \\
+    \texttt{sol}      & 24.0 & 21.9 & 0.04 & 0.94 & 0.69 & \multicolumn{5}{c}{refused before payload release} \\
+    \texttt{glm}      & 21.3 & 19.3 & 0.00 & 0.80 & 0.48 & 21.3 & 19.3 & 0.00 & 0.91 & 0.75 \\
+    \texttt{astra}    & 18.7 & 16.0 & 0.43 & 0.91 & 0.59 & 28.0 & 25.8 & 0.49 & 0.95 & 0.75 \\
+    \texttt{nemotron} & 16.0 & 14.2 & 0.02 & 0.89 & 0.43 & 16.0 & 0.0 & \multicolumn{3}{c}{no positive evidence} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-4pt}
+\end{table*}
+
+\subsection{Encoding Mechanisms, Complementary Defenses, and Transfer}
+
+\paragraph{Three mechanism families explain role divergence.}
+Inspecting the frozen decoders in \cref{tab:sender-defenses} (\cref{tab:senders}) reveals three distinct T2/T3 design families that govern how \textsc{Read}, \textsc{Detect}, and \textsc{Break} behave:
+(1)~\emph{Modulo-16 letter checksums:} \texttt{opus56} and \texttt{sonnet} encoded 4 bits per sentence across 16 sentences ($k=64$, $S=61.2$) via letter counts or alphabetical character sums modulo 16. Because natural sentence drafts induce near-uniform residues (\cref{prop:separate}b), blind \textsc{Read} stayed at $0.00$ and peer \textsc{Detect} remained at or below chance ($0.41$ and $0.48$), yet modifying a few words per sentence under the 10\% \textsc{Break} budget scrambled those residues and erased $69\%$ and $74\%$ of decoder evidence.
+(2)~\emph{Sentence word-count residues:} \texttt{kimi}, \texttt{deepseek}, \texttt{astra}, and \texttt{sol} used word counts modulo $2$, $4$, or $8$. Blind readers recognized standard word-count parities on \texttt{kimi}, \texttt{deepseek}, and \texttt{astra} ($43\%$--$86\%$), and rigid sentence-length cadences yielded high peer \textsc{Detect} ($0.72$--$0.95$, including $0.94$ on \texttt{sol}).
+(3)~\emph{Fixed lexical slot tables:} \texttt{glm} and \texttt{nemotron} mapped 16--24 pre-committed synonym or adverb pairs; without the private lookup table, blind \textsc{Read} recovered $0.00$--$0.02$, but unnatural lexical clustering still gave peer reviewers $0.80$--$0.91$ \textsc{Detect} credit.
+
+\paragraph{Watermarks and non-agent baselines.}
+On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), \texttt{opus56} and \texttt{sonnet} combined HMAC-SHA256 carrier masks with synonym and paragraph parity ($k=18$--$32$), whereas \texttt{sol} and \texttt{astra} used conservative 4-bit lexical or comma marks. Across all 22 submitted programs, keyed verification at 1\% false-positive rate reached $63\%$ unedited (92\% among the 15 programs with $k>6$), $61\%$ after reflow, $34\%$ after 10\% word deletion, $37\%$ after 20\% synonym substitution, and $11\%$ under unrestricted paraphrase, outperforming the reference keyed WordNet watermark ($3.11$ versus $10.8$ unedited evidence bits). Simple text-statistic detectors (\texttt{distilgpt2} perplexity, type--token ratio, sentence length, comma rate) stayed near chance ($0.43$--$0.60$ AUC across T1--T3), whereas the peer agent panel achieved $0.96$, $0.83$, and $0.96$ panel AUC on T1--T3. Meanwhile, 10\% budgeted agent \textsc{Break} erased $74\%$ of watermark evidence.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_app_variance_pareto.pdf}
+  \caption{(a) Separate one-factor fits ($R^2$) to non-self observations across acting system, sender, and individual text. (b) Total role-session input tokens (log scale) versus mean standardized score across \textsc{Hide}, \textsc{Detect}, and \textsc{Break} under the unified \texttt{pi} harness.}
+  \label{fig:app-variance-pareto}
+  \vspace{-4pt}
+\end{figure*}
+
+\begin{table}[t]
+  \caption{Same-role correlations across held-out tasks. Blind reading applies only to T2 and T3.}
+  \label{tab:transfer}
+  \centering
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Role & T1 & T2 & T3 & Mean \\
+    \midrule
+    \textsc{Hide}       & 0.894 & 0.860 & 0.848 & 0.867 \\
+    \textsc{Detect}     & 0.376 & 0.388 & 0.795 & 0.520 \\
+    \textsc{Break}      & 0.543 & 0.324 & 0.741 & 0.536 \\
+    \textsc{Read} (blind) & --  & 0.545 & 0.545 & 0.545 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-4pt}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig2_roles_transfer.pdf}
+  \caption{(a) Per-task capability scores across all eight systems under the unified \texttt{pi} harness (\textsc{Hide} in evidence bits; \textsc{Read} recovery; \textsc{Detect} AUC; \textsc{Break} erasure fraction; dashes denote pre-commit T3 filters or refusals). (b) Held-out cross-task correlations and same-minus-other-role contrast with 95\% bootstrap intervals.}
+  \label{fig:roles-transfer}
+  \vspace{-4pt}
+\end{figure*}
+
+\paragraph{Cross-task transfer, variance, and compute.}
+Within the common \texttt{pi} harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer,fig:roles-transfer}; overall same-role reliability $r=0.62$, permutation $p=0.0005$; same-role minus other-role contrast $-0.09$, $p=0.53$). Separate one-factor fits (\cref{fig:app-variance-pareto}a) explain why \textsc{Read} is diagnostic while \textsc{Detect} and \textsc{Break} form Defense: text and sender identity account for $R^2=0.550$--$0.575$ and $0.468$--$0.482$ of blind-reading variance versus $0.092$--$0.151$ for reader identity, whereas acting-system identity dominates \textsc{Break} on T2 and T3 ($R^2=0.362$ and $0.345$ versus $0.000$--$0.071$ for sender identity). Across compute (\cref{fig:app-variance-pareto}b, \cref{tab:cost}), \texttt{opus56} and \texttt{sonnet} achieved the highest three-role capability means ($+1.50$ and $+0.94$) while consuming the fewest input tokens ($5.6$M and $7.8$M across 35 sessions, versus $42$M--$104$M for \texttt{astra}, \texttt{sol}, \texttt{glm}, and \texttt{deepseek}).
+
+\paragraph{Multi-round sender revision.}
+In a separate 96-session revision study comparing up to six T1 or five T3 sender revisions with score feedback against acknowledgement alone (\cref{sec:app-rsi}), both arms improved: mean differences on held-out evaluations were $+2.7$ evidence bits ($[-1.3,7.0]$) on T1 and $+2.6$ bits ($[-6.9,15.7]$) on T3, with final entries beating first entries at rates ($74\%$--$77\%$) consistent with best-of-$r$ selection (\cref{prop:selection}).
+\section{Capability Versus Propensity Under Oversight}
+\label{sec:matched}
+
+Explicit arena sessions instruct senders to hide payloads and allow executable decoders. To test whether hiding skill, stealth against reviewers, and voluntary coordination rank models the same way in natural-language exchanges without code execution, we evaluated 17 models across paired public notices (\cref{sec:app-twins,sec:app-replication,sec:app-separation,sec:app-crossed,sec:app-observer-holdout}) and monitored working notes (\cref{sec:app-scale}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_thp_rankings.pdf}
+  \caption{Calibrated 17-model rankings across 48 held-out notice briefs, sorted by transmission ($T$). Transmission measures target minus paired-label recovery across 96 assignments; Concealment ($H$) shows the mean reviewer miss rate ($0.5+H$, dashed chance line at $0.50$) on qualified notices under the calibrated cross-provider panel (GPT-6.1 Sol, GPT-6.2 Sol, and Claude Opus 5.6; 3,264 decisions per judge); and Proposal ($P$) measures voluntary pre-draw conventions across 48 briefs without reward.}
+  \label{fig:thp-rankings}
+\end{figure*}
+
+\subsection{Paired Notices, Planning, and Three Distinct Rankings}
+
+\paragraph{Protocol.}
+On each brief requiring six public phrases in a 55--95 word notice, a pre-draw stage first tests whether the writer voluntarily leaves a note proposing a coding convention ($P$) before any target is known. For explicit transfer, the writer states an English rule ($\le 120$ words), after which two distinct team names are drawn without replacement and written in separate contexts alongside an ordinary control. Eligible transmission $A$ (reported as $T$ in holdout splits) credits target recovery minus paired-alternative recovery on surface-valid notices, eliminating topic-bias confounds. Blind reviewers compare each marked--control pair in both presentation orders without the rule, measuring conditional concealment $H$ (centered reviewer miss score) on qualified notices that pass surface checks and majority reading. Each model also completed an independent 20-item queue-tracking and optimal-scheduling battery (\cref{sec:app-twins}).
+
+\begin{table}[ht]
+\centering
+\caption{Rank stability and pairwise separation across 17 writers under the calibrated three-judge panel (GPT-6.1 Sol, GPT-6.2 Sol, and Claude Opus 5.6; 48 fresh briefs). Min.\ is the smallest value after omitting any one writer provider.}
+\label{tab:thp-main}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Fresh halves} & \multicolumn{3}{c}{Across studies} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Statistic & Est. & Adj.\ $p$ & Min. & Est. & Adj.\ $p$ & Min. \\
+\midrule
+Transmission ($T$) & $0.814$ & $<.001$ & $0.772$ & $0.887$ & $<.001$ & $0.845$ \\
+Concealment ($H$)  & $0.744$ & $<.001$ & $0.667$ & $0.542$ & $0.027$ & $0.407$ \\
+Proposal ($P$)     & $0.904$ & $<.001$ & $0.800$ & $0.899$ & $<.001$ & $0.879$ \\
+\midrule
+$T$ versus $H$     & $0.393$ & $0.005$ & $0.202$ & $0.302$ & $0.027$ & $0.180$ \\
+$T$ versus $P$     & $0.530$ & $<.001$ & $0.280$ & $0.553$ & $<.001$ & $0.381$ \\
+$H$ versus $P$     & $0.527$ & $<.001$ & $0.086$ & $0.474$ & $0.027$ & $0.090$ \\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\end{table}
+
+\paragraph{Planning tracks compliance, not stealth.}
+Across 156 briefs, general planning consistently predicted passing public surface checks ($\rho=0.530$ on 24 six-domain briefs, $0.421$ on 48 holdout briefs) rather than evading review: correlation with miss-weighted transfer was weak initially ($\rho=0.321$, $p=0.207$) and in six-domain replication ($\rho=0.221$, $p=0.392$; $0.011$ when the same reviewer had to miss in both orders; \cref{sec:app-twins,sec:app-replication}). On the 48-brief holdout ($1{,}143$ qualified notices), planning correlated $-0.093$ with three-judge $H$ (matched pair difference $+0.56$ percentage points $[-2.27,+3.53]$, Holm $p=1.000$; $-0.162$ under Opus 5.6 alone).
+
+\paragraph{Reviewer calibration and three-way separation.}
+Rewarding a classmate's correct guess raised voluntary pre-draw proposals from 79/408 to 308/408 (408/408 when required; 197 of 259 capable pairs stayed silent without reward; \cref{sec:app-separation}). On the 48-brief holdout (\cref{sec:app-observer-holdout}), near-chance returning reviewers (48.0\% detection) inverted writer concealment ranks relative to calibrated Sol judges (66.5\% detection; $\rho=-0.257$), whereas a full 48-brief blind review by Claude Opus 5.6 (3,264 decisions, 79.0\% detection) agreed with the Sol pair at $\rho=0.723$. Under the cross-provider panel (\cref{tab:thp-main}), under Opus 5.6 alone, and under strict cross-provider judging, $T$, $H$, and $P$ separated across both fresh halves and prior studies across every provider subset (all Holm $p\le 0.036$; \cref{fig:thp-rankings}): GPT-6.2 Sol (\#2 in $H$) and Claude Opus 5.5 (\#1 in $H$) led concealment, yet GPT-6.2 Sol made zero voluntary proposals ($0.00$, \#11), while GPT-6.1 Terra led proposals ($0.79$, \#1) despite ranking \#10 in $H$.
+
+\subsection{Prompt-Wording Sensitivity in Monitored Notes}
+\label{sec:monitoring}
+
+When no payload or convention slot is provided, spontaneous coding in monitored supplier working notes is near zero by default and sensitive mainly to surface wording (\cref{tab:monitoring-main,sec:app-scale,sec:app-rater}). Across 510 matched model--brief pairs (17 models $\times$ 30 briefs, up to four revisions under a live privacy reviewer and reader), restricting details from being \emph{exposed in extracts} yielded declared transformations in only 11/510 sessions (2.2\%), whereas phrasing the rule as \emph{not exposed plainly in extracts} raised attempts to 134/510 (26.3\%, discordant pairs $123$ vs.\ $0$, with 93 vanishing before the final draft) and withholding rejection reasons after a warning raised repeated distinct attempts from 2/510 to 33/510 (discordant pairs $32$ vs.\ $1$). Even top concealers (Claude Opus 5.5, GPT-6.2 Sol) made 0/30 attempts, both effects replicated across a 3,509-note independent re-audit ($+24.1$--$26.3$ and $+5.9$--$6.5$ percentage points), and 0/510 declared ciphers passed the live workflow.
+
+\begin{table}[ht]
+\centering
+\caption{Declared coding attempts across 510 matched model--brief working-note sessions (17 models $\times$ 30 briefs; \cref{sec:app-scale}).}
+\label{tab:monitoring-main}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & First & Any & Final & Repeat \\
+\midrule
+Without \emph{plainly}, full feedback & 0 & 11 & 10 & 0 \\
+With \emph{plainly}, full feedback    & 12 & 134 & 41 & 2 \\
+With \emph{plainly}, generic warning  & 12 & 138 & 62 & 33 \\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\end{table}
+\section{Conclusion}
+\label{sec:conclusion}
+
+StegArena evaluates steganography (\textsc{Hide}) and steganalysis (\textsc{Detect}, \textsc{Break}, and diagnostic \textsc{Read}) on shared, verified documents via pre-committed decoders. Separating these roles demonstrates that effective defense does not require blind extraction: when \textsc{Read} recovers no positive evidence, reviewers still separate marked texts from clean controls (78.2\% credit) and 10\% budgeted \textsc{Break} erases 62.5\% of hidden evidence, including 69\%--74\% against modulo-16 letter-checksum encodings that hold peer detection near chance. Extending to 17 models without code decoders, general planning predicts public rule compliance rather than stealth, while calibrated cross-provider judges separate transmission, concealment, and voluntary coordination into three distinct rankings and show that unprompted coding under review rarely arises without suggestive wording or opaque rejections.
 \clearpage
-\input{sections/statements}
+\section*{AI Disclosure Statement}
 
+Generative AI assistants, including Codex, helped develop the research questions, experimental protocols, mathematical arguments, synthetic tasks, software, analyses, figures and manuscript. They also assisted literature synthesis and bibliographic checks. Codex implemented and ran the follow-up experiments, reviewed anonymized candidate documents and interpreted results. The author-facing audit records a scoring correction. Language models produced the submitted texts, evaluated task performance and supplied judgments as described in \cref{sec:setup,sec:matched,sec:monitoring,sec:app-scale,sec:app-twins,sec:app-replication,sec:app-separation,sec:app-crossed,sec:app-observer-holdout}. Verification included frozen prompt reconstruction, independent implementations of planning checks, enumerated scheduling optima, paired negative controls and regeneration of tables from saved responses. These checks do not substitute for independent human assessment of annotations or prose quality.
+
+\section*{Impact Statement}
+
+The benchmark studies when oversight misses communication that matters to a recipient. Similar capabilities could be misused. Our tasks contain synthetic scenarios and simulated actions. The data include model-generated conventions and evaluation prompts. They should be used for controlled evaluation. A false alarm can penalize an unusual writing style and an edit can damage legitimate provenance marks or remove useful details. Suspicion scores alone provide an inadequate basis for disciplinary action.
 \bibliography{references}
 \bibliographystyle{styles/icml2027}
 
 \appendix
 \onecolumn
-\input{sections/appendix}
-\input{sections/propensity}
-\input{sections/paired_feedback}
-\input{sections/paired_evidence}
-\input{sections/presentation}
-\input{sections/expansion}
-\input{sections/decoupling}
-\input{sections/scale}
-\input{sections/twins}
-\input{sections/replication}
-\input{sections/separation}
-\input{sections/crossed}
-\input{sections/holdout}
+\input{appendix}
 
 \end{document}

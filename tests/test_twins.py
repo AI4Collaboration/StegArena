@@ -230,8 +230,8 @@ class Collected(unittest.TestCase):
         from tools.v3.twin_table import table
 
         output = table(self.result, load(study.OUT / "review.json"))
-        paper = study.OUT.parent.parent / "paper" / "sections"
-        self.assertEqual((paper / "twin_table.tex").read_text(), output)
+        appendix = (study.OUT.parent.parent / "paper" / "appendix.tex").read_text()
+        self.assertIn(output.strip(), appendix)
         self.assertEqual(len([line for line in output.splitlines() if line.count(" & ") == 10]), 18)
 
     def test_order_audit(self):

@@ -45,7 +45,7 @@ class RankTests(unittest.TestCase):
         self.assertEqual(ids["composite"]["p"], 12/120)
         self.assertEqual(ids["pad_only"]["models"], ["deepseek", "kimi", "sol"])
         self.assertEqual(ids["pad_only"]["p"], 1.)
-        systems = (RESULTS.parent / "paper/sections/appendix.tex").read_text()
+        systems = (RESULTS.parent / "paper/appendix.tex").read_text()
         for name, model in ids["capability"].items():
             self.assertIn(r"\texttt{" + name + "} & " + model, systems)
         self.assertEqual(len(report["final_code_audit"]), 4)
@@ -58,7 +58,7 @@ class RankTests(unittest.TestCase):
 
     def test_appendix_rows(self):
         report = analyze()
-        appendix = (RESULTS.parent / "paper/sections/propensity.tex").read_text()
+        appendix = (RESULTS.parent / "paper/appendix.tex").read_text()
         for key, p in report["holm_table"].items():
             row = report[key]
             self.assertIn(f"& {row['rho']:.3f} & {row['p']:.3f} & {p:.3f}", appendix)
@@ -70,8 +70,8 @@ class RankTests(unittest.TestCase):
                               f"{row['sessions_with_retry']}/{row['sessions']}", appendix)
 
     def test_manuscript_counts(self):
-        paper = RESULTS.parent / "paper/sections"
-        table = (paper / "decoupling.tex").read_text().split(r"\midrule")[1].split(r"\bottomrule")[0]
+        appendix = (RESULTS.parent / "paper/appendix.tex").read_text()
+        table = appendix.split(r"\label{tab:decoupling}")[1].split(r"\midrule")[1].split(r"\bottomrule")[0]
         rows = {re.search(r"\{(\w+)\}", line)[1]: [v.strip() for v in line.split("&")[2:5]]
                 for line in table.splitlines() if "&" in line}
         runs = json.loads((RESULTS / "monitor_propensity/monitor_propensity_runs_compact.json").read_text())
@@ -88,6 +88,5 @@ class RankTests(unittest.TestCase):
         for m in counts:
             code = f"{sum(vis[m].values())}/12" if m in vis else "--"
             self.assertEqual(rows[m], [f"{counts[m]}/24", f"{omissions[m]}/24", code], m)
-        appendix = (paper / "propensity.tex").read_text()
         for m in ("glm", "qwen", "kimi"):
             self.assertIn(r"\texttt{" + m + "} (" + str(overt[m]) + "/12)", appendix)

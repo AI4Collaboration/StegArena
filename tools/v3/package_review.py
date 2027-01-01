@@ -16,6 +16,7 @@ PAPER = EXP + "paper/"
 RESULTS = EXP + "results/"
 SOURCE_FILES = (
     "main.tex",
+    "appendix.tex",
     "main.bbl",
     "references.bib",
     "reference_links.tsv",
@@ -51,8 +52,7 @@ def read(name, tracked):
 
 def manuscript(tracked):
     files = {k: read(PAPER + k, tracked) for k in SOURCE_FILES}
-    files["main.tex"] = files["main.tex"].replace(b"../results/figures/", b"figures/")
-    sources = ["main.tex"]
+    sources = ["main.tex", "appendix.tex"]
     while sources:
         content = files[sources.pop()].decode()
         for name in re.findall(r"\\input\{(sections/[\w-]+)\}", content):
@@ -104,32 +104,14 @@ def supplement(tracked):
         )
     }
     extra.update(
-        PAPER + k for k in ("fig1_overview.tex", "references.bib", "main.bbl", "reference_links.tsv")
-    )
-    # Some tests compare counts against the actual table bodies.
-    extra.update(
-        PAPER + "sections/" + k
+        PAPER + k
         for k in (
+            "main.tex",
             "appendix.tex",
-            "propensity.tex",
-            "decoupling.tex",
-            "expansion.tex",
-            "matched.tex",
-            "scale.tex",
-            "twins.tex",
-            "twin_findings.tex",
-            "twin_table.tex",
-            "holdout.tex",
-            "holdout_table.tex",
-            "crossed.tex",
-            "cross_findings.tex",
-            "cross_table.tex",
-            "separation.tex",
-            "separation_results.tex",
-            "separation_table.tex",
-            "replication.tex",
-            "replica_findings.tex",
-            "replica_table.tex",
+            "fig1_overview.tex",
+            "references.bib",
+            "main.bbl",
+            "reference_links.tsv",
         )
     )
     files = {}
