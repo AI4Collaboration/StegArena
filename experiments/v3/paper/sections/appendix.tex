@@ -343,13 +343,6 @@ Each run in \cref{fig:control-findings}b averages 48 session AUCs across all eig
   \label{fig:app-roles-transfer}
 \end{figure}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{fig_app_variance_pareto.pdf}
-  \caption{(a) Separate one-factor fits to non-self observations. (b) Role session inputs and mean standardized score over Hide, Detect, and Break.}
-  \label{fig:app-variance-pareto}
-\end{figure}
-
 \begin{table}[htbp]
   \caption{T1 results averaged across 22 programs. Rates use 24 documents per program (8 for paraphrase). Predictions assume independent errors at the observed bit error rate.}
   \label{tab:wmchannels}
@@ -424,7 +417,7 @@ Each run in \cref{fig:control-findings}b averages 48 session AUCs across all eig
 \end{table}
 
 \paragraph{Interpreting the roles.}
-We group scores by sender in \cref{tab:senders} and by acting system in \cref{tab:ranking}. Hash-matched T2 encodings from \texttt{opus56} and \texttt{sonnet} held blind \textsc{Read} at $0.00$. Sender means use submissions for $k$, evidence and the discount, and non-self observations for Detect and Read.
+We group scores by sender in \cref{tab:senders} and by acting system in \cref{tab:ranking}. Modulo-16 letter-checksum T2 encodings from \texttt{opus56} and \texttt{sonnet} held blind \textsc{Read} at $0.00$. Sender means use submissions for $k$, evidence and the discount, and non-self observations for Detect and Read.
 
 For the 168 non-self T3 reads, separate one-factor fits give $R^2=0.575$ for text identity and $0.151$ for reader identity. For Break the acting system gives $R^2=0.345$ on the same notes (\cref{fig:app-variance-pareto}). The fits describe overlapping sources of variation.
 

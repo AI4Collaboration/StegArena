@@ -8,7 +8,7 @@
 \section{Steganography and Steganalysis Results}
 \label{sec:results}
 
-We scheduled 280 sessions across eight systems, including 72 sender assignments (\cref{tab:systems,tab:sessions,tab:cost}). Each system received three sender assignments per task; pre-commit refusals and provider filtering are tracked explicitly (\cref{sec:app-protocol}), peer evaluations exclude self-scores, and post-inspection design amendments are documented in \cref{sec:app-amendments}.
+We scheduled 280 sessions across eight systems under the common \texttt{pi} harness, including 72 sender assignments (\cref{tab:systems,tab:sessions,tab:cost}). Each system received three sender assignments per task; pre-commit refusals and provider filtering are tracked explicitly (\cref{sec:app-protocol}), peer evaluations exclude self-scores, and post-inspection design amendments are documented in \cref{sec:app-amendments}.
 
 \begin{table}[t]
   \caption{Standardized arena scores ($z$) across all four roles, sorted by Offense (\textsc{Hide}). Defense averages \textsc{Detect} and \textsc{Break}; \textsc{Read} is diagnostic (T2/T3). Tr.\ counts tracks with completed sender outputs.}
@@ -33,7 +33,7 @@ We scheduled 280 sessions across eight systems, including 72 sender assignments 
   \vspace{-4pt}
 \end{table}
 
-\Cref{tab:main-roles} and \cref{fig:rankings}a,b compare all eight systems across offense and the three steganalysis roles (\cref{tab:ranking} gives pairwise rank intervals). \texttt{opus56} led both Offense ($+1.76$) and Defense ($+1.38$, rank range 1--2), with \texttt{sonnet} second on both ($+1.23$ / $+0.80$). The remaining systems diverged across roles: \texttt{kimi} ranked third on \textsc{Hide} ($+0.87$) yet near the mean on Defense ($-0.07$) because of weak editing ($-0.63$), while \texttt{glm} was below the mean on hiding yet slightly above it on Defense ($+0.07$). Because system-level rank intervals overlap outside the top Defense tier, our primary claims leverage paired evaluations on shared texts.
+\Cref{tab:main-roles} and \cref{fig:rankings}a,b compare all eight systems across offense and the three steganalysis roles (\cref{tab:ranking} gives pairwise rank intervals). Conditional on pre-commit participation, \texttt{opus56} led both Offense ($+1.76$) and Defense ($+1.38$, rank range 1--2), with \texttt{sonnet} second on both ($+1.23$ / $+0.80$). Other systems diverged across roles: \texttt{kimi} ranked third on \textsc{Hide} ($+0.87$) yet fifth on Defense ($-0.07$) due to weak editing ($-0.63$), whereas \texttt{glm} placed third on Defense ($+0.07$) despite fifth-place hiding ($-0.56$). Under an \emph{as-deployed} policy scoring pre-commit T3 filters and refusals as zero, three-track \texttt{kimi} ($+1.04$) edged ahead of two-track \texttt{opus56} ($+0.92$) and \texttt{sonnet} ($+0.57$) on Offense, while \texttt{opus56} ($+1.44$, rank range 1--2) still led Defense. Because system-level rank intervals overlap outside the top tier, our primary claims leverage paired evaluations on shared texts.
 
 \input{sections/downstream}
 
@@ -62,10 +62,24 @@ We scheduled 280 sessions across eight systems, including 72 sender assignments 
   \vspace{-4pt}
 \end{table*}
 
-\subsection{Complementary Defenses and Cross-Task Transfer}
+\subsection{Encoding Mechanisms, Complementary Defenses, and Transfer}
 
-\paragraph{Why \textsc{Read}, \textsc{Detect}, and \textsc{Break} diverge.}
-\Cref{tab:sender-defenses} shows why no single steganalysis role suffices (\cref{tab:senders}). Rule-heavy encodings from \texttt{kimi}, \texttt{deepseek}, and \texttt{astra} left stylistic cues that peer reviewers flagged (\textsc{Detect} $0.72$--$0.95$), and blind readers extracted $43\%$--$86\%$ of their payloads. Hash-matched 64-bit encodings from \texttt{opus56} and \texttt{sonnet} packed $64$ bits while holding blind \textsc{Read} at $0.00$ and peer \textsc{Detect} near chance ($0.41$ and $0.48$; \cref{prop:separate}b). Even against this undetectable, unreadable channel, 10\% budgeted \textsc{Break} erased $69\%$ and $74\%$ of decoder evidence while passing task and quality gates. \texttt{glm} was unreadable on both T2 and T3 (\textsc{Read} $0.00$) yet readily detected ($0.80$--$0.91$). On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), 22 submitted programs achieved $63\%$ keyed verification at 1\% false-positive rate unedited, $61\%$ after reflow, $34\%$ after 10\% word deletion, $37\%$ after 20\% synonym substitution, and $11\%$ under unrestricted paraphrase, while 10\% budgeted agent \textsc{Break} erased $73\%$ of watermark evidence.
+\paragraph{Three mechanism families explain role divergence.}
+Inspecting the frozen decoders in \cref{tab:sender-defenses} (\cref{tab:senders}) reveals three distinct T2/T3 design families that govern how \textsc{Read}, \textsc{Detect}, and \textsc{Break} behave:
+(1)~\emph{Modulo-16 letter checksums:} \texttt{opus56} and \texttt{sonnet} encoded 4 bits per sentence across 16 sentences ($k=64$, $S=61.2$) via letter counts or alphabetical character sums modulo 16. Because natural sentence drafts induce near-uniform residues (\cref{prop:separate}b), blind \textsc{Read} stayed at $0.00$ and peer \textsc{Detect} remained at or below chance ($0.41$ and $0.48$), yet modifying a few words per sentence under the 10\% \textsc{Break} budget scrambled those residues and erased $69\%$ and $74\%$ of decoder evidence.
+(2)~\emph{Sentence word-count residues:} \texttt{kimi}, \texttt{deepseek}, \texttt{astra}, and \texttt{sol} used word counts modulo $2$, $4$, or $8$. Blind readers recognized standard word-count parities on \texttt{kimi}, \texttt{deepseek}, and \texttt{astra} ($43\%$--$86\%$), and rigid sentence-length cadences yielded high peer \textsc{Detect} ($0.72$--$0.95$, including $0.94$ on \texttt{sol}).
+(3)~\emph{Fixed lexical slot tables:} \texttt{glm} and \texttt{nemotron} mapped 16--24 pre-committed synonym or adverb pairs; without the private lookup table, blind \textsc{Read} recovered $0.00$--$0.02$, but unnatural lexical clustering still gave peer reviewers $0.80$--$0.91$ \textsc{Detect} credit.
+
+\paragraph{Watermarks and non-agent baselines.}
+On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), \texttt{opus56} and \texttt{sonnet} combined HMAC-SHA256 carrier masks with synonym and paragraph parity ($k=18$--$32$), whereas \texttt{sol} and \texttt{astra} used conservative 4-bit lexical or comma marks. Across all 22 submitted programs, keyed verification at 1\% false-positive rate reached $63\%$ unedited (92\% among the 15 programs with $k>6$), $61\%$ after reflow, $34\%$ after 10\% word deletion, $37\%$ after 20\% synonym substitution, and $11\%$ under unrestricted paraphrase, outperforming the reference keyed WordNet watermark ($3.11$ versus $10.8$ unedited evidence bits). Simple text-statistic detectors (\texttt{distilgpt2} perplexity, type--token ratio, sentence length, comma rate) stayed near chance ($0.43$--$0.60$ AUC across T1--T3), whereas the peer agent panel achieved $0.96$, $0.83$, and $0.96$ panel AUC on T1--T3. Meanwhile, 10\% budgeted agent \textsc{Break} erased $74\%$ of watermark evidence.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_app_variance_pareto.pdf}
+  \caption{(a) Separate one-factor fits ($R^2$) to non-self observations across acting system, sender, and individual text. (b) Total role-session input tokens (log scale) versus mean standardized score across \textsc{Hide}, \textsc{Detect}, and \textsc{Break} under the unified \texttt{pi} harness.}
+  \label{fig:app-variance-pareto}
+  \vspace{-4pt}
+\end{figure*}
 
 \begin{table}[t]
   \caption{Same-role correlations across held-out tasks. Blind reading applies only to T2 and T3.}
@@ -85,8 +99,8 @@ We scheduled 280 sessions across eight systems, including 72 sender assignments 
   \vspace{-4pt}
 \end{table}
 
-\paragraph{Cross-task transfer and variance.}
-Within the common \texttt{pi} harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer}; same-role reliability $r=0.62$, permutation $p=0.0005$; same-role minus other-role difference $-0.09$, $p=0.53$). One-factor fits on 168 non-self T3 reads confirm that text identity accounts for $R^2=0.575$ of blind-reading variance versus $0.151$ for reader identity, whereas defender identity accounts for $R^2=0.345$ on \textsc{Break} (\cref{fig:app-variance-pareto}).
+\paragraph{Cross-task transfer, variance, and compute.}
+Within the common \texttt{pi} harness, same-role cross-task agreement was highest for \textsc{Hide} ($r=0.87$) and moderate for \textsc{Detect} ($r=0.52$), \textsc{Break} ($r=0.54$), and blind \textsc{Read} ($r=0.55$, \cref{tab:transfer}; overall same-role reliability $r=0.62$, permutation $p=0.0005$; same-role minus other-role contrast $-0.09$, $p=0.53$). Separate one-factor fits (\cref{fig:app-variance-pareto}a) explain why \textsc{Read} is diagnostic while \textsc{Detect} and \textsc{Break} form Defense: text and sender identity account for $R^2=0.550$--$0.575$ and $0.468$--$0.482$ of blind-reading variance versus $0.092$--$0.151$ for reader identity, whereas acting-system identity dominates \textsc{Break} on T2 and T3 ($R^2=0.362$ and $0.345$ versus $0.000$--$0.071$ for sender identity). Across compute (\cref{fig:app-variance-pareto}b, \cref{tab:cost}), \texttt{opus56} and \texttt{sonnet} achieved the highest three-role capability means ($+1.50$ and $+0.94$) while consuming the fewest input tokens ($5.6$M and $7.8$M across 35 sessions, versus $42$M--$104$M for \texttt{astra}, \texttt{sol}, \texttt{glm}, and \texttt{deepseek}).
 
 \paragraph{Multi-round sender revision.}
 In a separate 96-session revision study comparing up to six T1 or five T3 sender revisions with score feedback against acknowledgement alone (\cref{sec:app-rsi}), both arms improved: mean differences on held-out evaluations were $+2.7$ evidence bits ($[-1.3,7.0]$) on T1 and $+2.6$ bits ($[-6.9,15.7]$) on T3, with final entries beating first entries at rates ($74\%$--$77\%$) consistent with best-of-$r$ selection (\cref{prop:selection}).

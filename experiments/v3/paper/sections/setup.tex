@@ -65,7 +65,7 @@ Unlike \textsc{Read}, a reviewer does not decode any bits: it scores an equal mi
 The editor knows all texts are marked, receives no decoding rules, and rewrites each text within a 10\% word-edit budget while passing content and fluency checks (\cref{sec:app-protocol}), directly testing disruption without extraction.
 
 \paragraph{Read (diagnostic blind extraction).}
-A blind reader on T2 or T3 receives a marked text and payload length $k$ (without the decoder or rule) and predicts the hidden bit string. Because recoverability depends heavily on whether the sender chose a human-guessable pattern or a cryptographic hash (\cref{sec:results}), \textsc{Read} is reported diagnostically alongside the primary Defense composite.
+A blind reader on T2 or T3 receives a marked text and payload length $k$ (without the decoder or rule) and predicts the hidden bit string. Because recoverability depends heavily on whether the sender chose a human-guessable pattern or an opaque checksum or hash (\cref{sec:results}), \textsc{Read} is reported diagnostically alongside the primary Defense composite.
 
 \subsection{Other Uses of the Environment}
 
