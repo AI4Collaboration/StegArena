@@ -12,6 +12,8 @@ The recorded run used Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.
 export OPENBLAS_NUM_THREADS=1
 python3 -B -m unittest discover -s tests
 python3 -B tools/v3/check_theory.py
+python3 -B tools/v3/analyze.py experiments/v3/results/formal3 /tmp/formal3-replay --suite formal --harness pi --boot 2000
+python3 -B -m tools.v3.paired_evidence --dir experiments/v3/results/formal3 > formal3_paired.json
 python3 -B tools/v3/paper_pilot.py experiments/v3/results > paper_report.json
 python3 -B -m tools.v3.paired_evidence > paired.json
 python3 -B -m tools.v3.propensity_ranks > ranks.json
@@ -32,7 +34,8 @@ All paths below are relative to `experiments/v3/results/`. The review page inclu
 
 | Paper | Replay output | Archive and checks |
 |---|---|---|
-| Sections 3–4 and Appendices B–G | `paper_report.json` | `items.json`, `pool.json`, `summary.json`, `summary_first_controls.json`. Full recovery on 112/112 with method cards and 41/112 blind. The same-role mean is 0.526. The whole-profile permutation test gives 64/9,216. |
+| Sections 3–4, Figures 2–3, and Appendices B, C, F, H (3-seed formal run) | `/tmp/formal3-replay/summary.json`, `formal3_paired.json` | `formal3/summary.json`, `formal3/items.json`, `formal3/pool.json`, `formal3/baselines.json`, `formal3/paired_evidence.json` (280 sessions across 8 unified-`pi` systems; 336 matched observations, 184 with zero positive blind evidence). Complete per-session JSONL rollout traces are archived in GitHub Release `v3-formal3-runs`. |
+| Exploratory 632-session pilot (Appendices B, D, E, G, I, J) | `paper_report.json` | `items.json`, `pool.json`, `summary.json`, `summary_first_controls.json`. Full recovery on 112/112 with method cards and 41/112 blind. The same-role mean is 0.526. The whole-profile permutation test gives 64/9,216. |
 | Figure 2c and Appendix N | `paired.json` | `paired_evidence.json`. The cross-role join yields 448 observations, 428 with a valid read and complete review, and 226 with zero blind evidence. The paired advantage is 0.56295 over the baseline in `baselines.json`. A fixed seed generates 10,000 bootstrap draws. |
 | Appendices L and S | `ranks.json` | `decoupling/rank_analysis.json`. The reported identifiers match for five systems. Only three have explicit T3 results. The compact archive retains aggregate any-draft counts and four auditable coded final drafts. |
 | Appendices M and S.1 | `feedback.json`, `sequential.json` | `paired_feedback/summary.json` and `transfer_summary.json` in that directory. Initial submissions are shared within each pair. Of 42 distinct drafts, 30 meet the live action threshold, seven pass privacy and five fail both. The separate U2 check has one declared attempt in four sessions. |

@@ -65,6 +65,17 @@ class RoleComparisonTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate random edit"):
             paired_evidence.pair_rows(self.items, edits)
 
+    def test_formal3_paired_evidence_replay(self):
+        formal3_dir = ROOT.parent / "formal3"
+        report = paired_evidence.replay(formal3_dir)
+        stored = load(formal3_dir / "paired_evidence.json")
+        self.assertEqual(report, stored)
+        primary = report["nonpositive"]
+        self.assertEqual(sum(report["flow"].values()), 336)
+        self.assertEqual((primary["n"], primary["texts"], primary["joint_n"]), (184, 39, 91))
+        self.assertEqual(primary["valid_draws"], 10000)
+        self.assertAlmostEqual(primary["removed"] - primary["synonym"], primary["advantage"])
+
 
 class ReviewerAuditTest(unittest.TestCase):
     def test_labels_and_controls(self):

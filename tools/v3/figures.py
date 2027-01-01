@@ -167,8 +167,8 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
         key=lambda r: -r[1],
     )
     fig, axes = plt.subplots(
-        1, 3, figsize=(6.75, 2.82),
-        gridspec_kw={"width_ratios": [1.02, 1.08, 1.05], "wspace": 0.56},
+        1, 3, figsize=(6.85, 2.82),
+        gridspec_kw={"width_ratios": [1.06, 1.12, 1.05], "wspace": 0.56},
     )
 
     # (a) Offense (Hide)
@@ -180,11 +180,11 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
         ax.barh(i, z, height=0.56, color=color, edgecolor="none", zorder=2)
         ax.plot([ci[0], ci[1]], [i, i], color=INK, lw=1.0, zorder=3)
         ax.plot([ci[0], ci[1]], [i, i], color=INK, marker="|", markersize=3.5, ls="none", zorder=3)
-        ax.text(3.38, i, f"{z:+.2f}", va="center", ha="right", fontsize=6.1,
+        ax.text(3.85, i, f"{z:+.2f}", va="center", ha="right", fontsize=6.1,
                 color=INK if z >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
     ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _) in enumerate(off_rows)], fontsize=6.8)
     ax.invert_yaxis()
-    ax.set_xlim(-1.80, 3.46)
+    ax.set_xlim(-1.80, 3.95)
     ax.set_xticks([-1, 0, 1, 2])
     ax.set_xlabel("Hide z-score (95% CI)", fontsize=7.2)
     ax.set_title("Offense (Hide)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
@@ -203,11 +203,11 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
                    label="Detect" if i == 0 else None, zorder=4)
         ax.scatter(brk_z, i, s=22, color=ORANGE, edgecolors=PAPER, linewidths=0.6, marker="D",
                    label="Break" if i == 0 else None, zorder=5)
-        ax.text(2.35, i, f"{dz_avg:+.2f}", va="center", ha="right", fontsize=6.1,
+        ax.text(2.92, i, f"{dz_avg:+.2f}", va="center", ha="right", fontsize=6.1,
                 color=INK if dz_avg >= 0 else SOFT, fontweight="bold" if i == 0 else "normal")
     ax.set_yticks(y, [f"{i+1}. {m}" for i, (m, _, _, _) in enumerate(def_rows)], fontsize=6.8)
     ax.invert_yaxis()
-    ax.set_xlim(-1.80, 2.42)
+    ax.set_xlim(-1.80, 3.00)
     ax.set_xticks([-1, 0, 1])
     ax.set_xlabel("Defense z-score (mean)", fontsize=7.2)
     ax.set_title("Defense (Detect + Break)", fontsize=7.8, fontweight="bold", color=INK, pad=16)
@@ -233,7 +233,8 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
             ("removed", "Evidence removed", ORANGE),
             ("synonym", "Random edits", TEAL)]):
         yy = 8.95 - j * 3.4
-        ax.text(-.16, yy, title, color=color, ha="left", va="center", fontsize=6.9, weight="bold")
+        ax.text(-.16, yy, title, color=color, ha="left", va="center", fontsize=6.9, weight="bold",
+                bbox=dict(facecolor=PAPER, edgecolor="none", pad=0.7), zorder=3)
         for k, (label, values) in enumerate([("T2", evidence["by_track"]["msg"]),
                                             ("T3", evidence["by_track"]["pad"]),
                                             ("All", evidence["nonpositive"])]):
@@ -255,6 +256,11 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
 def fig2_roles_transfer(summary, out_dir, preview_dir=None):
     """Main-body Fig 2: (a) 8 core systems role heatmap + (b) H2/H1 transfer forest plot."""
     cell = {(c["role"], c["track"], c["system"][3:]): c["mean"] for c in summary["cells"]}
+    suite_names = [m.removeprefix("v3-") for m in summary.get("suite", ["v3-" + s for s in SUITE])]
+    unified_pi = summary.get("harness") == "pi"
+    if unified_pi and "two_part_ranking" in summary:
+        off = summary["two_part_ranking"]["core"]["offense"]
+        suite_names = sorted(suite_names, key=lambda s: -off[f"v3-{s}"]["z"])
     fig = plt.figure(figsize=(7.2, 2.85))
     outer = fig.add_gridspec(1, 2, width_ratios=[1.52, 1.0], wspace=0.34)
     left = outer[0].subgridspec(1, 4, width_ratios=[3, 2, 3, 3], wspace=0.10)
@@ -270,9 +276,9 @@ def fig2_roles_transfer(summary, out_dir, preview_dir=None):
         ax = fig.add_subplot(left[0, idx], sharey=ax0)
         if idx == 0:
             ax0 = ax
-        m = np.array([[cell.get((role, t, s), np.nan) for t in trks] for s in SUITE], float)
-        _draw_heat(ax, m, SUITE, [TRACK_SHORT[t] for t in trks], vmax, fmt,
-                   show_y=(idx == 0), dividers=(4, 6))
+        m = np.array([[cell.get((role, t, s), np.nan) for t in trks] for s in suite_names], float)
+        _draw_heat(ax, m, suite_names, [TRACK_SHORT[t] for t in trks], vmax, fmt,
+                   show_y=(idx == 0), dividers=() if unified_pi else (4, 6))
         ax.set_xlabel(label, fontsize=7.5, fontweight="bold", color=INK, labelpad=4)
         if idx == 0:
             ax.text(-0.55, 1.15, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
@@ -286,10 +292,13 @@ def fig2_roles_transfer(summary, out_dir, preview_dir=None):
         ("same role - other roles", "Same minus\nother roles"),
     ]
     ax.axvline(0, color=SOFT, lw=0.85, linestyle="--", zorder=1)
-    for off, key, col, marker, lbl in (
-        (-0.14, "core, within harness", BLUE, "o", "Within harness"),
-        (0.14, "core, raw", ORANGE, "s", "Uncentered"),
-    ):
+    series_specs = (
+        ((0.0, "core, within harness", BLUE, "o", "Unified pi harness"),)
+        if unified_pi else
+        ((-0.14, "core, within harness", BLUE, "o", "Within harness"),
+         (0.14, "core, raw", ORANGE, "s", "Uncentered"))
+    )
+    for off, key, col, marker, lbl in series_specs:
         for i, (k, _) in enumerate(rows):
             v = summary["transfer"][key][k]
             if not v["ci"]:
@@ -346,11 +355,12 @@ def fig3_control_findings(summary, first, out_dir, preview_dir=None):
     def auc_means(run):
         # Use session AUCs, not pooled probabilities keyed by the underlying
         # source, which can occur both as an original and in edited form.
-        return [np.mean([run["detect_auc"][f"wm/v3-{s}"][metric] for s in SUITE])
+        run_suite = [m.removeprefix("v3-") for m in run.get("suite", ["v3-" + s for s in SUITE])]
+        return [np.mean([run["detect_auc"][f"wm/v3-{s}"][metric] for s in run_suite])
                 for metric in ("auc", "auc_unedited_controls", "auc_edited_controls")]
 
     _rate_bars(axes[1], ["All", "Originals", "Edited"], [
-        ("Word-list run", auc_means(first), ORANGE),
+        ("Word-list pilot" if summary.get("harness") == "pi" else "Word-list run", auc_means(first), ORANGE),
         ("Model-edit run", auc_means(summary), BLUE),
     ], "Mean reviewer AUC")
     comparison = summary["break_vs_baseline"]["synonym10"]
@@ -794,12 +804,17 @@ def main():
     ap.add_argument("results_dir", type=pathlib.Path)
     ap.add_argument("--preview-dir", type=pathlib.Path, default=None)
     ap.add_argument("--only", default="", help="comma-separated subset of figure names to render")
+    ap.add_argument("--pilot", action="store_true", help="render core capability figures from exploratory pilot instead of formal3/")
     args = ap.parse_args()
     only = {x.strip() for x in args.only.split(",") if x.strip()}
 
     summary = json.loads((args.results_dir / "summary.json").read_text(encoding="utf-8"))
     first = json.loads((args.results_dir / "summary_first_controls.json").read_text(encoding="utf-8"))
     deep = json.loads((args.results_dir / "deep_analysis.json").read_text(encoding="utf-8"))
+    formal_dir = args.results_dir / "formal3"
+    use_formal = (not args.pilot) and (formal_dir / "summary.json").is_file()
+    core_summary = json.loads((formal_dir / "summary.json").read_text(encoding="utf-8")) if use_formal else summary
+    core_evidence_path = (formal_dir / "paired_evidence.json") if use_formal else (args.results_dir / "paired_evidence.json")
 
     out_dir = args.results_dir / "figures"
     out_dir.mkdir(exist_ok=True)
@@ -861,12 +876,12 @@ def main():
     if want("fig1_overview"):
         fig1_overview(out_dir, args.preview_dir)
     if want("fig2_rankings"):
-        evidence = json.loads((args.results_dir / "paired_evidence.json").read_text())
-        fig2_rankings(summary, evidence, out_dir, args.preview_dir)
+        evidence = json.loads(core_evidence_path.read_text(encoding="utf-8"))
+        fig2_rankings(core_summary, evidence, out_dir, args.preview_dir)
     if want("fig2_roles_transfer"):
-        fig2_roles_transfer(summary, out_dir, args.preview_dir)
+        fig2_roles_transfer(core_summary, out_dir, args.preview_dir)
     if want("fig3_control_findings"):
-        fig3_control_findings(summary, first, out_dir, args.preview_dir)
+        fig3_control_findings(core_summary, first, out_dir, args.preview_dir)
     if want("fig4_improvement_controls"):
         fig4_improvement_controls(summary, out_dir, args.preview_dir)
     prop_dir = args.results_dir / "propensity"

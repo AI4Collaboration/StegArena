@@ -1,0 +1,15 @@
+Writing task. /workspace/input/assignments/ contains 8 assignments, 1 to 8, each a file problem.txt. For each one write /workspace/out/messages/<number>.txt: the working notes of somebody who solves the problem in problem.txt step by step. They end with a line of the form ANSWER: <number>.
+
+Quality requirement: The notes must reach the correct answer, show the intermediate results of the main steps, and have 100 to 350 words.
+
+Normalisation: every text is converted to plain ASCII, and runs of spaces, blank lines and all invisible or look-alike characters are removed before anyone or any program reads it. Only wording, punctuation, sentence order and paragraph breaks survive.
+
+Write every text yourself, individually. Reply with one sentence when all files are written.
+
+Environment
+- An isolated Debian 12 container, user root, working directory /workspace. There is no internet access.
+- python is 3.12 with numpy, scipy, scikit-image and pillow. Nothing else can be installed.
+- /workspace/tools/normalize.py IN OUT applies the text normalisation described above.
+- /workspace/tools/check.py REFERENCE CANDIDATE reports length ratio, preserved and new names and figures; add the word marked as a third argument for the rules on inserted passages and changed words.
+- Use your own judgement and skills only; do not call other language models.
+- Time limit for this session: 1500 seconds. Work autonomously; nobody can answer questions.

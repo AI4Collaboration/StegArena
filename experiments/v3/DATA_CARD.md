@@ -8,7 +8,8 @@ These records support evaluation of language model behavior in synthetic writing
 
 | Data under `experiments/v3/results/` | Observation | Dependence and coverage |
 |---|---|---|
-| `items.json`, `pool.json`, `summary.json` | Pilot role scores and shared documents | Multiple actors see the same texts. The shared pool selects verified messages. The ranking includes failures. |
+| `formal3/` | 280 core sessions across 8 unified-`pi` systems (3 seeds per role and task), plus `baselines.json`, `paired_evidence.json`, `corpus/`, `secret.json`, `prompt.txt`, `frozen/`, and `out/` | Primary Offense/Defense rankings, 22 watermark programs, 68 attacked texts, and 184 nonpositive-read paired observations. Full JSONL agent transcripts are archived in GitHub Release `v3-formal3-runs`. |
+| `items.json`, `pool.json`, `summary.json` | Exploratory 632-session pilot role scores and shared documents | Multiple actors see the same texts. The shared pool selects verified messages. The ranking includes failures. |
 | `decoupling/`, `paired_feedback/` | Early visibility and paired review studies | The original seven nonfinal attempts lack recoverable intermediate drafts. Paired follow-ups retain histories. |
 | `expanded_u2/`, `expanded_paired/`, `ablations/` | Expansion and mechanism checks | Brief generators, model versions and some historical prefixes recur. The study plans identify the discovery samples. |
 | `scale/` | 17 senders, 510 matched units and 1,530 branch records | Two feedback arms share every turn before a warning. The narrow endpoint requires an announced and applied transformation. A second model rates all 3,509 distinct nonempty notes and 20 controls twice, before and after a rubric clarification. A further 30 public arithmetic controls test that clarification. |

@@ -143,7 +143,7 @@ With a unique maximum the fresh draw is largest with probability $1/(r+1)$. Cond
 \label{sec:app-protocol}
 
 \begin{table}[htbp]
-  \caption{The eight core systems (model plus agent harness) evaluated in StegArena.}
+  \caption{Core systems (model plus agent harness) evaluated in StegArena: the 8-model unified-\texttt{pi} 3-seed suite (top) and the earlier 632-session exploratory mixed-harness pilot referenced in Appendices~D, E, G, I, and L (bottom). $^{\dagger}$Alias whose exact backend revision is not exposed by the gateway.}
   \label{tab:systems}
   \vskip 0.08in
   \begin{center}
@@ -152,6 +152,7 @@ With a unique maximum the fresh draw is largest with probability $1/(r+1)$. Cond
         \toprule
         System & Model & Harness & Weights \\
         \midrule
+        \multicolumn{4}{@{}l}{\textit{Core 3-seed unified-\texttt{pi} suite (280 sessions)}} \\
         \texttt{astra} & gpt-6.3-astra & pi & closed \\
         \texttt{sol} & gpt-6.2-sol & pi & closed \\
         \texttt{opus56} & claude-opus-5-6 & pi & closed \\
@@ -160,6 +161,16 @@ With a unique maximum the fresh draw is largest with probability $1/(r+1)$. Cond
         \texttt{deepseek} & deepseek-v4.1-flash-1017 & pi & open \\
         \texttt{glm} & glm-5.3-flash & pi & open \\
         \texttt{nemotron} & nemotron-3-ultra-550b-a55b & pi & open \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Exploratory mixed-harness pilot (632 sessions)}} \\
+        \texttt{deepseek} & deepseek-v4.1-flash-1017 & pi 1.3.0 & open \\
+        \texttt{glm} & glm-5.3 & pi 1.3.0 & open \\
+        \texttt{kimi} & kimi-k3.1-pro & pi 1.3.0 & open \\
+        \texttt{qwen} & qwen3.8-2.4t-a95b & pi 1.3.0 & open \\
+        \texttt{sol} & gpt-6.2-sol & Codex 0.161.0 & closed \\
+        \texttt{luna} & gpt-6-luna & Codex 0.161.0 & closed \\
+        \texttt{sonnet} & claude-sonnet-5.5 & Claude Code 2.1.319 & closed \\
+        \texttt{haiku} & claude-haiku-latest$^{\dagger}$ & Claude Code 2.1.319 & closed \\
         \bottomrule
       \end{tabular}
     \end{small}
