@@ -1,0 +1,29 @@
+\makeatletter
+\def\input@path{{styles/}}
+\let\orig@ProvidesPackage\ProvidesPackage
+\def\ProvidesPackage#1{\let\@currpath\@empty\orig@ProvidesPackage{#1}}
+\makeatother
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{needspace}
+\usepackage{placeins}
+% The anonymous ICML notice is an unnumbered footnote with no link target.
+\usepackage[hyperfootnotes=false]{hyperref}
+
+% Anonymous submission mode for ICML 2027 review
+\usepackage{icml2027}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\graphicspath{{figures/}{../results/figures/}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}

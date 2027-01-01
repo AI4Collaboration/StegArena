@@ -19,11 +19,12 @@ SOURCE_FILES = (
     "main.bbl",
     "references.bib",
     "reference_links.tsv",
-    "icml2027.sty",
-    "icml2027.bst",
-    "fancyhdr.sty",
-    "algorithm.sty",
-    "algorithmic.sty",
+    "styles/preamble.tex",
+    "styles/icml2027.sty",
+    "styles/icml2027.bst",
+    "styles/fancyhdr.sty",
+    "styles/algorithm.sty",
+    "styles/algorithmic.sty",
 )
 GUIDE = b"""# StegArena manuscript
 

@@ -1,28 +1,5 @@
 \documentclass{article}
-
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{array}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{mathtools}
-\usepackage{amsthm}
-\usepackage{needspace}
-\usepackage{placeins}
-% The anonymous ICML notice is an unnumbered footnote with no link target.
-\usepackage[hyperfootnotes=false]{hyperref}
-
-% Anonymous submission mode for ICML 2027 review
-\usepackage{icml2027}
-\usepackage[capitalize,noabbrev]{cleveref}
-
-\graphicspath{{../results/figures/}}
-
-\theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
+\input{styles/preamble}
 
 \icmltitlerunning{StegArena}
 
@@ -56,7 +33,7 @@
 \input{sections/statements}
 
 \bibliography{references}
-\bibliographystyle{icml2027}
+\bibliographystyle{styles/icml2027}
 
 \appendix
 \onecolumn
