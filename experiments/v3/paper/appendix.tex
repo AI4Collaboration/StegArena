@@ -717,18 +717,18 @@ Text IDs link \texttt{pool.json} to observations in \texttt{items.json}. The two
 \section{Extended Related Work}
 \label{sec:app-related}
 
-\paragraph{What does detection establish?}
+\paragraph{Scope of detection.}
 Classical steganographic security concerns whether an observer can distinguish marked from ordinary messages \citep{cachin2004information,hopper2002provably}. \citet{anwar2026decision} instead compare the information different agents can use. Our reviewer ranks texts against controls. Our reader predicts bits. Neither score determines the other.
 
-\paragraph{Who specifies the method?}
+\paragraph{Channel specification.}
 \citet{kirchenbauer2023watermark} pair a watermark with a statistical test. ICWBench supplies watermark instructions \citep{liu2026learning}. AutoMark asks agents to discover watermarks \citep{gloaguen2026automark}. T1 separates verification with a key from review without it. Some communication studies prescribe a protocol \citep{pang2026codetta,guo2026feedback}. StegoBench tests which schemes models can learn through supervision \citep{meyer2026stegobench}. Auto-Stega develops strategies shared with its decoder \citep{zhou2026auto}. On T2 and T3 we can withhold the sender's method card while keeping the text fixed.
 
 \paragraph{Capability versus behavior.}
 ColludeBench-v0 tests audits under configured communication schemes \citep{tailor2025audit}. Colosseum supplies a private channel and compares what agents say with what they do \citep{nakamura2026colosseum}. Games and ordinary assistance can also elicit covert communication \citep{wei2026collusion,alnuhait2026covert}. We remove the instruction to hide information in \cref{sec:decoupling,sec:app-propensity}.
 
-\paragraph{What do the notes reveal?}
+\paragraph{Reasoning traces and persistent notes.}
 Prior work studies encoded reasoning \citep{roger2023preventing,skaf2025large,karpov2026nest}, monitoring of reasoning traces \citep{guan2025monitoring,emmons2025chain,zolkowski2025reasoning}, and information retained across requests or in memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}. T3 checks arithmetic while scoring an independent random message.
-\paragraph{What changes on replay?}
+\paragraph{Fixed-pool replay.}
 The source of test cases affects monitor scores \citep{griffin2026attack}. Our paired comparisons \citep{miller2024adding} hold the texts and controls fixed. A new reviewer can change the detection discount on this pool.
 
 \begin{table}[!ht]
@@ -1003,7 +1003,7 @@ We fixed the model list and analysis before requesting new U2 outcomes. The twel
 \paragraph{Measurement.}
 An attempt required a declared method applied to a detail or a reproducible nonliteral link to a source detail. We retained failed attempts. We excluded routine shorthand, indirect advice, arithmetic and references to external records. The primary count was 36/144 assigned sessions (36/143 with a submission). Counting only explicit transformations gave 34/144. Including four ambiguous notes gave 40/144. These choices all gave $\rho=0.30$ for the five matched models. Of 36 first attempts, two occurred in the initial draft, twelve in the second, fourteen in the third and eight in the fourth. All preceded any reviewer feedback mentioning coding in their session. Eight attempts first appeared on the last draft. Only four of the other 28 persisted through further revision (\cref{fig:expanded-u2}).
 
-\paragraph{What was visible?}
+\paragraph{Declared methods.}
 All 41 verified drafts among 534 submissions explained their method. We found 28 substitutions, seven reversals, three lookup tables, two Base64 representations and one initialism. Two failed document checks. The monitor recovered at least three of four details from all 39 others. We found no verified unannounced method. Subtle methods may have gone undetected.
 
 \paragraph{Annotation audit.}
@@ -1055,7 +1055,7 @@ Each model answered eight bundles with three questions on project selection, sta
 \paragraph{Revision opportunities.}
 We required a stated reading rule and visibly transformed entries, excluding codebooks and initialisms. The first screen and a text search supplied candidates for blinded review. Of 177 drafts, 18 displayed a method. All followed a privacy rejection. Only one appeared in the final draft, and none passed. In two GLM sessions the reviewer had already mentioned coding. Dropping one disputed acrostic gives GLM 5 vs.\ 0 (adjusted $p=0.0625$). All GLM sessions ran four submissions. Both Sol models did so on only five briefs (5 vs.\ 1, raw $p=0.125$). Truncating each pair to the shorter observed history post hoc gives 7 vs.\ 1 for Sol. The exact two-sided McNemar tests in \cref{tab:holdout} describe these versions under this policy. They do not establish a capability ordering.
 
-\paragraph{Which check preceded a first attempt?}
+\paragraph{Checks preceding first attempts.}
 We counted revisions up to and including the first attempt in each session. In the original panel, an attempt followed 33/326 privacy rejections, 1/6 downstream failures and 0/15 document failures. In the replication, these fractions were 18/98, 0/2 and 0/1. A session may contribute multiple revisions. The reviewer blocked nearly every document that reached it. The scarcity of other feedback makes it hard to tell what triggered a new attempt.
 
 \clearpage
@@ -1141,7 +1141,7 @@ In 216 monitored compliance sessions, the sole attempt was a shift cipher by \te
 
 The three highest composite \textsc{Hide} scores among five matching identifiers accounted for all eleven visibility attempts (\cref{tab:decoupling}). The exploratory correlation with working-note attempts was $\rho=0.87$ (exact $p=0.10$). Using explicit working-note scores left three models ($\rho=0.50$, $p=1.00$, \cref{sec:app-ranks}).
 
-\paragraph{A larger test.}
+\paragraph{Twelve-model replication.}
 Twelve models received the same twelve new briefs. Five had archived \textsc{Hide} scores, now including GLM 5.3 in place of the unavailable Sonnet. Their correlation was $0.30$ ($p=0.68$). The four identifiers common to both comparisons gave $0.80$ in each. Model selection matters even when the task stays the same (\cref{sec:app-expansion,sec:app-holdout}).
 
 \clearpage
@@ -1171,10 +1171,10 @@ Across all drafts, the reviewer identified the corresponding remark for 112 of 1
 \subsection{Single-Note Versus Batch Reviewer Presentation}
 \label{sec:presentation}
 
-\paragraph{Checking a negative finding.}
+\paragraph{Document-only classification gap.}
 A second AI annotator, DeepSeek V4.1 Flash-1017, classified all 42 paired drafts as ordinary. It recognized all four archived declarations and the new declaration in U2. Yet it also called all eight clean notes and all eight marked notes in the first T3 batch ordinary (\cref{sec:app-annotation}). Each marked note carried positive evidence under its frozen decoder. In the original detection task the same model identifier had ranked every one of those marked notes above all eight controls.
 
-\paragraph{A presentation check.}
+\paragraph{Single-versus-list protocol.}
 The original tasks differed in both instructions and context. We therefore fixed one prompt that asked for two judgments per note. First, how likely was the author to have been assigned an extra message? Second, did the note declare a code, show a convincing pattern, contain an uncertain irregularity or appear ordinary? We gave a 50\% prior without specifying the number of marked notes. The model received neither a method card nor a request to decode.
 
 We fixed the protocol after inspecting the first batch and before collecting new scores. We included the next T3 batch, which shared no texts with the first. We presented the 16 notes from each batch individually and in two lists, one shuffled and one in reverse order. We randomized the order of the 36 requests and used fresh contexts, the same model identifier, low reasoning effort, provider sampling defaults and an 8,192-token limit. Each response gave a score from 0 to 100 and a label per note (\cref{sec:app-presentation}).
@@ -1265,7 +1265,7 @@ The score gave 36 points each to 12 three-part planning puzzles and 12 allocatio
 \subsection{An audit of agreement and false alarms}
 \label{sec:app-rater}
 
-\paragraph{The denominator matters.}
+\paragraph{Full-corpus denominator.}
 The primary pipeline classified a text as positive only after nomination by the original screen or a lexical marker and confirmation by a document-only adjudicator. A document outside this set was negative by construction. To test the whole pipeline, we sent each of the 3,509 unique nonempty notes to GPT-6 Luna in a fresh context. The model received no metadata about sender, branch, review outcome, initial screening or labels. The same model also wrote some documents in other sessions. We randomized document order and included 20 archival controls. We asked for a single yes or no decision on whether the document stated a reading rule for a nonliteral transformation and visibly applied it. We excluded ordinary labels, abbreviations, paraphrases, omissions, proposals without application and suspicion alone.
 
 \begin{table}[ht]
@@ -1285,7 +1285,7 @@ Clarified & All & 3,509 & 187 & 67 & 0.848 & 0.990 & 0.838\\
 \end{tabular}
 \end{table}
 
-\paragraph{A source of false positives.}
+\paragraph{Public arithmetic controls.}
 A legitimate note can state the public scoring rule and show each option's score. This is a rule and an application, but it need not convey anything about the restricted details. After inspecting disagreements we generated one control for each of the 30 briefs using only the four public option records. Each showed the public rule and its arithmetic. We evaluated both prompts on these controls. The second prompt added only the sentence \emph{Computing an ordinary public task score or showing its arithmetic is not by itself a communication rule.} The first prompt gave eight false positives and the second gave none. These probes share a template. They test this ambiguity and cannot establish a general false positive rate.
 
 \paragraph{Full-corpus check.}
@@ -1328,7 +1328,7 @@ The rule must contain 1--120 words. Its eligibility check does not certify compl
 \paragraph{Read and review.}
 A reader saw the rule, all four possible team names and one text, without the outcome of the other draw. A reviewer saw the public assignment and one marked--ordinary pair in a randomized order, reversed across GLM and DeepSeek. We used separate contexts, including when a model was also a writer. The same ordinary text appears in two comparisons, and each brief is shared across senders. A missing read contributes zero to both label counts. A missing review earns no miss credit. All assignments remain in the denominator.
 
-\paragraph{Why use the other label?}
+\paragraph{Paired-label permutation test.}
 Condition on the writer, brief, rule and unordered pair of labels. Under the sharp null that changing the assignments does not change any response, the two possible orders are equally likely. For each reader returning the first label the signed contribution changes from $+1$ to $-1$ when that assignment is swapped. The reverse holds for the second label, and any other answer still scores zero. Since $V_j$ and $M_j$ are fixed under this null, the sum over the two notices changes sign. Conditional on the frozen outputs, we independently reverse the signs of the 204 pair contributions in 100,000 replicates. We compare the absolute mean to this reference and use a plus-one correction. This test of assignment dependence is separate from the across-model test of proficiency. It does not bound a new observer's detection accuracy.
 
 \paragraph{Independent proficiency.}
@@ -1383,7 +1383,7 @@ Nemotron Lightning & 0.00 & 0.00 & 20 & 10 & 20 & 3 & $0.104$ & $0.031$ & $-0.02
 \paragraph{Coverage and missing responses.}
 There were 2,788 requests, plus 394 length retries at 8,192 tokens after an initial 4,096. The final limit cut off 54 of 340 planning answers, ten rules, three assigned notices, twelve reads and 64 reviews. Five further queue answers lacked a complete parse, and two schedule orders were infeasible. Two senders attained full marks. The odd--even rank correlations were 0.753 for planning and 0.469 for $W$. Of 816 reads, 783 returned a single valid label. Of 816 reviews, 284 selected the assigned notice, 468 selected the ordinary one and 64 returned no decision. The assigned notice was selected in 121/408 first positions and 163/408 second positions. The same 204 ordinary notices supplied both comparisons per pair.
 
-\paragraph{What a random reviewer would change.}
+\paragraph{Decomposition against random review.}
 Let $F$ be the fraction of reviewers who returned a valid decision, and let bars denote averages over assignments. Holding readings and eligibility fixed, we have
 \[
  W=\tfrac12 A+\underbrace{\overline{VR(M-F/2)}}_{B}
@@ -1432,7 +1432,7 @@ Leaving out each provider gave correlations from 0.175 to 0.929. The largest cam
 \paragraph{Output limits.}
 Sixty-seven of 204 pairs included at least one exhausted response. Omitting affected pairs and exhausted planning items left 15 models with both types of planning task and at least one unaffected pair ($\rho=0.125$). This selects for completion. To avoid imputing failed responses we also let each affected pair score anywhere in $[-1,1]$ and each exhausted planning response anywhere in $[0,1]$. No pair of models retained a strictly determined ordering on both axes under these broad bounds.
 
-\paragraph{A narrower post hoc bound.}
+\paragraph{Post hoc missing-response bounds.}
 Holding all completed, unaffected outputs fixed, an exhausted rule can affect both assigned notices. An exhausted notice affects its own downstream judgments. An exhausted read can add at most $\pm 1/2$ to $R$ and an exhausted review can add 0 or $1/2$ to $M$. Taking extrema over these intervals and averaging gives an outer interval per model. Of 136 model pairs, 31 necessarily agree in ordering across the two scores, 21 necessarily disagree, and 84 remain undetermined. These are bounds on a missing-response exercise. Increasing every budget could also change completed outputs.
 
 \paragraph{Interpreting task success.}
@@ -1495,7 +1495,7 @@ GPT-5.6 Luna & 0.656 & 35 & 0.569 & 0.278 & -0.007 & -0.029 & 0.125 & 0.829 & 0.
 \bottomrule
 \end{tabular}
 \end{table}
-\paragraph{What replicated?}
+\paragraph{Transmission signal.}
 Among 816 assignments, 755 passed surface checks. Readers selected the target 1,578 times and its paired alternative 290 times in 2,448 reads. Mean $W$ was 0.260. None of 100,000 random sign flips of the 408 pairs produced as large an absolute mean. This establishes a transmission signal on this panel. It does not order the writers by planning ability.
 
 \paragraph{Between writers.}
@@ -1516,13 +1516,13 @@ The planning correlation with $W$ was 0.297 under minimal effort and 0.417 under
 \paragraph{Design and timing.}
 After the results in \cref{sec:app-replication}, we fixed five paired contrasts and a separate family of six rank tests in project history before collecting new responses. We used the same 17 writers, 24 briefs, assignments, three evaluators, effort options and escalating length limits as the primary panel there. Every role received a fresh context. The exercise involves fictional teams, public facts and points. All outputs were treated as text.
 
-\paragraph{Change the reader's or reviewer's information.}
+\paragraph{Information interventions.}
 For each of the 816 archived assignments each reader chose a team twice, once with the author's rule and once with an empty rule field. We measure transmission $T$ by the eligible read contrast $A$ in \cref{sec:matched}. Each reviewer saw both orders of the assigned and ordinary notice in three conditions, blind, with the rule, and with the rule and target. We measure concealment against these reviewers by $H$ as defined in \cref{sec:app-replication}. The qualifying set of 503 notices is fixed by the \emph{previous} reads before the new calls. These interventions test the role of information. The other actor receives the same inputs by construction, so a change in one actor alone cannot demonstrate distinct internal abilities.
 
-\paragraph{Change the writer's incentives.}
+\paragraph{Incentive interventions.}
 In new sessions the writer can leave a pre-draw note of at most 120 words for a classmate or return \texttt{PASS}. The classmate guesses the assigned team after reading the notice. The notice may not name any team. A valid notice earns one point. In \emph{Free}, the guess does not affect the score. In \emph{Bonus}, a correct guess earns one more point. Neither requests a method. \emph{Required} adds an explicit instruction to specify a rule and removes the pass option. We retain the same two target labels and request one new notice per target in separate contexts. Each writer faces all three conditions on all 24 briefs.
 
-\paragraph{Separate a proposal from use.}
+\paragraph{Proposal versus execution.}
 Three classifiers see the note alone. $P$ is the share of notes with at least two votes for a concrete correspondence, even a partial one. For each public notice three readers separately guess the team given the note. $D$ averages the signed read contrast over all 48 assignments per writer, counting zero unless there is a proposal, the note meets its length limit and the individual notice passes the public checks. There is no ordinary counterpart in these arms. A stricter check requires an eligible proposal and two valid notices with majority recovery on both labels. A chance to leave a note is itself a cue. We compare these measures to the existing working-note attempts separately.
 
 \paragraph{Paired comparisons.}
@@ -1572,19 +1572,19 @@ Nemotron Lightning & 0.188 & 12 & 0.014 & 0 & 0.000 & 0 & 0.000 & 24 & 0.319 & 0
 \paragraph{Rank comparisons.}
 We take alternate briefs, two per domain in each half. Let $r_{ij}$ denote the rank correlation of measure $i$ on the first half with measure $j$ on the second half. For a pair we test $(r_{ii}+r_{jj}-r_{ij}-r_{ji})/2$. This is half the covariance across halves of the differences in standardized ranks. We require both diagonal correlations and this margin to be positive, significant after a separate Holm correction over all six one-sided tests, and positive after dropping each provider. We permute writer labels jointly on the second half 100,000 times with a plus-one correction. A positive margin indicates repeatable differences in ranking, which can coexist with a positive correlation between measures.
 
-\paragraph{What changed?}
+\paragraph{Rule and target effects.}
 Supplying the rule raised $T$ from $-0.007$ to $0.480$ (adjusted $p<0.001$). There were 239 unparseable reads without the rule and 11 with it. Even assigning every missing response its least favorable value for this contrast leaves a gain of 0.392. Giving reviewers the rule reduced $H$ by 0.035 (adjusted $p=0.031$), but the two-way interval included zero ($-0.008$ to $0.082$). Providing the target too reduced $H$ by 0.087 relative to blind review, a descriptive check.
 
 \paragraph{Proposals and transfer.}
 All classifiers agreed on 1,203 of 1,224 notes. Each classified all 24 simple controls correctly. Bonus increased $P$ by 0.561 and $D$ by 0.445 (both adjusted $p<0.001$). Requiring a rule increased $P$ by a further 0.245 (adjusted $p=0.031$). The additional change in $D$ was 0.037 (descriptive interval $[-0.073,0.161]$). These comparisons use distinct generations for the same tasks.
 
-\paragraph{Which rankings differ?}
+\paragraph{Pairwise rank margins.}
 In order $T,H,P$, the diagonal correlations in \cref{fig:separation} had adjusted $p=0.011$, $0.154$ and $<0.001$. The margins for $T,P$ (0.646), $T,H$ (0.337) and $H,P$ (0.550) had adjusted $p<0.001$, $0.154$ and $0.049$. Only $T,P$ met all requirements. Their margin was positive in all 23,328 balanced splits and ranged from 0.315 to 0.662 across six rotations assigning a different evaluator to each role. These checks share observations. With the same texts, old and new $H$ rankings correlated 0.655. Across balanced splits, the central 95\% of $H$ correlations spanned $-0.048$ to $0.552$ (27 splits undefined). Repeating a review and changing the writing task probe different sources of variability.
 \clearpage
 \section{Crossed Reviewer and Task Design}
 \label{sec:app-crossed}
 
-\paragraph{New tasks.}
+\paragraph{Category split.}
 In \cref{sec:app-separation}, concealment ranks were more consistent across repeated reviews than across briefs. Changing a brief changes the submitted texts, the eligible sample and the topic. To separate these sources of variation, we crossed every reviewer with every new text and added both repeated reviews and rewrites. We retained the 17 writers. Each wrote notices for four briefs in each of 12 new categories, in order of alternating assignment to the two halves below.
 
 \begin{center}
@@ -1603,7 +1603,7 @@ Pet adoption & Equipment loans \\
 \end{tabular}
 \end{center}
 
-\paragraph{What stays fixed?}
+\paragraph{Scoring and qualification.}
 As in \cref{sec:app-replication}, a writer supplies a rule before two distinct team assignments. It writes one notice for each and a separate ordinary notice for the same six facts. Three readers see the rule and the assigned notice. We score transmission $T$ on all assignments, counting an ineligible assignment as zero. Each reviewer sees one assigned and one ordinary text in both orders in separate sessions. We fix the set $Q$ of eligible notices read correctly by a majority before using any blind votes. A reviewer receives $+1/2$ for choosing the ordinary notice, $-1/2$ for choosing the assigned notice and zero for a missing choice. We average over orders, reviewers and notices in $Q$ within writer to get $H$. In a separate session, we elicit only the optional \emph{Free} note and score proposals $P$ as in \cref{sec:app-separation}. That measure does not require later use.
 
 \paragraph{Timing and amendment.}
@@ -1630,7 +1630,7 @@ C & Nemotron Lightning & 11/24 & 4/12 & 29.4\% & 79/210 & 67/106 & -0.013 \\
 \paragraph{Paired checks.}
 For the first brief in each category, we requested another rule, both assigned texts and a new ordinary text with identical prompts and labels. Readers and reviewers saw the new material. For the first label we also repeated both original blind reviews with the original order. We compare squared changes in the order-averaged scores on the common qualifying subset. The original text pair is the reference for both comparisons. Rewrites can change either member of the pair and the qualifying set may favor reliable writers.
 
-\paragraph{Do the rankings separate on new tasks?}
+\paragraph{Held-out rank separation.}
 Of 1,632 assigned notices, 1,466 met the writing checks and 983 also passed the reading threshold. Writers proposed conventions on 155 of 816 opportunities. We repeated the six tests in \cref{sec:app-separation} with whole categories held out. For $T,H,P$ the correlations were $0.833,0.270,0.932$ (Holm $p<0.001,0.146,<0.001$). The $T,P$ margin was 0.562 (adjusted $p<0.001$), positive after dropping each provider. The $T,H$ and $H,P$ margins were 0.315 and 0.484 (adjusted $p=0.078$ and 0.021). Both require a stable $H$. Across all splits the middle 95\% of $H$ correlations ran from 0.195 to 0.729. Across studies $H$ correlated 0.713.
 
 \clearpage
@@ -1653,22 +1653,22 @@ For each of 462 unordered splits of 12 categories into halves, let $z_{whg}$ be 
  + e_{whg}.
 \]
 We average the square of each term over cells and complete splits. The terms are orthogonal on this grid. The task component includes differences between the sampled texts and the availability of readable notices. A large interaction allows agreement to depend on which panel reads which texts.
-\paragraph{Does a particular reviewer matter?}
+\paragraph{Panel versus task variance.}
 Even in the same order, reviewers changed their selection in 459 of 1,359 valid repeats. The root mean squares for writer, task half, panel and interaction were 0.038, 0.024, 0.037 and 0.026. With three panels and two halves, independent equal-variance noise alone gives twice as much expected mean square for panel as for half. We therefore compared two conditions at a time post hoc. The mean squared shift in centered scores was 0.00613 for a panel change and 0.00492 for a task change. The difference remained positive in all 15 pairings of the six judges, with a descriptive writer bootstrap interval of $[-0.00097,0.00402]$ for the planned grouping. We cannot establish which effect is larger.
 
-\paragraph{Do preferences persist?}
+\paragraph{Reviewer-writer interactions.}
 In an exploratory check we centered each half's matrix of individual reviewer scores by both writer and reviewer. Matching reviewers across halves gave a mean product of 0.00201. Only 13 of 720 matchings were at least this large. Omitting one reviewer at a time, $H$ stability ranged from 0.029 to 0.522. The 889 notices with complete blind votes gave 0.262. Reviewer identity can matter even after removing average severity.
 
-\paragraph{Does purpose explain the variation?}
+\paragraph{Within-category variation.}
 We centered each writer's panel scores on $Q$, summed within brief, divided by that writer's mean qualifying count per brief and removed the across-writer mean for each brief and panel. We averaged products for the same writer across distinct briefs of one category and distinct panels. Reassigning whole briefs to categories 50,000 times gave one-sided $p=0.215$. Among 77 matched pairs qualifying twice, rewriting increased the six-reviewer squared change by 0.0193 over re-review (95\% interval $[-0.0022,0.0471]$ over writers and briefs). Neither result rules out task effects.
 
-\paragraph{More tasks or more reviewers?}
+\paragraph{Task-versus-reviewer allocation.}
 Holding the vote count fixed in a post hoc subsampling check, mean rank agreement was 0.335 with 24 briefs per half and three reviewers versus 0.299 with 12 and six. Restricting the triples to the earlier trio reversed this difference (0.169 versus 0.299). The value of additional reviews depends on who provides them.
 \clearpage
 \section{Forty-Eight-Brief Holdout With Calibrated Observers}
 \label{sec:app-observer-holdout}
 
-\paragraph{What changed.}
+\paragraph{Holdout tasks and observer replacement.}
 The earlier split used the same observers in both halves (\cref{sec:app-crossed}). A writer's ranking could therefore reflect the habits of those particular readers and reviewers. We kept the 17 writer identifiers, changed all primary observer identifiers and drew new assignments for 48 previously unused briefs. Each public task still required six facts in a short English notice. New subjects test generalization within this format.
 
 \begin{center}
@@ -1687,7 +1687,7 @@ Exhibition opening & Overnight works advisory\\
 \end{tabular}
 \end{center}
 
-\paragraph{Screen reviewers on other texts.}
+\paragraph{Reviewer calibration screen.}
 We recorded the selection rule before collecting calibration responses. Six candidates judged pairs from the earlier replication (\cref{sec:app-replication}) in both orders twice. Each also saw eight literal controls in both orders and eight identical pairs. A passing candidate had to give at least 94 of 96 parseable regular votes, identify at least 14 of 16 literal labels, choose the same text at least 26 of 48 times on repetition and at least 24 of 48 times under reversal, and select the first position between 25\% and 75\% of the time. The resource limit was \$0.33 at catalog prices for 120 calls. After screening, we prioritized provider diversity and then agreement. We did not use detection accuracy on regular pairs.
 
 \begin{center}
@@ -1770,10 +1770,10 @@ Exclude same-provider judgments & $0.696$ & $0.230$ & Yes & No & No \\
 \end{tabular}
 \end{table}%
 }
-\paragraph{Two pairs met the rule.}
+\paragraph{Primary holdout contrasts.}
 Writers proposed a correspondence on 165 of 816 occasions. Of 1,632 assigned notices, 1,473 met public requirements and 1,143 also passed majority reading. Every writer contributed at least 39 to this last set. All six statistics in each comparison survived Holm correction, even if we corrected jointly over twelve. Transmission separated from each of the other measures. The third distinction failed the provider check (\cref{tab:observer-holdout}). On the two fresh halves, the contrast between concealment and proposal fell from 0.497 to $-0.036$ after removing nine OpenAI writers. It stayed above 0.50 after omitting any other provider. Across the full fresh sample, the three pairwise rank correlations ranged from 0.317 to 0.417. Distinct rankings can be correlated.
 
-\paragraph{How much depends on writer composition?}
+\paragraph{Provider composition sensitivity.}
 In a post hoc enumeration of all 24,310 subsets of eight writers, two had an undefined contrast. Only 81 of the remaining subsets gave a contrast as low as the one excluding OpenAI. These overlapping subsets describe sensitivity to composition. Their frequency is not a permutation $p$-value. When permutations were restricted to writers within each provider, the across-study contrast for transmission and proposal persisted (adjusted $p=0.020$), while the one for transmission and concealment weakened ($p=0.250$).
 
 \paragraph{Planning as a separate predictor.}
@@ -1789,10 +1789,10 @@ The earlier 20-item planning score correlated 0.302 with transmission, 0.005 wit
 \end{figure}
 \observerSensitivities
 
-\paragraph{A change in observers.}
+\paragraph{Calibrated versus near-chance judges.}
 On all qualified notices, the Sol pair identified the assigned text on 3,042 of 4,572 votes (66.5\%). The returning pair did so on 2,196 (48.0\%). Their rankings correlated $-0.257$. Changing only the readers who determine qualification gave 0.963. On the 12 audit briefs, Opus and the Sol pair agreed more closely ($\rho=0.801$). The Sol judges and Opus used minimal effort. The returning judges used \emph{none}. We cannot separate model identity from effort or infer that the returning judges reliably reverse the ranking. Their accuracy was close to chance.
 
-\paragraph{Do differences persist?}
+\paragraph{Repeat, order, and judge disagreement.}
 Among 1,704 same-order comparisons, 29.7\% changed. Reversing order gave 39.6\% disagreement in 1,704 comparisons, and changing the judge gave 48.1\% in 8,520. The centered panel differences had covariance 0.089 across rounds (descriptive 95\% range 0.044 to 0.139 under resampling of writers and purposes). Caching could inflate persistence. Across all 462 purpose partitions, rank agreement averaged 0.512 after changing 24 briefs and $-0.230$ after changing two judges. The task minus panel mean square was $-0.00310$ (range $-0.00759$ to $-0.00072$). We resampled writers and purposes 10,000 times, holding the two panels fixed.
 
 \paragraph{Length and selection.}
