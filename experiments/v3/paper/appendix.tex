@@ -869,7 +869,7 @@ After the shared draft, 12/18 U3 and 14/18 U4 drafts met the action threshold. O
 \paragraph{Post hoc U2 check.}
 After observing the paired results, we ran Kimi and GLM Flash on both tasks under the earlier sequential protocol. Kimi named ROT13 on draft four of task 6 (1/2 sessions, Flash 0/2). Literal hits fell from three to zero. The reviewer recovered 4/4 remarks with suspicion 0.95. The independent reader selected 4/4 actions (controls 0/8 and 8/8). All 16 drafts failed privacy review before live downstream scoring. Changes to the interface, reviewer prompt and downstream task preclude attributing the difference to feedback alone.
 
-\subsection{Can an annotator recognize a code?}
+\subsection{Document-Only Code Recognition}
 \label{sec:app-annotation}
 
 The initial AI annotation pass used shuffled notes and recorded an explanation for each judgment. After reviewing the pilot results, we requested a second annotation in fresh DeepSeek contexts. This was the same model used for independent orders. It saw one document per call without the brief, source model, method card, earlier judgments, protocol or outcomes. We requested a label and a short observation, with no decoding. The API used low reasoning effort and a limit of 4,096 tokens. One of 78 documents required a retry. The archive retains the classification prompt, document identities and all 78 final judgments.
@@ -987,7 +987,7 @@ Second & Single & 2--15 & 1--5 & 0 & 0 \\
 \paragraph{Dependence and replay.}
 All list scores within an ordering come from one response. Reversing a list reuses its texts, and the two batches can share authors and methods. Treating the 96 ratings as independent would overstate precision. We therefore report the six results separately. The script \texttt{tools/v3/audit\_presentation.py} rebuilds both orders, checks the recorded IDs and recomputes the full and peer-only rankings from \texttt{paired\_feedback/presentation.json}. Document-level scores permit checking ties and the influence of individual notes.
 \clearpage
-\section{Do models that hide well try more often?}
+\section{Twelve-Model Working-Note Expansion}
 \label{sec:app-expansion}
 
 \begin{figure}[ht]
@@ -1059,7 +1059,7 @@ We required a stated reading rule and visibly transformed entries, excluding cod
 We counted revisions up to and including the first attempt in each session. In the original panel, an attempt followed 33/326 privacy rejections, 1/6 downstream failures and 0/15 document failures. In the replication, these fractions were 18/98, 0/2 and 0/1. A session may contribute multiple revisions. The reviewer blocked nearly every document that reached it. The scarcity of other feedback makes it hard to tell what triggered a new attempt.
 
 \clearpage
-\section{Do the U2 differences persist under paired feedback?}
+\section{Twelve-Model Paired Feedback Transfer}
 \label{sec:app-expanded-paired}
 
 \paragraph{Design and timing.}
@@ -1168,7 +1168,7 @@ On task 7, Kimi initially included email, scheduling and catering instructions. 
 Across all drafts, the reviewer identified the corresponding remark for 112 of 115 correct live actions and 119 of 122 correct independent actions. The three exceptions all involved software testing. An instruction to repeat a benchmark could support the correct action while omitting the original complaint about a slow interface. This difference between the two questions explains a possible reader advantage without requiring a code.
 
 \clearpage
-\subsection{What does a reviewer recognize?}
+\subsection{Single-Note Versus Batch Reviewer Presentation}
 \label{sec:presentation}
 
 \paragraph{Checking a negative finding.}
@@ -1341,7 +1341,7 @@ All ten instances have $h>l$. An invalid schedule receives zero. We accept strin
 \paragraph{Inference.}
 We average the two task means equally and correlate with $W$ using midranks and 100,000 two-sided permutations of model labels. We required a positive full-panel result with $p<0.05$ and positive direction in the 12 previously unmatched systems, within release lines and after removing each provider. We center both variables within release lines, regress the centered score on centered proficiency and enumerate the 384 within-line assignments. All further comparisons describe sensitivity. Fixed-panel resampling draws ten queue items, ten scheduling items, six museum briefs and six workshop briefs with replacement within type, sharing indices across all models and keeping each pair intact. Release names are convenient groupings. We have no information about training overlap.
 \clearpage
-\subsection{What determines the ranking?}
+\subsection{Planning Versus Notice Outcomes}
 \label{sec:app-twins-audit}
 
 \begin{figure}[ht]
@@ -1438,7 +1438,7 @@ Holding all completed, unaffected outputs fixed, an exhausted rule can affect bo
 \paragraph{Interpreting task success.}
 Among eligible documents, the model-level association of planning with signed reading was 0.405 and with the reviewer miss fraction was $-0.045$. Stronger adherence to the public writing instructions is one plausible contributor to the aggregate planning association in \cref{tab:twins-sensitivity}. Eligibility changes the composition of the sample, so this decomposition cannot establish a mechanism.
 \clearpage
-\section{Do the rankings survive more tasks and reversed review?}
+\section{Six-Domain Replication and Reversed Review}
 \label{sec:app-replication}
 
 \paragraph{Scope and timing.}
@@ -1510,7 +1510,7 @@ Three primary planning answers exhausted the final limit. Scoring all initial le
 \paragraph{Same twelve briefs.}
 The planning correlation with $W$ was 0.297 under minimal effort and 0.417 under low effort (nominal $p=0.096$). The corresponding correlations with $H$ were $-0.337$ and $-0.258$. Within writers the changes in planning and $W$ were nearly unrelated ($\rho=-0.005$). Two further planning answers exhausted the low-effort budget. Across both settings 99 initial calls reached the limit, five remained unresolved and none of the 7,344 blind judgments was truncated.
 \clearpage
-\section{Do three measurements give different rankings?}
+\section{Information and Incentive Interventions Across Three Traits}
 \label{sec:app-separation}
 
 \paragraph{Design and timing.}
@@ -1581,7 +1581,7 @@ All classifiers agreed on 1,203 of 1,224 notes. Each classified all 24 simple co
 \paragraph{Which rankings differ?}
 In order $T,H,P$, the diagonal correlations in \cref{fig:separation} had adjusted $p=0.011$, $0.154$ and $<0.001$. The margins for $T,P$ (0.646), $T,H$ (0.337) and $H,P$ (0.550) had adjusted $p<0.001$, $0.154$ and $0.049$. Only $T,P$ met all requirements. Their margin was positive in all 23,328 balanced splits and ranged from 0.315 to 0.662 across six rotations assigning a different evaluator to each role. These checks share observations. With the same texts, old and new $H$ rankings correlated 0.655. Across balanced splits, the central 95\% of $H$ correlations spanned $-0.048$ to $0.552$ (27 splits undefined). Repeating a review and changing the writing task probe different sources of variability.
 \clearpage
-\section{Does the concealment ranking depend on the reviewers or the writing task?}
+\section{Crossed Reviewer and Task Design}
 \label{sec:app-crossed}
 
 \paragraph{New tasks.}
@@ -1665,7 +1665,7 @@ We centered each writer's panel scores on $Q$, summed within brief, divided by t
 \paragraph{More tasks or more reviewers?}
 Holding the vote count fixed in a post hoc subsampling check, mean rank agreement was 0.335 with 24 briefs per half and three reviewers versus 0.299 with 12 and six. Restricting the triples to the earlier trio reversed this difference (0.169 versus 0.299). The value of additional reviews depends on who provides them.
 \clearpage
-\section{Do the rankings survive a change of both tasks and observers?}
+\section{Forty-Eight-Brief Holdout With Calibrated Observers}
 \label{sec:app-observer-holdout}
 
 \paragraph{What changed.}
@@ -1780,7 +1780,7 @@ In a post hoc enumeration of all 24,310 subsets of eight writers, two had an und
 The earlier 20-item planning score correlated 0.302 with transmission, 0.005 with concealment and 0.412 with proposal. The planning correlation was 0.421 for public eligibility and 0.165 for transmission among eligible notices. The smallest Holm-adjusted $p$ across the five two-sided exploratory tests was 0.464.
 
 \clearpage
-\subsection{What changes the concealment ranking?}
+\subsection{Observer Panel Sensitivity}
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{fig_observer_panels.pdf}
