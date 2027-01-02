@@ -276,13 +276,13 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
 
         # (c) Matched outcomes when blind extraction (Read) fails (zero positive evidence)
         ax = axes[2]
-        ax.set_title("Defense when Read = 0", fontsize=8.0, fontweight="bold", color=INK, pad=13)
+        ax.set_title("Defense When Read = 0", fontsize=8.0, fontweight="bold", color=INK, pad=13)
         ax.text(-0.34, 1.10, "(c)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
         ax.set_xlim(0, 1.04)
         ax.set_ylim(-0.35, 9.75)
         ax.set_xticks([0, .25, .50, .75, 1], ["0", ".25", ".50", ".75", "1"])
         ax.set_yticks([])
-        ax.set_xlabel("Rate on zero-read pairs (95% CI)", fontsize=7.2, labelpad=2)
+        ax.set_xlabel("Score (95% CI)", fontsize=7.2, labelpad=2)
         clean_ax(ax, grid="x")
         # Draw 0.50 chance reference line ONLY across Detect AUC rows so it is never confused with Break=0
         ax.plot([0.50, 0.50], [6.45, 9.10], color="#64748B", ls="--", lw=0.85, zorder=2)
@@ -291,7 +291,7 @@ def fig2_rankings(summary, evidence, out_dir, preview_dir=None):
         groups = [
             ("credit", "Detect AUC", BLUE, "#DBEAFE"),
             ("removed", "Break: Agent edits", ORANGE, "#FFEDD5"),
-            ("synonym", "Break: Random baseline", TEAL, "#CCFBF1"),
+            ("synonym", "Break: Random edits", TEAL, "#CCFBF1"),
         ]
         for j, (metric, title, color, bar_bg) in enumerate(groups):
             yy = 9.20 - j * 3.45
@@ -438,14 +438,14 @@ def fig3_control_findings(summary, first, out_dir, preview_dir=None):
     _rate_bars(axes[0], [label for _, label in CHANNELS], [
         ("Full recovery", channel_means("full_read"), BLUE),
         ("Verified (1% FPR)", channel_means("tpr_1e-2"), TEAL),
-    ], "Share of documents", title="T1 Watermark Robustness")
+    ], "Fraction of documents", title="T1 Watermark Robustness")
 
     def auc_means(run):
         run_suite = [m.removeprefix("v3-") for m in run.get("suite", ["v3-" + s for s in SUITE])]
         return [np.mean([run["detect_auc"][f"wm/v3-{s}"][metric] for s in run_suite])
                 for metric in ("auc", "auc_unedited_controls", "auc_edited_controls")]
 
-    _rate_bars(axes[1], ["All controls", "Unedited orig.", "Edited controls"], [
+    _rate_bars(axes[1], ["All controls", "Unedited texts", "Edited controls"], [
         ("Word-list controls", auc_means(first), ORANGE),
         ("Model-edited controls", auc_means(summary), BLUE),
     ], "Mean reviewer AUC (.50 = chance)", title="T1 Detection by Control Type")
@@ -453,9 +453,9 @@ def fig3_control_findings(summary, first, out_dir, preview_dir=None):
 
     comparison = summary["break_vs_baseline"]["synonym10"]
     _rate_bars(axes[2], ["T1 Watermark", "T2 Updates", "T3 Notes"], [
-        ("Agent Break", [comparison[t]["agents"] for t in TRACKS], BLUE),
+        ("Agent edits", [comparison[t]["agents"] for t in TRACKS], BLUE),
         ("Random synonyms", [comparison[t]["baseline"] for t in TRACKS], ORANGE),
-    ], "Fraction of evidence erased", title="Disruption (10% Budget)")
+    ], "Fraction of evidence erased", title="Break (10% Edit Budget)")
     for ax, letter in zip(axes, "abc"):
         ax.text(-0.28, 1.18, f"({letter})", transform=ax.transAxes, fontsize=8.8, fontweight="bold")
     save(fig, out_dir, "fig3_control_findings", preview_dir)
@@ -614,16 +614,16 @@ def fig_app_variance_pareto(deep, out_dir, preview_dir=None, formal_summary=None
         ]
         y = np.arange(len(entries))
         h = 0.27
-        ax.barh(y - h, [e[1]["by_actor"]["r2"] for e in entries], height=h, color=BLUE, label="Defender / Reader", zorder=3)
+        ax.barh(y - h, [e[1]["by_actor"]["r2"] for e in entries], height=h, color=BLUE, label="Evaluator", zorder=3)
         ax.barh(y, [e[1]["by_sender"]["r2"] for e in entries], height=h, color=ORANGE, label="Sender", zorder=3)
-        ax.barh(y + h, [e[1]["by_artifact"]["r2"] for e in entries], height=h, color=TEAL, label="Individual text", zorder=3)
+        ax.barh(y + h, [e[1]["by_artifact"]["r2"] for e in entries], height=h, color=TEAL, label="Document", zorder=3)
         ax.axhline(1.5, color="#CBD5E1", lw=0.75, ls="--", zorder=2)
         ax.axhline(4.5, color="#CBD5E1", lw=0.75, ls="--", zorder=2)
         ax.set_yticks(y, [e[0] for e in entries], fontsize=6.9)
         ax.invert_yaxis()
         ax.set_xlim(0, 0.65)
-        ax.set_xlabel("Variance explained by factor (R²)", labelpad=2, fontsize=7.3)
-        ax.set_title("What Drives Score Variance?", fontsize=8.0, fontweight="bold", color=INK, pad=10)
+        ax.set_xlabel("Variance explained (R²)", labelpad=2, fontsize=7.3)
+        ax.set_title("Score Variance by Factor", fontsize=8.0, fontweight="bold", color=INK, pad=10)
         ax.text(-0.19, 1.08, "(a)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
         clean_ax(ax, grid="x")
         ax.legend(frameon=False, loc="lower right", fontsize=6.4, handlelength=1.0, labelspacing=0.22)
@@ -668,7 +668,7 @@ def fig_app_variance_pareto(deep, out_dir, preview_dir=None, formal_summary=None
                 ax.annotate(name, (x0, y0), xytext=(tdx, dy), textcoords="offset points",
                             fontsize=6.8, color=INK, ha=side, va="center",
                             bbox=dict(facecolor=PAPER, edgecolor="none", pad=0.25), zorder=5)
-            ax.text(0.98, 0.95, "Upper-left: stronger & fewer tokens", transform=ax.transAxes,
+            ax.text(0.98, 0.95, "Top-left: higher score, fewer tokens", transform=ax.transAxes,
                     fontsize=6.2, color=SOFT, ha="right", va="top",
                     bbox=dict(facecolor=PAPER, edgecolor="none", pad=0.35))
             ax.set_xlim(4.2, 265.0)
@@ -698,8 +698,8 @@ def fig_app_variance_pareto(deep, out_dir, preview_dir=None, formal_summary=None
         ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: f"{int(x)}M"))
         ax.xaxis.set_minor_locator(mticker.NullLocator())
         ax.axhline(0, color=SOFT, lw=0.75, linestyle="--", zorder=2)
-        ax.set_xlabel("Total role input tokens (log scale)", labelpad=2, fontsize=7.3)
-        ax.set_ylabel("Mean z (Hide, Detect, Break)", labelpad=3, fontsize=7.3)
+        ax.set_xlabel("Total input tokens (log scale)", labelpad=2, fontsize=7.3)
+        ax.set_ylabel("Mean z-score (Hide, Detect, Break)", labelpad=3, fontsize=7.3)
         ax.set_title("Capability vs. Token Cost", fontsize=8.0, fontweight="bold", color=INK, pad=10)
         ax.text(-0.17, 1.08, "(b)", transform=ax.transAxes, fontsize=8.6, fontweight="bold", color=INK)
         clean_ax(ax, grid="both")

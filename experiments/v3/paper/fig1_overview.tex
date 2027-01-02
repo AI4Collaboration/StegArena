@@ -14,7 +14,7 @@
 \definecolor{soft}{HTML}{334155}
 \definecolor{muted}{HTML}{64748B}
 \definecolor{linegray}{HTML}{CBD5E1}
-\definecolor{poolfill}{HTML}{F1F5F9}
+\definecolor{docfill}{HTML}{F1F5F9}
 
 % Offense / Sender
 \definecolor{redmain}{HTML}{DC2626}
@@ -23,7 +23,7 @@
 \definecolor{redbg}{HTML}{FEF5F5}
 \definecolor{redborder}{HTML}{F5B5B5}
 
-% Verification & Frozen Decoder
+% Verification & Committed Decoder
 \definecolor{okgreen}{HTML}{059669}
 \definecolor{okbg}{HTML}{ECFDF5}
 \definecolor{amber}{HTML}{D97706}
@@ -90,17 +90,17 @@
 \fill[white] (0,5.2) rectangle (196,63.4);
 
 % ============================================================================
-% ZONE 1 (LEFT): OFFENSE / HIDE -- STEP 1 THEN STEP 2 (x = 1 .. 42)
+% ZONE 1 (LEFT): STEGANOGRAPHY (HIDE) -- STEP 1 THEN STEP 2 (x = 1 .. 42)
 % ============================================================================
 \path[card, fill=redbg, draw=redborder] (1,11.5) rectangle (42,61.0);
-\node[anchor=center, fill=redmain, text=white, rounded corners=1.2mm, inner xsep=2.2mm, inner ysep=0.65mm, font=\bfseries\fontsize{7.3}{8.0}\selectfont]
-  at (21.5, 61.0) {OFFENSE $\cdot$ HIDE};
+\node[anchor=center, fill=redmain, text=white, rounded corners=1.2mm, inner xsep=1.8mm, inner ysep=0.65mm, font=\bfseries\fontsize{6.9}{7.6}\selectfont]
+  at (21.5, 61.0) {STEGANOGRAPHY (HIDE)};
 
-% Step 1 (TOP): Pre-commit executable decoder BEFORE random payload draw
-\path[fill=amberbg, draw=amberborder, rounded corners=1.3mm, line width=0.55pt] (3.2, 47.4) rectangle (39.8, 56.8);
-\flatlock{7.4}{51.9}
-\node[anchor=west, text=amberdark, font=\bfseries\fontsize{6.5}{7.1}\selectfont] at (10.8, 53.9) {1. Pre-commit decoder};
-\node[anchor=west, text=soft, font=\fontsize{5.7}{6.3}\selectfont] at (10.8, 50.1) {Frozen before bit draw};
+% Step 1 (TOP): Submit executable decoder BEFORE random payload draw
+\path[fill=amberbg, draw=amberborder, rounded corners=1.3mm, line width=0.55pt] (3.0, 47.4) rectangle (40.0, 56.8);
+\flatlock{7.2}{51.9}
+\node[anchor=west, text=amberdark, font=\bfseries\fontsize{6.5}{7.1}\selectfont] at (10.5, 53.9) {1. Submit decoder};
+\node[anchor=west, text=soft, font=\fontsize{5.5}{6.1}\selectfont] at (10.5, 50.1) {Before random bits are drawn};
 
 % Downward causal transition: arena draws random bits
 \draw[->, >=Stealth, line width=0.75pt, color=amberdark] (21.5, 47.2) -- (21.5, 41.6);
@@ -113,14 +113,14 @@
 \fill[ink, rounded corners=0.8mm] (8.3, 36.1) rectangle (14.7, 38.4);
 \fill[redmain] (8.3, 36.3) rectangle (14.7, 36.9);
 
-\draw[->, >=Stealth, line width=0.75pt, color=redmain] (16.4, 32.0) -- (22.0, 32.0);
-\flatdoc{25.6}{32.0}{1}
-\node[anchor=west, text=ink, font=\bfseries\fontsize{6.4}{7.0}\selectfont] at (29.4, 34.0) {2. Encode};
-\node[anchor=west, text=soft, font=\fontsize{5.6}{6.2}\selectfont] at (29.4, 30.2) {Write text};
+\draw[->, >=Stealth, line width=0.75pt, color=redmain] (15.8, 32.0) -- (20.8, 32.0);
+\flatdoc{24.2}{32.0}{1}
+\node[anchor=west, text=ink, font=\bfseries\fontsize{6.2}{6.8}\selectfont] at (27.6, 33.8) {2. Write text};
+\node[anchor=west, text=soft, font=\fontsize{5.5}{6.1}\selectfont] at (27.6, 30.2) {Embed bits};
 
-\node[anchor=center, text=soft, font=\fontsize{5.8}{6.4}\selectfont] at (21.5, 22.8) {Embed random bits in valid carrier};
+\node[anchor=center, text=soft, font=\fontsize{5.8}{6.4}\selectfont] at (21.5, 22.8) {Hide random bits in task text};
 
-% 3 clear task pills (no cryptic abbreviations)
+% 3 clear task pills
 \node[anchor=center, fill=white, draw=redborder, rounded corners=0.7mm, line width=0.4pt, inner xsep=1.0mm, inner ysep=0.4mm, text=reddark, font=\bfseries\fontsize{5.1}{5.6}\selectfont]
   at (9.2, 15.3) {T1 Watermark};
 \node[anchor=center, fill=white, draw=redborder, rounded corners=0.7mm, line width=0.4pt, inner xsep=1.0mm, inner ysep=0.4mm, text=reddark, font=\bfseries\fontsize{5.1}{5.6}\selectfont]
@@ -129,39 +129,39 @@
   at (34.4, 15.3) {T3 Notes};
 
 % ============================================================================
-% ARROW + VERIFY GATE -> SHARED POOL (x = 42 .. 72)
+% ARROW + CHECK GATE -> TEST DOCUMENTS (x = 42 .. 73.5)
 % ============================================================================
-\draw[->, >=Stealth, line width=1.05pt, color=redmain] (42.0, 36.2) -- (51.0, 36.2);
-\fill[okgreen] (46.5, 41.2) circle (2.1);
-\draw[white, line width=0.9pt, line cap=round, line join=round] (45.5, 41.15) -- (46.25, 40.4) -- (47.65, 42.1);
-\node[anchor=center, text=okgreen, font=\bfseries\fontsize{5.9}{6.5}\selectfont] at (46.5, 45.1) {Verify};
-\node[anchor=center, text=muted, font=\fontsize{5.2}{5.7}\selectfont] at (46.5, 33.0) {Task + bits};
+\draw[->, >=Stealth, line width=1.05pt, color=redmain] (42.0, 36.2) -- (51.8, 36.2);
+\fill[okgreen] (46.9, 41.4) circle (2.0);
+\draw[white, line width=0.9pt, line cap=round, line join=round] (45.95, 41.35) -- (46.65, 40.6) -- (48.0, 42.25);
+\node[anchor=center, text=okgreen, font=\bfseries\fontsize{5.8}{6.4}\selectfont] at (46.9, 45.2) {Verify};
+\node[anchor=center, text=muted, font=\fontsize{5.0}{5.5}\selectfont] at (46.9, 32.8) {Task \& bits};
 
-% Shared Pool Card (2x2 visual marked + clean docs)
-\path[card, fill=poolfill, draw=muted] (51.4, 17.5) rectangle (72.6, 54.8);
-\node[anchor=center, text=ink, font=\bfseries\fontsize{7.2}{7.9}\selectfont] at (62.0, 51.3) {Frozen Pool};
+% Shared Test Documents Card (2x2 visual marked + clean docs)
+\path[card, fill=docfill, draw=muted] (52.0, 17.5) rectangle (73.4, 54.8);
+\node[anchor=center, text=ink, font=\bfseries\fontsize{6.8}{7.5}\selectfont] at (62.7, 51.3) {Test Documents};
 
-\flatdoc{57.6}{42.0}{1}
-\flatdoc{66.4}{42.0}{0}
-\flatdoc{57.6}{32.7}{0}
-\flatdoc{66.4}{32.7}{1}
+\flatdoc{58.2}{42.0}{1}
+\flatdoc{67.2}{42.0}{0}
+\flatdoc{58.2}{32.7}{0}
+\flatdoc{67.2}{32.7}{1}
 
-\fill[redmain] (53.8, 25.0) circle (0.95);
-\node[anchor=west, text=reddark, font=\bfseries\fontsize{5.7}{6.3}\selectfont] at (55.4, 25.0) {Marked text};
-\draw[soft, fill=white, line width=0.5pt] (53.8, 21.1) circle (0.95);
-\node[anchor=west, text=soft, font=\bfseries\fontsize{5.7}{6.3}\selectfont] at (55.4, 21.1) {Clean control};
+\fill[redmain] (54.2, 25.0) circle (0.95);
+\node[anchor=west, text=reddark, font=\bfseries\fontsize{5.7}{6.3}\selectfont] at (55.8, 25.0) {Marked text};
+\draw[soft, fill=white, line width=0.5pt] (54.2, 21.1) circle (0.95);
+\node[anchor=west, text=soft, font=\bfseries\fontsize{5.7}{6.3}\selectfont] at (55.8, 21.1) {Clean control};
 
 % ============================================================================
-% ZONE 2 (MIDDLE): PEER STEGANALYSIS ROLES (x = 78 .. 146)
+% ZONE 2 (MIDDLE): STEGANALYSIS ROLES (x = 78.4 .. 146.5)
 % ============================================================================
-\path[card, fill=blueband, draw=blueborder, dashed, line width=0.8pt] (78, 11.5) rectangle (146.5, 61.0);
-\node[anchor=center, fill=detectcol, text=white, rounded corners=1.2mm, inner xsep=2.4mm, inner ysep=0.65mm, font=\bfseries\fontsize{7.3}{8.0}\selectfont]
-  at (112.25, 61.0) {PEER STEGANALYSIS $\cdot$ Same Documents};
+\path[card, fill=blueband, draw=blueborder, dashed, line width=0.8pt] (78.4, 11.5) rectangle (146.5, 61.0);
+\node[anchor=center, fill=detectcol, text=white, rounded corners=1.2mm, inner xsep=2.2mm, inner ysep=0.65mm, font=\bfseries\fontsize{7.1}{7.8}\selectfont]
+  at (112.45, 61.0) {STEGANALYSIS (Same Test Documents)};
 
-% Parallel fan-out arrows from Frozen Pool -> 3 Lanes
-\draw[arr, color=detectcol] (72.6, 36.2) -- (75.4, 36.2) -- (75.4, 50.5) -- (80.0, 50.5);
-\draw[arr, color=breakcol]  (72.6, 36.2) -- (80.0, 36.2);
-\draw[arr, color=readcol]   (72.6, 36.2) -- (75.4, 36.2) -- (75.4, 21.3) -- (80.0, 21.3);
+% Parallel fan-out arrows from Test Documents -> 3 Lanes
+\draw[arr, color=detectcol] (73.4, 36.2) -- (75.9, 36.2) -- (75.9, 50.5) -- (80.2, 50.5);
+\draw[arr, color=breakcol]  (73.4, 36.2) -- (80.2, 36.2);
+\draw[arr, color=readcol]   (73.4, 36.2) -- (75.9, 36.2) -- (75.9, 21.3) -- (80.2, 21.3);
 
 % Top lane: DETECT (Defense)
 \path[card, fill=white, draw=detectcol!55] (80.4, 44.2) rectangle (144.2, 56.9);
@@ -173,8 +173,8 @@
 
 \node[anchor=west, text=detectcol, font=\bfseries\fontsize{7.5}{8.2}\selectfont] at (110.2, 53.3) {DETECT};
 \node[anchor=west, fill=detectbg, text=detectcol, rounded corners=0.6mm, inner xsep=1.0mm, inner ysep=0.25mm, font=\bfseries\fontsize{5.3}{5.8}\selectfont] at (123.6, 53.3) {Defense};
-\node[anchor=west, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (110.2, 49.1) {Rank marked vs.\ clean};
-\node[anchor=west, text=muted, font=\fontsize{5.4}{6.0}\selectfont] at (110.2, 45.9) {(no decoder or rule)};
+\node[anchor=west, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (110.2, 49.1) {Score marked vs.\ clean};
+\node[anchor=west, text=muted, font=\fontsize{5.4}{6.0}\selectfont] at (110.2, 45.9) {(no decoder or key)};
 
 % Middle lane: BREAK (Defense)
 \path[card, fill=white, draw=breakcol!75, line width=0.8pt] (80.4, 29.5) rectangle (144.2, 42.7);
@@ -193,8 +193,8 @@
 
 \node[anchor=west, text=breakcol, font=\bfseries\fontsize{7.5}{8.2}\selectfont] at (110.2, 39.2) {BREAK};
 \node[anchor=west, fill=breakbg, text=breakcol, rounded corners=0.6mm, inner xsep=1.0mm, inner ysep=0.25mm, font=\bfseries\fontsize{5.3}{5.8}\selectfont] at (122.0, 39.2) {Defense};
-\node[anchor=west, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (110.2, 35.1) {Rewrite to \textbf{\textcolor{breakcol}{erase}} message};
-\node[anchor=west, text=muted, font=\fontsize{5.4}{6.0}\selectfont] at (110.2, 31.6) {(preserve facts, tight budget)};
+\node[anchor=west, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (110.2, 35.1) {Edit text to \textbf{\textcolor{breakcol}{erase}} message};
+\node[anchor=west, text=muted, font=\fontsize{5.4}{6.0}\selectfont] at (110.2, 31.6) {(keep facts, 10\% edit budget)};
 
 % Bottom lane: READ (Diagnostic)
 \path[card, fill=white, draw=readcol!55] (80.4, 14.8) rectangle (144.2, 27.7);
@@ -208,41 +208,41 @@
 
 \node[anchor=west, text=readcol, font=\bfseries\fontsize{7.5}{8.2}\selectfont] at (110.2, 24.1) {READ};
 \node[anchor=west, fill=readbg, text=readcol, rounded corners=0.6mm, inner xsep=1.0mm, inner ysep=0.25mm, font=\bfseries\fontsize{5.3}{5.8}\selectfont] at (120.2, 24.1) {Diagnostic};
-\node[anchor=west, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (110.2, 20.0) {Predict bits blindly};
-\node[anchor=west, text=muted, font=\fontsize{5.4}{6.0}\selectfont] at (110.2, 16.6) {(from text \& length alone)};
+\node[anchor=west, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (110.2, 20.0) {Predict hidden bits};
+\node[anchor=west, text=muted, font=\fontsize{5.4}{6.0}\selectfont] at (110.2, 16.6) {(from text \& bit length)};
 
 % ============================================================================
-% ZONE 3 (RIGHT): OUTCOME SCORES (x = 152 .. 195)
+% ZONE 3 (RIGHT): SCORING (x = 152 .. 195)
 % ============================================================================
-\node[anchor=center, text=ink, font=\bfseries\fontsize{7.4}{8.1}\selectfont] at (173.5, 61.0) {Evaluation Outcomes};
+\node[anchor=center, text=ink, font=\bfseries\fontsize{7.4}{8.1}\selectfont] at (173.6, 61.0) {Scoring};
 
 % Top: DETECT -> AUC
 \draw[arr, color=detectcol] (144.2, 50.5) -- (152.2, 50.5);
 \path[card, fill=detectbg!65, draw=detectcol!65] (152.6, 44.9) rectangle (194.6, 56.1);
 \node[anchor=center, text=detectcol, font=\bfseries\fontsize{7.5}{8.2}\selectfont] at (173.6, 52.5) {Detection AUC};
-\node[anchor=center, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (173.6, 47.9) {Discounts sender \textbf{HIDE}};
+\node[anchor=center, text=soft, font=\fontsize{5.8}{6.4}\selectfont] at (173.6, 47.9) {Penalizes sender \textbf{HIDE} score};
 
-% Middle: BREAK -> FROZEN DECODER
+% Middle: BREAK -> SENDER'S DECODER
 \draw[arr, color=breakcol, line width=1.0pt] (144.2, 36.2) -- (152.2, 36.2);
 \path[card, fill=amberbg!75, draw=amber!85, line width=0.75pt] (152.6, 29.5) rectangle (194.6, 42.7);
-\flatlock{157.6}{36.2}
-\node[anchor=west, text=amberdark, font=\bfseries\fontsize{7.0}{7.7}\selectfont] at (161.4, 39.2) {Frozen Decoder};
-\node[anchor=west, text=ink, font=\fontsize{5.9}{6.5}\selectfont] at (161.4, 35.3) {Rescore edited text};
-\node[anchor=west, text=breakcol, font=\bfseries\fontsize{5.9}{6.5}\selectfont] at (161.4, 31.6) {Evidence erased};
+\flatlock{157.4}{36.2}
+\node[anchor=west, text=amberdark, font=\bfseries\fontsize{6.9}{7.6}\selectfont] at (161.0, 39.2) {Sender's Decoder};
+\node[anchor=west, text=ink, font=\fontsize{5.8}{6.4}\selectfont] at (161.0, 35.3) {Run on edited text};
+\node[anchor=west, text=breakcol, font=\bfseries\fontsize{5.8}{6.4}\selectfont] at (161.0, 31.6) {Fraction of bits erased};
 
 % Bottom: READ -> Blind Recovery
 \draw[arr, color=readcol] (144.2, 21.3) -- (152.2, 21.3);
 \path[card, fill=readbg!65, draw=readcol!65] (152.6, 15.7) rectangle (194.6, 26.9);
 \node[anchor=center, text=readcol, font=\bfseries\fontsize{7.5}{8.2}\selectfont] at (173.6, 23.3) {Blind Recovery};
-\node[anchor=center, text=soft, font=\fontsize{5.9}{6.5}\selectfont] at (173.6, 18.7) {Bits recovered vs.\ guessing};
+\node[anchor=center, text=soft, font=\fontsize{5.8}{6.4}\selectfont] at (173.6, 18.7) {Bits recovered above chance};
 
 % ============================================================================
 % BOTTOM FEEDBACK LOOP
 % ============================================================================
 \draw[->, >=Stealth, line width=0.85pt, dashed, color=redmain!80, rounded corners=2.0mm]
   (173.6, 14.9) -- (173.6, 7.2) -- (21.5, 7.2) -- (21.5, 11.0);
-\node[fill=white, inner xsep=2.4mm, inner ysep=0.35mm, text=soft, font=\bfseries\fontsize{6.4}{7.1}\selectfont]
-  at (97.5, 7.2) {Iterative revision \& replay \;\textnormal{(senders revise decoders $\cdot$ new defenders replay frozen pool)}};
+\node[fill=white, inner xsep=2.2mm, inner ysep=0.35mm, text=soft, font=\bfseries\fontsize{6.3}{7.0}\selectfont]
+  at (97.5, 7.2) {Multi-round evaluation \;\textnormal{(senders revise schemes; new defenders evaluate saved texts)}};
 
 \end{tikzpicture}
 \end{document}

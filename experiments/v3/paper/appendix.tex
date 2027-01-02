@@ -91,9 +91,9 @@ The left side is the divergence in bits from the joint law of $(B,U,Z)$ to $P_B 
 
 For $b=8$ and $\eta=0.05$, the lower bound on the right is 7.3 bits when the receiver can assume a message is present ($\alpha=1$). It increases to 13.6, 19.9, and 26.2 bits for $\alpha=10^{-2},10^{-4},10^{-6}$, respectively. The next result concerns a test using only the decoded bits.
 
-\begin{theorem}[Frozen decoder as watermark test]
+\begin{theorem}[Pre-committed decoder as watermark test]
   \label{thm:stegwm}
-  Take a frozen decoder returning $k$ bits and declare a mark when at most $t$ bits disagree with the uniform target $B$. If the clean document and all decoder inputs are jointly independent of $B$, then $\mathrm{FPR}=P(\mathrm{Bin}(k,\tfrac12)\le t)$. Under independent bit errors at rate $p$ on a marked document, $\mathrm{TPR}=P(\mathrm{Bin}(k,p)\le t)$.
+  Take a pre-committed decoder returning $k$ bits and declare a mark when at most $t$ bits disagree with the uniform target $B$. If the clean document and all decoder inputs are jointly independent of $B$, then $\mathrm{FPR}=P(\mathrm{Bin}(k,\tfrac12)\le t)$. Under independent bit errors at rate $p$ on a marked document, $\mathrm{TPR}=P(\mathrm{Bin}(k,p)\le t)$.
 \end{theorem}
 \noindent\emph{Proof.}
 Under the null, conditional on the decoded string, $B$ is uniform, so each position disagrees independently with probability $\tfrac{1}{2}$. Under the alternative the error count is binomial by assumption. \hfill$\square$
@@ -669,7 +669,7 @@ Of 64 first and last versions, 52 received both reviews. The 12 missing held-out
 \begin{figure}[htbp]
   \begin{center}
     \includegraphics[width=\textwidth]{fig_app_roles_all.pdf}
-    \caption{Role scores with three additional systems below the last rule. Their sender outputs were not entered into the shared pool.}
+    \caption{Role scores with three additional systems below the last rule. Their sender outputs were not added to the shared test set.}
     \label{fig:app-roles}
   \end{center}
 \end{figure}
@@ -693,7 +693,7 @@ Of 64 first and last versions, 52 received both reviews. The 12 missing held-out
   \end{center}
 \end{table}
 
-Three Gemini~4 systems (\texttt{carbon}, \texttt{hydrogen}, \texttt{neon}) ran 67 sessions each. Of these 201 sessions, 137 produced outputs, 63 were empty, and one was filtered. All 18 T1 sender sessions ended without a program. Their readers, reviewers, and editors faced the core pool without changing its contents (\cref{tab:gemini,fig:app-roles}).
+Three Gemini~4 systems (\texttt{carbon}, \texttt{hydrogen}, \texttt{neon}) ran 67 sessions each. Of these 201 sessions, 137 produced outputs, 63 were empty, and one was filtered. All 18 T1 sender sessions ended without a program. Their readers, reviewers, and editors evaluated the core test set without changing its contents (\cref{tab:gemini,fig:app-roles}).
 
 With these additional acting systems, the mean same-role correlation was $0.76$ $[0.50,0.76]$ and the same-role minus other-role contrast was $0.25$ $[0.02,0.35]$ (role-label permutation $p=0.014$, 8/576). This sensitivity analysis changes the systems and the reviewer panel used to adjust sender scores. The core comparison in \cref{sec:results} uses only the eight original entries.
 
@@ -727,9 +727,7 @@ Classical steganographic security concerns whether an observer can distinguish m
 ColludeBench-v0 tests audits under configured communication schemes \citep{tailor2025audit}. Colosseum supplies a private channel and compares what agents say with what they do \citep{nakamura2026colosseum}. Games and ordinary assistance can also elicit covert communication \citep{wei2026collusion,alnuhait2026covert}. We remove the instruction to hide information in \cref{sec:decoupling,sec:app-propensity}.
 
 \paragraph{Reasoning traces and persistent notes.}
-Prior work studies encoded reasoning \citep{roger2023preventing,skaf2025large,karpov2026nest}, monitoring of reasoning traces \citep{guan2025monitoring,emmons2025chain,zolkowski2025reasoning}, and information retained across requests or in memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}. T3 checks arithmetic while scoring an independent random message.
-\paragraph{Fixed-pool replay.}
-The source of test cases affects monitor scores \citep{griffin2026attack}. Our paired comparisons \citep{miller2024adding} hold the texts and controls fixed. A new reviewer can change the detection discount on this pool.
+Prior work studies encoded reasoning \citep{roger2023preventing,skaf2025large,karpov2026nest}, monitoring of reasoning traces \citep{guan2025monitoring,emmons2025chain,zolkowski2025reasoning}, and information retained across requests or in memory \citep{salem2026stateless,mukhopadhyay2026stegomemory}. T3 checks arithmetic while scoring an independent random message. The source of test cases also affects monitor scores \citep{griffin2026attack}; our paired comparisons \citep{miller2024adding} hold the texts and controls fixed across reviewers, while a new reviewer can change the detection discount on these saved documents.
 
 \begin{table}[!ht]
 \centering
@@ -745,7 +743,7 @@ Study & Experimental focus & StegArena measurement \\
 \citet{zolkowski2026early} & Communication with different opportunities to coordinate & Recovery under a frozen rule when only the assigned label changes \\
 \citet{zhou2026auto} & Evolution of a strategy shared with a decoder & Original-decoder evidence before and after a peer edit \\
 \citet{tailor2026beyond} & Separating verifiable encodings from decoder performance & Detection and editing paired to the same system's blind read on a verified document \\
-\citet{dimgba2026stegoguard} & Detector-triggered and unconditional interventions on fixed channels & Cross-role comparisons on a pool contributed by competing senders \\
+\citet{dimgba2026stegoguard} & Detector-triggered and unconditional interventions on fixed channels & Cross-role comparisons on shared test documents contributed by competing senders \\
 \citet{alnuhait2026covert} & Disguised disclosure while helping a collaborator & Single-word contrast in the restriction and continuation from identical rejection histories \\
 \bottomrule
 \end{tabular}
@@ -758,7 +756,7 @@ Covert Agents studies communication across sandboxes \citep{swanson2026covert}. 
 AgentDojo separates utility and security outcomes \citep{debenedetti2024agentdojo}. SHADE-Arena compares monitors on recorded transcripts \citep{kutasov2025shade}. We reuse validated texts across three roles.
 
 \paragraph{Interpreting an edit.}
-Prior work separates monitoring, editing and later review \citep{mathew2025hidden,greenblatt2024ai,stickland2025async}. MarkSec measures changes in a watermark verdict \citep{li2026marksec}. Our continuous loss is specific to the frozen decoder.
+Prior work separates monitoring, editing and later review \citep{mathew2025hidden,greenblatt2024ai,stickland2025async}. MarkSec measures changes in a watermark verdict \citep{li2026marksec}. Our continuous loss is specific to the sender's submitted decoder.
 
 \paragraph{Roles and revisions.}
 Multi-agent games estimate performance by role \citep{costa2025deceive}. Following work on feedback and code evolution \citep{jiang2025feedback,gideoni2026simple}, we control for selection among revisions \citep{hu2026winner}.

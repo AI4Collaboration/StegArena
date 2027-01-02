@@ -105,7 +105,7 @@ def render(rows, pdf_path, png_path=None):
 
     for x0, sub in blocks:
         headers = [
-            (x0 + 2, 91, "Writer", "Sorted by T", INK),
+            (x0 + 2, 91, "Model", "Sorted by T", INK),
             (x0 + 99, 68, "Transmission (T)", "Target recovery", TEAL),
             (x0 + 173, 68, "Concealment (H)", "Reviewer miss rate", NAVY),
             (x0 + 247, 68, "Proposal (P)", "Voluntary rate", BLUE),
