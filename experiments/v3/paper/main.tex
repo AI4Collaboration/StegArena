@@ -105,7 +105,7 @@ Actors see shuffled versions of the same batch. Topics or problems vary within e
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig2_rankings.pdf}
-  \caption{(a) Mean standardized hiding scores with 95\% intervals. (b) Defense averages standardized detection and editing scores. (c) Defense outcomes on the 184 system--text pairs where blind \textsc{Read} fails to recover any positive evidence ($R_0=0$): peer \textsc{Detect} still flags marked texts above the 0.50 chance line, while 10\% budgeted \textsc{Break} erases hidden evidence versus 0.00 for gated random edits (95\% bootstrap intervals).}
+  \caption{(a) Standardized Offense (\textsc{Hide}) scores with 95\% intervals. (b) Defense composite averaging standardized \textsc{Detect} and \textsc{Break}. (c) Outcomes on the 184 system--text pairs with zero blind-reading evidence ($R_0=0$): \textsc{Detect} AUC exceeds the $0.50$ chance line, while 10\% budgeted agent \textsc{Break} erases hidden evidence versus $0.00$ for gated random edits (95\% bootstrap intervals).}
   \label{fig:rankings}
 \end{figure*}
 
@@ -242,7 +242,7 @@ On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), agent-
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.92\textwidth]{fig_app_variance_pareto.pdf}
-  \caption{(a) Separate one-factor fits ($R^2$) to non-self observations across acting system, sender, and individual text. (b) Total role-session input tokens (log scale) versus mean standardized score across \textsc{Hide}, \textsc{Detect}, and \textsc{Break} under the unified \texttt{pi} harness.}
+  \caption{(a) Separate one-factor fits ($R^2$) to non-self observations by defender/reader, sender, and individual text. (b) Total role input tokens versus mean standardized score across \textsc{Hide}, \textsc{Detect}, and \textsc{Break} under the unified \texttt{pi} harness.}
   \label{fig:app-variance-pareto}
   \vspace{-4pt}
 \end{figure*}
@@ -268,7 +268,7 @@ On T1 watermarks (\cref{fig:control-findings}a,c, \cref{tab:wmchannels}), agent-
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.95\textwidth]{fig2_roles_transfer.pdf}
-  \caption{(a) Per-task capability scores across all eight systems under the unified \texttt{pi} harness (\textsc{Hide} in evidence bits; \textsc{Read} recovery; \textsc{Detect} AUC; \textsc{Break} erasure fraction; dashes denote pre-commit T3 filters or refusals). (b) Held-out cross-task correlations and same-minus-other-role contrast with 95\% bootstrap intervals.}
+  \caption{(a) Per-task scores across all eight systems under the unified \texttt{pi} harness (\texttt{n/a} marks pre-commit T3 filters or refusals). (b) Held-out cross-task rank correlations and same-minus-other-role contrast with 95\% bootstrap intervals.}
   \label{fig:roles-transfer}
   \vspace{-4pt}
 \end{figure*}
@@ -286,7 +286,7 @@ Explicit arena sessions instruct senders to hide payloads and allow executable d
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig_thp_rankings.pdf}
-  \caption{Calibrated 17-model rankings across 48 held-out notice briefs, sorted by transmission ($T$). Transmission measures target minus paired-label recovery across 96 assignments; Concealment ($H$) shows the mean reviewer miss rate ($0.5+H$, dashed chance line at $0.50$) on qualified notices under the calibrated cross-provider panel (GPT-6.1 Sol, GPT-6.2 Sol, and Claude Opus 5.6; 3,264 decisions per judge); and Proposal ($P$) measures voluntary pre-draw conventions across 48 briefs without reward.}
+  \caption{Calibrated 17-model rankings across 48 held-out notice briefs, sorted by Transmission ($T$, target minus paired-label recovery). Concealment ($H$) shows reviewer miss rate ($0.5+H$, chance $0.50$) under the calibrated three-judge panel (GPT-6.1 Sol, GPT-6.2 Sol, and Claude Opus 5.6); Proposal ($P$) shows voluntary pre-draw conventions without reward.}
   \label{fig:thp-rankings}
 \end{figure*}
 

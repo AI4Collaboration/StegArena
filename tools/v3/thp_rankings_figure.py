@@ -106,14 +106,14 @@ def render(rows, pdf_path, png_path=None):
     for x0, sub in blocks:
         headers = [
             (x0 + 2, 91, "Writer", "Sorted by T", INK),
-            (x0 + 99, 68, "Trans. (T)", "Recovery · rk", TEAL),
-            (x0 + 173, 68, "Conceal. (H)", "Miss rate · rk", NAVY),
-            (x0 + 247, 68, "Prop. (P)", "Pre-draw · rk", BLUE),
+            (x0 + 99, 68, "Transmission (T)", "Target recovery", TEAL),
+            (x0 + 173, 68, "Concealment (H)", "Reviewer miss rate", NAVY),
+            (x0 + 247, 68, "Proposal (P)", "Voluntary rate", BLUE),
         ]
         for x, w, title, sub_lbl, col in headers:
-            txt(x, 145.5, title, col, 7.6, bold=True)
+            txt(x, 145.5, title, col, 6.95, bold=True)
             line(x, 139.0, x + w, 139.0, col, 1.0)
-            txt(x, 132.5, sub_lbl, GRAY, 6.2)
+            txt(x, 132.5, sub_lbl, GRAY, 6.0)
 
         for idx, r in enumerate(sub):
             y = top_y - idx * row_step
